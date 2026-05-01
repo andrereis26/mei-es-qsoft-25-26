@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaskServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.service.impl</a> &gt; <span class="el_source">TaskServiceImpl.java</span></div><h1>TaskServiceImpl.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.service.impl;
+
+import com.example.projectmanagement.dto.request.TaskRequest;
+import com.example.projectmanagement.dto.response.TaskResponse;
+import com.example.projectmanagement.exception.BusinessException;
+import com.example.projectmanagement.exception.ResourceNotFoundException;
+import com.example.projectmanagement.mapper.TaskMapper;
+import com.example.projectmanagement.model.Project;
+import com.example.projectmanagement.model.Task;
+import com.example.projectmanagement.model.User;
+import com.example.projectmanagement.model.enums.TaskStatus;
+import com.example.projectmanagement.model.enums.UserRole;
+import com.example.projectmanagement.repository.ProjectRepository;
+import com.example.projectmanagement.repository.TaskRepository;
+import com.example.projectmanagement.repository.UserRepository;
+import com.example.projectmanagement.repository.WorkLogRepository;
+import com.example.projectmanagement.security.AuthenticatedUserService;
+import com.example.projectmanagement.service.TaskService;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.UUID;
+
+@Service
+@Transactional
+public class TaskServiceImpl implements TaskService {
+
+    private final TaskRepository taskRepository;
+    private final ProjectRepository projectRepository;
+    private final UserRepository userRepository;
+    private final WorkLogRepository workLogRepository;
+    private final TaskMapper taskMapper;
+    private final AuthenticatedUserService authenticatedUserService;
+
+    public TaskServiceImpl(TaskRepository taskRepository,
+                           ProjectRepository projectRepository,
+                           UserRepository userRepository,
+                           WorkLogRepository workLogRepository,
+                           TaskMapper taskMapper,
+<span class="fc" id="L42">                           AuthenticatedUserService authenticatedUserService) {</span>
+<span class="fc" id="L43">        this.taskRepository = taskRepository;</span>
+<span class="fc" id="L44">        this.projectRepository = projectRepository;</span>
+<span class="fc" id="L45">        this.userRepository = userRepository;</span>
+<span class="fc" id="L46">        this.workLogRepository = workLogRepository;</span>
+<span class="fc" id="L47">        this.taskMapper = taskMapper;</span>
+<span class="fc" id="L48">        this.authenticatedUserService = authenticatedUserService;</span>
+<span class="fc" id="L49">    }</span>
+
+    @Override
+    public TaskResponse create(TaskRequest request) {
+<span class="fc" id="L53">        Project project = getProjectByName(request.getProjectName());</span>
+<span class="fc" id="L54">        User employee = getEmployeeByUsername(request.getAssignedEmployeeUsername());</span>
+<span class="pc bpc" id="L55" title="1 of 2 branches missed.">        if (taskRepository.existsByTitleAndProject(request.getTitle(), project)) {</span>
+<span class="nc" id="L56">            throw new BusinessException(&quot;Task title already exists for this project&quot;);</span>
+        }
+<span class="pc bpc" id="L58" title="1 of 2 branches missed.">        if (request.getStatus() == TaskStatus.COMPLETED) {</span>
+<span class="nc" id="L59">            throw new BusinessException(&quot;Task cannot start as COMPLETED&quot;);</span>
+        }
+<span class="fc" id="L61">        Task task = new Task(</span>
+                null,
+<span class="fc" id="L63">                UUID.randomUUID().toString(),</span>
+<span class="fc" id="L64">                request.getTitle(),</span>
+<span class="fc" id="L65">                request.getEstimatedHours(),</span>
+<span class="fc" id="L66">                request.getStatus(),</span>
+                BigDecimal.ZERO,
+                project,
+                employee
+        );
+<span class="fc" id="L71">        return taskMapper.toResponse(taskRepository.save(task));</span>
+    }
+
+    @Override
+    public TaskResponse update(String publicId, TaskRequest request) {
+<span class="fc" id="L76">        Task task = getTask(publicId);</span>
+<span class="fc" id="L77">        Project project = getProjectByName(request.getProjectName());</span>
+<span class="fc" id="L78">        User employee = getEmployeeByUsername(request.getAssignedEmployeeUsername());</span>
+<span class="fc" id="L79">        enforceTaskUpdatePermissions(task, request);</span>
+<span class="pc bpc" id="L80" title="3 of 4 branches missed.">        if (!task.getTitle().equals(request.getTitle()) &amp;&amp; taskRepository.existsByTitleAndProject(request.getTitle(), project)) {</span>
+<span class="nc" id="L81">            throw new BusinessException(&quot;Task title already exists for this project&quot;);</span>
+        }
+<span class="fc" id="L83">        task.setTitle(request.getTitle());</span>
+<span class="fc" id="L84">        task.setEstimatedHours(request.getEstimatedHours());</span>
+<span class="fc" id="L85">        task.setProject(project);</span>
+<span class="fc" id="L86">        task.setAssignedEmployee(employee);</span>
+<span class="nc" id="L87">        validateTaskStatusChange(task, request.getStatus());</span>
+<span class="nc" id="L88">        task.setStatus(request.getStatus());</span>
+<span class="nc" id="L89">        return taskMapper.toResponse(taskRepository.save(task));</span>
+    }
+
+    @Override
+    public void delete(String publicId) {
+<span class="nc" id="L94">        Task task = getTask(publicId);</span>
+<span class="nc" id="L95">        taskRepository.delete(task);</span>
+<span class="nc" id="L96">    }</span>
+
+    @Override
+    @Transactional(readOnly = true)
+    public TaskResponse getById(String publicId) {
+<span class="nc" id="L101">        return taskMapper.toResponse(getTask(publicId));</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;TaskResponse&gt; getAll() {
+<span class="nc" id="L107">        return taskRepository.findAll().stream()</span>
+<span class="nc" id="L108">                .map(taskMapper::toResponse)</span>
+<span class="nc" id="L109">                .toList();</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;TaskResponse&gt; getByProject(String projectId) {
+<span class="nc" id="L115">        Project project = getProjectByIdentifier(projectId);</span>
+<span class="nc" id="L116">        return taskRepository.findAllByProject(project).stream()</span>
+<span class="nc" id="L117">                .map(taskMapper::toResponse)</span>
+<span class="nc" id="L118">                .toList();</span>
+    }
+
+    public void updateLoggedHours(Task task, BigDecimal totalLoggedHours) {
+<span class="nc" id="L122">        task.setTotalLoggedHours(totalLoggedHours);</span>
+<span class="nc" id="L123">        taskRepository.save(task);</span>
+<span class="nc" id="L124">    }</span>
+
+    private Task getTask(String publicId) {
+<span class="fc" id="L127">        return taskRepository.findByPublicId(publicId)</span>
+<span class="pc" id="L128">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Task not found&quot;));</span>
+    }
+
+    private Project getProjectByIdentifier(String identifier) {
+<span class="nc" id="L132">        return projectRepository.findByPublicId(identifier)</span>
+<span class="nc" id="L133">                .orElseGet(() -&gt; projectRepository.findByName(identifier)</span>
+<span class="nc" id="L134">                        .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Project not found&quot;)));</span>
+    }
+
+    private Project getProjectByName(String name) {
+<span class="fc" id="L138">        return projectRepository.findByName(name)</span>
+<span class="pc" id="L139">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Project not found&quot;));</span>
+    }
+
+    private User getEmployeeByUsername(String username) {
+<span class="fc" id="L143">        User user = userRepository.findByUsername(username)</span>
+<span class="pc" id="L144">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Employee not found&quot;));</span>
+<span class="pc bpc" id="L145" title="1 of 2 branches missed.">        if (user.getRole() == UserRole.ADMIN) {</span>
+<span class="nc" id="L146">            return user;</span>
+        }
+<span class="pc bpc" id="L148" title="3 of 4 branches missed.">        if (user.getRole() == UserRole.EMPLOYEE || user.getRole() == UserRole.MANAGER) {</span>
+<span class="fc" id="L149">            return user;</span>
+        }
+<span class="nc" id="L151">        throw new BusinessException(&quot;Invalid user role for task assignment&quot;);</span>
+    }
+
+    private void validateTaskStatusChange(Task task, TaskStatus newStatus) {
+<span class="pc bpc" id="L155" title="1 of 2 branches missed.">        if (newStatus == TaskStatus.COMPLETED) {</span>
+<span class="fc" id="L156">            BigDecimal totalLogged = workLogRepository.sumHoursByTask(task);</span>
+<span class="pc bpc" id="L157" title="1 of 2 branches missed.">            if (totalLogged.compareTo(task.getEstimatedHours()) &lt; 0) {</span>
+<span class="fc" id="L158">                throw new BusinessException(&quot;Task cannot be marked as COMPLETED before logging estimated hours&quot;);</span>
+            }
+        }
+<span class="nc" id="L161">    }</span>
+
+    private void enforceTaskUpdatePermissions(Task task, TaskRequest request) {
+<span class="fc" id="L164">        UserRole role = authenticatedUserService.getCurrentRole().orElse(null);</span>
+<span class="fc bfc" id="L165" title="All 2 branches covered.">        if (role != UserRole.EMPLOYEE) {</span>
+<span class="fc" id="L166">            return;</span>
+        }
+<span class="fc" id="L168">        String username = authenticatedUserService.getCurrentUsername()</span>
+<span class="pc" id="L169">                .orElseThrow(() -&gt; new BusinessException(&quot;Unable to determine current user&quot;));</span>
+<span class="pc bpc" id="L170" title="1 of 2 branches missed.">        if (!task.getAssignedEmployee().getUsername().equals(username)) {</span>
+<span class="nc" id="L171">            throw new BusinessException(&quot;Employees can only update tasks assigned to them&quot;);</span>
+        }
+<span class="pc bpc" id="L173" title="1 of 2 branches missed.">        if (!task.getProject().getName().equals(request.getProjectName())) {</span>
+<span class="fc" id="L174">            throw new BusinessException(&quot;Employees cannot change the project for a task&quot;);</span>
+        }
+<span class="nc bnc" id="L176" title="All 2 branches missed.">        if (!task.getAssignedEmployee().getUsername().equals(request.getAssignedEmployeeUsername())) {</span>
+<span class="nc" id="L177">            throw new BusinessException(&quot;Employees cannot reassign tasks&quot;);</span>
+        }
+<span class="nc bnc" id="L179" title="All 2 branches missed.">        if (request.getEstimatedHours().compareTo(task.getEstimatedHours()) != 0) {</span>
+<span class="nc" id="L180">            throw new BusinessException(&quot;Employees cannot change estimated hours&quot;);</span>
+        }
+<span class="nc bnc" id="L182" title="All 2 branches missed.">        if (!task.getTitle().equals(request.getTitle())) {</span>
+<span class="nc" id="L183">            throw new BusinessException(&quot;Employees cannot rename tasks&quot;);</span>
+        }
+<span class="nc" id="L185">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

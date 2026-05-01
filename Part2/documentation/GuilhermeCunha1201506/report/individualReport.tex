@@ -1,0 +1,1258 @@
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8 Unicode
+\documentclass[a4paper,11pt,openright,BCOR=15mm]{scrbook}
+
+\usepackage[onehalfspacing]{setspace}    %
+\usepackage[utf8]{inputenc}
+\usepackage[portuges,english]{babel}
+\usepackage[square,numbers]{natbib}
+\usepackage{graphicx}
+\usepackage[pdftex]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{pdfpages}
+\usepackage{lettrine}
+\usepackage{booktabs}
+\usepackage{scrhack}
+\usepackage{scrlayer-scrpage}
+\usepackage{ulem} % for underline
+\usepackage{xcolor}
+\definecolor{cinza1}{RGB}{200,200,200}
+\definecolor{cinza2}{RGB}{70,70,70}
+\usepackage{vhistory}	%% para versoes....
+\newcommand\ChapterFont{}      % usar o tipo de letra normal
+\newcommand\SectionFont{}
+\pagestyle{scrheadings}
+\ifoot[]{\raisebox{-32pt}{\includegraphics[width=0.15\textwidth]{../../shared/logos/logoisep}}}
+\ofoot[]{\raisebox{-22pt}{\includegraphics[width=0.10\textwidth]{../../shared/logos/logo_DEI_big_transparente}}}
+\cfoot[\pagemark]{\pagemark}
+\automark[section]{chapter}
+\usepackage{blindtext}   % \texto para demos
+\usepackage{listings}   %  para listagens com diferentes tipos de letra
+\usepackage{fancyvrb}  %  para listagens de codigo
+\usepackage{placeins}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[mono=false]{libertine}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+	\selectlanguage{portuges}
+	\frontmatter
+
+	\titlehead{\includegraphics[scale=0.2]{../../shared/figs/logoisep}
+		\hfill \includegraphics[scale=0.115]{../../shared/logos/logo_DEI_big_transparente}
+	}
+
+	\title{Project (Second Part) \\ \underline{Individual report}
+	}
+	\subtitle{QSOFT}
+
+	\author{Master in Informatics Engineering - 2025/2026}
+
+
+	\publishers
+	{
+		Guilherme Cunha - 1201506\\    \texttt{Version \vhCurrentVersion, \vhCurrentDate}\\
+	}
+
+
+
+
+	\date{Porto, \today}
+
+
+	\maketitle
+
+
+	% Start of the revision history table
+	\begin{versionhistory}
+		\vhEntry{1}{2025-11-15}{Cunha1201506}{Elaborada a Introdução com objetivos, âmbito e metodologia.}
+		\vhEntry{2}{2025-11-16}{Cunha1201506}{Criada a estrutura do relatório com espaços para os capítulos de Acessibilidade, Compatibilidade Visual e Performance.}
+		\vhEntry{3}{2025-11-25}{Cunha1201506}{Expandido o capítulo de Acessibilidade com metodologia e resultados preliminares.}
+		\vhEntry{4}{2025-11-25}{Cunha1201506}{Aprimorado o capítulo de Compatibilidade Visual com testes cross-browser e observações de UI.}
+		\vhEntry{5}{2025-11-26}{Cunha1201506}{Melhorado o capítulo de Performance com métricas do Lighthouse e análise de gargalos.}
+		\vhEntry{6}{2025-11-27}{Cunha1201506}{Integrado o relatório do OWASP ZAP e contexto do teste de segurança.}
+		\vhEntry{7}{2025-11-27}{Cunha1201506}{Desenvolvido o capítulo de Segurança com resultados e propostas de mitigação.}
+		\vhEntry{8}{2025-11-27}{Cunha1201506}{Aprimorada a formatação e a organização das secções.}
+		\vhEntry{9}{2025-12-01}{Cunha1201506}{Adicionadas as Conclusões resumindo os principais resultados e recomendações.}
+		\vhEntry{10}{2025-12-05}{Cunha1201506}{Adicionadas considerações finais sobre os testes ZAP e trabalho futuro.}
+	\end{versionhistory}
+
+
+	\cleardoublepage
+
+
+
+
+
+	\tableofcontents
+	\addcontentsline{toc}{chapter}{List of Figures}
+	\listoffigures
+
+	\addcontentsline{toc}{chapter}{Lista de Tabelas}
+	\listoftables
+
+	\chapter*{Declaração de Integridade}
+	\addcontentsline{toc}{chapter}{Declaração de Integridade}
+	Eu, abaixo assinado, declaro que realizei este trabalho académico com integridade.\newline
+
+	Não plagiei nem apliquei qualquer forma de uso indevido de informações ou falsificação de resultados ao longo do
+	processo de elaboração deste trabalho.\newline
+
+	Portanto, o trabalho apresentado neste documento é original e de minha autoria, não tendo sido utilizado previamente
+	para qualquer outro propósito que não esteja explicitamente reconhecido. O documento explica como as ferramentas de
+	IA foram utilizadas e para que fim.\newline
+
+	Declaro ainda que cumpri integralmente o Código de Conduta Ética do P.PORTO.\newline
+
+	ISEP, Porto, 20 de Novembro de 2025
+
+
+	% \listoftables
+
+	\mainmatter
+
+	%% =================================
+
+
+	%% =================================
+	\chapter{Introdução}
+
+	O desenvolvimento de sistemas de software de larga escala exige uma análise rigorosa das soluções tecnológicas existentes,
+	de forma a garantir que estas conseguem responder adequadamente às necessidades funcionais e não funcionais de um
+	projeto. No âmbito do projeto P, uma iniciativa de maior dimensão e complexidade, duas equipas de trabalho (T1 e T2)
+	foram incumbidas de avaliar alternativas tecnológicas que pudessem servir de base à sua implementação.
+
+	A equipa T1 foi responsável pela primeira fase da análise, onde avaliou o projeto P1 (solução já existente), com o objetivo
+	de avaliar se partes da sua arquitetura e funcionalidades poderiam ser reaproveitadas. No entanto, foi identificado que
+	o projeto P teria um alcance substancialmente mais amplo, incorporando funcionalidades adicionais que constituiriam o
+	núcleo central da aplicação. Assim, concluiu-se que a reutilização de P1 apenas permitiria cobrir uma pequena fração das
+	necessidades do projeto final.
+
+	Em paralelo, a equipa T2 foi responsável por avaliar o projeto P2, uma aplicação monolítica gerada a partir do JHipster~\cite{jhipster_tech_2025},
+	englobando tanto o \textit{backend} como o \textit{frontend}. Esta solução funciona como um ponto de partida configurável,
+	podendo ser personalizada e expandida de acordo com requisitos específicos, caso se considere adequada para servir como
+	base tecnológica do projeto P. Embora as duas equipas tenham recebido conjuntos de funcionalidades importantes (SF) a
+	analisar, estes conjuntos não eram totalmente coincidentes, refletindo diferenças no foco e no papel de cada solução candidata.
+
+	A avaliação conduzida nesta segunda parte do trabalho incide especificamente sobre o projeto P2, tendo como objetivo
+	determinar se a sua estrutura, tecnologias e características iniciais são adequadas para sustentar o desenvolvimento
+	futuro do projeto P. Para isso, analisam-se quatro atributos de qualidade fundamentais, utilizando a metodologia \textbf{\textit{Goal Question Metric} (GQM)}.
+
+	\begin{itemize}
+		\item \textbf{Acessibilidade (\textit{Accessibility})} - avalia se a interface gerada pelo projeto P2 cumpre as boas práticas de usabilidade universal, garantindo que utilizadores com diferentes necessidades (por exemplo, limitações visuais, motoras ou cognitivas) conseguem navegar, perceber e interagir com o sistema sem barreiras significativas.
+		\item \textbf{Compatibilidade Visual (\textit{Visual Compatibility})} - verifica se o front-end do P2 mantém consistência visual e comportamental quando executado em diferentes navegadores, dispositivos, resoluções e tamanhos de ecrã, assegurando uma experiência uniforme após futuras personalizações.
+		\item \textbf{Desempenho (\textit{Performance})} - analisa o tempo de resposta, a utilização de recursos e o comportamento do monólito JHipster sob cargas variáveis, avaliando se a arquitetura base do P2 suporta de forma eficiente a expansão funcional prevista para o projeto P.
+		\item \textbf{Segurança (\textit{Security})} - examina os mecanismos de autenticação, autorização, proteção de dados e resistência a vulnerabilidades comuns presentes no P2, garantindo que o sistema possui uma base suficientemente robusta para ser adaptado e exposto em ambiente de produção.
+	\end{itemize}
+
+	Esta avaliação permitirá determinar se o P2 constitui um ponto de partida viável para o desenvolvimento do projeto P,
+	identificando tanto as suas forças como limitações técnicas, e contribuindo assim para uma decisão informada sobre a sua adoção.
+
+	Todos os artefactos gerados para apoiar a análise mencionada podem ser encontrados na pasta \url{Part2/documentation/GuilhermeCunha1201506}.
+
+
+	%% =================================
+	\chapter{Acessibilidade}
+
+		\begin{quote}
+			"When websites and web tools are properly designed and coded, people with disabilities can use them. However,
+			currently many sites and tools are developed with accessibility barriers that make them difficult or impossible
+			for some people to use."
+			\cite{w3c_accessibility_intro_2025}
+		\end{quote}
+
+		\section{Vista geral}
+
+		Vivemos numa era digital onde a \textbf{acessibilidade} na \textit{web} é fundamental para garantir que todas as pessoas, independentemente
+		das suas capacidades, possam aceder e interagir com conteúdos \textit{online}. A acessibilidade não é apenas uma
+		questão de inclusão social, mas também um requisito legal em muitos países.
+
+		\textbf{Acessibilidade} significa que sites, ferramentas e tecnologias são desenvolvidos de forma a que pessoas com
+		deficiência possam utilizá-los. Mais especificamente, as pessoas podem perceber, compreender, navegar, interagir
+		e até mesmo contribuir para a Web. \cite{w3c_accessibility_intro_2025}
+
+		A acessibilidade abrange \textbf{deficiências} que afetam o acesso à Web, incluindo:
+
+		\begin{itemize}
+			\item Auditiva;
+			\item Cognitiva;
+			\item Neurológica;
+			\item Física;
+			\item Da fala;
+			\item Visual.
+		\end{itemize}
+
+		Também procura beneficiar pessoas \textbf{sem deficiência}, por exemplo~\cite{w3c_accessibility_intro_2025}:
+
+		\begin{itemize}
+			\item Pessoas que usam telemóveis, \textit{smartwatches}, \textit{smart} TVs e outros dispositivos com ecrãs pequenos ou modos de entrada diferentes;
+			\item Pessoas idosas com capacidades em mudança devido ao envelhecimento;
+			\item Pessoas com “deficiências temporárias”, como braço partido ou óculos perdidos;
+			\item Pessoas com “limitações situacionais”, como em luz solar intensa ou num ambiente onde não podem ouvir áudio;
+		\end{itemize}
+
+
+		No final deste capítulo, pretende-se ser capaz responder às seguintes questões:\\
+
+		\begin{itemize}
+			\item \textbf{A1:} A página atribuída cumpre a conformidade WCAG 2.2 (A/AA/AAA)?
+			\item \textbf{A2:} Foram implementadas melhorias WAI-ARIA, e como foram validadas?
+			\item \textbf{A3:} Está presente e completa declaração de acessibilidade específica do domínio?
+		\end{itemize}
+
+		\section{Métricas em estudo}
+
+		\FloatBarrier
+		\begin{table}[h!]
+			\centering
+			\begin{tabularx}{\textwidth}{p{0.6cm}p{3cm}Xp{1.5cm}p{1.8cm}}
+				\hline
+				\textbf{ID} & \textbf{Métrica} & \textbf{Descrição} & \textbf{Limite} & \textbf{Referência} \\ \hline
+				M1 & Contagem de Violações WCAG por nível (A/AA) & A partir de análise automática & \textbf{0 A, $\leq$5 AA} & \cite{wcag22} \\ \hline
+				M2 & Melhorias ARIA & Alterar um componente para incluir melhorias ARIA & -- & \cite{aria_nd} \\ \hline
+				M3 & Declaração de Acessibilidade & Presença e completude de checklist em \url{\{host\}/\{resource\}/accessibility/} & -- & \cite{w3c_accessibility_statement} \\ \hline
+			\end{tabularx}
+			\caption{Métricas de Acessibilidade.}
+			\label{tab:AccessibilityMetrics}
+		\end{table}
+		\FloatBarrier
+
+
+		\section{Ferramentas/Diretrizes utilizadas}
+
+		Foram utilizadas algumas ferramentas e diretrizes para avaliação e melhoria da acessibilidade, incluindo:
+
+		\begin{itemize}
+			\item \textit{Web Content Accessibility Guidelines} 2.2 (WCAG 2.2), que fornece um conjunto de recomendações para tornar o conteúdo web mais acessível a pessoas com deficiências; \cite{aria_nd}
+			\item \textit{WAI-ARIA} (\textit{Accessible Rich Internet Applications}), para melhorar a interação e navegação de componentes web dinâmicos; \cite{wcag22}
+			\item Ferramentas de desenvolvimento e análise:
+			\begin{itemize}
+				\item \textit{Axe Dev Tools} - para testar, validar e corrigir problemas de acessibilidade; \cite{axe_devtools_2025}
+				\item \textit{Lighthouse} - ferramenta do Google Chrome para auditorias de acessibilidade, performance, SEO e boas práticas na web. \cite{lighthouse}
+			\end{itemize}
+		\end{itemize}
+
+
+		\section{Violações WCAG}
+
+		Com recurso à ferramenta \textit{Axe DevTools}, foram analisadas as violações WCAG presentes na página atribuída, a página de visualização de detalhes de um projeto, tendo sido detetada apenas uma violação de nível AA.
+
+		A violação identificada corresponde ao critério:
+
+		\begin{itemize}
+			\item \textbf{Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds}
+		\end{itemize}
+
+		A ferramenta indica que o elemento analisado não cumpre o rácio de contraste mínimo exigido (4.5:1). Os detalhes fornecidos são os seguintes:
+
+		\begin{itemize}
+			\item \textbf{Localização do elemento:} \verb|a[href=""] > span|, com o conteúdo \url{<span>Development</span>}.
+			\item \textbf{Problema detetado:} O elemento apresenta um contraste insuficiente de \textbf{3.12:1}.
+			\begin{itemize}
+				\item Cor do texto (foreground): \verb|#fefefe|
+				\item Cor de fundo (background): \verb|#b58585|
+				\item Tamanho da fonte: 12\,pt (16\,px)
+				\item Peso: normal
+			\end{itemize}
+			\item \textbf{Rácio esperado:} O mínimo exigido para WCAG~2.1 AA é \textbf{4.5:1}.
+			\item \textbf{Nó relacionado:}
+		\end{itemize}
+
+		\begin{verbatim}
+		<div class="ribbon dev">
+		  <a href=""><span>Development</span></a>
+		</div>
+		\end{verbatim}
+
+		Para resolver este problema, é necessário ajustar a cor do texto ou a cor de fundo de forma a garantir um rácio de
+		contraste igual ou superior a 4.5:1. Tal pode ser conseguido alterando, por exemplo, a cor de fundo para um tom mais
+		escuro ou a cor do texto para um tom mais escuro do que \verb|#fefefe|.
+
+		O erro pode ser verificado diretamente na página da Axe DevTools através do seguinte link:
+		\begin{itemize}
+			\item \href{https://axe.deque.com/issues/6b0cdade-252b-4224-95d2-f5924e001c1a}{Visualização do problema no Axe DevTools (clicável)}.
+		\end{itemize}
+
+		O seu relatório pode ser consultado em \url{Part2/documentation/GuilhermeCunha1201506/toolsReports/axe/axe_project_view_page.json}.
+
+		\section{Melhorias ARIA}
+
+		A página de detalhes de projetos é maioritariamente composta por conteúdo textual, apresentando informação detalhada sobre cada projeto, como ID, nome, datas, orçamento e gestor responsável. Apesar de a maior parte do conteúdo ser texto, os botões de ação interativos, como “Back” e “Edit”, incluem ícones e texto que não está sempre visível em dispositivos de menor dimensão (\texttt{d-none d-md-inline}). Esta situação pode dificultar a compreensão da função destes botões por utilizadores que dependem de tecnologias assistivas, como leitores de ecrã.
+
+
+		Antes da melhoria, o código dos botões era o seguinte:
+
+	\begin{lstlisting}[language=JavaScript, caption={Botões sem ARIA-label, texto parcialmente visível}]
+		<Button
+		  tag={Link}
+		  to="/project"
+		  replace
+		  color="info"
+		  data-cy="entityDetailsBackButton">
+		  {' '}
+		  Back
+		</Button>
+
+		<Button
+		  tag={Link}
+		  to={`/project/${projectEntity.id}/edit`}
+		  replace
+		  color="primary">
+		  {' '}
+		  Edit
+		</Button>
+	\end{lstlisting}
+
+		Neste estado, o texto descritivo não é sempre apresentado visualmente, tornando-se parcialmente inacessível para leitores de ecrã.
+
+		Para resolver este problema, foi adicionado o atributo \texttt{aria-label} a cada botão, fornecendo uma descrição textual clara da função do botão independentemente da visibilidade do texto:
+
+\begin{lstlisting}[language=JavaScript,caption={Botões com ARIA-label para acessibilidade},breaklines=true,
+	breakatwhitespace=true,basicstyle=\small\ttfamily
+]
+	<Button
+	  tag={Link}
+	  to="/project"
+	  replace
+	  color="info"
+	  data-cy="entityDetailsBackButton"
+	  aria-label="Go back to project list">
+	  Back
+	</Button>
+
+	<Button
+	  tag={Link}
+	  to={`/project/${projectEntity.id}/edit`}
+	  replace
+	  color="primary"
+	  aria-label="Edit project">
+	  Edit
+	</Button>
+\end{lstlisting}
+
+		Esta melhoria está fundamentada no Critério 4.1.2 das WCAG 2.1 (Nome, Função, Valor), que estabelece que todos os
+		componentes de interface interativos devem ter um nome percecionável pelas tecnologias assistivas, permitindo que o
+		utilizador compreenda a função do elemento sem ambiguidades.
+
+		O impacto desta alteração é significativo, pois utilizadores de leitores de ecrã recebem informação clara sobre a ação de
+		cada botão mesmo quando o texto visual não está visível. A experiência de navegação em dispositivos móveis assim fica
+		consistente, fazendo que os elementos interativos são compreensíveis e acessíveis. Em termos de
+		conformidade, esta melhoria contribui para um aumento do nível de acessibilidade da página, reduzindo barreiras de
+		interação e promovendo uma utilização mais inclusiva da aplicação.
+
+		\section{Declaração de Acessibilidade – Agregado de Projetos}
+
+		A página de Agregado de Projetos possui uma declaração de acessibilidade específica, conforme requerido pelo
+		Decreto-Lei n.º 83/2018, que transpõe a Diretiva (UE) 2016/2102 sobre acessibilidade de \textit{websites} e aplicações
+		móveis. Esta declaração tem como objetivo informar os utilizadores sobre o nível de conformidade da página e as
+		medidas implementadas para garantir acessibilidade.
+
+		A declaração, implementada em \texttt{project-accessibility.tsx}, inclui os seguintes pontos principais:
+
+		\begin{itemize}
+			\item \textbf{Compromisso de Acessibilidade:} A página garante que todos os utilizadores, independentemente das suas capacidades, podem aceder e interagir com o conteúdo e funcionalidades essenciais.
+			\item \textbf{Estado de Conformidade:} A página está \emph{parcialmente conforme} com as WCAG 2.1 AA, refletindo melhorias contínuas em curso.
+			\item \textbf{Padrões Seguidos:} WCAG 2.1 AA e WAI-ARIA, incluindo práticas de nomeação, funções e valores acessíveis para todos os elementos interativos.
+			\item \textbf{Recursos de Acessibilidade:} Landmark \texttt{role="main"}, tabelas ordenáveis com ARIA, botões com \texttt{aria-label}, navegação por teclado completa e indicadores de foco visíveis.
+			\item \textbf{Metodologia de Avaliação:} Ferramentas automatizadas (Axe DevTools, WAVE, Lighthouse), testes manuais com leitores de ecrã, revisão de código e validação de padrões ARIA.
+			\item \textbf{Contactos e Reclamações:} Informação de contacto para reporte de problemas de acessibilidade e procedimento para reclamações junto da AMA.
+		\end{itemize}
+
+		Esta declaração procura que qualquer utilizador, incluindo pessoas com deficiência visual ou motora,
+		compreenda o compromisso da página com a acessibilidade, saiba quais recursos estão implementados e como fornecer
+		feedback ou reportar problemas. A declaração serve como documento oficial que comunica o estado de conformidade e
+		reforça a transparência e responsabilidade da organização.
+
+		\section{Resposta às questões}
+
+		\begin{itemize}
+			\item \textbf{A1: A página atribuída cumpre a conformidade WCAG 2.2 (A/AA/AAA)?} \\
+			A análise realizada com a ferramenta \textit{Axe DevTools} revelou apenas uma violação de nível AA, relacionada com o contraste entre cores de texto e fundo:
+
+			\begin{itemize}
+				\item \textbf{Elemento afetado:} \verb|<a href=""><span>Development</span></a>|
+				\item \textbf{Cor do texto:} \#fefefe
+				\item \textbf{Cor do fundo:} \#b58585
+				\item \textbf{Contraste medido:} 3.12:1
+				\item \textbf{Contraste exigido:} ≥ 4.5:1 (WCAG 2.1 AA)
+			\end{itemize}
+
+			Portanto, a página está \emph{parcialmente conforme} com as WCAG 2.1 AA, necessitando de ajustes na cor do texto ou do fundo para atingir a conformidade total. Esta conclusão indica que a página cumpre grande parte das diretrizes, mas ainda existem pequenas barreiras de acessibilidade a corrigir.
+
+			\item \textbf{A2: Foram implementadas melhorias WAI-ARIA, e como foram validadas?} \\
+			Foi realizada uma melhoria específica com WAI-ARIA: a adição de \texttt{aria-label} nos botões interativos (“Back” e “Edit”) para fornecer uma descrição clara das ações.
+
+			\textbf{Validação:} A acessibilidade foi testada utilizando a ferramenta \textit{Lighthouse}, comparando os scores antes e após a melhoria:
+
+			\FloatBarrier
+			\begin{table}[h!]
+				\centering
+				\begin{tabular}{lcc}
+					\hline
+					\textbf{Plataforma} & \textbf{Score antes da melhoria} & \textbf{Score após a melhoria} \\ \hline
+					Mobile  & 91/100 & 96/100 \\
+					Desktop & 96/100 & 96/100 \\ \hline
+				\end{tabular}
+				\caption{Validação de acessibilidade Lighthouse antes e após adição de \texttt{aria-label}}
+				\label{tab:lighthouse_scores}
+			\end{table}
+			\FloatBarrier
+
+			Os relatórios detalhados podem ser consultados em: \url{Part2/documentation/GuilhermeCunha1201506/toolsReports/lighthouse}.
+
+			Estas medidas garantem que todos os utilizadores, incluindo aqueles que dependem de tecnologias assistivas, conseguem compreender e interagir com os elementos da página de forma consistente.
+
+			\item \textbf{A3: Está presente e completa uma declaração de acessibilidade específica do domínio?} \\
+			Sim, a página de Agregado de Projetos contém uma declaração de acessibilidade implementada em \texttt{project-accessibility.tsx}. Os pontos principais incluem:
+
+			\begin{itemize}
+				\item \textbf{Compromisso de Acessibilidade:} Todos os utilizadores podem aceder e interagir com o conteúdo essencial.
+				\item \textbf{Estado de Conformidade:} Parcialmente conforme com WCAG 2.1 AA, indicando melhorias contínuas.
+				\item \textbf{Padrões Seguidos:} WCAG 2.1 AA e WAI-ARIA.
+				\item \textbf{Recursos de Acessibilidade Implementados:} Landmark \texttt{role="main"}, tabelas ordenáveis, botões com \texttt{aria-label}, navegação por teclado e indicadores de foco visíveis.
+				\item \textbf{Metodologia de Avaliação:} Ferramentas automatizadas, testes manuais e validação de padrões ARIA.
+				\item \textbf{Contactos e Reclamações:} Informação de contacto para reporte de problemas de acessibilidade e procedimento junto da AMA.
+			\end{itemize}
+
+			A declaração fornece transparência sobre o nível de acessibilidade, as medidas implementadas e permite que os utilizadores saibam como reportar problemas ou dar feedback.
+		\end{itemize}
+
+	%% =================================
+	\chapter{Compatibilidade Visual}
+
+	\begin{quote}
+		"Graphical User Interface (GUI)-based software systems represent more than 60\% of software systems being
+		developed today. One of the main motivations behind the use of GUI front ends is that they promote easier and
+		more natural interaction between the system and its users." \cite{issa_visual_2012}
+	\end{quote}
+
+	\section{Vista geral}
+
+	A \textbf{Compatibilidade Visual} é um aspeto crítico na engenharia de \textit{software}, especialmente em sistemas baseados em interfaces
+	gráficas de utilizador (GUI). Como referido na citação acima, uma GUI bem projetada facilita a interação natural
+	entre o sistema e os utilizadores, melhorando a experiência geral. Avaliar a compatibilidade visual envolve garantir
+	que o \textit{frontend} da aplicação seja consistente entre diferentes browsers, dispositivos, resoluções e tamanhos de ecrã,
+	evitando regressões visuais, problemas de \textit{layout} ou elementos cortados. Esta avaliação assegura uma experiência de
+	utilização uniforme e confiável, independentemente do ambiente do utilizador. \cite{Singhal_2020_WACV}
+
+	Este capítulo tem como objetivo analisar as características de compatibilidade visual do agregado Project, com finalidade de
+	responder às seguintes questões:
+
+	\begin{itemize}
+		\item \textbf{B1:} As páginas são apresentadas de forma consistente em diferentes browsers e dispositivos?
+		\item \textbf{B2:} Que regressões visuais ou problemas de overflow/clipping são observados?
+		\item \textbf{B3:} As discrepâncias são reproduzíveis e explicáveis?
+	\end{itemize}
+
+	\section{Métricas em estudo}
+
+	\FloatBarrier
+	\begin{table}[h!]
+		\centering
+		\small
+		\begin{tabularx}{\textwidth}{llXll}
+			\toprule
+			\textbf{ID} & \textbf{Métrica}          & \textbf{Descrição}                          & \textbf{Threshold}  & \textbf{Referência}                \\
+			\midrule
+			M6          & Diferença de Pixéis         & Diferença de screenshot entre baseline e teste     & $\leq$ 0.5\%        & \cite{comparizen_thresholds_2021} \\
+			\hline
+			M7          & Regressões CSS/Layout   & Contagem + severidade                              & 0 críticos          &                                   \\
+			\hline
+			M8          & Cobertura Browser/Device Coverage  & Número de configurações testadas               & Matches test matrix &                                   \\
+			\hline
+			M9          & Problemas de Overflow/Clipping & Contagem de componentes UI com overflow ou clipping & 0 críticos          &                                   \\
+			\bottomrule
+		\end{tabularx}
+		\caption{Métricas de Compatibilidade Visual.}
+		\label{tab:VisualCompatibilityMetrics}
+	\end{table}
+	\FloatBarrier
+
+	\section{Ferramentas utilizadas}
+
+	Para a análise de compatibilidade visual do componentes do agregado Project e Task, foi utilizado o \textbf{BackStopJS} \cite{backstopjs},
+	uma ferramenta \textit{open-source} criada por Garris Shipon, que procura automatizar o processo de teste visual de aplicações web, fazendo
+	testes de regressão visual para executar uma comparação pixel a pixel (através de capturas de ecrã, ou \textit{screenshots})
+	entre duas versões diferentes de um \textit{software}.
+
+	\section{Análise de Diferenças}
+
+	Para a análise de diferenças visuais, foram utilizados dois \textit{browsers} distintos: Google Chrome (versão 118) e
+	Mozilla Firefox (versão 118), pois diferentes navegadores podem interpretar e renderizar o código HTML/CSS de maneira
+	ligeiramente diferente, o que pode levar a variações visuais. Isto acontece porque estes browsers usam diferentes
+	motores (\textit{engines}) de renderização, Blink e Gecko, respetivamente, o com que mesmo com estilos e \textit{scripts}
+	idênticos, o resultado visual pode variar, quer em \textbf{quebras de layout}, \textbf{overflow de elementos}, \textbf{problemas em
+	fontes ou sombras} e \textbf{renderização diferente de componentes interativos}. Outro fator que leva a utilizar dois browsers diferentes,
+	é o facto de que utilizadores não utilizam exclusivamente um único \textit{browser}, pelo que é importante garantir que a
+	aplicação funcione corretamente em múltiplos ambientes. \cite{browserstack_crossbrowser_2025}
+
+	Além da comparação entre diferentes browsers, foi igualmente analisada a visualização em versão mobile (375x812px,
+	corresponde a smartphones populares (ex.: iPhone X/11/12/13)) e desktop (1440×900px, corresponde a ecrãs de laptops
+	e monitores padrão), uma vez que a experiência de utilização pode variar significativamente entre dispositivos.
+	Diferentes tamanhos de ecrã, densidades de píxeis e \textit{breakpoints} definidos em CSS podem alterar o \textit{layout},
+	a hierarquia visual e o comportamento de componentes responsivos. Assim, testar ambas as versões assegura que a interface
+	mantém consistência, legibilidade e usabilidade, independentemente do dispositivo utilizado pelo utilizador.
+
+	Foram analisadas duas páginas de visualização de detalhes de Task e Project, nos \textit{browsers} mencionado, quer em
+	versão \textit{mobile} quer \textit{desktop}, nos quais \textbf{não foram detetadas diferenças visuais}, entre o
+	ficheiro de referência e teste, pelo BackStopJS, conforme o threshold de 0.5\% definido na métrica M6.
+
+	\subsubsection*{Chrome}
+
+	\hspace{0.3cm} \textbf{Desktop}
+	\begin{itemize}
+		\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/chromium/bitmaps_reference/jhipster-visual-tests_Entities_-_Project_-_View_0_document_0_desktop.png}{Página de visualização de detalhes de Project - Desktop Chromium (clicável)}
+		\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/chromium/bitmaps_reference/jhipster-visual-tests_Entities_-_Task_-_View_0_document_0_desktop.png}{Página de visualização de detalhes de Task - Desktop Chromium (clicável)}
+	\end{itemize}
+
+	\textbf{Mobile}
+	\begin{itemize}
+		\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/chromium/bitmaps_reference/jhipster-visual-tests_Entities_-_Project_-_View_0_document_1_mobile.png}{Página de visualização de detalhes de Project - Mobile Chromium (clicável)}
+		\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/chromium/bitmaps_reference/jhipster-visual-tests_Entities_-_Task_-_View_0_document_1_mobile.png}{Página de visualização de detalhes de Task - Mobile Chromium (clicável)}
+	\end{itemize}
+
+	\subsubsection*{Firefox}
+
+	\hspace{0.3cm} \textbf{Desktop}
+	\begin{itemize}
+		\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/firefox/bitmaps_reference/jhipster-visual-tests_Entities_-_Project_-_View_0_document_0_desktop.png}{Página de visualização de detalhes de Project - Desktop Firefox (clicável)}
+		\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/firefox/bitmaps_reference/jhipster-visual-tests_Entities_-_Task_-_View_0_document_0_desktop.png}{Página de visualização de detalhes de Task - Desktop Firefox (clicável)}
+	\end{itemize}
+
+	\textbf{Mobile}
+	\begin{itemize}
+		\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/firefox/bitmaps_reference/jhipster-visual-tests_Entities_-_Project_-_View_0_document_1_mobile.png}{Página de visualização de detalhes de Project - Mobile Firefox (clicável)}
+		\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/firefox/bitmaps_reference/jhipster-visual-tests_Entities_-_Task_-_View_0_document_1_mobile.png}{Página de visualização de detalhes de Task - Mobile Firefox (clicável)}
+	\end{itemize}
+
+	Relatórios completos podem ser consultados em \url{Part2/documentation/shared/toolsReports/backstop_data}.
+
+	\subsubsection*{Exemplo de Teste BackstopJS - Project View (Chromium Desktop)}
+
+	\FloatBarrier
+	\begin{figure}[h!]
+		\centering
+		\includegraphics[width=1\textwidth]{figs/exemploTestBackstopJS_projectView}
+		\caption{Exemplo de saída do BackstopJS para o teste bem-sucedido da página Project View - Chromium Desktop.}
+	\end{figure}
+	\FloatBarrier
+
+	\section{Resposta às questões}
+
+	Com base nos resultados obtidos nas análises realizadas com o BackstopJS, e considerando as métricas definidas na
+	Tabela~\ref{tab:VisualCompatibilityMetrics}, é possível apresentar as seguintes conclusões:
+
+	\subsection*{B1: As páginas são apresentadas de forma consistente em diferentes browsers e dispositivos?}
+
+	Sim. As capturas de ecrã geradas para os dois browsers (Chrome e Firefox), nas versões \textit{desktop} e \textit{mobile}, não apresentaram diferenças visuais relevantes.
+	A métrica \textbf{M6 (Diferença de Pixéis)} reportou \textbf{valores dentro do limiar definido} (≤ 0.5\%), indicando que o
+	conteúdo visual é \textbf{consistente entre ambientes distintos}.
+
+	Assim, conclui-se que as páginas analisadas, detalhes de \textit{Project} e \textit{Task}, mantêm uma renderização estável e previsível em diferentes combinações de browser e dispositivo.
+
+	\subsection*{B2: Que regressões visuais ou problemas de overflow/clipping são observados?}
+
+	Não foram identificadas regressões de CSS ou de \textit{layout}, de acordo com a métrica \textbf{M7}.
+	Do mesmo modo, a métrica \textbf{M9 (Overflow/Clipping)} não registou ocorrências de elementos cortados, desalinhados
+	ou com comportamento inesperado.
+
+	Do conjunto de imagens analisadas, nenhuma evidenciou:
+
+	\begin{itemize}
+		\item Sobreposições de componentes;
+		\item Quebras de \textit{layout};
+		\item Variações na renderização de \textit{fonts} ou sombras;
+		\item Deformações de elementos responsivos.
+	\end{itemize}
+
+	Logo, o ambiente visual permanece \textbf{consistente} e \textbf{sem regressões}.
+
+	\subsection*{B3: As discrepâncias são reproduzíveis e explicáveis?}
+
+	Dado que não foram identificadas discrepâncias visuais entre as versões de referência e as versões testadas, esta
+	métrica cumpre automaticamente os critérios definidos.
+
+	A métrica \textbf{M8 (Cobertura de Browsers/Dispositivos)} confirma que todos os cenários do plano de testes foram
+	executados conforme a matriz definida, permitindo afirmar que os resultados são \textbf{consistentes, reprodutíveis e abrangentes}.
+
+	Em síntese, a ausência de discrepâncias, aliada à conformidade com todos os cenários de teste, demonstra a
+	\textbf{fiabilidade} e \textbf{estabilidade visual} do agregado \textit{Project} e \textit{Task}.
+
+	\chapter{Performance}
+
+	\begin{quote}
+		"When Steve began researching performance for our Platform Engineering group at Yahoo!, I believed performance
+		was mainly a backend issue. But he showed that frontend issues account for 80\% of total time." \cite{souders_high_2007}
+	\end{quote}
+
+	\section{Vista geral}
+	Muitas vezes, a perceção de desempenho está ligada à rapidez que o backend processa as solicitações. No entanto, como
+	indica a citação acima, por vezes a maior parte do tempo de carregamento de uma página web é influenciada por fatores do
+	\textit{frontend}, como o tamanho dos recursos, a eficiência do código e a renderização do conteúdo no navegador. Assim,
+	é crucial analisar o desempenho do \textit{frontend} para garantir uma experiência de utilizador rápida e fluida, pois
+	questões de desempenho podem levar a taxas de rejeição mais altas, menor satisfação do utilizador e impacto negativo na
+	visibilidade nos motores de busca. \cite{webdev_performance_2025}
+
+	Este capítulo foca-se na avaliação do desempenho da página de criação de \textit{Project}, recorrendo ao modelo
+	Response, Animation, Idle, and Load (RAIL) \cite{smashingmagazine_rail_2015} e às métricas Core Web Vitals \cite{webdev_vitals_2025}
+	medidas em ambiente de laboratório, com o objetivo de responder às seguintes questões:
+
+	\begin{itemize}
+		\item \textbf{C1:} Quais são os \textit{Core Web Vitals} da página atribuída?
+		\item \textbf{C2:} A página cumpre as expectativas do modelo RAIL?
+		\item \textbf{C3:} Quais são os principais \textit{bottlenecks} de desempenho?
+	\end{itemize}
+
+	\section{Métricas em estudo}
+
+	\FloatBarrier
+	\begin{table}[h!]
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{p{0.6cm}p{1.5cm}p{2.8cm}Xp{1.2cm}p{1.5cm}}
+			\hline
+			\textbf{ID} & \textbf{Métrica} & \textbf{Descrição}      & \textbf{Threshold}                                                                   & \textbf{Referência}                 \\
+			\hline
+			M10         & LCP             & Largest Contentful Paint  & \textbf{Bom:} $\leq$2500 ms, \textbf{Fraco:} $>$4000 ms                              & \cite{web_dev_cwv_thresholds_2025} \\
+			\hline
+			M11         & INP             & Interaction to Next Paint & \textbf{Bom:} $\leq$200 ms, \textbf{Fraco:} $>$500 ms                                & \cite{web_dev_cwv_thresholds_2025} \\
+			\hline
+			M12         & CLS             & Cumulative Layout Shift   & \textbf{Bom:} $\leq$0.10, \textbf{Fraco:} $>$0.25                                    & \cite{web_dev_cwv_thresholds_2025} \\
+			\hline
+			M13         & TBT             & Total Blocking Time       & \textbf{Bom:} $\leq$150 ms, \textbf{Moderado:} 150-350 ms, \textbf{Fraco:} $>$350 ms & \cite{web_dev_tbt_2019}            \\
+			\hline
+		\end{tabularx}
+		\caption{Métricas de Performance.}
+		\label{tab:performanceMetrics}
+	\end{table}
+	\FloatBarrier
+
+	\section{Ferramentas utilizadas}
+
+	O \textbf{Lighthouse}~\cite{lighthouse} é  uma ferramenta automatizada de código aberto desenvolvida pelo Google para
+	auditar a qualidade de páginas web. Permite avaliar diversos aspetos de uma aplicação, incluindo \textbf{desempenho},
+	\textbf{acessibilidade}, \textbf{boas práticas}, \textbf{SEO} e \textbf{Progressive Web Apps (PWA)}. No contexto de
+	desempenho, o Lighthouse fornece métricas detalhadas como:
+
+	\begin{itemize}
+		\item \textbf{Largest Contentful Paint (LCP):} mede o tempo de renderização do maior elemento visível, refletindo a rapidez com que o utilizador percebe o carregamento da página.
+		\item \textbf{Total Blocking Time (TBT):} quantifica o tempo em que a página não responde a interações devido a bloqueios da \textit{thread} principal.
+		\item \textbf{Cumulative Layout Shift (CLS):} avalia a estabilidade visual da página, medindo movimentos inesperados de layout.
+		\item \textbf{Interaction to Next Paint (INP):} mede a responsividade durante toda a interação do utilizador, refletindo a experiência real de interatividade em vez de apenas medir eventos pontuais.
+	\end{itemize}
+
+	O Lighthouse gera relatórios detalhados que ajudam a identificar gargalos no \textit{frontend}, otimizar o desempenho
+	e melhorar a experiência global do utilizador, alinhando a página com padrões modernos de performance web.\cite{lighthouse}
+
+	\section{Ambiente de Teste}
+
+	A avaliação do desempenho foi realizada em contexto controlado, recorrendo ao Lighthouse e ao Chrome DevTools para
+	simulação de diferentes condições de carga. As características do ambiente utilizado foram as seguintes:
+
+	\begin{itemize}
+		\item \textbf{Máquina de teste:} Os ensaios foram efetuados num portátil com Windows, equipado com um
+		processador Intel(R) Core(TM) i7-9750H a 2.60GHz e 16GB de memória RAM.
+		\item \textbf{Condições de simulação:} A aplicação foi acedida localmente (\textit{localhost}), evitando
+		interferências de rede externas. Para reproduzir cenários de menor desempenho, foram aplicados perfis de
+		\textit{throttling} na aba de Performance do Chrome DevTools: “Fast 3G” para a rede e “4× slowdown” para a CPU.
+		A cache do navegador permaneceu desativada em todas as execuções.
+		\item \textbf{Navegador utilizado:} Todas as medições foram efetuadas no Google Chrome (versão 118 - Chromium).
+		\item \textbf{Dados de teste:} O ambiente de execução foi preparado com dados consistentes gerados pela equipa,
+		assegurando que os resultados fossem representativos para a página de criação de um \textit{Project}.
+		\item \textbf{Cenário de interação:} Em cada iteração de teste, foram realizadas as seguintes ações:
+		\begin{enumerate}
+			\item Abertura da página de criação de \textit{Project};
+			\item Preenchimento dos campos do formulário com valores de exemplo;
+			\item Navegação entre diferentes secções do formulário recorrendo a rato e teclado.
+		\end{enumerate}
+	\end{itemize}
+
+	\section{Análise de Resultados}
+
+	A Tabela~\ref{tab:performance_comparison} apresenta uma comparação direta entre os valores medidos sem
+	\textit{throttle} e com \textit{throttle} (CPU x4 + rede 3G), permitindo avaliar o impacto das restrições no
+	desempenho da página e identificar o enquadramento de cada métrica face aos respetivos \textit{thresholds}.
+
+	No caso do \textbf{LCP (M10)}, verifica-se um aumento substancial de 900 ms para 146\,650 ms quando aplicado
+	\textit{throttling}. Este valor ultrapassa de forma significativa não apenas o limiar ``Bom'' (≤ 2500 ms), mas também
+	qualquer limite considerado aceitável. Isto evidencia que o carregamento do conteúdo principal se torna extremamente
+	lento em condições adversas, tornando esta métrica um ponto crítico que necessita de otimização.
+
+	A métrica \textbf{INP (M11)} também regista uma degradação considerável: de 32 ms para 536 ms com \textit{throttle}.
+	Sem restrições, o valor obtido enquadra-se claramente na categoria ``Bom'' (≤ 200 ms). Contudo, sob \textit{throttle},
+	o valor ultrapassa o limiar ``Fraco'' (> 500 ms), revelando problemas de responsividade quando o utilizador interage
+	com a página em cenários com menor capacidade de processamento e largura de banda.
+
+	Relativamente ao \textbf{CLS (M12)}, observa-se uma variação mais favorável: de 176 ms para 110 ms. Ambos os valores
+	permanecem abaixo do limiar considerado ``Fraco'' (> 250 ms), sugerindo que o layout mantém uma estabilidade visual
+	adequada, mesmo sob condições de rede e CPU degradadas. A melhoria pode estar relacionada com o carregamento mais lento
+	dos elementos, reduzindo o risco de deslocamentos bruscos no layout.
+
+	Quanto ao \textbf{TBT (M13)}, o valor medido sem \textit{throttle} (190 ms) situa-se dentro da categoria ``Moderado''
+	(150--350 ms). Embora não exista valor correspondente com \textit{throttle}, o resultado já indica que há tarefas
+	bloqueantes na \textit{main thread} que afetam negativamente a interatividade e que poderiam ser agravadas sob maior
+	carga.
+
+	No conjunto, a análise atualizada da Tabela~\ref{tab:performance_comparison} demonstra que as métricas relacionadas com
+	carregamento e responsividade (LCP e INP) sofrem degradações significativas em condições adversas, evidenciando a
+	necessidade de intervenções focadas na otimização do carregamento inicial e na redução de tarefas bloqueantes. Por
+	outro lado, o CLS mantém-se estável e o TBT apresenta margem para melhorias, mostrando que o desempenho da página é
+	adequado em condições normais, mas deteriora-se substancialmente com \textit{throttling}.
+
+	\FloatBarrier
+	\begin{table}[h!]
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{p{0.6cm}p{3.0cm}p{2.0cm}p{2.0cm}X}
+			\hline
+			\textbf{ID} & \textbf{Métrica} & \textbf{Sem Throttle (ms)} & \textbf{Com Throttle (CPU x4 + 3G) (ms)} & \textbf{Threshold atingido (ms)} \\
+			\hline
+			M10 & Largest Contentful Paint (LCP) & 900 & 146650 & \textbf{Bom:} $\leq$2500 \\
+			\hline
+			M11 & Interaction to Next Paint (INP) & 32 & 536 & \textbf{Bom:} $\leq$200 (s/ Throttle), \textbf{Fraco:} $>$500 (c/ Throttle) \\
+			\hline
+			M12 & Cumulative Layout Shift (CLS) & 176 & 110 & \textbf{Fraco:} $>$250 \\
+			\hline
+			M13 & Total Blocking Time (TBT) & 190 & - & \textbf{Moderado:} 150-350 (s/ Throttle)\\
+			\hline
+		\end{tabularx}
+		\caption{Comparação das métricas de performance sem e com throttling (CPU x4 + 3G) em milissegundos, comparadas com os \textit{thresholds definidos}.}
+		\label{tab:performance_comparison}
+	\end{table}
+	\FloatBarrier
+
+	Relatórios completos podem ser consultados em \url{Part2/documentation/GuilhermeCunha1201506/devTools}.
+
+	\section{Resposta às questões}
+
+	Com base nos valores obtidos nas medições com e sem \textit{throttling}, é possível avaliar o comportamento da página de criação de \textit{Project} relativamente aos Core Web Vitals e ao modelo RAIL.
+
+	\textbf{C1: Quais são os Core Web Vitals da página atribuída?}
+
+	Os Core Web Vitals da página apresentam comportamentos distintos entre medições normais e com \textit{throttle}:
+
+	\begin{itemize}
+		\item \textbf{LCP}: 900 ms (sem \textit{throttle}) e 146\,650 ms (com \textit{throttle}).
+		Sem restrições, o valor está muito abaixo do limiar de 2500 ms. Contudo, sob \textit{throttle}, o valor degrada-se drasticamente, ultrapassando por larga margem o limite recomendado.
+
+		\item \textbf{INP}: 32 ms (sem \textit{throttle}) e 536 ms (com \textit{throttle}).
+		O primeiro valor encontra-se na categoria ``Bom'' (≤ 200 ms). Já sob \textit{throttle}, excede o limiar ``Fraco'' (> 500 ms), refletindo perda de responsividade em condições adversas.
+
+		\item \textbf{CLS}: 0.176 (sem \textit{throttle}) e 0.110 (com \textit{throttle}).
+		Ambos os valores permanecem abaixo de 0.25, não entrando na categoria ``Fraco''. Apesar de não atingir o ideal (≤ 0.10), o valor com \textit{throttle} aproxima-se mais do recomendado.
+
+		\item \textbf{TBT}: 190 ms (sem \textit{throttle}).
+		Este valor encontra-se na categoria ``Moderado'' (150--350 ms), indicando a presença de tarefas bloqueantes, embora ainda dentro de um intervalo aceitável.
+	\end{itemize}
+
+	De forma geral, a página tem bom desempenho sem restrições, mas LCP e INP sofrem degradações severas quando sujeita a \textit{throttling}.
+
+	\textbf{C2: A página cumpre as expectativas do modelo RAIL?}
+
+	O cumprimento do modelo RAIL depende do cenário:
+
+	\begin{itemize}
+		\item \textbf{Response (<100 ms)}:
+		Sem \textit{throttle}, o INP de 32 ms cumpre o objetivo.
+		Com \textit{throttle}, o valor de 536 ms falha claramente o requisito.
+
+		\item \textbf{Animation (60 FPS)}:
+		Não foram observados bloqueios significativos além do TBT moderado, mas o aumento do INP sob \textit{throttle} sugere possíveis perdas de fluidez em dispositivos lentos.
+
+		\item \textbf{Idle}:
+		O TBT de 190 ms indica que existem tarefas longas, mas não suficientemente severas para impedir períodos de \textit{idle}. Contudo, sob \textit{throttle}, espera-se um agravamento não medido.
+
+		\item \textbf{Load (<1 s)}:
+		Sem \textit{throttle}, o LCP de 900 ms cumpre o objetivo.
+		Com \textit{throttle}, o LCP de 146\,650 ms falha completamente o requisito, indicando uma experiência de carregamento extremamente lenta.
+	\end{itemize}
+
+	Assim, a página cumpre o modelo RAIL apenas sob condições normais. Com \textit{throttling}, as métricas de \textit{Load} e \textit{Response} deixam de cumprir o esperado.
+
+	\textbf{C3: Quais são os principais \textit{bottlenecks} de desempenho?}
+
+	Com base nos resultados:
+
+	\begin{itemize}
+		\item \textbf{LCP extremamente elevado com \textit{throttling}}:
+		O aumento de 900 ms para 146\,650 ms evidencia problemas graves no carregamento do conteúdo principal, possivelmente causados por imagens pesadas, recursos não otimizados ou dependências bloqueantes.
+
+		\item \textbf{INP acima do limiar ``Fraco'' sob \textit{throttle}}:
+		O aumento para 536 ms indica perda significativa de responsividade, sugerindo tarefas longas na \textit{main thread}, event listeners pesados ou interações dependentes de JS síncrono.
+
+		\item \textbf{TBT moderado (190 ms)}:
+		Indica a existência de tarefas JavaScript com duração superior a 50 ms, contribuindo para atrasos no processamento de interações.
+
+		\item \textbf{CLS ligeiramente acima do ideal}:
+		Embora não seja crítico, os valores (0.110--0.176) sugerem pequenas instabilidades de layout devido a elementos sem dimensões definidas ou carregamento tardio de fontes.
+	\end{itemize}
+
+	No geral, os maiores gargalos estão no carregamento e na responsividade sob condições adversas, sendo prioritário otimizar recursos críticos, reduzir o peso do JS e garantir carregamento eficiente dos elementos principais.
+
+	%% =================================
+	\chapter{Segurança}
+
+	\begin{quote}
+		"Web application's front end is the first part seen everywhere.
+		It’s the first thing that regular users and potential customers look at,
+		but it’s also the first thing that an attacker sees: it's the main door to your attack surface."
+		\cite{recordedfuture_frontend_security}
+	\end{quote}
+
+	\section{Vista geral}
+
+	A segurança de aplicações web tornou-se um pilar essencial no desenvolvimento moderno. Tal como referido por Recorded
+	Future, ``the front end is the main door to your attack surface'', lembrando que cada interface exposta ao utilizador
+	é simultaneamente observada por potenciais atacantes. Assim, garantir que a superfície de ataque é minimizada e
+	corretamente protegida é fundamental para assegurar a integridade, confidencialidade e disponibilidade do sistema.
+
+	Neste capítulo é apresentada uma análise de várias vertentes de segurança relevantes para o projeto, objetivando
+	responder às seguintes questões:
+
+	\begin{itemize}
+		\item \textbf{D1:} Que vulnerabilidades são encontradas através de análises autenticadas?
+		\item \textbf{D2:} Que dependências são sinalizadas pelo OSV + npm audit?
+		\item \textbf{D3:} Existem componentes da SBOM descontinuados ou de alto risco?
+	\end{itemize}
+
+	Para enquadrar a análise, foram considerados os seguintes referenciais de segurança:
+
+	\begin{itemize}
+		\item Segurança aplicacional baseada no OWASP Top 10 2025 (Release Candidate);
+		\item Avaliação da cadeia de dependências através de SBOM e auditorias;
+		\item Mapeamento de vulnerabilidades para o ecossistema CWE (\textit{Common Weakness Enumeration}).
+	\end{itemize}\\
+	 .\\
+
+	\section{Métricas em estudo}
+
+	\FloatBarrier
+	\begin{table}[h!]
+		\centering
+		\small
+		\begin{tabularx}{\textwidth}{lp{2.8cm}Xp{2.8cm}p{1.5cm}}
+			\toprule
+			\textbf{ID} & \textbf{Métrica}             & \textbf{Descrição}                      & \textbf{Threshold}                    & \textbf{Referência}       \\
+			\midrule
+			M16         & Vulnerabilidades por Severidade & De ZAP ou equivalente                    & 0 Críticas, $\leq$1 Alta              &                  \\
+			\hline
+			M17         & Mapeamento de Risco OWASP          & Descobertas mapeadas para CWE\textsuperscript{*} & N/A                                   & \cite{owasp_risk_rating} \\
+			\hline
+			M18         & Componentes SBOM Depreciados  & Pacotes depreciados ou de alto risco          & 0 risco crítico                       & \cite{ntia_sbom_2021}    \\
+			\hline
+			M19         & Vulnerabilidades c/ Correção      & Problemas com \textit{patches} disponíveis             & Todas Altas/Críticas requerem remediação &               \\
+			\bottomrule
+		\end{tabularx}
+		\caption{Métricas de Segurança.}
+		\label{tab:securityMetrics}
+	\end{table}
+	\FloatBarrier
+
+	\section{Ferramentas utilizadas}
+
+	A análise de segurança recorre a um conjunto estruturado de ferramentas que suportam a identificação, reconciliação
+	e avaliação de vulnerabilidades.
+
+	Em primeiro lugar, a SBOM do projeto foi gerada através da ferramenta \texttt{Retire.js} \cite{retirejs_2025}, permitindo enumerar de forma
+	sistemática todos os pacotes utilizados. A partir desta SBOM, foi selecionado o componente \texttt{pkg:npm/limiter@1.0.5}
+	para análise detalhada, verificando não só a sua versão mais recente como sinais de fragilidade na cadeia de fornecimento.
+
+	Relatório CycloneDX gerados pelo Retire.js pode ser consultado em \url{Part2/documentation/GuilhermeCunha1201506/toolsReports/sbom-retire}.
+
+	Para auditoria de vulnerabilidades conhecidas foram utilizadas duas ferramentas complementares:
+
+	\begin{enumerate}
+		\item \textbf{OSV-Scanner} \\
+		Fornece resultados com identificadores OSV, CVE e GHSA. A análise incidiu sobre a dependência
+		\item \texttt{axios}, permitindo identificar vulnerabilidades publicadas e o seu impacto potencial.
+
+		\item \textbf{npm audit} \\
+		Focado no ecossistema npm, reporta vulnerabilidades e recomendações de atualização. A mesma dependência
+		\item (\texttt{axios}) foi analisada, permitindo um cruzamento detalhado com os resultados do OSV-Scanner.
+	\end{enumerate}
+
+	\section{OWASP Top 10 2025 (Release Candidate): A07:2025 Authentication Failures (Falhas de Autenticação)}
+
+	Esta vulnerabilidade do OWASP Top 10 está presente, quando um atacante consegue induzir o sistema a reconhecer um
+	\textbf{utilizador inválido} ou \textbf{incorreto} como \textbf{legítimo}. Podem existir fragilidades de autenticação
+	se a aplicação~\cite{owasp_2025_a07_authentication_failures}:
+
+	\begin{itemize}
+		\item Permitir \textbf{ataques automatizados} como \textit{credential stuffing}, onde o atacante utiliza uma lista
+		comprometida de nomes de utilizador e palavras-passe válidas. Mais recentemente, este tipo de ataque foi
+		expandido para incluir ataques híbridos de palavras-passe, também conhecidos como \textit{password spray attacks},
+		onde o atacante usa variações ou incrementos das credenciais expostas, por exemplo: tentar \texttt{Password1!},
+		\texttt{Password2!}, \texttt{Password3!}, e assim sucessivamente.
+
+		\item Permitir \textbf{ataques de força bruta} ou outros \textbf{ataques automatizados} e \textbf{scriptados}
+		que não sejam rapidamente bloqueados.
+
+		\item Permitir \textbf{palavras-passe predefinidas}, \textbf{fracas} ou \textbf{amplamente conhecidas}, como
+		“Password1” ou um nome de utilizador “admin” com uma palavra-passe “admin”.
+	\end{itemize}
+
+	Apesar dos benefícios provenientes de \textit{frameworks} padronizadas, \textit{Authentication Failures} \textbf{mantêm a sua posição}
+	no \#7 desde o OWASP 2021, com uma \textbf{ligeira alteração no nome} para refletir mais precisamente as 36 CWEs
+	incluídas nesta categoria. Entre as CWEs mais relevantes incluem-se~\cite{owasp_2025_a07_authentication_failures}:
+
+	\begin{itemize}
+		\item \textbf{CWE-259} \textit{Use of Hard-coded Password} (Utilização de palavra-passe codificada diretamente no código) \cite{cwe_259_2025}
+		\item \textbf{CWE-287} \textit{Improper Authentication} (Autenticação incorreta) \cite{cwe_287_2025}
+		\item \textbf{CWE-297} \textit{Improper Validation of Certificate with Host Mismatch} (Validação incorreta de certificado com incompatibilidade de host) \cite{cwe_297_2025}
+		\item \textbf{CWE-384} \textit{Session Fixation} (Fixação de sessão) \cite{cwe_384_2025}
+		\item \textbf{CWE-798} \textit{Use of Hard-coded Credentials} (Utilização de credenciais codificadas diretamente no código) \cite{cwe_798_2025}
+	\end{itemize}
+
+	\subsection{Preparação e Metodologia}
+
+	O OWASP ZAP foi configurado como proxy para capturar e analisar o tráfego da aplicação. Para definir o
+	contexto de testes, foram realizados os seguintes passos:
+
+	\begin{itemize}
+		\item Adição do site ao contexto, incluindo endpoints de autenticação e áreas restritas.
+		\item Configuração da autenticação: URL de login, parâmetros enviados, método HTTP e padrões de sucesso/falha.
+		\item Configuração da autorização e regras de acesso para três perfis de utilizadores com recurso ao \textit{Access Control Testing}:
+		\begin{itemize}
+			\item \textbf{admin user} - permissões totais;
+			\item \textbf{user user} - permissões limitadas;
+			\item \textbf{unauthenticated user} - sem login.
+		\end{itemize}
+		\item Validação de acessos permitidos e identificação de acessos indevidos.
+	\end{itemize}
+
+	\subsubsection*{Configuração do Fuzzer para Testes de Intrusão}
+	O pedido de login foi enviado para o módulo \textit{Fuzzer}, definindo-se o parâmetro da password como ponto de
+	injeção. Foram utilizadas \textit{wordlists} com sequências previsíveis (\texttt{admin...admin99}) e passwords
+	comuns. O ZAP registou os códigos de resposta e comportamento da aplicação perante tentativas repetidas.
+
+	\subsubsection*{Registo e Consolidação dos Resultados}
+	Durante os testes de \textit{fuzzing} observou-se:
+
+	\begin{itemize}
+		\item respostas \texttt{401 Unauthorized} para tentativas inválidas;
+		\item resposta \texttt{200 OK} na tentativa válida (\texttt{admin});
+		\item ausência de bloqueios automáticos, atrasos ou mecanismos de limitação de tentativas.
+	\end{itemize}
+
+	Estes registos suportam a identificação das vulnerabilidades documentadas nas secções seguintes.\\
+
+	Relatórios, contexto e sessões ZAP encontram-se em: \url{Part2/documentation/GuilhermeCunha1201506/toolsReports/owasp-zap}.
+
+	\subsubsection*{Configuração do Fuzzer do OWASP ZAP}
+
+	Após validar o pedido, este foi enviado para o módulo \textit{Fuzzer}, onde foram configurados:
+
+	\begin{itemize}
+		\item \textbf{Pontos de injeção:} parâmetro da password no corpo do pedido.
+		\item \textbf{\textit{Wordlists}} utilizadas: combinações sequenciais (admin1, admin2, ..., admin99, admin) e passwords comuns.
+		\item \textbf{Modo de execução:} envio sequencial de centenas de pedidos sem atrasos artificiais, simulando ataques reais.
+		\item \textbf{Monitorização:} análise automática de códigos de resposta, tamanho do corpo da resposta e variações do tempo de resposta.
+	\end{itemize}
+
+	\subsubsection*{Registo e Consolidação dos Resultados}
+
+	Durante a execução do \textit{fuzzing}, todos os resultados foram recolhidos automaticamente pelo ZAP e inspecionados manualmente. Foram observados:
+
+	\begin{itemize}
+		\item Padrões de resposta (\texttt{401 Unauthorized} vs.\ \texttt{200 OK}).
+		\item Anomalias no tamanho ou conteúdo da resposta.
+		\item Ausência de mecanismos de defesa como bloqueios, atrasos progressivos ou CAPTCHAs.
+	\end{itemize}
+
+	\subsection{Weak Administrative Password (CWE-521)}
+
+	Durante a análise da camada de autenticação, verificou-se que a conta administrativa utiliza a password ``admin'',
+	considerada trivial e amplamente conhecida. Esta situação enquadra-se diretamente na
+	\textbf{CWE-521 – Weak Password Requirements}, que descreve sistemas que não impõem regras adequadas de complexidade
+	ou permitem passwords previsíveis. \cite{cwe_521_2025}
+
+	\subsubsection*{Limitações do OWASP ZAP}
+	O OWASP ZAP não possui um módulo nativo de deteção de passwords fracas. Apesar de detetar mecanismos inseguros de
+	autenticação, não gera alertas automáticos quando credenciais fracas são aceites.
+
+	\subsubsection*{Métodos de Teste Utilizados}
+	Para validar esta vulnerabilidade, foram realizados testes manuais utilizando o módulo \textit{Fuzzer} do ZAP:
+
+	\begin{itemize}
+		\item \textbf{Fuzzing de Autenticação:} O pedido HTTP de login foi capturado e enviado para o \textit{Fuzzer} do ZAP com uma \textit{wordlist} de passwords previsíveis (ex.: admin, admin1, admin2).
+		\item \textbf{Análise Manual das Restrições de Password:} Confirmou-se a ausência de políticas de complexidade, comprimento mínimo, mistura de caracteres ou blacklist.
+		\item \textbf{Verificação de Falta de Políticas de Hardening:} Nenhum aviso ou restrição foi identificado na utilização de passwords fracas.
+	\end{itemize}
+
+	\subsubsection*{Consequências}
+	A utilização de uma password de segurança fraca aumenta o risco de:
+
+	\begin{itemize}
+		\item Acesso imediato a contas administrativas por atacantes.
+		\item Escalada de privilégios e controlo do sistema.
+		\item Compromisso total do sistema e dos dados sensíveis.
+	\end{itemize}
+
+	\subsubsection*{Mitigação}
+	Segundo as recomendações do CWE-521 e do NIST 800-63B, a aplicação deve adotar uma política de passwords robusta \cite{cwe_521_2025}:
+
+	\begin{itemize}
+		\item Imposição de comprimento mínimo e máximo para passwords;
+		\item Proibição de reutilização de passwords anteriores;
+		\item Bloqueio de passwords comuns ou facilmente adivinháveis;
+		\item Restrições contra o uso de informações contextuais (ex.: nome de utilizador ou nome da aplicação);
+		\item Incentivo ao uso de passwords complexas com mistura de letras, números e caracteres especiais;
+		\item Consideração do uso de passphrases longas em vez de passwords curtas;
+		\item Possibilidade de gerar passwords aleatórias para os utilizadores, garantindo complexidade mínima.
+	\end{itemize}
+
+
+	\subsection{Brute Force Without Lockout Mechanism (CWE-307)}
+
+	A aplicação permite um número ilimitado de tentativas de login sem mecanismos de bloqueio ou atraso progressivo,
+	enquadrando-se na \textbf{CWE-307 – Improper Restriction of Excessive Authentication Attempts}. \cite{cwe_307_2025}
+
+	\subsubsection*{Limitações do OWASP ZAP}
+	O ZAP não gera alertas automáticos para a ausência de mecanismos de limitação de tentativas, dependendo da resposta
+	do servidor para identificar falhas.
+
+	\subsubsection*{Métodos de Teste Utilizados}
+	Foram realizados testes de intrusão com recurso ao ZAP:
+
+	\begin{itemize}
+		\item \textbf{Fuzzing de Login Massivo:} Foram enviadas 792 tentativas inválidas, todas com resposta \texttt{401 Unauthorized}.
+		\item \textbf{Identificação da Tentativa Bem-Sucedida:} Na tentativa 793 a password \texttt{admin} foi aceite com código \texttt{200 OK}.
+		\item \textbf{Monitorização de Resposta:} Observou-se ausência de atrasos progressivos (\textit{progressive delays}) ou bloqueios automáticos.
+	\end{itemize}
+
+	\subsection*{Resultados do Ataque}
+
+	Durante os testes de \textit{brute force} realizados com o ZAP, foram enviadas múltiplas tentativas de login
+	consecutivas com passwords inválidas. A Tabela~\ref{tab:bruteforce-results} apresenta um excerto dessas tentativas,
+	mostrando que apenas na tentativa 793 a password correta ``admin'' foi aceite.
+
+	\FloatBarrier
+	\begin{table}[h!]
+		\centering
+		\begin{tabular}{c c c c c c c c c}
+			\hline
+			\textbf{Task ID} & \textbf{Message Type} & \textbf{Code} & \textbf{Reason} & \textbf{Payload} \\
+			\hline
+			[0...787] & Fuzzed & 401 & Unauthorized & admin[XX] \\
+			788 & Fuzzed & 401 & Unauthorized & admin95 \\
+			789 & Fuzzed & 401 & Unauthorized & admin96 \\
+			790 & Fuzzed & 401 & Unauthorized & admin97 \\
+			791 & Fuzzed & 401 & Unauthorized & admin98 \\
+			792 & Fuzzed & 401 & Unauthorized & admin99 \\
+			\textbf{793} & \textbf{Fuzzed} & \textbf{200} & \textbf{OK} & \textbf{admin} \\
+			\hline
+		\end{tabular}
+		\caption{Excerto dos resultados do ataque de força bruta realizado no OWASP ZAP}
+		\label{tab:bruteforce-results}
+	\end{table}
+	\FloatBarrier
+
+	\subsection*{Consequências}
+	A falta de mecanismos de bloqueio aumenta o risco de:
+
+	\begin{itemize}
+		\item Ataques de \textit{brute force} e \textit{credential stuffing}.
+		\item Compromisso da conta administrativa com password fraca.
+		\item Potencial negação de serviço devido a volume elevado de pedidos.
+		\item Exploração silenciosa sem deteção ou alerta.
+	\end{itemize}
+
+	\subsection*{Mitigação}
+	Segundo as recomendações do CWE-307 \cite{cwe_307_2025} para diminuir o risco de ataques de força bruta, a aplicação
+	deve implementar:
+
+	\begin{itemize}
+		\item Desconexão do utilizador após número limitado de tentativas falhadas.
+		\item Introdução de tempos de espera (\textit{timeouts}) ou atrasos progressivos (\textit{progressive delays}).
+		\item Bloqueio temporário ou permanente da conta alvo.
+		\item Requerer execução de tarefas computacionais (\textit{proof-of-work}) após múltiplas falhas.
+		\item Registo e alerta de tentativas excessivas por IP ou utilizador.
+	\end{itemize}
+
+	\subsection{Considerações Finais}
+	Para complementar a análise, recorreu-se também às ferramentas manuais \textit{Spider} e
+	\textit{Forced Browse} (recomendados pelo ZAP \cite{zaproxy_top10_2021}), com o objetivo de identificar endpoints não documentados ou acessíveis sem
+	autenticação. Apesar destes testes terem sido concluídos com sucesso, não foram identificados alertas, nem conclusões,
+	relevantes no âmbito da categoria A07, nem se verificaram recursos expostos ou comportamentos que
+	permitissem contornar o processo de autenticação.
+
+	\section{Análise da Cadeia de Fornecimento de Software}
+
+	\hspace{0.3cm}Para apoiar a revisão de segurança da aplicação analisada, foi utilizado o Retire.js \cite{retirejs_2025} para gerar
+	um Software Bill of Materials (SBOM) CycloneDX e inspecionar dependências relativamente a
+	componentes \textbf{desatualizados} ou \textbf{potencialmente sem manutenção}. O SBOM resultante pode ser consultado em
+	\url{/Part2/documentation/GuilhermeCunha1201506/toolsReports/sbom-retire/retire-report.cdx.json}
+
+	Para demonstração, a dependência \textbf{limiter} \cite{limiter_2025} foi selecionada para inspeção detalhada. O projeto utiliza
+	atualmente a versão \textbf{1.0.5}, que está registada com o seguinte package URL: \texttt{pkg:npm/limiter@1.0.5}.
+	Os valores de \textit{hash} do componente (MD5, SHA-1, SHA-256, SHA-512) estão registados no SBOM para verificação de integridade.
+
+	\begin{itemize}
+		\item \textbf{Nome do componente:} limiter
+		\item \textbf{Versão:} 1.0.5
+		\item \textbf{Package URL (purl):} \texttt{pkg:npm/limiter@1.0.5}
+		\item \textbf{Licença:} Não especificada
+	\end{itemize}
+
+	A análise evidencia um possível \textbf{software supply chain smell}, dado que a versão utilizada está desatualizada e
+	a biblioteca pode não receber manutenção contínua. A atualização para a versão mais recente (3.0.0) \cite{limiter_2025}
+	é \textbf{recomendada} para \textbf{reduzir riscos associados a dependências desatualizadas} ou \textbf{vulneráveis}.
+
+	\section{Scanners de Vulnerabilidades (OSV Scanner + npm audit)}
+
+	Para analisar vulnerabilidades em dependências do projeto em mãos, utilizou-se o \textbf{OSV-Scanner} \cite{osv_scanner_2025} e o
+	\textbf{npm audit} \cite{npm_audit_2025}. A dependência escolhida foi a biblioteca \texttt{axios}, por sua relevância
+	em requisições HTTP e histórico de vulnerabilidades conhecidas.
+
+	\texttt{Axios} é uma biblioteca JavaScript utilizada para efetuar requisições HTTP de forma simples, suportando
+	promessas, interceptadores e configuração de tempo limite, sendo comum em aplicações React/Node.js e front-end. \cite{axios_2025}
+
+	\subsection{OSV-Scanner}
+	O OSV-Scanner foi utilizado para detectar vulnerabilidades conhecidas. Para a biblioteca \texttt{axios}, a ferramenta retornou:
+
+	\begin{itemize}
+		\item \textbf{Vulnerabilidade:} GHSA-4hjh-wcwx-xvwj / CVE-2025-58754
+		\item \textbf{Descrição:} Vulnerabilidade de DoS devido à falta de verificação do tamanho de dados para URLs com esquema \texttt{data:}.
+		\item \textbf{Faixa afetada:} 1.0.0 - 1.11.0 (linha principal), 0 - 0.30.2 (linha histórica)
+		\item \textbf{Severidade:} Alta (CVSS 3.1 - 7.5)
+		\item \textbf{Fonte:} \url{https://github.com/axios/axios/security/advisories/GHSA-4hjh-wcwx-xvwj}
+	\end{itemize}
+
+	\subsection{npm audit}
+	O comando \texttt{npm audit} também detectou a mesma vulnerabilidade na dependência direta \texttt{axios}:
+
+	\begin{itemize}
+		\item \textbf{Vulnerabilidade:} GHSA-4hjh-wcwx-xvwj / CVE-2025-58754
+		\item \textbf{Faixa afetada:} 1.0.0 - 1.11.0
+		\item \textbf{Versão segura sugerida:} 1.13.2
+		\item \textbf{Severidade:} Alta
+		\item \textbf{Fonte:} \url{https://github.com/advisories/GHSA-4hjh-wcwx-xvwj}
+	\end{itemize}
+
+	\subsection{Cruzamento de resultados}
+
+	Ao cruzar as informações fornecidas pelo OSV-Scanner e pelo \texttt{npm audit}, confirma-se que:
+
+	\begin{itemize}
+		\item Ambas as ferramentas apontam a mesma vulnerabilidade para a biblioteca \texttt{axios}, com os IDs \textbf{GHSA-4hjh-wcwx-xvwj} e \textbf{CVE-2025-58754}.
+		\item A faixa de versões vulneráveis indicada pelo OSV (>=1.0.0, <1.12.0 e 0 até 0.30.2) corresponde àquela reportada pelo npm audit (1.0.0 - 1.11.0).
+		\item A versão recomendada pelo npm audit (\texttt{1.13.2}) está dentro da faixa segura indicada pelo OSV, garantindo compatibilidade e mitigação da vulnerabilidade.
+	\end{itemize}
+
+	\subsection{Análise da Vulnerabilidade}
+	A vulnerabilidade detectada ocorre quando \texttt{axios} processa URLs com esquema \texttt{data:} . O adaptador HTTP
+	decodifica todo o payload em memória, ignorando \texttt{maxContentLength} e \texttt{maxBodyLength}, o que pode levar
+	a um ataque de DoS (negação de serviço) devido ao consumo excessivo de memória.
+
+	\subsection{Resumo Técnico}
+	\begin{itemize}
+		\item \textbf{CWE:} CWE-770 (Allocation of Resources Without Limits or Throttling)
+		\item \textbf{Impacto:} DoS, podendo travar processos.
+		\item \textbf{Exploração:} Um atacante pode fornecer um URI \texttt{data:} muito grande, causando consumo ilimitado de memória.
+	\end{itemize}
+
+	\subsection{Sugestão de Resolução}
+	A mitigação recomendada consiste em atualizar a dependência para uma versão segura:
+
+	\begin{itemize}
+		\item Atualizar \texttt{axios} para \textbf{>=1.13.2}.
+		\item Garantir que a atualização não introduza breaking changes, pois não se trata de uma alteração de major version.
+	\end{itemize}
+
+	\section{Resposta às questões}
+
+	Com base nas análises de segurança efetuadas, incluindo testes de intrusão autenticados, auditoria de dependências
+	com OSV-Scanner e npm audit, e inspeção da SBOM gerada com Retire.js, é possível responder às questões definidas no
+	início do capítulo.\\
+
+	\textbf{D1: Que vulnerabilidades são encontradas através de análises autenticadas?}
+
+	As análises realizadas com OWASP ZAP revelaram falhas críticas na autenticação da aplicação:
+	\begin{itemize}
+		\item \textbf{Weak Administrative Password (CWE-521):} A conta administrativa utiliza uma password fraca e
+		previsível ("admin"), aumentando o risco de acesso não autorizado.
+		\item \textbf{Brute Force Without Lockout Mechanism (CWE-307):} A aplicação permite tentativas ilimitadas de
+		login sem bloqueio ou atrasos progressivos, facilitando ataques de força bruta.
+	\end{itemize}
+
+	\textbf{D2: Que dependências são sinalizadas pelo OSV + npm audit?}
+
+	A análise das dependências JavaScript identificou vulnerabilidades na biblioteca \texttt{axios}:
+	\begin{itemize}
+		\item \textbf{ID GHSA:} GHSA-4hjh-wcwx-xvwj
+		\item \textbf{ID CVE:} CVE-2025-58754
+		\item \textbf{Faixa afetada:} 1.0.0 - 1.11.0 (linha principal), 0 - 0.30.2 (linha histórica)
+		\item \textbf{Versão segura recomendada:} 1.13.2
+	\end{itemize}
+
+	O cruzamento de resultados confirma que tanto o OSV-Scanner quanto o \texttt{npm audit} identificam a mesma
+	vulnerabilidade e a versão sugerida pelo \texttt{npm audit} encontra-se dentro da faixa segura indicada pelo OSV.\\
+
+	\textbf{D3: Existem componentes da SBOM descontinuados ou de alto risco?}
+
+	A inspeção da SBOM revelou que o componente \texttt{limiter} está desatualizado:
+	\begin{itemize}
+		\item \textbf{Versão utilizada:} 1.0.5
+		\item \textbf{Versão mais recente:} 3.0.0
+		\item \textbf{Risco:} Possível falta de manutenção e exposição a vulnerabilidades conhecidas.
+	\end{itemize}
+
+	A atualização do \texttt{limiter} para a versão mais recente é recomendada para reduzir riscos relacionados à cadeia
+	de fornecimento de software (\textit{software supply chain smells}) e vulnerabilidades associadas.
+
+	%% =================================
+	\chapter{Outros assuntos}
+
+	Como grupo, concordámos nas seguintes convenções a serem seguidas durante a análise do projeto:
+	\begin{itemize}
+		\item \textbf{Convenção de commits:} Todas as mensagens de commit devem seguir a
+		especificação do Conventional Commits mencionada no Relatório Global.
+		Eis um exemplo de uma mensagem de commit válida: \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/commit/e4d0cd418f01bdab4f40fad164294107b3e9b9c9}{Tipo de commit válido}
+		\item \textbf{Relatórios globais:} Todos os relatórios gerados pelas ferramentas utilizadas que são comuns a todos
+		os elementos do grupo devem ser colocados em \url{Part2/documentation/shared/toolsReports}, disponível em
+		\url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/tree/main/Part2/documentation/shared/toolsReports}.
+	\end{itemize}
+
+
+	%% =================================
+	\chapter{Conclusão}\label{conclusions}
+
+	Após a execução das análises, com recursos às métricas enunciadas, de acessibilidade, compatibilidade visual,
+	desempenho e segurança, é possível sintetizar os principais resultados.
+
+	\subsection*{Acessibilidade}
+	A página de visualização de detalhes de Project analisada apresenta conformidade parcial com as WCAG 2.1 AA, com apenas uma violação de contraste
+	identificada. Melhorias com WAI-ARIA foram implementadas, aumentando a acessibilidade para utilizadores de tecnologias
+	assistivas, e a declaração de acessibilidade do domínio está completa. Recomenda-se apenas ajustar o contraste de
+	texto/fundo para atingir plena conformidade.
+
+	\subsection*{Compatibilidade Visual}
+	As páginas \textit{Project} e \textit{Task} mostram consistência visual entre diferentes browsers e dispositivos, sem
+	regressões ou problemas de overflow/clipping. Os resultados são reprodutíveis e indicam estabilidade visual, pelo
+	que não há barreiras à neste aspeto.
+
+	\subsection*{Desempenho}
+	A análise dos Core Web Vitals e do modelo RAIL revela um comportamento distinto entre condições normais e cenários com
+	\textit{throttling}. Sem restrições, a página de criação de \textit{Project} apresenta valores adequados, com LCP e INP
+	dentro dos limites recomendados e um TBT classificado como ``Moderado''. No entanto, sob \textit{throttling} (CPU x4 +
+	rede 3G), o desempenho degrada-se significativamente: o LCP aumenta para 146\,650 ms, ultrapassando amplamente o
+	limiar recomendado, e o INP atinge 536 ms, entrando na categoria ``Fraco''. O CLS permanece dentro de valores aceitáveis,
+	ainda que ligeiramente acima do ideal. Assim, conclui-se que, embora a página apresente bom desempenho em condições
+	normais, não cumpre os objetivos do modelo RAIL em cenários adversos, revelando necessidade de otimização ao nível do
+	carregamento inicial e da responsividade em dispositivos mais lentos.
+
+	\subsection*{Segurança}
+	Foram identificadas vulnerabilidades críticas na autenticação, como password administrativa fraca e ausência de
+	bloqueio contra ataques de força bruta. Além disso, algumas dependências (ex.: \texttt{axios} e \texttt{limiter})
+	apresentam vulnerabilidades ou estão desatualizadas. A atualização de dependências e a correção das falhas de
+	autenticação são fortemente recomendadas.
+
+
+	\bibliographystyle{ACM-Reference-Format}
+	\renewcommand\bibname{Referências}
+	\bibliography{ref}
+	\label{references}
+	\addcontentsline{toc}{chapter}{Referências}
+
+\end{document}

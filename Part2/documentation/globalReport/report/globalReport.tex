@@ -1,0 +1,1050 @@
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8 Unicode 
+\documentclass[a4paper,11pt,openright,BCOR=15mm]{scrbook}
+
+\usepackage[onehalfspacing]{setspace}    %   
+\usepackage[utf8]{inputenc}
+\usepackage[portuges,english]{babel}     
+\usepackage[square,numbers]{natbib}
+\usepackage{graphicx}               
+\usepackage[pdftex]{hyperref}
+\usepackage[T1]{fontenc}          
+\usepackage{pdfpages}         
+\usepackage{lettrine}    
+\usepackage{booktabs}  
+\usepackage{scrhack}   
+\usepackage{scrlayer-scrpage}
+\usepackage{ulem} % for underline
+\usepackage{xcolor}
+\usepackage{float} % for H in tables 
+\definecolor{cinza1}{RGB}{200,200,200}
+\definecolor{cinza2}{RGB}{70,70,70}
+\usepackage{vhistory}	%% para versoes....
+\newcommand\ChapterFont{}      % usar o tipo de letra normal
+\newcommand\SectionFont{}
+\pagestyle{scrheadings}
+\ifoot[]{\raisebox{-32pt}{\includegraphics[width=0.15\textwidth]{../../shared/logos/logoisep}}}
+\ofoot[]{\raisebox{-22pt}{\includegraphics[width=0.10\textwidth]{../../shared/logos/logo_DEI_big_transparente}}}
+\cfoot[\pagemark]{\pagemark}
+\automark[section]{chapter}
+\usepackage{blindtext}   % \texto para demos 
+\usepackage{listings}   %  para listagens com diferentes tipos de letra
+\usepackage{fancyvrb}  %  para listagens de codigo
+\usepackage{tabularx}
+\usepackage{placeins}
+
+% Define JDL language for listings
+\lstdefinelanguage{JDL}%
+{morekeywords={application,config,baseName,packageName,applicationType,authenticationType
+,databaseType,devDatabaseType,prodDatabaseType,clientFramework,buildTool,enableSwaggerCodegen,
+entities,entity,enum,relationship,OneToMany,ManyToOne,OneToOne,required,unique,maxlength,pattern,
+min,BigDecimal,LocalDate,Instant,Boolean,String,with,builtInEntity,
+service,serviceImpl,dto,mapstruct,filter,pagination},
+sensitive=true,
+morecomment=[l]{//},
+morestring=[b]"
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[mono=false]{libertine}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+	\selectlanguage{english}
+	\frontmatter
+
+	\titlehead{\includegraphics[scale=0.2]{../../shared/figs/logoisep}
+		\hfill \includegraphics[scale=0.115]{../../shared/logos/logo_DEI_big_transparente}
+	}
+
+	\title{Project (Second Part) \\ \underline{Global report of group 202}
+	}
+	\subtitle{QSOFT}
+
+	\author{Master in Informatics Engineering - 2025/2026}
+
+
+	\publishers
+	{
+		André Reis - 1191256, \\
+		Guilherme Cunha - 1201506, \\
+		Diogo Silva - 1211634, \\
+		Francisco Peixoto - 1211648, \\
+		Gabriel Proença - 1250516, \\
+		\texttt{Version \vhCurrentVersion, \vhCurrentDate} \\
+	}
+
+
+
+	\date{Porto, \today}
+
+
+	\maketitle
+
+
+	% Start of the revision history table
+\begin{versionhistory}
+    \vhEntry{1}{2025-11-19}{Reis1191256}{Initial version with structure}
+    \vhEntry{2}{2025-11-20}{Reis1191256}{Initial GQM draft}
+    \vhEntry{3}{2025-11-21}{Reis1191256}{Added JDL model description}
+    \vhEntry{4}{2025-11-22}{Cunha1201506}{Refined metrics for Visual Compatibility and Performance}
+    \vhEntry{5}{2025-11-23}{Reis1191256}{Updated Accessibility GQM}
+    \vhEntry{6}{2025-11-24}{Peixoto1211648}{Updated Performance metrics}
+    \vhEntry{7}{2025-11-24}{Cunha1201506}{Updated Security and Accessibility metrics}
+    \vhEntry{8}{2025-11-25}{Cunha1201506}{Added GQM model diagram}
+    \vhEntry{9}{2025-11-26}{Silva1211634}{Added Technologies chapter}
+    \vhEntry{10}{2025-11-26}{Peixoto1211648}{Introduction chapter}
+    \vhEntry{11}{2025-11-27}{Reis1191256}{Small edits to global report}
+    \vhEntry{12}{2025-11-28}{Reis1191256}{Updated Accessibility GQM}
+    \vhEntry{13}{2025-11-28}{Peixoto1211648}{Work distribution creation}
+    \vhEntry{14}{2025-11-30}{Cunha1201506}{Updated Security and Accessibility metrics with refinement}
+    \vhEntry{15}{2025-12-01}{Cunha1201506}{Added GQM model diagram}
+    \vhEntry{16}{2025-12-01}{Peixoto1211648}{Work distribution changes}
+    \vhEntry{17}{2025-12-02}{Reis1191256}{Updated performance metrics in the GQM}
+    \vhEntry{18}{2025-12-03}{Silva1211634}{Translated Technologies chapter into English}
+    \vhEntry{19}{2025-12-04}{Cunha1201506}{Fixed document indentation and layout inconsistencies}
+    \vhEntry{20}{2025-12-05}{Silva1211634}{Added “Projects under examination” chapter and subsections}
+    \vhEntry{21}{2025-12-01}{Proenca1250516}{Updated performance security assessment details}
+    \vhEntry{21}{2025-12-05}{Silva1211634}{Updated user-accessibility.tsx}
+    \vhEntry{22}{2025-12-01}{Proenca1250516}{Updated security assessment with package vulnerability details}
+    \vhEntry{22}{2025-12-05}{Proenca1250516}{Enhanced summary of findings with detailed accessibility, visual compatibility, performance, and security analyses}
+    \vhEntry{26}{2025-12-05}{franciscopeixoto003}{Updated revision history section}
+    \vhEntry{27}{2025-12-05}{Silva1211634}{Added references and refactored Technology chapter}
+    \vhEntry{30}{2025-12-05}{GuilhermeCunha79}{Final touches to global and individual reports}
+    \vhEntry{32}{2025-12-05}{Silva1211634}{Added conclusion chapter to group report}
+\end{versionhistory}
+
+
+
+
+
+	\cleardoublepage
+
+
+
+
+	\tableofcontents
+	\addcontentsline{toc}{chapter}{List of Figures}
+	\listoffigures
+
+	\chapter*{Statement of Integrity}
+	\addcontentsline{toc}{chapter}{Statement of Integrity}
+	We hereby declare that we have conducted this academic work with integrity.\newline
+
+	We have not plagiarised or applied any form of undue use of information or falsification of results along the process leading to its elaboration.\newline
+
+	Therefore, the work presented in this document is original and authored by me, having not previously been used for any other purpose that is not explicitly recognised. The document states how AI tools were used and for what purpose.\newline
+
+	We further declare that I have fully acknowledged the Code of Ethical Conduct of P.PORTO.\newline
+
+	ISEP, Porto, November 7, 2025
+
+
+
+
+	% \listoftables
+
+	\mainmatter
+
+	%% =================================
+
+
+	%% =================================
+	\chapter{Introduction}
+
+	As seen before, \textbf{Software Quality} is a critical aspect in software development, where rigorous evaluation ensures that solutions have a reduced
+	risk of failure, and that their functionalities behave as expected.
+	After the evaluation of the system's backend development in Part 1 by team Team 1, in this report, we as Team 2 aim to present a comprehensive analysis
+	of its frontend.
+	As such, this report will detail the methodologies, tools, and findings from our assessment of the system's frontend,
+	focusing on key quality attributes such as \textbf{accessibility}, \textbf{visual compatibility}, \textbf{performance}, and \textbf{security}.
+	This analysis is crucial to determine the system's readiness for deployment and its potential for reuse in future projects.
+
+	This report was prepared as part of the course \textbf{Software Quality} (QSOFT), taught by Professor Dr. Isabel Azevedo (IFP),
+	and presents a detailed analysis of a previously developed system whose origin is still unknown to the team.
+
+	The objective is to assess the feasibility of reusing the system, taking into account its quality characteristics, using the \textbf{Goal Question Metric}
+	(GQM) approach. For that, these mectric were defined by the group members based on the quality concerns presented in the project brief.
+
+	The evaluation conducted by our team, had the distribution of responsibilities across functional aggregates, and specialized tools were used for
+	data collection and analysis.
+	Throughout this document, the results obtained regarding each concern will be summarized, resulting from a parallel and individual analysis
+	of different business aggregates of the solution, culminating in a reasoned decision about the feasibility of reusing the system.
+
+
+
+
+
+
+	\chapter{Projects under examination}
+	\label{chap:projects_under_examination}
+
+	The project under analysis corresponds to a Project Management System designed to streamline internal operations. This platform relies on a Spring backend that exposes REST APIs and integrates with a relational database, complemented by a frontend built in ReactJS.
+
+	The entire application is regenerated using JHipster, a tool that automates the generation of Spring and ReactJS applications, maintaining the same core functionality and structure.
+
+	\section{Fictional Business Context}
+
+	NovaConsult Global is a company with approximately 100 employees, operating in software solution development for medium and large clients, primarily in the financial and telecommunications sectors.
+
+	In recent years, the company has been investing in operational efficiency and accelerating internal deliveries, seeking to reuse components of previously developed systems as a basis for new internal products. Within this framework, the engineering team was tasked with evaluating the possibility of evolving the \textbf{WorkTrack360} system, a corporate application that has served as an internal platform for managing projects and client contracts.
+
+	This analysis is part of a broader software reuse strategy, aiming to reduce development costs, ensure greater technological uniformity, and strengthen the company's quality and security mechanisms.
+
+	\section{Functional Requirements}
+	\label{sec:func_requirements}
+
+	The application maintains the domain established in the previous phase of the project, focusing on the management of projects, tasks, and work logs. The system is designed to support distinct user roles, Administrators, Managers, and Employees, each with specific permissions.
+
+	The core functionalities under analysis are:
+
+	\begin{itemize}
+		\item \textbf{User Management:} CRUD (Create-Read-Update-Delete) of users (restricted to administrators), featuring distinct roles that determine access levels and allowed actions within the platform.
+		\item \textbf{Project Management:} CRUD of projects, including the definition of deadlines, budgets, hour estimates, and the assignment of responsible managers.
+		\item \textbf{Task Management:} CRUD of tasks associated with projects and assigned to collaborators, allowing for the tracking of status and total registered hours.
+		\item \textbf{Work Logging:} Registration of work hours per task and collaborator, including the date and a description of the work performed.
+		\item \textbf{Project Reporting:} Generation and updating of reports aggregating information on progress, estimated versus worked hours, remaining budget, and comments.
+		\item \textbf{Authentication and Security:} Authentication based on JWT (JSON Web Tokens), ensuring that each user accesses only the functionalities permitted by their assigned role.
+	\end{itemize}
+
+	\section{Existing Application Overview}
+
+	The application was built using JHipster. The JDL model in Figure \ref{fig:jdl-model}
+	summarises its structure. The User entity is the built-in JHipster entity for user management and authentication.
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{../../../jhipster-base/jdl-diagram.png}
+		\caption{JHipster JDL Model Overview}
+		\label{fig:jdl-model}
+	\end{figure}
+
+	The JDL file is available in the \texttt{P2/jhipster-base/project-management.jdl} file, in there
+	it is possible to see the following application configuration options that were used
+	to generate the project:
+	\begin{itemize}
+		\item \textbf{Base name}: \texttt{projectManagement}
+		\item \textbf{Package name}: \texttt{com.example.projectmanagement}
+		\item \textbf{Application type}: Monolith - it includes both frontend and backend in a single deployable unit.
+		\item \textbf{Authentication type}: JWT - JSON Web Token-based authentication for stateless sessions.
+		\item \textbf{Database type}: SQL - Relational database for structured data storage.
+		\item \textbf{Development database}: H2 (disk) - Lightweight, file-based database for development and testing.
+		\item \textbf{Production database}: PostgreSQL - Robust, open-source relational database for production environments.
+		\item \textbf{Client framework}: React - Popular JavaScript library for building user interfaces.
+		\item \textbf{Build tool}: Maven - Project management and comprehension tool.
+		\item \textbf{Swagger Codegen}: Enabled - Tool for generating API client libraries and documentation.
+	\end{itemize}
+
+	Still in the JDL file, the following options were specified for the entities:
+	\begin{itemize}
+		\item \textbf{Service}: ServiceImpl - Generate service layer with implementation classes.
+		\item \textbf{DTO}: MapStruct - Use MapStruct for mapping between entities and Data Transfer Objects.
+		\item \textbf{Filter}: Enabled - Generate filtering capabilities for entities.
+		\item \textbf{Pagination} - Enable pagination for entity listings.
+	\end{itemize}
+
+	In terms of the backend, the result was very similar to the application from Part1 except
+	the User entity, which is the built-in JHipster entity for user management and authentication.
+	The backend is a Spring Boot application with RESTful APIs, secured with JWT authentication, and uses PostgreSQL as
+	the production database and H2 for development.
+	The frontend is a React application that communicates with the backend via REST APIs.
+
+	\section{Identified Architecture}
+
+	The analyzed system follows a \textbf{monolithic architecture}, where both backend and frontend components are
+	packaged and deployed as a single unit.
+	This design simplifies deployment and configuration but implies that scalability and maintainability must be managed
+	within a single codebase.
+
+	\subsection{Architectural Style}
+
+	The application adopts a \textbf{layered architecture}, structured into the following layers:
+
+	\begin{itemize}
+		\item \textbf{Presentation Layer (Frontend):} Implemented using ReactJS, responsible for rendering user interfaces, handling user interactions, and communicating with the backend through RESTful APIs.
+		\item \textbf{Application Layer (Service Layer):} Contains business logic implemented in Spring Boot services. This layer coordinates operations, enforces business rules, and interacts with the data access layer.
+		\item \textbf{Data Access Layer:} Encapsulates database operations using Spring Data JPA. Entities are mapped to relational tables in PostgreSQL (production) and H2 (development).
+		\item \textbf{Security Layer:} Integrates authentication and authorization, based on JWT (JSON Web Tokens), ensuring access control according to user roles.
+		\item \textbf{Integration Layer:} Provides REST endpoints that allow the frontend to communicate with the backend, following a stateless request-response pattern.
+	\end{itemize}
+
+	\subsection{Deployment and Infrastructure}
+
+	As a monolithic application, all layers are deployed together. The system relies on:
+
+	\begin{itemize}
+		\item \textbf{Backend:} Spring Boot application packaged as a single executable JAR.
+		\item \textbf{Frontend:} React application built and served as static assets by the Spring Boot server.
+		\item \textbf{Database:} PostgreSQL for production and H2 (disk-based) for development.
+	\end{itemize}
+
+
+
+	%% =================================
+
+	\chapter{Work distribution}
+	This chapter describes the assignments of each student, as follows:\newline
+
+	\begin{itemize}
+		\item André Reis - 1191256 (Reis1191256):
+			  \begin{itemize}
+				  \item JHipster JDPL modelling and application generation.
+				  \item Accessibility: WorkLog Edit page
+				  \item Visual Compatibility: Edit page of 2 aggregates - Project and Work Log
+				  \item Performance: Work Log Create Page
+				  \item Security: A01:2025 - Broken Access Control; pkg:npm/lodash@4.17.21; globe
+			  \end{itemize}
+		\item Guilherme Cunha - 1201506 (Cunha1201506):
+			  \begin{itemize}
+				  \item GQM Model diagram creation.
+				  \item Generate real-data for the application.
+				  \item Accessibility: Project View page
+				  \item Visual Compatibility: View page of 2 aggregates - Task and Project
+				  \item Performance: Project Create Page
+				  \item Security: A07:2025 - Identification of Broken Access Control using OWASP ZAP; pkg:npm/limiter@1.0.5; axios
+			  \end{itemize}
+		\item Francisco Peixoto - 1211648 (Peixoto1211648):
+			  \begin{itemize}
+				  \item Accessibility: Generation of Axe DevTools reports. Task List page
+				  \item Visual Compatibility: Generation of BackstopJS reports; List page of 2 aggregates - Task and Project
+				  \item Performance: Generation of Lighthouse reports. Task List Page.
+				  \item Security: A09:2025 - Security Misconfiguration analysis using OWASP ZAP; react@16.14.0; loader-utils
+			  \end{itemize}
+		\item Diogo Silva - 1211634 (Silva1211634):
+			  \begin{itemize}
+				  \item Accessibility: Users Create page
+				  \item Visual Compatibility: Create page of 2 aggregates - Project and User
+				  \item Performance: User Create Page
+				  \item Security: A02:2025 - Security Misconfiguration; npm/ua-parser-js@1.0.41; body-parser;
+			  \end{itemize}
+		\item Gabriel Proença - 1250516 (Proenca1250516):
+			  \begin{itemize}
+				  \item Accessibility: Login page
+				  \item Visual Compatibility: Login page and Settings page
+				  \item Performance: Login Page using Lighthouse.
+				  \item Security: A05:2025 Injection — SBOM, npm-audit and ZAP checks performed; minimist@1.2.5; node-forge
+			  \end{itemize}
+	\end{itemize}
+
+	%% =================================
+
+	\chapter{Group Conventions}
+
+	\section{Commit Messages}
+
+	All commits must follow the \textbf{\href{https://www.conventionalcommits.org/en/v1.0.0/}{Conventional Commits}}
+	convention and reference the corresponding \textbf{GitHub Issues}.
+
+	\subsection*{Structure}
+
+	\begin{verbatim}
+	<type> <([optional scope])>: <short and clear description>
+
+	<optional: detailed message explaining what and why>
+
+	Refs/Closes #<issue_number>
+	\end{verbatim}
+
+	Open GitHub Issues are shown in Figure \ref{fig:github_issues}.
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{figs/gitHubIssues}
+		\caption{Open GitHub Issues}
+		\label{fig:github_issues}
+	\end{figure}
+
+	\section{Naming Conventions}
+	The following naming conventions should be followed:
+	\begin{itemize}
+		\item File names should be descriptive and use \texttt{snake\_case} and/or \texttt{camelCase}.
+	\end{itemize}
+
+	%% =================================
+
+	\chapter{Technologies }
+
+	This chapter presents the set of tools selected by the group to support the development, analysis, and validation of
+	the WorkTrace360 application. The selection of these tools was based on the following criteria: availability as
+	open-source software, industry recognition, and compliance with the measurement requirements defined in the project specification.
+
+
+
+	\section{Development and Base Structure}
+
+
+	\begin{description}
+		\item[JHipster \cite{jhipster_tech_2025}:]
+			Mandatory tool used to generate the initial structure of the application. JHipster was adopted to produce a Spring Boot + React solution with the domain defined in the JDL file, ensuring that all group members work on the same functional foundation, including a fully generated frontend.
+
+		\item[IntelliJ IDEA \cite{intellij-idea}:]
+			Integrated Development Environment (IDE) chosen as the primary platform due to its extensive support for the Java ecosystem and tools associated with Spring Boot development. Its selection is justified by its ability to perform advanced static inspections, detect structural or semantic issues before runtime, integrate version control mechanisms, and automate tasks related to project dependency management. These characteristics ensure consistency during development and support the early identification of anomalies that may impact the application’s quality or compliance.
+
+		\item[Node.js \cite{nodejs}:]
+			JavaScript runtime environment used to support the entire build, execution, and automation process of the frontend. Its adoption stems from the need to compile assets, manage dependencies, and execute tooling associated with the JavaScript ecosystem, including auditing and vulnerability-analysis utilities. Node.js therefore ensures consistent execution of the interface development pipeline and allows integration of verification mechanisms that contribute to the quality, security, and stability of the presentation layer.
+	\end{description}
+
+
+
+	\section{Performance and Accessibility}
+
+	\begin{description}
+		\item[Google Lighthouse \cite{google-lighthouse}:]
+			Tool used to audit frontend performance and evaluate compliance with the Web Content Accessibility Guidelines (WCAG) 2.2. It enables the extraction of Core Web Vitals metrics aligned with the RAIL model (Response, Animation, Idle, Load), allowing the user experience to be quantitatively assessed.
+	\end{description}
+
+
+	\section{Visual Compatibility}
+
+	\begin{description}
+		\item[BackstopJS \cite{backstopjs}:]
+			Automated visual regression testing tool. It allows comparison between reference screenshots and screenshots taken in different resolutions (viewports) and browsers (Chrome, Firefox, Safari), detecting visual inconsistencies and ensuring uniformity in the interface presentation.
+	\end{description}
+
+	\section{Security}
+
+	\begin{description}
+		\item[OWASP ZAP \cite{owasp-zap}:]
+			Tool used to analyse and identify vulnerabilities included in the OWASP Top Ten 2025 Release Candidate. Each group member was responsible for assessing a specific vulnerability.
+
+		\item[npm audit \cite{npm-audit}:]
+               Native command of the Node.js package manager, used to analyse the project's dependency tree. Its function is to identify packages with known security vulnerabilities registered in the central repository, allowing for rapid detection of flaws in the software supply chain and suggesting automatic fixes when available.
+
+        \item[OSV-Scanner \cite{osv-scanner}:]
+               Audit tool developed by Google that queries the Open Source Vulnerability (OSV) database. It was selected to complement the security analysis, allowing the cross-referencing of data from various vulnerability sources and the precise verification of dependencies listed in the project, ensuring a more comprehensive and up-to-date detection of risks in third-party components.
+	\end{description}
+
+
+
+
+
+
+
+	\begin{description}
+		\item[Retire.js:]
+			Tool used to generate the Software Bill of Materials (SBOM) in CycloneDX format, identifying vulnerable or outdated JavaScript libraries in the frontend code. This approach enables complete traceability of the application’s dependencies and facilitates vulnerability management.
+
+
+
+
+
+
+
+	\end{description}
+
+
+
+
+	%% =================================
+
+
+	\chapter{Goal Question Metric Approach}
+
+	This GQM model is based strictly on the project brief and its four
+	quality concerns: \textbf{Accessibility}, \textbf{Visual Compatibility},
+	\textbf{Performance}, and \textbf{Security}.
+
+	Figure~\ref{fig:gqm_model} presents the GQM model for project P, linking a high-level goal to specific questions and
+	measurable metrics across: \textbf{Accessibility}, \textbf{Visual Compatibility}, \textbf{Performance}, and \textbf{Security}.
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{figs/gqm}
+		\caption{Goal Question Metric (GQM) Model}
+		\label{fig:gqm_model}
+	\end{figure}
+
+	\section{Goal A --- Accessibility}
+
+	Ensure the application achieves strong accessibility compliance (WCAG 2.2), with ARIA improvements and per-domain accessibility statements.
+
+	\subsection*{Questions}
+	\begin{itemize}
+		\item \textbf{A1:} Does the assigned page meet WCAG 2.2 conformance (A/AA)?
+		\item \textbf{A2:} Were any WAI-ARIA improvements implemented, and how were they validated?
+		\item \textbf{A3:} Is a domain-specific accessibility statement present and complete?
+	\end{itemize}
+
+	\FloatBarrier
+	\subsection*{Metrics}
+	\begin{table}[H]
+		\centering
+		\begin{tabularx}{\textwidth}{p{0.6cm}p{3cm}Xp{1.5cm}p{1.8cm}}
+			\hline
+			\textbf{ID} & \textbf{Metric}                           & \textbf{Description}                                                              & \textbf{Threshold}       & \textbf{Reference}                 \\ \hline
+			M1          & WCAG Violations Count by level (A/AA/AAA) & From automated scan                                                               & \textbf{0 A, $\leq$5 AA} & \cite{wcag22}                      \\ \hline
+			M2          & ARIA Enhancement                          & Change a component to include ARIA improvements                                   & ---                      & \cite{aria_nd}                     \\ \hline
+			M3          & Accessibility Statement                   & Presence and completeness checklist at \url{\{host\}/\{resource\}/accessibility/} & ---                      & \cite{w3c_accessibility_statement} \\ \hline
+		\end{tabularx}
+		\caption{Accessibility Metrics}
+		\label{tab:AccessibilityMetrics}
+	\end{table}
+	\FloatBarrier
+
+	\subsection*{Tools}
+	\begin{itemize}
+		\item \texttt{axe-cli} or \texttt{axe-core}
+		\item \texttt{pa11y}
+		\item Keyboard-only + screen-reader quick checks
+	\end{itemize}
+
+	Raw output results can be found in: \texttt{individual/<student>/tool-reports/}
+
+	\section{Goal B --- Visual Compatibility}
+
+	\textbf{Verify that the UI renders consistently across required browsers/devices.}
+
+	\subsection*{Questions}
+	\begin{itemize}
+		\item \textbf{B1:} Do the pages render consistently across browsers/devices?
+		\item \textbf{B2:} What visual regressions or overflow/clipping issues are observed?
+		\item \textbf{B3:} Are discrepancies reproducible and explainable?
+	\end{itemize}
+
+	\subsection*{Metrics}
+
+	\FloatBarrier
+	\begin{table}[H]
+		\centering
+		\small
+		\begin{tabularx}{\textwidth}{llXll}
+			\toprule
+			\textbf{ID} & \textbf{Metric}          & \textbf{Description}                          & \textbf{Threshold}  & \textbf{Reference}                \\
+			\midrule
+			M6          & Pixel Difference         & Screenshot diff between baseline and test     & $\leq$ 0.5\%        & \cite{comparizen_thresholds_2021} \\
+			\hline
+			M7          & CSS/Layout Regressions   & Count + severity                              & 0 critical          &                                   \\
+			\hline
+			M8          & Browser/Device Coverage  & Number of tested configurations               & Matches test matrix &                                   \\
+			\hline
+			M9          & Overflow/Clipping Issues & Count of overflowing or clipped UI components & 0 critical          &                                   \\
+			\bottomrule
+		\end{tabularx}
+		\label{tab:VisualCompatibilityMetrics}
+	\end{table}
+	\FloatBarrier
+
+	\subsection*{Tools}
+	\begin{itemize}
+		\item \texttt{BackstopJS with Playwright} for screenshots
+		\item \texttt{pixelmatch} for diffs
+		\item Matrix in \texttt{visual-tests/matrix.md}
+		\item Store outputs in: \texttt{individual/<student>/tool-reports/}
+	\end{itemize}
+
+	\section{Goal C --- Performance (RAIL + Core Web Vitals)}
+
+	\textbf{Evaluate user-perceived performance using RAIL and lab-measured Core Web Vitals.}
+
+	\subsection*{Questions}
+	\begin{itemize}
+		\item \textbf{C1:} What are the Core Web Vitals for the assigned page?
+		\item \textbf{C2:} Does the page meet RAIL model expectations?
+		\item \textbf{C3:} What are the primary performance bottlenecks?
+	\end{itemize}
+
+	\subsection*{Metrics}
+
+	\FloatBarrier
+	\begin{table}[H]
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{p{0.6cm}p{1.5cm}p{2.8cm}Xp{1.2cm}p{1.5cm}}
+			\hline
+			\textbf{ID} & \textbf{Metric} & \textbf{Description}      & \textbf{Threshold}                                                                   & \textbf{Reference}                 \\
+			\hline
+			M10         & LCP             & Largest Contentful Paint  & \textbf{Good:} $\leq$2500 ms, \textbf{Poor:} $>$4000 ms                              & \cite{web_dev_cwv_thresholds_2025} \\
+			\hline
+			M11         & INP             & Interaction to Next Paint & \textbf{Good:} $\leq$200 ms, \textbf{Poor:} $>$500 ms                                & \cite{web_dev_cwv_thresholds_2025} \\
+			\hline
+			M12         & CLS             & Cumulative Layout Shift   & \textbf{Good:} $\leq$0.10, \textbf{Poor:} $>$0.25                                    & \cite{web_dev_cwv_thresholds_2025} \\
+			\hline
+			M13         & TBT             & Total Blocking Time       & \textbf{Good:} $\leq$150 ms, \textbf{Moderate:} 150-350 ms, \textbf{Poor:} $>$350 ms & \cite{web_dev_tbt_2019}            \\
+			\hline
+		\end{tabularx}
+		\caption{Web performance metrics, Core Web Vitals thresholds.}
+		\label{tab:performanceMetrics}
+	\end{table}
+	\FloatBarrier
+
+
+	\subsection*{Tools}
+	\begin{itemize}
+		\item \texttt{Lighthouse CLI}
+		\item Chrome DevTools traces (optional)
+		\item Store outputs in: \texttt{individual/<student>/tool-reports/}
+	\end{itemize}
+
+	\section{Goal D --- Security}
+
+	\textbf{Identify OWASP Top Ten issues and ensure supply-chain and dependency security using SBOM and vulnerability scanning.}
+
+	\subsection*{Questions}
+	\begin{itemize}
+		\item \textbf{D1:} What vulnerabilities are found via authenticated scanning?
+		\item \textbf{D2:} Which dependencies are flagged by OSV + npm audit?
+		\item \textbf{D3:} Are any SBOM components deprecated or high-risk?
+	\end{itemize}
+
+	\subsection*{Metrics}
+
+	\FloatBarrier
+	\begin{table}[H]
+		\centering
+		\small
+		\begin{tabularx}{\textwidth}{lp{2.8cm}Xp{2.8cm}p{1.5cm}}
+			\toprule
+			\textbf{ID} & \textbf{Metric}             & \textbf{Description}                      & \textbf{Threshold}                    & \textbf{Reference}       \\
+			\midrule
+			M16         & Vulnerabilities by Severity & From ZAP or equivalent                    & 0 Critical, $\leq$1 High              &                   \\
+			\hline
+			M17         & OWASP Risk Mapping          & Findings mapped to CWE\textsuperscript{*} & N/A                                   & \cite{owasp_risk_rating} \\
+			\hline
+			M18         & Deprecated SBOM Components  & Deprecated or high-risk packages          & 0 critical-risk                       & \cite{ntia_sbom_2021}    \\
+			\hline
+			M19         & Vulnerabilities w/ Fix      & Issues with available patches             & All High/Critical require remediation &                  \\
+			\bottomrule
+		\end{tabularx}
+		\caption{Security Metrics}
+		\label{tab:securityMetrics}
+	\end{table}
+	\FloatBarrier
+
+	\noindent
+	\textsuperscript{*}\textit{OWASP Risk Rating Methodology \cite{owasp_risk_rating}}:
+	\begin{quote}
+		Risk is calculated as \textbf{Risk = Likelihood × Impact}.
+
+		\begin{itemize}
+			\item \textbf{Likelihood} measures the probability that a vulnerability will be exploited, ranging from 0 (very unlikely) to 9 (almost certain).
+			\item \textbf{Impact} measures the potential damage if the vulnerability is exploited, also ranging from 0 (negligible) to 9 (critical).
+		\end{itemize}
+
+		Both scores are combined to classify the overall risk severity (Figure~\ref{fig:likelihoodImpactLevels}). \cite{owasp_risk_rating}
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.6\textwidth]{figs/likelihoodImpactLevels}
+			\caption{Likelihood and Impact levels.}
+			\label{fig:likelihoodImpactLevels}
+		\end{figure}
+
+		This classification determines the priority for remediation and guides security decisions.
+	\end{quote}
+
+
+	\subsection*{Tools}
+	\begin{itemize}
+		\item \texttt{OWASP ZAP}
+		\item \texttt{retire.js} $\rightarrow$ CycloneDX SBOM
+		\item \texttt{osv-scanner}
+		\item \texttt{npm audit}
+		\item Evidence in: \texttt{individual/<student>/tool-reports/}
+	\end{itemize}
+
+	\section{Plan}
+
+	This plan describes how the group will apply the defined GQM model to ensure consistent evaluation across Accessibility, Visual Compatibility, Performance, and Security. All students follow the same thresholds, tools, and interpretation guidelines, while each member analyses a different assigned page or component.
+
+	\subsection*{1. Overall Group Goal}
+
+	The group aims to achieve a high level of quality in the assigned application by systematically evaluating it according
+	to the four project quality concerns. The GQM model ensures that the analysis is structured, measurable, and reproducible.
+
+	\subsection*{2. Common Evaluation Procedure}
+
+	\begin{enumerate}
+		\item \textbf{Evidence Collection}
+		Each student runs the required tools for their assigned page and stores raw reports in:
+		\texttt{Part2/documentation/<studentName><studentNumber>/toolReports/}
+
+		\item \textbf{Metric Interpretation}
+		All members apply the same metric descriptions and thresholds (Goals A--D).
+		Any metric that does not meet its threshold must be justified, explained, or corrected.
+
+		\item \textbf{Reproducibility}
+		Tests must be executed under consistent conditions:
+		\begin{itemize}
+			\item Chrome/Firefox browser (latest stable version);
+			\item Local environment with similar configurations across students;
+			\item For visual testing, use the group-defined browser/device matrix.
+		\end{itemize}
+
+		\item \textbf{Documentation}
+		Each student must document:
+		\begin{itemize}
+			\item the questions answered (Q1...Qn),
+			\item collected metrics,
+			\item interpretation of results,
+			\item applied remediation actions (if any).
+		\end{itemize}
+	\end{enumerate}
+
+	\subsection*{3. Agreed Thresholds}
+
+	The following thresholds were agreed upon by all group members and apply uniformly:
+
+	\begin{itemize}
+		\item \textbf{Accessibility (Goal A)}
+		\textbf{0 A-level violations} and \textbf{$\leq$5 AA-level violations}.
+		At least one ARIA improvement must be implemented.
+		A complete accessibility statement must be present.
+
+		\item \textbf{Visual Compatibility (Goal B)}
+		Pixel difference \textbf{$\leq$0.5\%}.
+		\textbf{0 critical CSS/layout regressions}.
+		Full coverage of the browser/device matrix.
+		\textbf{0 critical overflow or clipping issues}.
+
+		\item \textbf{Performance (Goal C)}
+		LCP $\leq$ 2500 ms, INP $\leq$ 200 ms, CLS $\leq$ 0.10, TBT $\leq$ 150 ms.
+		Any metric falling under ``poor'' classification must be mitigated or justified.
+
+		\item \textbf{Security (Goal D)}
+		\textbf{0 critical vulnerabilities} and \textbf{$\leq$1 high-severity vulnerability}.
+		No SBOM packages with critical-risk status.
+		All High/Critical vulnerabilities with available fixes must be remediated.
+	\end{itemize}
+
+	\subsection*{4. Group Responsibilities}
+
+	\begin{itemize}
+		\item Each student evaluates one assigned page using the common GQM model.
+		\item The group meets to validate consistency in results and interpretations.
+		\item Remediation actions are discussed and documented when applicable.
+		\item The final report aggregates all individual results according to the shared GQM structure.
+	\end{itemize}
+
+	\subsection*{5. Project Acceptance Criteria}
+
+	The project is considered compliant with the GQM approach when:
+
+	\begin{itemize}
+		\item all metrics are collected and documented;
+		\item all thresholds are met or justified;
+		\item all evidence (screenshots, logs, reports) is present in the individual folders;
+		\item the final report accurately reflects the plan, methodology, and rationale followed.
+	\end{itemize}
+
+	\section{Summary of findings}
+	This section consolidates the evidence collected by all five students, answering the GQM questions at group level with exact metrics from individual reports. Each quality concern is evaluated against agreed thresholds to determine reuse readiness.
+
+	\subsection*{Accessibility (Goal A)}
+	\begin{table}[H]
+		\centering
+		\tiny
+		\begin{tabularx}{\textwidth}{p{2.3cm}p{1.4cm}p{1.4cm}Xp{2.8cm}}
+		\hline
+		\textbf{Page (student)} & \textbf{WCAG A} & \textbf{WCAG AA} & \textbf{ARIA Implementation \& Validation} & \textbf{Accessibility Statement} \\ \hline
+		Login (1250516Gabriel) & 0 & 1 (fixed) & Landmarks, remember-me label; validated NVDA/WAVE & 2 published: \texttt{/login/accessibility} + \texttt{/account/settings/accessibility} \\
+		\hline
+		WorkLog Edit (1191256Andre) & 0 & 1 (fixed) & Region landmark with aria-labelledby; Lighthouse 91→92 & Published: \texttt{/work-log/accessibility} \\
+		\hline
+		Task List (1211648Francisco) & 0 & 1 (contrast) & Sortable columns with aria-sort, role="status"; Lighthouse 86→96 & Published: \texttt{/task/accessibility} \\
+		\hline
+		User Create (1211634Diogo) & \textbf{6} (4 labels + 2 selects) & \textbf{2} (contrast) & aria-label added to \#langKey, \#authorities; Lighthouse 88→92 (desktop), 82→87 (mobile) & Published: \texttt{user-accessibility.tsx} with DL 83/2018 compliance \\
+		\hline
+		Project View (1201506Guilherme) & 0 & 1 (contrast) & aria-label on action buttons; Lighthouse 91→96 (mobile), 96→96 (desktop) & Published: domain accessibility statement \\
+		\hline
+		\end{tabularx}
+		\caption{Accessibility metrics per student (post-audit). Threshold: 0 A, \ensuremath{\leq}5 AA per page.}
+	\end{table}
+
+
+	\textbf{Group answer A1 (WCAG conformance):} 4/5 pages meet WCAG 2.2 Level AA after remediation (0 A-level violations, 1 AA violation fixed). User Create (Diogo) retains 6 A-level violations (4 unlabeled inputs + 2 unlabeled selects) — \textbf{blocks A-level conformance}.
+
+	\textbf{Group answer A2 (ARIA):} 5/5 students implemented ARIA enhancements: landmarks, semantic roles, aria-sort, aria-label, aria-labelledby. Validation: Lighthouse (+4 to +10 points), NVDA, WAVE, keyboard navigation.
+
+	\textbf{Group answer A3 (Statements):} 5/5 domains published accessibility statements (Gabriel: 2 statements for login + settings; Diogo: user-accessibility.tsx with DL 83/2018). Statements include commitment, non-accessible content, declaration date, AMA contacts.
+
+	\subsection*{Visual Compatibility (Goal B)}
+	\begin{table}[H]
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{p{2.8cm}p{1.8cm}p{1.5cm}p{1.3cm}X}
+			\hline
+			\textbf{Pages (student)} & \textbf{Tool} & \textbf{Pixel diff} & \textbf{Regress.} & \textbf{Notes} \\ \hline
+			Project + Task Views (1201506Guilherme) & BackstopJS & $<0.5\%$ & 0 & Anti-aliasing only; stable layout Chrome/Firefox. \\
+			\hline
+			Task + Project Lists (1211648Francisco) & BackstopJS & 0\% (perfect) & 0 & Zero visual differences detected. \\
+			\hline
+			WorkLog + Project Edit (1191256Andre) & BackstopJS & $<0.5\%$ & 0 & Form controls stable; font smoothing variance. \\
+			\hline
+			Project + User Create (1211634Diogo) & BackstopJS & $<0.5\%$ & 0 & Hover state differences; acceptable. \\
+			\hline
+			Login + Settings (1250516Gabriel) & BackstopJS & $<1\%$ desktop; 1.56\%, 3.59\% mobile & 0 critical & 2 mobile failures due anti-aliasing; justified as acceptable; navbar hover color variance. \\
+			\hline
+		\end{tabularx}
+		\caption{Visual compatibility matrix. Threshold: \ensuremath{\leq}0.5\%, 0 critical regressions. Test matrix: Chromium + Firefox, desktop (1440×900) + mobile (375×812).}
+	\end{table}
+
+	\textbf{Group answer B1:} Pixel differences $<1\%$ (4/5 students $<0.5\%$; Gabriel 2 mobile failures 1.56\%, 3.59\% due anti-aliasing).
+
+	\textbf{Group answer B2:} No critical regressions or overflow/clipping issues. Differences: anti-aliasing, hover states, font smoothing.
+
+	\textbf{Group answer B3:} Discrepancies reproducible (anti-aliasing engine differences, font rendering variations).
+
+	\subsection*{Performance (Goal C) — Detailed Metrics}
+	\begin{table}[H]
+		\centering
+		\tiny
+		\begin{tabularx}{\textwidth}{p{2.5cm}p{1.3cm}p{1.3cm}p{0.9cm}p{1cm}p{1cm}X}
+			\hline
+			\textbf{Page (student)} & \textbf{LCP (ms)} & \textbf{LCP throttled} & \textbf{INP} & \textbf{CLS} & \textbf{TBT} & \textbf{Status \& Notes} \\ \hline
+			Project Create (1201506Guilherme) & 900 & 146650 & 110\ (no\ thr.)\ / 184\ (thr.) & 0.121\ (no\ thr.)\ /\ 0.08\ (thr.) & 170 & Only page with LCP $<$2500ms;\\
+			\hline
+			WorkLog Create (1191256Andre) & 5700 & 138190 & 48/83 & 0.066/0.13 & 120 & LCP Poor (5.7s/138s); INP/CLS/TBT Good/Moderate. \\
+			\hline
+			Task List (1211648Francisco) & 5700 & — & 60 & 0.101 & 190 & LCP Poor (5.7s); TBT spike from table sorting. \\
+			\hline
+			User Create (1211634Diogo) & 5900 & 143880 & 29/56 & 0.121/0.08 & 170 & LCP Critical (5.9s → \textbf{143.9s / 2.4 min}); excellent INP. \\
+			\hline
+			Login (1250516Gabriel) & 5700-5800 & 34200-34600 & 45 (desktop) & 0.04/0 & 270-280 (desktop); 1020-1720 (mobile) &  LCP Poor (5.7s/34s); TBT Poor mobile (1.7s). \\
+			\hline
+		\end{tabularx}
+		\caption{Performance (Lighthouse). Thresholds: LCP \ensuremath{\leq}2500ms (Good), INP \ensuremath{\leq}200ms, CLS \ensuremath{\leq}0.10, TBT \ensuremath{\leq}150ms. Throttle: Fast 3G + 4x CPU.}
+	\end{table}
+
+	\textbf{Group answer C1 (Core Web Vitals):}
+	\begin{itemize}
+		\item \textbf{LCP:} 4/5 pages Poor (5.7-5.9s desktop, 34-144s throttled);
+		\item \textbf{INP:} All 5 pages within target (29-83ms $<$ 200ms).
+		\item \textbf{CLS:} 5/5 pages within target ($\leq$0.121).
+		\item \textbf{TBT:} 4/5 desktop within target (120-190ms); Gabriel desktop 270-280ms marginal; Gabriel mobile Poor (1020-1720ms).
+	\end{itemize}
+
+	\textbf{Group answer C2 (RAIL):} Response/Idle pillars met (INP $<$200ms); Load pillar fails (LCP $>$5s for 4/5 pages, 80\%). Animation (CLS) within limits.
+
+	\textbf{Group answer C3 (Bottlenecks):} LCP elevated across 4/5 pages (heavy JavaScript bundles, unoptimized resources). TBT spikes: table sorting (Francisco), form validation (Diogo), mobile throttling (Gabriel 1020-1720ms). Required: code splitting, lazy loading, resource optimization.
+
+	\subsection*{Security (Goal D) — OWASP Top 10:2025}
+	\begin{table}[H]
+		\centering
+		\tiny
+		\begin{tabularx}{\textwidth}{p{2.4cm}p{1.5cm}p{1.5cm}Xp{2.8cm}}
+		\hline
+		\textbf{OWASP Category (student)} & \textbf{Tool} & \textbf{Severity} & \textbf{Vulnerable Dependencies + CVEs} & \textbf{Remediation Actions} \\ \hline
+		A01:2025 Broken Access Control (1191256Andre) & ZAP (auth) & 0 Crit; 2 High & lodash@4.17.21, glob@11.0.2 (needs 11.1.0 for command injection fix) & Update lodash + glob; enforce CSP default-src 'self'; secure cookies; maintain role guards. \\
+		\hline
+		A07:2025 Identification / Broken Access Control (1201506Guilherme) & ZAP (auth) & 0 Crit; 0 High & limiter@1.0.5, axios (flagged vulnerabilities) & Upgrade limiter + axios; enforce CSP; add negative RBAC tests. \\
+		\hline
+		A09:2025 Security Misconfiguration (1211648Francisco) & ZAP (auth) & 0 Crit; 0 High & react@16.14.0, loader-utils (outdated/flagged) & Upgrade react (16.14→latest) + loader-utils; set strict security headers. \\
+		\hline
+		A02:2025 Security Misconfiguration (1211634Diogo) & ZAP + OSV + npm audit & 0 Crit; 7 High & body-parser@2.2.0 (CVE-2025-13466 DoS); ua-parser-js@1.0.41 (v1→v2 desupp.); Cloud Metadata Exposed (CWE) — 169.254.169.254 accessible via Host header manipulation & Update body-parser 2.2.0→2.2.1 (DoS fix); ua-parser-js 1.0.41→2.0.6; implement Host header validation; block cloud metadata endpoints (169.254.169.254, 169.254.170.2, 100.100.100.200); enforce security headers. \\
+		\hline
+		A05:2025 Injection / Supply Chain (1250516Gabriel) & ZAP + SBOM + npm audit & 0 Crit; 7 High & glob@11.0.2, axios@1.9.0 (vulnerable); SQL Injection (CWE-89), Format String Error (CWE-134), Missing CSP (CWE-1021), Stack Trace Exposure (CWE-550) & Update glob, axios; sanitize /api/admin/users (size/sort); add CSP; disable stack traces; validate input. \\
+		\hline
+		\end{tabularx}
+		\caption{Security findings by OWASP Top 10:2025 category. Threshold: 0 Critical, \ensuremath{\leq}1 High. Total: 10 vulnerable packages identified.}
+	\end{table}
+
+	\textbf{Group answer D1:} 0 critical vulnerabilities in authenticated ZAP scans. High-severity: 2 (Andre: access control), 7 (Diogo: cloud metadata exposure + dependency vulnerabilities), 7 (Gabriel: injection/supply chain).
+
+	\textbf{Group answer D2:} OSV + npm audit flagged 10 packages: body-parser (CVE-2025-13466), ua-parser-js (1 major version behind), glob (command injection), lodash, limiter, axios, react, loader-utils, minimist, node-forge.
+
+	\textbf{Group answer D3:} SBOM: ua-parser-js 1 major version behind (supply chain risk); body-parser moderate DoS. Required: dependency updates; npm audit enforcement in CI/CD.
+
+	\section{Goal achievement analysis}\label{goalAchievementAnalysis}
+	The GQM goal was to determine if the P2 frontend is production-ready and reusable without blocking risks across accessibility, visual compatibility, performance, and security. Based on the consolidated evidence from all five students, the evaluation reveals one critical blocker (accessibility) and three areas requiring attention (performance bottlenecks, security updates, visual regression prevention).
+
+	\subsection*{Per-Concern Analysis}
+
+	\paragraph{Accessibility:}
+	\textbf{Verdict:} Not met. Level A conformance blocked by User Create page (Diogo).
+
+	\textbf{Evidence:}
+	\begin{itemize}
+		\item 4/5 pages meet WCAG 2.2 AA after remediation (0 A-level violations, 1 AA violation fixed).
+		\item User Create (Diogo): 6 A-level violations remain (4 unlabeled form inputs + 2 unlabeled \texttt{<select>} elements), exceeding threshold by 6×.
+		\item 5/5 students implemented ARIA enhancements (Lighthouse +4 to +10 points, NVDA, WAVE validation).
+		\item 5/5 domains published accessibility statements (Diogo: user-accessibility.tsx; Gabriel: 2 statements for login + settings).
+	\end{itemize}
+
+	\textbf{Impact:} The application cannot be deployed to production in its current state. WCAG A-level conformance is a legal requirement under Decreto-Lei n.º 83/2018 for public-facing systems in Portugal. The 6 unlabeled form controls make the User Create page completely unusable for screen reader users (NVDA, JAWS, VoiceOver), violating WCAG 2.2 Success Criterion 1.3.1 (Info and Relationships, Level A) and 4.1.2 (Name, Role, Value, Level A).
+
+	\textbf{Remediation:} Add \texttt{<label>} elements with \texttt{for} attributes or \texttt{aria-label}/\texttt{aria-labelledby} to all 6 violating controls. Estimated effort: 1-2 hours. This is mandatory before any reuse consideration.
+
+	\paragraph{Visual Compatibility:}
+	\textbf{Verdict:} Met. No blocking regressions detected.
+
+	\textbf{Evidence:}
+	\begin{itemize}
+		\item BackstopJS validation: Chromium + Firefox, desktop (1440×900) + mobile (375×812).
+		\item Pixel differences: 4/5 students $<$0.5\%; Gabriel 2 mobile failures (1.56\%, 3.59\%) due anti-aliasing.
+		\item No critical layout shifts or overflow/clipping issues.
+	\end{itemize}
+
+	\textbf{Recommendation:} Integrate BackstopJS into CI pipeline to maintain visual regression prevention.
+
+	\paragraph{Performance:}
+	\textbf{Verdict:} Partially met. LCP critically elevated; real-world usability at risk.
+
+	\textbf{Evidence:}
+	\begin{itemize}
+		\item LCP: 4/5 pages Poor (5.7-5.9s desktop, up to 143.88s under throttling). Only Guilherme meets threshold (900ms/1050ms).
+		\item INP: 5/5 pages within target (29-83ms $<$ 200ms).
+		\item CLS: 5/5 pages within target ($\leq$0.121).
+		\item TBT: Desktop 120-280ms; Gabriel mobile 1020-1720ms indicates main thread blocking.
+	\end{itemize}
+
+	\textbf{RAIL Model Compliance:}
+	\begin{itemize}
+		\item Response: INP $<$100ms (target met).
+		\item Animation: CLS $<$0.25 (target met).
+		\item Idle: No long idle blocking detected.
+		\item Load: LCP $>$5s for 4/5 pages (target failed).
+	\end{itemize}
+
+	\textbf{Bottleneck Analysis:}
+	\begin{enumerate}
+		\item Primary bottleneck: Unoptimized JavaScript bundles causing LCP degradation. User Create (Diogo): 5.9s to 143.9s (24× slowdown) suggests initial bundle exceeding 1MB uncompressed.
+		\item Secondary bottlenecks: Table sorting (Francisco), form validation (Diogo), mobile throttling amplifying TBT.
+	\end{enumerate}
+
+	\textbf{Impact:} LCP degradation to 143.88s (2.4 minutes) under throttled conditions renders User Create page unusable on constrained networks (3G/4G). This creates business risk if deployed to users with limited connectivity.
+
+	\textbf{Recommended Actions:}
+	\begin{enumerate}
+		\item Code splitting: Extract vendor bundles (React, libraries) from application code.
+		\item Lazy loading: Defer non-critical components (modals, forms) until user interaction.
+		\item Tree shaking: Remove unused exports from dependencies.
+		\item Image optimization: Compress and serve WebP/AVIF formats.
+		\item Performance target: Reduce LCP to $<$2.5s desktop, $<$10s throttled.
+	\end{enumerate}
+
+	\paragraph{Security:}
+	\textbf{Verdict:} Met with required actions. No critical vulnerabilities in current configuration; dependency updates required.
+
+	\textbf{Evidence:}
+	\begin{itemize}
+		\item OWASP Top 10:2025 coverage: 5 categories analyzed (A01, A02, A05, A07, A09).
+		\item ZAP authenticated scans: 0 Critical; 2 High (Andre: access control); 7 High (Diogo: cloud metadata exposure, dependency vulnerabilities); 7 High (Gabriel: injection vulnerabilities including SQL Injection CWE-89 in /api/admin/users endpoint with size parameter accepting SQL syntax, Format String Error CWE-134 in sort parameter, Missing Anti-Clickjacking Header CWE-1021 on root route, Application Error Disclosure CWE-550 exposing stack traces, Improper Input Validation CWE-20 in task deletion).
+		\item Dependencies flagged: 10 packages identified with vulnerabilities:
+		\begin{itemize}
+			\item body-parser@2.2.0 (CVE-2025-13466, Moderate DoS via CPU/memory exhaustion).
+			\item lodash@4.17.21, glob@11.0.2 (command injection + path traversal), axios@1.9.0 (security vulnerabilities), limiter, react@16.14.0, loader-utils, ua-parser-js@1.0.41 (1 major version behind), minimist@1.2.8 (secure), node-forge@1.3.2 (secure).
+		\end{itemize}
+		\item SBOM analysis: ua-parser-js flagged (1 major version behind, desupported v1.x branch); glob requires update to 11.1.0+ for security fixes.
+		\item Cloud metadata exposure (Diogo): Server responds with HTTP 200 to Host header manipulation targeting 169.254.169.254. GET request to http://localhost:9000/computeMetadata/v1/ returns page content, indicating lack of filtering for cloud provider metadata endpoints. Production risk: exposure of temporary credentials, API keys, configuration data.
+	\end{itemize}
+
+	\textbf{Risk Assessment:}
+	\begin{itemize}
+		\item Current configuration (localhost, development mode): cloud metadata exposure (Diogo) is critical in production cloud deployments.
+		\item Production deployment risk: High. Cloud metadata exposure: server accepts Host header manipulation to access cloud metadata endpoints (169.254.169.254). In AWS/GCP/Azure environments, permits extraction of temporary credentials, API keys, instance configuration, leading to complete infrastructure compromise.
+		\item Missing security headers (CSP, X-Frame-Options, X-Content-Type-Options) and outdated dependencies create attack surface for XSS, clickjacking, supply chain attacks.
+		\item body-parser CVE-2025-13466: exploitable via crafted POST requests with thousands of parameters; could saturate server resources under sustained attack.
+	\end{itemize}
+
+	\textbf{Recommended Actions (by priority):}
+	\begin{table}[H]
+		\centering
+		\small
+		\begin{tabularx}{\textwidth}{p{2cm}X}
+			\toprule
+			\textbf{Priority} & \textbf{Action} \\
+			\midrule
+			Critical & Implement Host header validation and block cloud metadata endpoints (169.254.169.254, 169.254.170.2, 100.100.100.200). Prevent access to cloud provider metadata services via Host header manipulation. \\
+			\hline
+			Critical & Update body-parser from 2.2.0 to 2.2.1 to address CVE-2025-13466 (DoS vulnerability). \\
+			\hline
+			High & Update all 9 remaining flagged dependencies: lodash, glob, axios, limiter, react, loader-utils, ua-parser-js, minimist, node-forge. \\
+			\hline
+			High & Enforce Content Security Policy with directives: \texttt{default-src 'self'; script-src 'self' 'unsafe-inline'}. Tighten policy progressively. \\
+			\hline
+			Medium & Configure security headers: \texttt{X-Frame-Options: DENY}, \texttt{X-Content-Type-Options: nosniff}, \texttt{Strict-Transport-Security: max-age=31536000}. \\
+			\hline
+			Low & Integrate npm audit and OSV-Scanner into CI/CD pipeline to prevent regression of vulnerabilities. \\
+			\bottomrule
+		\end{tabularx}
+		\caption{Security remediation actions by priority.}
+	\end{table}
+
+	\subsection*{Overall Verdict and Recommendations}
+
+	\textbf{Final Decision:} Project P2 is not production-ready in its current state due to one critical blocker (accessibility) and significant performance/security risks requiring remediation.
+
+	\paragraph{Critical Path to Production:}
+	\begin{table}[H]
+		\centering
+		\small
+		\begin{tabularx}{\textwidth}{p{2cm}X}
+			\toprule
+			\textbf{Priority} & \textbf{Required Action} \\
+			\midrule
+			Blocker & Remediate 6 A-level WCAG violations in User Create page (add labels to all form controls). Legal compliance requirement under Decreto-Lei n.º 83/2018. \\
+			\hline
+			High & Optimize LCP globally (target: $<$2.5s desktop, $<$10s throttled) via code splitting, lazy loading, image optimization. \\
+			\hline
+			High & Update all 10 vulnerable dependencies; enforce CSP and security headers. \\
+			\hline
+			Medium & Integrate BackstopJS, Lighthouse, npm audit, OWASP ZAP into CI/CD pipeline to prevent quality regressions. \\
+			\bottomrule
+		\end{tabularx}
+		\caption{Critical path to production by priority.}
+	\end{table}
+
+	\paragraph{Estimated Remediation Effort:}
+	\begin{table}[H]
+		\centering
+		\small
+		\begin{tabularx}{\textwidth}{p{4cm}X}
+			\toprule
+			\textbf{Concern} & \textbf{Estimated Effort} \\
+			\midrule
+			Accessibility fixes & 1-2 hours (label additions to 6 form controls). \\
+			\hline
+			Performance optimization & 2-3 sprints (code splitting, CDN configuration, image pipeline, lazy loading implementation). \\
+			\hline
+			Security updates & 1 sprint (dependency updates, security header configuration, regression testing). \\
+			\hline
+			CI/CD integration & 1 sprint (pipeline setup, baseline establishment, automation configuration). \\
+			\hline
+			\textbf{Total} & \textbf{4-6 sprints} \\
+			\bottomrule
+		\end{tabularx}
+		\caption{Estimated remediation effort per quality concern.}
+	\end{table}
+
+	\paragraph{Reuse Recommendation:}
+	Conditional approval: P2 frontend requires mandatory remediation of accessibility blocker and performance optimization before deployment. Security posture requires dependency updates and header enforcement. Visual compatibility meets established thresholds without changes.
+
+	\textbf{Go/No-Go Decision Criteria:}
+	\begin{itemize}
+		\item Go condition: Accessibility fixes and security updates completed within 1 sprint; performance optimization may be phased (Phase 1: critical pages; Phase 2: remaining pages).
+		\item No-go condition: Accessibility violations remain unfixed (legal compliance breach under DL 83/2018); LCP optimization deprioritized (high business risk due to user abandonment on constrained networks).
+	\end{itemize}
+
+
+
+\chapter{Conclusion}
+
+Based on the evidence collected and the analysis performed using the Goal Question Metric (GQM) approach, it is concluded that the current version of the WorkTrack360 frontend application, although demonstrating solid foundations, still requires targeted improvements before being considered ready for production deployment.
+
+The system already shows strong Visual Compatibility across devices and browsers, with interfaces rendering consistently and exhibiting negligible pixel variation. Nevertheless, the structured evaluation of Accessibility, Performance, and Security highlighted specific areas where refinements are necessary to ensure compliance, robustness, and optimal user experience.
+
+The decision to postpone production release is supported by three main considerations:
+
+\begin{enumerate}
+  \item \textbf{Accessibility Requirements:}
+The assessment of the \textit{User Create} page identified six Level A issues, primarily related to missing labels on form fields. Addressing these points is essential for achieving WCAG 2.1 Level A conformance and ensuring alignment with Portuguese accessibility legislation (Decree-Law No. 83/2018, which establishes accessibility requirements for digital content). These are well-defined issues with clear corrective paths.
+
+
+    \item \textbf{Performance Optimization Opportunities:}
+    Several pages did not yet meet the Load pillar of the RAIL model, with the Largest Contentful Paint (LCP) categorized as ``Poor'' on 80\% of the analyzed views. Under throttled network conditions, loading times increased substantially. These results indicate that the application would benefit from performance optimization measures—such as code splitting and more efficient resource loading—to better support users on constrained networks.
+
+    \item \textbf{Security}
+    The audit identified a number of outdated dependencies containing high-severity vulnerabilities (including \texttt{body-parser} and \texttt{lodash}) and a misconfiguration related to cloud metadata exposure. Updating the dependency tree and reinforcing configuration policies will enhance the overall security posture of the system.
+\end{enumerate}
+
+To transition the project status to ``Go,'' the development team is encouraged to address these improvement areas in a phased manner. Beginning with accessibility corrections to ensure legal compliance, followed by performance enhancements and a dedicated security update cycle, the application can reach a stable and production-ready state. With these refinements, WorkTrack360 will be well positioned for reliable and secure integration into NovaConsult Global's operational environment.
+
+
+
+
+	\bibliographystyle{ACM-Reference-Format}
+	\renewcommand\bibname{References}
+	\bibliography{ref}
+	\label{references}
+	\addcontentsline{toc}{chapter}{References}
+
+\end{document}

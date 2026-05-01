@@ -1,0 +1,1345 @@
+{
+	"info": {
+		"_postman_id": "041c37d4-f3bd-444d-a556-f820f7c29977",
+		"name": "User Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49508791"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "LoginAdmin",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// parse the response body as JSON\r",
+									"var response = pm.response.json();\r",
+									"\r",
+									"// store the accessToken in an environment variable\r",
+									"pm.environment.set(\"accessToken\", response.accessToken);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"username\": \"{{adminUser}}\",\r\n \"password\": \"{{adminPassword}}\"   \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}auth/login",
+							"host": [
+								"{{baseUrl}}auth"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "LoginManager",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// parse the response body as JSON\r",
+									"var response = pm.response.json();\r",
+									"\r",
+									"// store the accessToken in an environment variable\r",
+									"pm.environment.set(\"managerAccessToken\", response.accessToken);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"username\": \"{{manager1User}}\",\r\n \"password\": \"{{manager1Password}}\"   \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}auth/login",
+							"host": [
+								"{{baseUrl}}auth"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Create User 201",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Testa se o status é 201",
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"// Faz o parse do corpo da resposta",
+									"const jsonData = pm.response.json();",
+									"",
+									"// Testa se o campo 'id' existe",
+									"pm.test(\"Response has 'id' field\", function () {",
+									"    pm.expect(jsonData.id).to.exist;",
+									"});",
+									"",
+									"// Testa se o campo 'username' é igual ao enviado na requisição",
+									"pm.test(\"Response 'username' matches request\", function () {",
+									"    const requestBody = JSON.parse(pm.request.body.raw);",
+									"    pm.expect(jsonData.username).to.eql(requestBody.username);",
+									"});",
+									"",
+									"// Testa se o campo 'role' é igual ao enviado na requisição",
+									"pm.test(\"Response 'role' matches request\", function () {",
+									"    const requestBody = JSON.parse(pm.request.body.raw);",
+									"    pm.expect(jsonData.role).to.eql(requestBody.role);",
+									"});",
+									"",
+									"// Armazena o valor do 'id' em uma variável de coleção chamada 'userId'",
+									"pm.collectionVariables.set(\"userId\", jsonData.id);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"Alexandre{{$randomInt}}\",\n  \"password\": \"12345679\",\n  \"role\": \"EMPLOYEE\"\n}\n"
+						},
+						"url": {
+							"raw": "{{baseUrl}}users",
+							"host": [
+								"{{baseUrl}}users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create User 400",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// 1. Status code check\r",
+									"pm.test(\"Status code is 400\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"// 2. Response body is valid JSON\r",
+									"pm.test(\"Response is valid JSON object\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res).to.be.an(\"object\");\r",
+									"});\r",
+									"\r",
+									"// 3. Response has required top-level fields\r",
+									"pm.test(\"Response contains all expected keys\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    const expectedKeys = [\"error\", \"errors\", \"timestamp\", \"status\"];\r",
+									"    pm.expect(res).to.have.all.keys(expectedKeys);\r",
+									"});\r",
+									"\r",
+									"//  4. 'error' field is 'Bad Request'\r",
+									"pm.test(\"'error' field is correct\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.error).to.eql(\"Bad Request\");\r",
+									"});\r",
+									"\r",
+									"//  5. 'status' field is 400\r",
+									"pm.test(\"'status' field equals 400\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.status).to.eql(400);\r",
+									"});\r",
+									"\r",
+									"//  6. 'errors' field exists and contains the expected subfields\r",
+									"pm.test(\"'errors' object has expected fields\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.errors).to.be.an(\"object\");\r",
+									"    const expectedFields = [\"password\", \"role\", \"username\"];\r",
+									"    expectedFields.forEach(field => {\r",
+									"        pm.expect(res.errors).to.have.property(field);\r",
+									"    });\r",
+									"});\r",
+									"\r",
+									"//  7. Each field message is a non-empty string\r",
+									"pm.test(\"Each validation message is a non-empty string\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    Object.keys(res.errors).forEach(key => {\r",
+									"        pm.expect(res.errors[key]).to.be.a(\"string\").and.to.have.lengthOf.at.least(1, `${key} error message should not be empty`);\r",
+									"    });\r",
+									"});\r",
+									"\r",
+									"//  8. Timestamp field is in valid date format\r",
+									"pm.test(\"Timestamp field is a valid ISO date\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.timestamp).to.be.a(\"string\");\r",
+									"    const date = new Date(res.timestamp);\r",
+									"    pm.expect(date.toString()).not.to.eql(\"Invalid Date\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"username\": \"\",\r\n  \"email\": \"email_invalido\",\r\n  \"password\": \"123\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}users",
+							"host": [
+								"{{baseUrl}}users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create User 401",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// 1. Status code\r",
+									"pm.test(\"Status code is 401\", function () {\r",
+									"    pm.expect(pm.response.code).to.eql(401);\r",
+									"});\r",
+									"\r",
+									"// 2. Body should be empty\r",
+									"pm.test(\"Response body is empty\", function () {\r",
+									"    pm.expect(pm.response.text()).to.eql(\"\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"username\": \"AlexandreSemAuth\",\r\n  \"password\": \"12345678\",\r\n  \"role\": \"MANAGER\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}users",
+							"host": [
+								"{{baseUrl}}users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create User 403",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// 1. Status code\r",
+									"pm.test(\"Status code is 403\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(403);\r",
+									"});\r",
+									"\r",
+									"// 2. Body contains all required fields\r",
+									"pm.test(\"Response body contains required fields\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res).to.be.an(\"object\");\r",
+									"    pm.expect(res).to.have.all.keys(\"error\", \"message\", \"timestamp\", \"status\");\r",
+									"});\r",
+									"\r",
+									"// 3. Field types and values\r",
+									"pm.test(\"Fields have correct types and values\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.error).to.be.a(\"string\").and.to.equal(\"Forbidden\");\r",
+									"    pm.expect(res.message).to.be.a(\"string\").and.to.equal(\"Access is denied\");\r",
+									"    pm.expect(res.status).to.be.a(\"number\").and.to.equal(403);\r",
+									"});\r",
+									"\r",
+									"// 4. Timestamp is a valid date\r",
+									"pm.test(\"Timestamp is valid ISO date\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    const ts = new Date(res.timestamp);\r",
+									"    pm.expect(ts.toString()).not.to.eql(\"Invalid Date\");\r",
+									"});\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{managerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"username\": \"AlexForbidden\",\r\n  \"password\": \"12345678\",\r\n  \"role\": \"MANAGER\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}users",
+							"host": [
+								"{{baseUrl}}users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by ID 200",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const res = pm.response.json();",
+									"",
+									"// 1. Status code",
+									"pm.test(\"Status code is 200\", () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// 2. Response contains required fields",
+									"pm.test(\"Response contains required user fields\", () => {",
+									"    pm.expect(res).to.be.an(\"object\");",
+									"    pm.expect(res).to.have.all.keys(\"id\", \"username\", \"role\");",
+									"});",
+									"",
+									"// 3. Fields have correct types and values",
+									"pm.test(\"Fields have correct types and non-empty values\", () => {",
+									"    pm.expect(res.id).to.be.a(\"string\").and.to.have.lengthOf.at.least(1);",
+									"    pm.expect(res.username).to.be.a(\"string\").and.to.have.lengthOf.at.least(1);",
+									"    pm.expect(res.role).to.be.a(\"string\").and.to.have.lengthOf.at.least(1);",
+									"});",
+									"",
+									"pm.test(\"User ID matches requested userId\", () => {",
+									"    const requestedUserId = pm.variables.get(\"userId\"); ",
+									"    pm.expect(res.id).to.equal(requestedUserId);",
+									"});",
+									"",
+									"",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}users/{{userId}}",
+							"host": [
+								"{{baseUrl}}users"
+							],
+							"path": [
+								"{{userId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by ID 401",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// 1. Status code\r",
+									"pm.test(\"Status code is 401\", function () {\r",
+									"    pm.expect(pm.response.code).to.eql(401);\r",
+									"});\r",
+									"\r",
+									"// 2. Response body is empty\r",
+									"pm.test(\"Response body is empty\", function () {\r",
+									"    pm.expect(pm.response.text()).to.eql(\"\");\r",
+									"});\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}users/{{userId}}",
+							"host": [
+								"{{baseUrl}}users"
+							],
+							"path": [
+								"{{userId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by ID 403",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// 1. Status code\r",
+									"pm.test(\"Status code is 403\", function () {\r",
+									"    pm.expect(pm.response.code).to.eql(403);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body contains expected error message indicating access is denied\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.property(\"error\", \"Forbidden\");\r",
+									"    pm.expect(jsonData).to.have.property(\"message\").that.includes(\"Access is denied\");\r",
+									"    pm.expect(jsonData).to.have.property(\"status\", 403);\r",
+									"});\r",
+									"\r",
+									"// 4. Timestamp is a valid date\r",
+									"pm.test(\"Timestamp is a valid ISO date\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    const ts = new Date(res.timestamp);\r",
+									"    pm.expect(ts.toString()).not.to.eql(\"Invalid Date\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{managerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}users/{{userId}}",
+							"host": [
+								"{{baseUrl}}users"
+							],
+							"path": [
+								"{{userId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by ID 404",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// 1. Status code\r",
+									"pm.test(\"Status code is 404\", function () {\r",
+									"    pm.expect(pm.response.code).to.eql(404);\r",
+									"});\r",
+									"\r",
+									"// 2. Response body contains required fields\r",
+									"pm.test(\"Response body contains required fields\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res).to.be.an(\"object\");\r",
+									"    pm.expect(res).to.have.all.keys(\"error\", \"message\", \"timestamp\", \"status\");\r",
+									"});\r",
+									"\r",
+									"// 3. Fields have correct types and values\r",
+									"pm.test(\"Fields have correct types and values\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.error).to.be.a(\"string\").and.to.equal(\"Not Found\");\r",
+									"    pm.expect(res.message).to.be.a(\"string\").and.to.include(\"User\");\r",
+									"    pm.expect(res.status).to.be.a(\"number\").and.to.equal(404);\r",
+									"});\r",
+									"\r",
+									"// 4. Timestamp is a valid ISO date\r",
+									"pm.test(\"Timestamp is a valid ISO date\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    const ts = new Date(res.timestamp);\r",
+									"    pm.expect(ts.toString()).not.to.eql(\"Invalid Date\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}users/{{$randomUUID}}",
+							"host": [
+								"{{baseUrl}}users"
+							],
+							"path": [
+								"{{$randomUUID}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update User 200",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const res = pm.response.json();",
+									"",
+									"// 1. Status code",
+									"pm.test(\"Status code is 200\", () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// 2. Response contains required fields",
+									"pm.test(\"Response contains updated user data\", () => {",
+									"    pm.expect(res).to.have.all.keys(\"id\", \"username\", \"role\");",
+									"    pm.expect(res.username).to.equal(\"AlexandreUpdated\");",
+									"});",
+									"",
+									"// 3. ID matches requested userId",
+									"pm.test(\"User ID matches requested userId\", () => {",
+									"    const requestedUserId = pm.variables.get(\"userId\");",
+									"    pm.expect(res.id).to.equal(requestedUserId);",
+									"});",
+									"",
+									"// 4. Role is valid",
+									"pm.test(\"Role is valid\", () => {",
+									"    pm.expect(res.role).to.be.a(\"string\").and.to.have.lengthOf.at.least(1);",
+									"});",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"AlexandreUpdated\",\n  \"password\": \"StrongPass123!\",\n  \"role\": \"MANAGER\"\n}\n"
+						},
+						"url": {
+							"raw": "{{baseUrl}}users/{{userId}}",
+							"host": [
+								"{{baseUrl}}users"
+							],
+							"path": [
+								"{{userId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update User 400",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", () => {",
+									"    pm.expect(pm.response.code).to.eql(400);",
+									"});",
+									"",
+									"pm.test(\"Response contains errors object\", () => {",
+									"    const res = pm.response.json();",
+									"    pm.expect(res).to.have.property(\"error\");",
+									"    pm.expect(res).to.have.property(\"errors\").that.is.an(\"object\");",
+									"",
+									"    const expectedFields = [\"username\", \"password\", \"role\"];",
+									"    expectedFields.forEach(f => pm.expect(res.errors).to.have.property(f));",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"A\",      \n  \"password\": \"123\",   \n  \"role\": null           \n}\n"
+						},
+						"url": {
+							"raw": "{{baseUrl}}users/{{userId}}",
+							"host": [
+								"{{baseUrl}}users"
+							],
+							"path": [
+								"{{userId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update User 401",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(401);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body is empty\", () => {\r",
+									"    pm.expect(pm.response.text()).to.eql(\"\");\r",
+									"});\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"username\": \"AlexandreUpdated\",\r\n  \"password\": \"StrongPass123!\",\r\n  \"role\": \"MANAGER\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}users/{{userId}}",
+							"host": [
+								"{{baseUrl}}users"
+							],
+							"path": [
+								"{{userId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update User 403",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 403\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(403);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body contains expected error message indicating access is denied\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.property(\"error\", \"Forbidden\");\r",
+									"    pm.expect(jsonData).to.have.property(\"message\").that.includes(\"Access is denied\");\r",
+									"    pm.expect(jsonData).to.have.property(\"status\", 403);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{managerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"username\": \"AlexandreUpdated\",\r\n  \"password\": \"StrongPass123!\",\r\n  \"role\": \"MANAGER\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}users/{{userId}}",
+							"host": [
+								"{{baseUrl}}users"
+							],
+							"path": [
+								"{{userId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update User 404",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", () => {\r",
+									"    pm.expect(pm.response.code).to.eql(404);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body contains required fields\", () => {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res).to.have.all.keys(\"error\", \"message\", \"timestamp\", \"status\");\r",
+									"    pm.expect(res.status).to.equal(404);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"username\": \"AlexandreUpdated\",\r\n  \"password\": \"StrongPass123!\",\r\n  \"role\": \"MANAGER\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}users/{{$randomUUID}}}",
+							"host": [
+								"{{baseUrl}}users"
+							],
+							"path": [
+								"{{$randomUUID}}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List All Users 200",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const res = pm.response.json();",
+									"",
+									"// 1. Status code",
+									"pm.test(\"Status code is 200\", () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// 2. Response is an array",
+									"pm.test(\"Response is an array\", () => {",
+									"    pm.expect(res).to.be.an(\"array\");",
+									"});",
+									"",
+									"// 3. Each item has required fields",
+									"pm.test(\"Each user has required fields\", () => {",
+									"    res.forEach(user => {",
+									"        pm.expect(user).to.have.all.keys(\"id\", \"username\", \"role\");",
+									"        pm.expect(user.id).to.be.a(\"string\").and.to.have.lengthOf.at.least(1);",
+									"        pm.expect(user.username).to.be.a(\"string\").and.to.have.lengthOf.at.least(1);",
+									"        pm.expect(user.role).to.be.a(\"string\").and.to.have.lengthOf.at.least(1);",
+									"    });",
+									"});",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}users",
+							"host": [
+								"{{baseUrl}}users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List All Users 401",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", () => {",
+									"    pm.expect(pm.response.code).to.eql(401);",
+									"});",
+									"",
+									"pm.test(\"Response body is empty\", () => {",
+									"    pm.expect(pm.response.text()).to.eql(\"\");",
+									"});",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}users",
+							"host": [
+								"{{baseUrl}}users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List All Users 403",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 403\", () => {",
+									"    pm.expect(pm.response.code).to.eql(403);",
+									"});",
+									"",
+									"pm.test(\"Response body contains expected error message indicating access is denied\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property(\"error\", \"Forbidden\");",
+									"    pm.expect(jsonData).to.have.property(\"message\").that.includes(\"Access is denied\");",
+									"    pm.expect(jsonData).to.have.property(\"status\", 403);",
+									"});",
+									"",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{managerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}users",
+							"host": [
+								"{{baseUrl}}users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User 204",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// 1. Status code",
+									"pm.test(\"Status code is 204\", () => {",
+									"    pm.response.to.have.status(204);",
+									"});",
+									"",
+									"// 2. Response body should be empty",
+									"pm.test(\"Response body is empty\", () => {",
+									"    pm.expect(pm.response.text()).to.eql(\"\");",
+									"});",
+									"",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}users/{{userId}}",
+							"host": [
+								"{{baseUrl}}users"
+							],
+							"path": [
+								"{{userId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User 401",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", () => {",
+									"    pm.expect(pm.response.code).to.eql(401);",
+									"});",
+									"",
+									"pm.test(\"Response body is empty\", () => {",
+									"    pm.expect(pm.response.text()).to.eql(\"\");",
+									"});",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}users/{{userId}}",
+							"host": [
+								"{{baseUrl}}users"
+							],
+							"path": [
+								"{{userId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User 403",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// 1. Status code",
+									"pm.test(\"Status code is 403\", () => {",
+									"    pm.response.to.have.status(403);",
+									"});",
+									"",
+									"pm.test(\"Response body contains expected error message indicating access is denied\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property(\"error\", \"Forbidden\");",
+									"    pm.expect(jsonData).to.have.property(\"message\").that.includes(\"Access is denied\");",
+									"    pm.expect(jsonData).to.have.property(\"status\", 403);",
+									"});",
+									"",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{managerAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}users/{{userId}}",
+							"host": [
+								"{{baseUrl}}users"
+							],
+							"path": [
+								"{{userId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User 404",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", () => {",
+									"    pm.expect(pm.response.code).to.eql(404);",
+									"});",
+									"",
+									"pm.test(\"Response body contains required fields\", () => {",
+									"    const res = pm.response.json();",
+									"    pm.expect(res).to.have.all.keys(\"error\", \"message\", \"timestamp\", \"status\");",
+									"    pm.expect(res.status).to.equal(404);",
+									"});",
+									"",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}users/{{userId}}",
+							"host": [
+								"{{baseUrl}}users"
+							],
+							"path": [
+								"{{userId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "The `/me` endpoints let you manage information about the authenticated user."
+		}
+	],
+	"variable": [
+		{
+			"key": "userId",
+			"value": ""
+		}
+	]
+}

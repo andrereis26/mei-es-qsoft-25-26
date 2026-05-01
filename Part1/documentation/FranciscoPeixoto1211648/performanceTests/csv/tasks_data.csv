@@ -1,0 +1,12 @@
+FeatureA,3,PENDING,0,ProjectA,employee1
+FeatureB,5,IN_PROGRESS,0,ProjectB,employee2
+FeatureC,6,COMPLETED,0,ProjectC,employee3
+FeatureD,10,CANCELLED,0,ProjectD,employee1
+FeatureE,73,PENDING,0,ProjectA,employee2
+FeatureF,9,IN_PROGRESS,0,ProjectB,employee3
+FeatureG,14,PENDING,0,ProjectC,employee1
+FeatureH,32,CANCELLED,0,ProjectD,employee2
+FeatureI,43,COMPLETED,0,ProjectA,employee3
+FeatureJ,55,IN_PROGRESS,0,ProjectB,employee1
+FeatureK,1,COMPLETED,0,ProjectC,employee2
+FeatureL,6,CANCELLED,0,ProjectD,employee3

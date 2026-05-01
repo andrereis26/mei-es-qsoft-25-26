@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WorkLogController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.controller</a> &gt; <span class="el_source">WorkLogController.java</span></div><h1>WorkLogController.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.controller;
+
+import com.example.projectmanagement.dto.request.WorkLogRequest;
+import com.example.projectmanagement.dto.response.WorkLogResponse;
+import com.example.projectmanagement.service.WorkLogService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/work-logs&quot;)
+@Tag(name = &quot;Work Logs&quot;, description = &quot;Track hours worked on tasks&quot;)
+@SecurityRequirement(name = &quot;bearerAuth&quot;)
+public class WorkLogController {
+
+    private final WorkLogService workLogService;
+
+<span class="fc" id="L30">    public WorkLogController(WorkLogService workLogService) {</span>
+<span class="fc" id="L31">        this.workLogService = workLogService;</span>
+<span class="fc" id="L32">    }</span>
+
+    @PostMapping
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER','EMPLOYEE')&quot;)
+    @Operation(
+        summary = &quot;Create a work log entry&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Work log created&quot;,
+                content = @Content(schema = @Schema(implementation = WorkLogResponse.class))),
+            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Validation error&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;WorkLogResponse&gt; create(@Valid @RequestBody WorkLogRequest request) {
+<span class="nc" id="L47">        return new ResponseEntity&lt;&gt;(workLogService.create(request), HttpStatus.CREATED);</span>
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER','EMPLOYEE')&quot;)
+    @Operation(
+        summary = &quot;Update a work log entry&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Work log updated&quot;,
+                content = @Content(schema = @Schema(implementation = WorkLogResponse.class))),
+            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Validation error&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Work log not found&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;WorkLogResponse&gt; update(
+        @Parameter(name = &quot;id&quot;, description = &quot;Public identifier of the work log&quot;, example = &quot;LOG-5ab7c321&quot;)
+        @PathVariable(&quot;id&quot;) String publicId,
+        @Valid @RequestBody WorkLogRequest request) {
+<span class="nc" id="L67">        return ResponseEntity.ok(workLogService.update(publicId, request));</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER','EMPLOYEE')&quot;)
+    @Operation(
+        summary = &quot;Get work log by id&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Work log returned&quot;,
+                content = @Content(schema = @Schema(implementation = WorkLogResponse.class))),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Work log not found&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;WorkLogResponse&gt; getById(
+        @Parameter(name = &quot;id&quot;, description = &quot;Public identifier of the work log&quot;, example = &quot;LOG-5ab7c321&quot;)
+        @PathVariable(&quot;id&quot;) String publicId) {
+<span class="nc" id="L85">        return ResponseEntity.ok(workLogService.getById(publicId));</span>
+    }
+
+    @GetMapping
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER','EMPLOYEE')&quot;)
+    @Operation(
+        summary = &quot;List all work logs&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Work logs returned&quot;,
+                content = @Content(array = @ArraySchema(schema = @Schema(implementation = WorkLogResponse.class)))),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;List&lt;WorkLogResponse&gt;&gt; getAll() {
+<span class="nc" id="L100">        return ResponseEntity.ok(workLogService.getAll());</span>
+    }
+
+    @GetMapping(&quot;/task/{taskIdentifier}&quot;)
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER','EMPLOYEE')&quot;)
+    @Operation(
+        summary = &quot;List work logs for a task&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Work logs returned&quot;,
+                content = @Content(array = @ArraySchema(schema = @Schema(implementation = WorkLogResponse.class)))),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Task not found&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;List&lt;WorkLogResponse&gt;&gt; getByTask(
+        @Parameter(name = &quot;taskIdentifier&quot;, description = &quot;Public identifier or title of the task&quot;, example = &quot;TSK-3f4a12bd&quot;)
+        @PathVariable String taskIdentifier,
+        @Parameter(name = &quot;projectName&quot;, description = &quot;Optional project name to disambiguate task titles&quot;, example = &quot;AlphaProject&quot;)
+        @RequestParam(value = &quot;projectName&quot;, required = false) String projectName) {
+<span class="nc" id="L120">        return ResponseEntity.ok(workLogService.getByTask(taskIdentifier, projectName));</span>
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER')&quot;)
+    @Operation(
+        summary = &quot;Delete a work log&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Work log deleted&quot;),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Work log not found&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;Void&gt; delete(
+        @Parameter(name = &quot;id&quot;, description = &quot;Public identifier of the work log&quot;, example = &quot;LOG-5ab7c321&quot;)
+        @PathVariable(&quot;id&quot;) String publicId) {
+<span class="nc" id="L137">        workLogService.delete(publicId);</span>
+<span class="nc" id="L138">        return ResponseEntity.noContent().build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

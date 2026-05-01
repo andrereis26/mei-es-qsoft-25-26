@@ -1,0 +1,971 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.4",
+  "serialNumber": "urn:uuid:8bc51ef0-6186-4a68-acc9-b7de8581c5e6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2025-12-03T22:25:27.430Z",
+    "tools": [
+      {
+        "vendor": "RetireJS",
+        "name": "retire.js",
+        "version": "5.3.0"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "lodash",
+      "version": "4.17.21",
+      "purl": "pkg:npm/lodash@4.17.21",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "bbb588cc4360df5d317ebff5f5c1ac9c"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "03d60d1510d24a952ff370b77035b031a87c4158"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "4c04561befdf653aef017a42ac5addf68ea943cdfca6bdee5ce04e04e8139f54"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "da2c021e3ba3f8f99d0b2bdbf3cacc39c87451c290c551e2fe0b009a5d5f3777a0f3620368efdc773cde5d7e221765732087acee9383135fc6d2db37401c2c94"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\lodash\\lodash.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\lodash\\lodash.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mustache.js",
+      "version": "4.2.0",
+      "purl": "pkg:npm/mustache@4.2.0",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "aa1ab2000737c645e2ce1df744424df4"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "576f004b533ea22dd4c072e3b6c7f6e0fb7abe84"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d7fd0603512461e8edbd81686bead2ab82df3389b9cca235dd9d5b408848e02a"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "ae9866d605e5bf67c2d1a0707431531169f440d382f0a62ae3cdd05c5827cc98fda52fdb10c618bc2af8dbaba9254cf8dbe56cfffb014f96407bf402392fefa5"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\mustache\\mustache.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-is",
+      "version": "16.13.1",
+      "purl": "pkg:npm/react-is@16.13.1",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "28da9e5d1ab471ec8850073c95026fa8"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "d93dc0300e329a9b83903879383f74c553fb4bb5"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "5a24e9b72f5d33eee14cbe2035717a7c92fbb51727bbf9a9944f4ed1ed6ef7e0"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "63523b1301868ed1da8a8490ef4a02a1647bdc7a9437661d5664857fd1b4bb6727513a0621944f916f9034467beda7eaf21c5aa3b703f82ba059d648dd24142e"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\prop-types\\prop-types.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\react-is\\cjs\\react-is.development.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\react-is\\cjs\\react-is.production.min.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\react-is\\umd\\react-is.development.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\react-is\\umd\\react-is.production.min.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\react-transition-group\\dist\\react-transition-group.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "DOMPurify",
+      "version": "3.2.4",
+      "purl": "pkg:npm/dompurify@3.2.4",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "6eff6606413cd6815b65e9c4982d4d3d"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "6dc753a9aa3fb08a590e8e5905b270cc15d5591c"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "f557db538d8969dc0f35d6b441b3c7cc0be845d9dc0fcfbf66ea67053ae8933b"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "984d79438a77a60d2cfc380985adb9b43f629bac8615c3049016795c3caccbb7a326158850db5c0019810fb884ef6f14f423e62aceb9abb5743c2717f25d1cc8"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MPL-2.0 OR Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\swagger-ui-dist\\swagger-ui-bundle.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\swagger-ui-dist\\swagger-ui-es-bundle.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-dom",
+      "version": "18.3.1",
+      "purl": "pkg:npm/react-dom@18.3.1",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "6eff6606413cd6815b65e9c4982d4d3d"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "6dc753a9aa3fb08a590e8e5905b270cc15d5591c"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "f557db538d8969dc0f35d6b441b3c7cc0be845d9dc0fcfbf66ea67053ae8933b"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "984d79438a77a60d2cfc380985adb9b43f629bac8615c3049016795c3caccbb7a326158850db5c0019810fb884ef6f14f423e62aceb9abb5743c2717f25d1cc8"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\swagger-ui-dist\\swagger-ui-bundle.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\swagger-ui-dist\\swagger-ui-es-bundle.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\react-dom\\cjs\\react-dom.production.min.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\react-dom\\cjs\\react-dom.profiling.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "axios",
+      "version": "1.9.0",
+      "purl": "pkg:npm/axios@1.9.0",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "115b1bc28622b29a034d3fc4d210095c"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "40c7f0664444a2dfc8326df459a35ef2f0c8cabc"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "0fe84a06c57aa99b758e2cd45e6690c6b62615549b39c9561296c5540e205d2e"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "193f0b314002b8c4584652062dc1349313110ff6fa01ce19a329be6e1ca8c5aeae3094215506bad7eced222aa31d250d7624324860bc04c237368c471df632ef"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\axios\\dist\\axios.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\axios\\dist\\axios.min.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\axios\\dist\\esm\\axios.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\axios\\dist\\esm\\axios.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "handlebars",
+      "version": "4.7.8",
+      "purl": "pkg:npm/handlebars@4.7.8",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "4c399539a797a88187513effdd4bfffd"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "7ff8ec316b31823f01c9bbae35196492f50aaf2f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "aefd832ac5e6554c32bbb4bb16272f75645042864477aa8c0a8e45222492b042"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "2eff804643031c8fb6d4939961444ca69c885816149f2d8e449b37ee963de51bfd1d5075bbaea725ff91b67ea87ed91a62367ee60fc9f612261e2e952a33946b"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\handlebars\\dist\\handlebars.amd.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\handlebars\\dist\\handlebars.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\handlebars\\dist\\handlebars.amd.min.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\handlebars\\dist\\handlebars.min.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\handlebars\\dist\\handlebars.runtime.amd.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\handlebars\\dist\\handlebars.runtime.amd.min.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\handlebars\\dist\\handlebars.runtime.min.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\handlebars\\dist\\handlebars.runtime.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-dom",
+      "version": "18.3.1.next.f1338f8080.20240426",
+      "purl": "pkg:npm/react-dom@18.3.1.next.f1338f8080.20240426",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "7d4842a904e5d5d1b19240075998b111"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "feb8ddc9d0566a4fa0971a6e1138658618cdacfe"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "e9ad75d3bad3940e2062980702a6f02c0b719968a905d24572af32e52fda4e07b7069f95024940066d8b3be2a0e75bce591f49319ab53af8e5e6da65b8da5379"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\react-dom\\umd\\react-dom.production.min.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\react-dom\\umd\\react-dom.profiling.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ua-parser-js",
+      "version": "1.0.41",
+      "purl": "pkg:npm/ua-parser-js@1.0.41",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "5d2a33b275d0339bbba8eb5b70af174c"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "872d2736f1346e9aade1d0a6e60eabd1231f9850"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9563363c1ea20cd7f5d751441b114278f9937e212dc84d29d5dd7a77c82cdbdb"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "83da1366c1c8ad1e553c9650f18db20838e8be7461f8108a8264a9f05a291c3aec3add783b1666988de5d0dffe5cbd923e7f07463967d74a270f530dfb3acf66"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\ua-parser-js\\src\\ua-parser.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\ua-parser-js\\dist\\ua-parser.pack.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\ua-parser-js\\dist\\ua-parser.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-dom",
+      "version": "18.2.0",
+      "purl": "pkg:npm/react-dom@18.2.0",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "6dfbada3dd8a56403092a14b0a0c6e39"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "8d045738354f562861d9d24df7af8d70cb0a4e3c"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ef0e868cd0c282a16d7f4307580a53c756a5e73f40f7dbb97237867e433623e9"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "1ce4225877c459ea5a6225c2dbae6a22e110478db3be24e05019b1662d36a215222d0b5923a9c52d4baeb0aafe827138adde3b6183bd411d25957bf4484d447f"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\backstopjs\\compare\\output\\index_bundle.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "angularjs",
+      "version": "1.3.9",
+      "purl": "pkg:npm/angular@1.3.9",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "44633ce20bcd420672971716aea260b5"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "84e99b1dacf3932c1dd954fe8a4db36dfa5fd354"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c71e3ccbf8a01997291027e113fc839baaa373915642c85217e43206eca80190"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "5cff6f13026d0d44baca962a59ed2afc06c4a675823880b7865b48e76c3585ae1fec75f2508c544590914ec36908b679fa07db895229625d5d321a16a37cf6af"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\backstopjs\\examples\\angularAppWithCssTransitions\\angular.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bootstrap",
+      "version": "5.3.6",
+      "purl": "pkg:npm/bootstrap@5.3.6",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "a87d54b3bd9ed0e485e802065a336be9"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "7d8b25af725d552fac04c38606a12cabf0a9c7e5"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "1ecf4736bd6abe2ecee8d3a7b35266c04d96db7c91dc2d2990e4c9c5f10a800e"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "dc5022a2464cd448696c5eeb35301d9a982120a343e623982e39e33f5097674255b6e8cbc114ad47cef2a0fa701282cfe92f52c5c336269490385abef4153260"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\bootstrap\\dist\\js\\bootstrap.bundle.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\bootstrap\\dist\\js\\bootstrap.esm.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\bootstrap\\dist\\js\\bootstrap.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\bootstrap\\dist\\js\\bootstrap.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "angularjs",
+      "version": "1.8.2",
+      "purl": "pkg:npm/angular@1.8.2",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "f84b4b303e447f6e64861c8945ccfa70"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "80974f4f0bc9d76c3fdf764b14383a75bb00a085"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9763aaa87e09fa3422631937a395a76c028c8b4f2f27fd46a43a684cb57f9422"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "cb2abf890c9246f44126037c0f5fe9614cd5dd963bf4833d770322674a9ede4e75cd489f2c426cbf484b0b9bdca7e666cdad59f80c44d38588068800cd377052"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\browser-sync-ui\\public\\js\\app.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-is",
+      "version": "17.0.2",
+      "purl": "pkg:npm/react-is@17.0.2",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "53af80f631c1eaf4ef36b963df23916a"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "6e66000a27a9b8f23de792eee4c7d4da464b2997"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "5a7d386bd9f36d1f6bb7f7518a3d5c0ab88c6e1194d01a564989f67016c38a71"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "49165d09cf4defdad114a92ca26dddaa30985e46457f9ab78251f463877d3cc946157b98eb90409d332dace32e48311df5e1c705b672ce82cb42cec8c00c7584"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\@testing-library\\dom\\dist\\@testing-library\\dom.umd.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\pretty-format\\node_modules\\react-is\\cjs\\react-is.development.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\pretty-format\\node_modules\\react-is\\cjs\\react-is.production.min.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\pretty-format\\node_modules\\react-is\\umd\\react-is.development.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\pretty-format\\node_modules\\react-is\\umd\\react-is.production.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bootstrap",
+      "version": "3.1.1",
+      "purl": "pkg:npm/bootstrap@3.1.1",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "c1eff7b72ea8c15a787bd03b63d82f08"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "fd607f85d598503b24d7799722db29fec4de1ef6"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "a9d250db6b377dcc698f55167295d617b6eee4d5936121ff91eca5e7e140c361"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "54b0a09bf4c6f7e5f73b522dbe5cd5e4f91a56a808ced11e5574314bdd9cd9ceb94ff73a4b97ba3c035d4fa2b4195d23f6d4d9ee86952cbb8d20c193c3c8d2d2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\backstopjs\\old_splash_page_v2.0\\js\\vendor\\bootstrap.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\backstopjs\\old_splash_page_v2.0\\js\\vendor\\bootstrap.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jquery",
+      "version": "1.11.1",
+      "purl": "pkg:npm/jquery@1.11.1",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "8101d596b2b8fa35fe3a634ea342d7c3"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "d6c1f41972de07b09bfa63d2e50f9ab41ec372bd"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "540bc6dec1dd4b92ea4d3fb903f69eabf6d919afd48f4e312b163c28cff0f441"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "9e1634eb02ab6acdfd95bf6544eefa278dfdec21f55e94522df2c949fb537a8dfeab6bcfecf69e6c82c7f53a87f864699ce85f0068ee60c56655339927eebcdb"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\backstopjs\\old_splash_page_v2.0\\js\\vendor\\jquery-1.11.1.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react",
+      "version": "16.14.0",
+      "purl": "pkg:npm/react@16.14.0",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "7219e18f43cf5f06af286fd10b013a6a"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "c4ecea28355e0cd9d0d0e3cca02a039b27b8b3ac"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b751ecbb9e9c2f272d1971d4bb6c15ac0dbd06560f1c799fb04e262dc5a08566"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "e93ea418f74aa6c680417da0ef15601b504593f4a579221cb5bb9ce041f1995424e2dc6274de109ed8385c17c4e9002959499da8dad6edf7f68f11fb42d0f135"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\istanbul-reports\\lib\\html-spa\\assets\\bundle.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-dom",
+      "version": "16.14.0",
+      "purl": "pkg:npm/react-dom@16.14.0",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "7219e18f43cf5f06af286fd10b013a6a"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "c4ecea28355e0cd9d0d0e3cca02a039b27b8b3ac"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b751ecbb9e9c2f272d1971d4bb6c15ac0dbd06560f1c799fb04e262dc5a08566"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "e93ea418f74aa6c680417da0ef15601b504593f4a579221cb5bb9ce041f1995424e2dc6274de109ed8385c17c4e9002959499da8dad6edf7f68f11fb42d0f135"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\istanbul-reports\\lib\\html-spa\\assets\\bundle.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "scheduler",
+      "version": "0.19.1",
+      "purl": "pkg:npm/scheduler@0.19.1",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "7219e18f43cf5f06af286fd10b013a6a"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "c4ecea28355e0cd9d0d0e3cca02a039b27b8b3ac"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b751ecbb9e9c2f272d1971d4bb6c15ac0dbd06560f1c799fb04e262dc5a08566"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "e93ea418f74aa6c680417da0ef15601b504593f4a579221cb5bb9ce041f1995424e2dc6274de109ed8385c17c4e9002959499da8dad6edf7f68f11fb42d0f135"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\istanbul-reports\\lib\\html-spa\\assets\\bundle.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bootstrap",
+      "version": "3.3.1",
+      "purl": "pkg:npm/bootstrap@3.3.1",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "3f0c5a5f186e8aaa48ab29b12a012ae3"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "afa7af2bc7cbe37eeccb9b65577744c08219c5a9"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c68fd9f7f7c8165a37c795ebfa68f958fc5e03cdefc2a586ad682199065c3330"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "209d044c1ee37758760faf7393a771e90fb6b41b681865b74501ad2ae08e1eab3747ef6405155afbbcfac8a236c3dca971d113ea066084193abb65e9cc3d1f55"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\backstopjs\\examples\\featureTests\\dist\\js\\bootstrap.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\backstopjs\\examples\\featureTests\\dist\\js\\bootstrap.min.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\backstopjs\\examples\\myCoolProject\\dist\\js\\bootstrap.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\backstopjs\\examples\\myCoolProject\\dist\\js\\bootstrap.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bootstrap",
+      "version": "4.0.0",
+      "purl": "pkg:npm/bootstrap@4.0.0",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "14d449eb8876fa55e1ef3c2cc52b0c17"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "a9545831803b1359cfeed47e3b4d6bae68e40e99"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e7ed36ceee5450b4243bbc35188afabdfb4280c7c57597001de0ed167299b01b"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "00d9069b9bd29ad0daa0503f341d67549cce28e888e1affd1a2a45b64a4c1bc460d81cfc4751857f991f2f4fb3d2572fd97fca651ba0c2b0255530209b182f22"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\backstopjs\\examples\\responsiveDemo\\dist\\js\\bootstrap.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-dom",
+      "version": "19.1.1",
+      "purl": "pkg:npm/react-dom@19.1.1",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "22d3163e9ddba547e1f2533b691ab81a"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "c553ae97f155544096ec0d293a31fe5858cf73be"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "56c428a1e1cd3f3708955e2c913e8473dea59de5b6cd43c8c107e03ff7492a12"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "f93f5adafe1d8be5300a13a86f5e2b1365b719ee45f943bf5c64b6a8cbfababa9ed7ea9ad0eff7bbba882f4a542bd996f25da5a9580e30dead9bbbcee4083ef5"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\playwright-core\\lib\\vite\\recorder\\assets\\index-DJqDAOZp.js"
+        },
+        {
+          "name": "location",
+          "value": "node_modules\\playwright-core\\lib\\vite\\traceViewer\\assets\\defaultSettingsView-BEpdCv1S.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jquery",
+      "version": "3.2.1",
+      "purl": "pkg:npm/jquery@3.2.1",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "5f48fc77cac90c4778fa24ec9c57f37d"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "9e89d1515bc4c371b86f4cb1002fd8e377c1829f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9365920887b11b33a3dc4ba28a0f93951f200341263e3b9cefd384798e4be398"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "cab8c4afa1d8e3a8b7856ee29ae92566d44ceead70c8d533f2c98a976d77d0e1d314719b5c6a473789d8c6b21ebb4b89a6b0ec2e1c9c618fb1437ebc77d3a269"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "location",
+          "value": "node_modules\\backstopjs\\examples\\responsiveDemo\\assets\\js\\vendor\\jquery-slim.min.js"
+        }
+      ]
+    }
+  ]
+}

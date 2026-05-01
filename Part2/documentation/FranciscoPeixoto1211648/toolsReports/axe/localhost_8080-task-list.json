@@ -1,0 +1,93 @@
+{
+    "url": "http://localhost:8080/task",
+    "extensionVersion": "4.117.0",
+    "axeVersion": "4.10.3",
+    "standard": "WCAG 2.1 AA",
+    "testingStartDate": "2025-11-28T11:15:10.921Z",
+    "testingEndDate": "2025-11-28T11:15:11.189Z",
+    "bestPracticesEnabled": false,
+    "experimentalEnabled": false,
+    "issueSummary": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0,
+        "bestPractices": 0,
+        "needsReview": 0
+    },
+    "remainingTestingSummary": {
+        "run": false
+    },
+    "igtSummary": [],
+    "failedRules": [
+        {
+            "name": "color-contrast",
+            "count": 1,
+            "mode": "automated"
+        }
+    ],
+    "needsReview": [],
+    "source": {
+        "productName": "axe-devtools-html",
+        "productVersion": "4.117.0",
+        "productComponentName": "extension-chrome"
+    },
+    "testDetails": {
+        "testId": "80a04225-2592-4a6e-bdec-6651b89d7d5e",
+        "testName": "task list",
+        "axeVersion": "4.10.3",
+        "engine": "axe-core",
+        "standard": "WCAG 2.1 AA",
+        "createdBy": "1211648@isep.ipp.pt",
+        "startDate": "2025-11-28T11:15:10.921Z",
+        "endDate": "2025-11-28T11:15:11.189Z",
+        "bestPracticesEnabled": false,
+        "experimentalEnabled": false,
+        "integrationTestId": null
+    },
+    "allIssues": [
+        {
+            "issueId": "3528e619-ad3b-415b-846c-71edeb4498cb",
+            "ruleId": "color-contrast",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=AxeChrome",
+            "impact": "serious",
+            "needsReview": false,
+            "isManual": false,
+            "isAdvanced": false,
+            "selector": [
+                "a[href=\"\"] > span"
+            ],
+            "summary": "Fix any of the following:\\n  Element has insufficient color contrast of 3.12 (foreground color: #fefefe, background color: #b58585, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "source": "<span>Development</span>",
+            "tags": [
+                "cat.color",
+                "wcag2aa",
+                "wcag143",
+                "TTv5",
+                "TT13.c",
+                "EN-301-549",
+                "EN-9.1.4.3",
+                "ACT"
+            ],
+            "igt": "",
+            "testName": "task list",
+            "shareURL": null,
+            "createdAt": "2025-11-28T11:15:11.366Z",
+            "isExperimental": false,
+            "foundBy": "1211648@isep.ipp.pt",
+            "manifestId": null,
+            "integrationUrl": null,
+            "igtId": null,
+            "groupId": "80a04225-2592-4a6e-bdec-6651b89d7d5e",
+            "isIgnored": false,
+            "ignoreReason": null,
+            "ignoreNotes": null,
+            "testUrl": "http://localhost:8080/task",
+            "axeVersion": "4.10.3",
+            "testPageTitle": "projectManagement",
+            "screenshotURL": "https://axe.deque.com/api/screenshots/f2738e08-531e-427a-983e-eaf17d3dcdc0"
+        }
+    ]
+}

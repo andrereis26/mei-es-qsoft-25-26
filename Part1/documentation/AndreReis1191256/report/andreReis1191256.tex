@@ -1,0 +1,1301 @@
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8 Unicode 
+\documentclass[a4paper,11pt,openright,BCOR=15mm]{scrbook}
+
+\usepackage[onehalfspacing]{setspace}    %   
+\usepackage[utf8]{inputenc}
+\usepackage[portuges,english]{babel}     
+\usepackage[square,numbers]{natbib}
+\usepackage{graphicx}               
+\usepackage[pdftex]{hyperref}
+\usepackage[T1]{fontenc}          
+\usepackage{pdfpages}         
+\usepackage{lettrine}    
+\usepackage{booktabs}  
+\usepackage{scrhack}   
+\usepackage{scrlayer-scrpage}
+\usepackage{ulem} % for underline
+\usepackage{xcolor}
+\usepackage{float} % for figure placement
+\definecolor{cinza1}{RGB}{200,200,200}
+\definecolor{cinza2}{RGB}{70,70,70}
+\usepackage{vhistory}	%% para versoes....
+\newcommand\ChapterFont{}      % usar o tipo de letra normal
+\newcommand\SectionFont{}
+\pagestyle{scrheadings}
+\ifoot[]{\raisebox{-32pt}{\includegraphics[width=0.15\textwidth]{../../shared/logos/logoisep}}}
+\ofoot[]{\raisebox{-22pt}{\includegraphics[width=0.10\textwidth]{../../shared/logos/logo_DEI_big_transparente}}}
+\cfoot[\pagemark]{\pagemark}
+\automark[section]{chapter}
+\usepackage{blindtext}   % \texto para demos 
+\usepackage{listings}   %  para listagens com diferentes tipos de letra
+\usepackage{fancyvrb}  %  para listagens de codigo 
+
+% Define JavaScript language for listings
+\lstdefinelanguage{JavaScript}{
+  keywords={break, case, catch, continue, debugger, default, delete, 
+  do, else, finally, for, function, if, in, instanceof, new, return, 
+  switch, this, throw, try, typeof, var, void, while, with, let, const},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywords={class, export, boolean, throw, implements, import, this},
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{gray}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+% Define Java language for listings
+\lstdefinelanguage{Java}{
+  keywords={abstract, assert, boolean, break, byte, case, catch, char, 
+  class, const,
+	continue, default, do, double, else, enum, extends, final, finally, 
+	float, for, goto, if, implements, import, instanceof, int, 
+	interface,
+	long, native, new, package, private, protected, public, return, 
+	short, static, strictfp, super, switch, synchronized, this, throw, 
+	throws, transient, try, void, volatile, while},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywords={},
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{gray}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[mono=false]{libertine}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\selectlanguage{english}
+\frontmatter
+
+\titlehead{\includegraphics[scale=0.2]{../../shared/figs/logoisep}
+  \hfill \includegraphics[scale=0.115]{../../shared/logos/logo_DEI_big_transparente}
+}
+
+\title{Project (First Part) \\ \underline{Indivual report}
+}
+\subtitle{QSOFT}
+
+\author{Master in Informatics Engineering - 2025/2026}
+
+
+\publishers
+{
+  Student 1\\    \texttt{Version \vhCurrentVersion, \vhCurrentDate}\\
+}
+
+
+
+
+\date{Porto, \today}
+
+
+\maketitle
+
+
+% Start of the revision history table
+\begin{versionhistory}
+  \vhEntry{1}{2025-10-16}{Reis1191256}{Initial version}
+  \vhEntry{2}{2025-10-22}{Reis1191256}{Wrote the Introduction chapter}
+  \vhEntry{3}{2025-10-30}{Reis1191256}{Wrote the Functional Correctness chapter}
+  \vhEntry{4}{2025-11-01}{Reis1191256}{Wrote the Maintainability chapter}
+  \vhEntry{5}{2025-11-05}{Reis1191256}{Wrote the Performance chapter}
+  \vhEntry{6}{2025-11-06}{Reis1191256}{Wrote the Security chapter}
+  \vhEntry{7}{2025-11-07}{Reis1191256}{Wrote the Architectural Compliance and Conclusions chapter}
+
+\end{versionhistory}
+
+\cleardoublepage
+
+
+
+
+
+\tableofcontents
+
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+
+% List of Tables
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+
+% List of Listings for code examples
+\addcontentsline{toc}{chapter}{List of Listings}
+\lstlistoflistings
+
+\chapter*{Statement of Integrity}
+\addcontentsline{toc}{chapter}{Statement of Integrity}
+I hereby declare that I have conducted this academic work with integrity.\newline
+
+I have not plagiarised or applied any form of undue use of information or falsification of results along the process leading to its elaboration.\newline
+
+Therefore, the work presented in this document is original and authored by me, having not previously been used for any other purpose that is not explicitly recognised. The document states how AI tools were used and for what purpose.\newline
+
+I further declare that I have fully acknowledged the Code of Ethical Conduct of P.PORTO.\newline
+
+ISEP, Porto, November 7, 2025
+
+
+% \listoftables 
+
+\mainmatter
+
+%% =================================
+
+
+%% =================================
+\chapter{Introduction}
+\paragraph{}
+
+In software engineering, reusing and adapting existing software components can significantly reduce
+development time and costs. The company assigned to this team, the task of exploring the possibility of reusing
+an existing codebase for a new project. The codebase under analysis is a REST API developed with Spring for project management.
+The REST API exposes endpoints that enable the management of projects, tasks, users, and user work logs, as well as
+the generation of reports.
+
+This report details the analysis conducted to evaluate the existing codebase with focus on five key quality attributes:
+\begin{itemize}
+  \item \textbf{functional correctness}: evaluating whether the software behaves as expected and meets its specified requirements.
+  \item \textbf{maintainability}: assessing how easily the software can be modified or extended to correct defects, improve performance, or adapt to a changed environment.
+  \item \textbf{performance}: measuring the responsiveness and efficiency of the software under various conditions.
+  \item \textbf{security}: identifying vulnerabilities and ensuring that the software is protected against malicious attacks.
+  \item \textbf{architectural compliance}: verifying that the software adheres to the intended architectural design and principles.
+\end{itemize}
+
+This report provides recommendations on whether the project should be reused based on the findings from the analysis of these quality attributes.
+
+%% =================================
+\chapter{Functional correctness}
+
+\section{Overview}
+\paragraph{}
+This chapter focuses on evaluating the functional correctness of the part of the project related to
+\textbf{work logging}. The primary goal is to ensure that the software behaves as expected and meets its
+specified requirements. To achieve this, it was analyzed the existing test cases, identified
+any gaps in coverage, and developed manual tests as well.
+
+\section{Manual Testing}
+\paragraph{}
+For the manual testing of the work logging functionality, Postman was utilized to create
+and execute smoke tests in order to validate if the endpoints were functioning as expected.
+The following prompt was used to guide the generation of test cases with the help of Github Copilot:
+
+"- generate different json body requests to test all the endpoints for the different response codes (200, 201, 400, 404)\\
+- generate Postman scripts to validate the response code and response body schema for each endpoint"
+
+Github Copilot, generated several requests to test different scenarios
+as it is shown in Figure \ref{fig:worklog-postman-requests} and gave the corresponding Postman scripts to validate
+the response code and response body schema for each endpoint as it's seen in the Listing \ref{lst:postman-tests}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\textwidth]{./figs/functionalCorrectness_PostmanRequests.png}
+  \caption{Postman requests for testing the work logging endpoints}
+  \label{fig:worklog-postman-requests}
+\end{figure}
+
+\begin{lstlisting}[language=javascript, caption=Example of a 
+	Postman test case to validate response code and response body 
+	for the POST /work-logs endpoint, label={lst:postman-tests}]
+pm.test("Status code is 201 - Work log created", function () {
+    pm.expect(pm.response.code).to.eql(201);
+});
+
+let jsonData;
+pm.test("Response body is valid JSON", function () {
+    pm.expect(function () {
+        jsonData = pm.response.json();
+    }).to.not.throw();
+});
+
+pm.test("Response contains expected structure", function () {
+    pm.expect(jsonData).to.have.property('task');
+    pm.expect(jsonData).to.have.property('employee');
+    pm.expect(jsonData).to.have.property('date');
+    pm.expect(jsonData).to.have.property('hoursWorked');
+});
+\end{lstlisting}
+
+What Github Copilot generated, for smoke tests, was very complete and covers a wide range of scenarios,
+including a couple of different invalid requests. The idea of how to test and what to test was
+already implicit in the given prompt and the Github Copilot did a good job at being a "code monkey"
+and helping cover all the necessary scenarios.
+
+Finally, after running all the requests a couple of times, it was possible to observe that all
+the endpoints were functioning consistently as expected, returning the correct response codes
+and response body schemas as well. The results of the manual tests were exported from Postman/
+
+
+\section{Testing Schools}
+\paragraph{}
+After analyzing the existing test cases for the work logging functionality, it was observed that
+the tests primarily followed the London school. This approach is characterized by the use of mocks
+to isolate the unit under test \cite{falskiDetroitLondonSchools2020}.
+
+\sloppy
+The tests that were chosen to be analysed were the ones in the \texttt{WorkLogServiceImplTest} class. As observered in the
+Listing \ref{lst:london-test}, it is possible to see the use of mocks for the repositories and services that
+the \texttt{WorkLogServiceImpl} depends on. This allows for testing the service in isolation, ensuring that
+the tests focus solely on the behavior of the service itself without being influenced by the behavior
+of its dependencies, basically how a unit test should be. Although it is visible that the test is isolated
+from the repositories and other services, it was noticed that in the \texttt{setUp} method,
+real instances of \texttt{Project}, \texttt{Task}, and \texttt{User} were being created instead
+of mocking them as well. Although they don't have any business logic in their constructors, in the future,
+in case any logic is added to them, it could affect the tests. Therefore, it would be
+better to substitute them with test doubles to ensure complete isolation.
+
+\begin{figure}[H]
+  \centering
+  \scriptsize % or \tiny
+  \begin{lstlisting}[language=java, caption=London school example, label={lst:london-test}]
+
+    // Mocks for dependencies
+    ...
+    
+    // Global variables
+    ...
+
+    @BeforeEach
+    void setUp() {
+        workLogService = new WorkLogServiceImpl(workLogRepository, taskRepository, 
+        userRepository, projectRepository, reportRepository, workLogMapper, 
+        authenticatedUserService);
+        
+        taskAssignee = new User(21L, "u-21", "assigned", "hash", UserRole.EMPLOYEE);
+        
+        project = new Project(11L, "pr-11", "SigmaProject", LocalDate.now().plusDays(45), 
+        new BigDecimal("9000"), new BigDecimal("55"), new BigDecimal("300"), 
+        new BigDecimal("120"), taskAssignee);
+        
+        task = new Task(33L, "t-33", "Assemble", new BigDecimal("60"), 
+        TaskStatus.IN_PROGRESS, new BigDecimal("12"), project, taskAssignee);
+    }
+
+    @Test
+    void employeeCannotLogHoursForAnotherUser() {
+      WorkLogRequest request = new WorkLogRequest(
+        task.getTitle(),
+        project.getName(),
+        taskAssignee.getUsername(),
+        LocalDate.now(),
+        new BigDecimal("3")
+      );
+
+      given(projectRepository.findByPublicId(project.getName()))
+    .willReturn(Optional.empty());
+      given(projectRepository.findByName(project.getName()))
+      .willReturn(Optional.of(project));
+      given(taskRepository.findByTitleAndProject(task.getTitle(), project))
+      .willReturn(Optional.of(task));
+      given(userRepository.findByUsername(taskAssignee.getUsername()))
+      .willReturn(Optional.of(taskAssignee));
+      given(authenticatedUserService.getCurrentRole())
+      .willReturn(Optional.of(UserRole.EMPLOYEE));
+      given(authenticatedUserService.getCurrentUsername())
+      .willReturn(Optional.of("outsider"));
+
+      assertThrows(BusinessException.class, 
+      () -> workLogService.create(request));
+      verify(workLogRepository, never())
+      .save(any(WorkLog.class));
+    }
+  \end{lstlisting}
+\end{figure}
+
+To demonstrate the differences between the London school and the Classical school, the same test case
+was rewritten following the Classical school approach. This approach focuses on testing the actual
+behavior of the unit under test without relying heavily on mocks for its dependencies, leading to more
+integrated, or realistic, tests \cite{falskiDetroitLondonSchools2020}. As shown in Listing~\ref{lst:detroit-test}, in this version of the test case,
+real instances of the repositories and services are used instead of mocks.
+This allows for testing the \texttt{WorkLogServiceImpl} in a more integrated manner, ensuring that the interactions
+with its dependencies are also validated. Additionally, in the \texttt{setUp} method,
+all the necessary entities are created using the repositories, ensuring that the test environment
+is set up with real data. This approach provides a more comprehensive validation of the service's behavior
+in a realistic scenario.
+
+
+\begin{figure}[H]
+  \centering
+  \scriptsize
+  \begin{minipage}{0.98\textwidth}
+    \begin{lstlisting}[language=java, caption=Detroit school example, label={lst:detroit-test}]
+    // Autowired dependencies
+    ...
+    
+    // Global variables
+    ...
+
+    @BeforeEach
+    void setUp() {
+        // initialize users, project and task
+        ...
+
+         manager = userRepository.save(newManager);
+         project = projectRepository.save(newProject);
+         employee = userRepository.save(newEmployee);
+         task = taskRepository.save(newTask);
+         otherEmployee = userRepository.save(newOtherEmployee);
+    }
+
+    @Test
+    void employeeCannotLogHoursForAnotherUser_Detroit() {
+        // simulate authentication as otherEmployee
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken(otherEmployee.getUsername(), 
+                otherEmployee.getPassword(), new ArrayList<>())
+        );
+
+        WorkLogRequest request = new WorkLogRequest(
+                task.getTitle(),
+                project.getName(),
+                employee.getUsername(),
+                LocalDate.now(),
+                HOURS_WORKED_FOR_WORK_LOG_REQUEST
+        );
+
+        // assert BusinessException is thrown and no WorkLog is created
+        assertThrows(BusinessException.class, () -> workLogService.create(request));
+        assertEquals(0, workLogRepository.findAllByTask(task).size());
+    }
+  \end{lstlisting}
+  \end{minipage}
+\end{figure}
+
+\section{Automated Tests Analysis}
+\paragraph{}
+For the analysis of the existing automated tests, the previously defined metrics were considered:
+\begin{itemize}
+  \item \textbf{Test Coverage:} $\geq 80\%$ The percentage of code covered by automated tests.
+  \item \textbf{\% of success of automated tests:} $\geq 95\%$.
+  \item \textbf{\% of success of manual tests:} $100\%$.
+  \item \textbf{Mutation Coverage:} $\geq 70\%$.
+\end{itemize}
+
+The tools used to gather these metrics were JaCoCo for test coverage and PIT for mutation coverage.
+The classes, test classes and methods related to work logging that were analysed were the following:
+\begin{itemize}
+  \item \texttt{WorkLogServiceImplTest}
+  \item \texttt{ControllerFlowIT}: \#testWorkLogCreation.
+  \item \texttt{DomainEntitiesTest}: \#workLogCarriesTemporalData.
+  \item \texttt{WorkLog}
+  \item \texttt{WorkLogServiceImpl}
+  \item \texttt{WorkLogController}
+  \item \texttt{WorkLogMapper}
+\end{itemize}
+
+
+As it shows the Table \ref{tab:worklog-class-coverage}, the test coverage for the
+work logging related classes varies significantly. The \texttt{WorkLogMapper} class has the highest coverage at 94\%,
+indicating that most of its code is exercised by the tests. On the other hand, the \texttt{WorkLogController} class has
+the lowest coverage at 12\%. The \texttt{WorkLogServiceImpl} class also has a relatively low
+coverage of 46\%, which isn't sufficient for a class that handles business logic.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{l c}
+    \toprule
+    \textbf{Class}     & \textbf{Test Coverage (\%)} \\
+    \midrule
+    WorkLog            & 71\%                        \\
+    WorkLogServiceImpl & 46\%                        \\
+    WorkLogController  & 12\%                        \\
+    WorkLogMapper      & 94\%                        \\
+    \bottomrule
+  \end{tabular}
+  \caption{Test coverage for work logging related classes (JaCoCo report)}
+  \label{tab:worklog-class-coverage}
+\end{table}
+
+Regarding mutation coverage, as shown in Table \ref{tab:worklog-mutation-coverage}, the results
+indicate that the mutation coverage is generally low across all classes, with the highest being
+50\% for both the \texttt{WorkLog} and \texttt{WorkLogMapper} classes. This suggests that there
+is room for improvement in the test suite to effectively catch potential issues in the code, especially
+in the \texttt{WorkLogServiceImpl} class.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{l c}
+    \toprule
+    \textbf{Class}     & \textbf{Mutation Coverage (\%) (n killed / n total)} \\
+    \midrule
+    WorkLog            & 50\% (3/6)                                           \\
+    WorkLogServiceImpl & 20\% (10/51)                                         \\
+    WorkLogController  & 29\% (2/7)                                           \\
+    WorkLogMapper      & 50\% (1/2)                                           \\
+    \bottomrule
+  \end{tabular}
+  \caption{Mutation coverage for work logging related classes (PIT report)}
+  \label{tab:worklog-mutation-coverage}
+\end{table}
+
+Finally, the test success rate for the work logging related test classes and methods
+is presented in Table \ref{tab:worklog-success-rate}. The overall success rate is 100\%.
+Although this is good, it is important to note the very low number of tests. This number
+is not sufficient to guarantee the reliability of the code and matches the low coverages
+mentioned earlier.
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \begin{tabular}{l c c c c}
+    \toprule
+    \textbf{Test Class / Method}                      & \textbf{Total} & \textbf{Succeeded} & \textbf{Failed} & \textbf{Success Rate (\%)} \\
+    \midrule
+    WorkLogServiceImplTest                            & 2              & 2                  & 0               & 100\%                      \\
+    ControllerFlowIT (\#testWorkLogCreation)          & 1              & 1                  & 0               & 100\%                      \\
+    DomainEntitiesTest (\#workLogCarriesTemporalData) & 1              & 1                  & 0               & 100\%                      \\
+    \midrule
+    Total                                             & 4              & 4                  & 0               & 100\%                      \\
+    \bottomrule
+  \end{tabular}
+  \caption{Test success rate for work logging related test classes and methods (Surefire and failsafe reports)}
+  \label{tab:worklog-success-rate}
+\end{table}
+
+\section{Conclusion}
+
+\paragraph{}
+Although, as mentioned before, the manual tests have all passed successfully,
+the low number of tests, test coverage and mutation coverage in the automated tests indicate that the existing
+test suite is insufficient to ensure the functional correctness of this part of the project. To improve
+the situation, it is recommended to increase the test coverage, particularly for
+the \texttt{WorkLogServiceImpl} classe, and to enhance the mutation coverage by adding
+more comprehensive test cases that can effectively catch potential issues in the code.
+By addressing these areas, the overall quality and reliability
+of the work logging functionality can be significantly improved.
+
+%% =================================
+\chapter{Maintainability}
+
+\section{Overview}
+\paragraph{}
+This chapter focuses on evaluating the maintainability of production and test code related to
+\textbf{work logging}. The primary goal is to analyse if the the code can be easily modified
+or extended to correct defects, improve performance, or adapt to a changed environment.
+
+To achieve this, it was analyzed the following metrics for production code:
+\begin{itemize}
+  \item Cyclomatic Complexity: $\leq 5$
+  \item Average component dependency  (ACD): $\geq 5$
+  \item Instability: $0.3 \leq I \leq 0.7$
+  \item Maintainability Level : $\geq 80\%$
+\end{itemize}
+
+For the test code, the following metrics were analyzed:
+\begin{itemize}
+  \item Total of test smells: $\leq 10$ per KLOC.
+  \item Test smells critical types: $\leq 2$ (e.g.: Eager Test, Lazy Test)
+\end{itemize}
+
+\section{Maintainability of production code}
+\paragraph{}
+Table~\ref{tab:global-maintainability-metrics} presents the global maintainability metrics of
+the system as reported by Sonargraph, including the average Cyclomatic Complexity since
+we are looking to it as a whole and excluding the instability metric because the same is analysed
+at package/component level.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{l c c}
+    \toprule
+    \textbf{Metric}               & \textbf{Value} & \textbf{Threshold / Reference} \\
+    \midrule
+    Average Cyclomatic Complexity & 1.53           & $\leq 5$                       \\
+    ACD                           & 8.16           & $\geq 5$                       \\
+    Maintainability Level         & 80\%           & $\geq 80\%$                    \\
+    \bottomrule
+  \end{tabular}
+  \caption{Global maintainability metrics of the application (Sonargraph report)}
+  \label{tab:global-maintainability-metrics}
+\end{table}
+
+The overall values indicate that the codebase is relatively easy to understand and modify.
+The \textbf{Average Cyclomatic Complexity} is \textbf{1.53}, which is well below the threshold of \textbf{5}.
+This means that most methods have a simple control flow, are less prone to defects and are
+easier to test and maintain. The \textbf{ACD} is \textbf{8.16}, above the minimum
+reference of \textbf{5}, indicating that components are sufficiently interconnected to enable reuse and
+extension, but not so tightly coupled as to hinder maintainability. This balance supports
+modularity and adaptability. The \textbf{Maintainability Level} is \textbf{80\%}, meeting the industry standard
+threshold and indicating that the code is in a maintainable state, with low technical debt
+and few problematic code patterns.
+
+Together, these values show that the code is straightforward to work with, modifications are unlikely to introduce errors, and future enhancements or bug fixes should be manageable.
+
+\subsection{Manual Calculations}
+\paragraph{}
+For the manual calculations of these metrics, three methods were chosen for the Cyclomatic Complexity metric
+and one class for the Instability metric.
+
+\subsubsection{Cyclomatic Complexity}
+
+McCabe's Cyclomatic Complexity (CC) \cite{mccabeComplexityMeasure1976a} measures
+the number of linearly independent paths through a
+program's source code. To manually calculate CC for a method or function:
+\begin{enumerate}
+  \item Draw the control flow graph (CFG) of the method, where nodes represent code blocks and
+        edges represent control flow.
+  \item Count the number of decision points (e.g., \texttt{if}, \texttt{while}, \texttt{for},
+        \texttt{case} statements).
+  \item Apply the formula: $V(G) = E - N + 2P$, where $E$ is the number of edges, $N$ is
+        the number of nodes, and $P$ is the number of connected components (usually $P=1$ for a single method).
+  \item Alternatively, use the simplified formula: $V(G) = D + 1$, where $D$ is the number of decision points.
+        Because the N and E can be harder to count in complex methods, the simplified formula is often more practical
+        and it gives the same result.
+\end{enumerate}
+
+\paragraph{}
+Differently from recent tools, like SonarQube, for example, McCabe's Cyclomatic Complexity does not consider
+logical operators (e.g., \texttt{\&\&}, \texttt{||}) within conditional statements as separate decision points.
+Each conditional statement is treated as a single decision point regardless of the
+number of logical operators it contains. \cite{UnderstandingMeasuresMetrics2025a}
+
+Starting with a simple method, the \texttt{create} method in the \texttt{WorkLogController} class, as
+it is shown in Listing \ref{lst:worklogcontroller-create}, has a Cyclomatic Complexity of 1.
+There are no decision points or branches in this method; it simply calls the service
+to create a work log and returns the response. Therefore, the CC is calculated as follows:
+\[
+  V(G) = E - N + 2P = 1 - 2 + 2*1 = 1
+\] or using the simplified formula:
+\[
+  V(G) = D + 1 = 0 + 1 = 1
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \scriptsize
+  \begin{minipage}{0.98\textwidth}
+    \begin{lstlisting}[language=java, caption=WorkLogController - create method, label={lst:worklogcontroller-create}]
+      public ResponseEntity<WorkLogResponse> create(@Valid @RequestBody WorkLogRequest request) {
+              return new ResponseEntity<>(workLogService.create(request), HttpStatus.CREATED);
+      }
+  \end{lstlisting}
+  \end{minipage}
+\end{figure}
+
+Next, the \texttt{update} method in the \texttt{WorkLogServiceImpl} class, as shown in
+Listing \ref{lst:WorkLogServiceImpl-updated}, has a Cyclomatic Complexity of 2, because it contains
+two decision points: the first is the call to \texttt{getWorkLog(publicId)}, which may throw an exception if the work log is not found,
+and the second is the conditional check \texttt{if (!previousTask.getId().equals(task.getId()))}, which determines
+whether to recalculate aggregates for the previous task. Therefore, the CC is calculated as follows:
+\[
+  V(G) = D + 1 = 1 + 1 = 2
+\]
+
+\begin{figure}[H]
+  \centering
+  \scriptsize
+  \begin{minipage}{0.98\textwidth}
+    \begin{lstlisting}[language=java, caption=WorkLogController - update method, label={lst:WorkLogServiceImpl-updated}]
+      public WorkLogResponse update(String publicId, WorkLogRequest request) {
+          WorkLog workLog = getWorkLog(publicId);
+      enforceWorkLogMutationPermissions(workLog);
+          Task previousTask = workLog.getTask();
+          Project project = getProjectByIdentifier(request.getProjectName());
+          Task task = getTaskByTitle(project, request.getTaskTitle());
+          User employee = getEmployeeByUsername(request.getEmployeeUsername());
+      enforceWorkLogCreationPermissions(task, employee);
+          validateTaskAssignment(task, employee);
+          workLog.setTask(task);
+          workLog.setEmployee(employee);
+          workLog.setDate(request.getDate());
+          workLog.setHoursWorked(request.getHoursWorked());
+          WorkLog saved = workLogRepository.save(workLog);
+          if (!previousTask.getId().equals(task.getId())) {
+              recalculateAggregates(previousTask);
+          }
+          recalculateAggregates(task);
+          return workLogMapper.toResponse(saved);
+      }
+  \end{lstlisting}
+  \end{minipage}
+\end{figure}
+
+Finally, the method \texttt{enforceWorkLogCreationPermissions} in the \texttt{WorkLogServiceImpl} class,
+as shown in Listing \ref{lst:WorkLogServiceImpl-enforceWorkLogCreationPermissions}, has a Cyclomatic Complexity of 4.
+This is because it contains four decision points:
+the first is the call to \texttt{getWorkLog(publicId)}, which may throw an exception if the work log is not found,
+the second is the call to \texttt{getTaskByTitle(project, request.getTaskTitle())}, which may return null if the task is not found,
+the third is the call to \texttt{getEmployeeByUsername(request.getEmployeeUsername())}, which may return null if the employee is not found,
+and the fourth is the conditional check \texttt{if (!task.getProject().getId().equals(project.getId()))}, which determines
+whether the task belongs to the project. Therefore, the CC is calculated as follows:
+\[
+  V(G) = D + 1 = 3 + 1 = 4
+\]
+
+\begin{figure}[H]
+  \centering
+  \scriptsize
+  \begin{minipage}{0.98\textwidth}
+    \begin{lstlisting}[language=java, caption=WorkLogController - enforceWorkLogCreationPermissions method, label={lst:WorkLogServiceImpl-enforceWorkLogCreationPermissions}]
+      private void enforceWorkLogCreationPermissions(Task task, User employee) {
+          UserRole role = authenticatedUserService.getCurrentRole().orElse(null);
+          if (role != UserRole.EMPLOYEE) {
+              return;
+          }
+          String username = authenticatedUserService.getCurrentUsername()
+                  .orElseThrow(() -> new BusinessException("Unable to determine current user"));
+          if (!username.equals(employee.getUsername())) {
+              throw new BusinessException("Employees can only log hours for themselves");
+          }
+          if (!task.getAssignedEmployee().getUsername().equals(username)) {
+              throw new BusinessException("Employees can only log hours for their assigned tasks");
+          }
+      }
+  \end{lstlisting}
+  \end{minipage}
+\end{figure}
+
+\subsubsection*{Instability}
+
+Instability ($I$) quantifies how likely a component is to change due to dependencies.
+It is calculated as \cite{martin2003agile}:
+\[
+  I = \frac{Efferent\ Couplings}{Afferent\ Couplings + Efferent\ Couplings}
+\]
+Where:
+\begin{itemize}
+  \item \textbf{Efferent Couplings (Ce):} Number of classes outside the component that the component depends on.
+  \item \textbf{Afferent Couplings (Ca):} Number of classes outside the component that depend on the component.
+\end{itemize}
+
+Looking at the \texttt{WorkLogMapper} class, it's possible to identify its dependencies and the classes that depend
+on it to calculate its instability. The \texttt{WorkLogMapper} class has the following dependencies:
+\texttt{TaskResponse}, \texttt{UserResponse}, \texttt{WorkLogResponse},
+\texttt{WorkLog}, \texttt{UserMapper} and \texttt{TaskMapper}.
+This gives us an \textbf{Efferent Couplings (Ce)} of \textbf{6}. Then, the classes that depend
+on \texttt{WorkLogMapper} are the \texttt{WorkLogServiceImpl} and \texttt{WorkLogServiceImplTest} classes.
+This gives us an \textbf{Afferent Couplings (Ca)} of \textbf{2}.
+Therefore, the instability of the \texttt{WorkLogMapper} class is calculated as follows:
+\[
+  I = \frac{Ce}{Ca + Ce} = \frac{6}{2 + 6} = 0.75
+\]
+This value correspond with the value reported by Sonargraph for the \texttt{WorkLogMapper} class.
+
+\section{Maintainability of test code}
+\paragraph{}
+For the analysis of the test code related to work logging, the Checkstyle \cite{Checkstyle1211Checkstyle} tool was used to identify test smells.
+Table~\ref{tab:worklog-test-smells} presents the test smells metrics for the work logging related test code.
+
+In the test class \texttt{WorkLogServiceImplTest}, there are a total of 2 test smells, both of which
+are critical types. When analysed, it was possible to identify that both are false positives,
+because they use an \texttt{assertThrows} statement, which is a valid assertion.
+In the test method \texttt{workLogControllerTracksHours} of the \texttt{ControllerFlowIT} class,
+there are 11 test smells of types Magic Numbers (7),
+Sensitivity Equality (3), and Verbose test (1).
+In the test method \texttt{workLogCarriesTemporalData} of the \texttt{DomainEntitiesTest} class,
+there is a single test smell of type Magic Number.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{l | c }
+    \toprule
+    \textbf{Test Class / Method}                   & \textbf{Total of test smells} \\
+    \midrule
+    WorkLogServiceImplTest                         & 2                             \\
+    ControllerFlowIT\#workLogControllerTracksHours & 11                            \\
+    DomainEntitiesTest\#workLogCarriesTemporalData & 1                             \\
+    \midrule
+    Total                                          & 14                            \\
+    \bottomrule
+  \end{tabular}
+  \caption{Test smells metrics for work logging related test code (Checkstyle report)}
+  \label{tab:worklog-test-smells}
+\end{table}
+
+Since the test related to the work logging functionality is spread across multiple test classes that also
+contain tests for other functionalities, it was difficult to determine the exact KLOC of test code
+related solely to work logging. However, it was created a javascript script to count the test smells per KLOC
+based on the generated Checkstyle report. The script counted a total of \textbf{58 test smells},
+\textbf{1316 LOC} of tests, thus resulting in \textbf{44.07 test smells per KLOC}.
+
+\section{Conclusion}
+
+\paragraph{}
+Based on the gathered data, the maintainability of the work logging related code
+is satisfactory in terms of cyclomatic complexity but the observed instability
+for the \texttt{WorkLogMapper} class exceeds the recommended range, although it is just a Mapper class,
+but this suggests an increased vulnerability to changes in its dependencies. In terms of test code,
+the quantity of test smells surpasses the acceptable thresholds.
+The identified critical types of test smells should be addressed
+to enhance the overall quality of the test suite but they were mostly of type of Magic Numbers.
+Overall, the codebase is maintainable and modifications should be manageable, but
+attention should be given to reducing unnecessary dependencies in key classes to further improve stability
+and follow best practices as well.
+
+%% =================================		
+\chapter{Performance}
+
+\section{Overview}
+
+\paragraph{}
+\sloppy
+Since the project under analysis is for internal usage and the company has over 100 employees,
+it was defined that the system should be able to handle at least 100 concurrent users
+even if not all employees will be using the system at the same time but expecting
+an increased usage at the end of each day when employees log their work hours.
+So, the endpoints that were chosen to be tested were the \texttt{POST /work-logs} endpoint,
+which is responsible for creating work logs in the system and the \texttt{GET /work-logs/task/{taskId}?projectName={projName}} endpoint, which retrieves the work logs for a given
+task. These 2 endpoints are expected to be used frequently by employees since the most
+expected scenario is the employees accessing the system to log their work hours
+for a specific task.
+
+To evaluate the performance of these endpoints, JMeter \cite{ApacheJMeterApache} and K6 \cite{LoadTestingEngineering} were used to
+verify the following metrics for different performance tests:
+
+\textbf{Load Test}
+\begin{itemize}
+  \item \textbf{Number of threads:} $40$ threads.
+        Simulates a typical number of concurrent users at the end of the day registering their work hours.
+  \item \textbf{Average response time:} $\leq 500$ ms.
+        Ensures a smooth and responsive experience (unlike Jira which can be very slow at times).
+  \item \textbf{Ramp-up period:} $10$ seconds.
+        Gradually applies load to avoid sudden spikes that could mislead result interpretation.
+  \item \textbf{Total requests:} $80$ requests.
+        Typical load with each user making 2 requests (view, refresh // add, edit).
+  \item \textbf{Error rate:} $< 1\%$.
+        Demonstrates reliability under normal operating conditions.
+\end{itemize}
+
+\textbf{Stress Test}
+\begin{itemize}
+  \item \textbf{Target of threads:} $200$ threads.
+        Beyond the expected maximum load to test system limits.
+  \item \textbf{Ramp-up period:} $30$ seconds.
+        Applies maximum load gradually to observe behavior under stress and identify the breaking point.
+  \item \textbf{Maximum duration:} $3$ minutes.
+        Limits the test to avoid excessive overload, focusing on identifying failures under stress.
+  \item \textbf{P(95) allowed latency:} $\leq 2000$ ms.
+        Ensures that even under stress, the majority of requests remain within acceptable response times.
+  \item \textbf{Degradation point:} latency increase $\geq 200\%$ compared to baseline.
+        Identifies when the system starts losing performance.
+  \item \textbf{Error rate under stress:} $< 5\%$.
+        Allows minor transient failures, but critical errors must be investigated.
+\end{itemize}
+
+\textbf{Soak Test}
+\begin{itemize}
+  \item \textbf{Number of threads:} $40$ threads.
+        Simulates a typical number of concurrent users at the end of the day registering their work hours.
+  \item \textbf{Ramp-up:} $20$ seconds.
+        Gradually applies load to avoid sudden spikes that could mislead result interpretation.
+  \item \textbf{Maximum duration:} $5$ minutes.
+        Limits the test to observe stability in a short window, suitable for the project context.
+  \item \textbf{Response time trend:} Stable ($\pm 10\%$ variation).
+        Demonstrates absence of degradation over time.
+  \item \textbf{Error trend:} Stable ($< 1\%$ variation).
+        Indicates sustained reliability.
+\end{itemize}
+
+\section{Load test}
+\paragraph{}
+As it can be seen in Table~\ref{tab:jmeter-load-results} and Table~\ref{tab:k6-load-results}, both JMeter
+and K6 load tests met the defined performance criteria. The average response times
+for both the POST and GET requests were well within the acceptable limits,
+with JMeter showing particularly lower values compared to K6 but the reason is unknown.
+
+\begin{table}[!ht]
+  \centering
+  \caption{JMeter Load Test Results}
+  \begin{tabular}{|l|l|l|l|l|l|}
+    \hline
+    \textbf{Label} & \textbf{\# Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{Error \%} \\ \hline
+    POST Request   & 80                  & 29                    & 15                & 46                & 0                 \\ \hline
+    GET Request    & 80                  & 118                   & 111               & 148               & 0                 \\ \hline
+  \end{tabular}
+  \label{tab:jmeter-load-results}
+\end{table}
+
+\begin{table}[!ht]
+  \centering
+  \caption{K6 Load Test Results}
+  \begin{tabular}{|l|l|l|l|l|l|}
+    \hline
+    \textbf{Label} & \textbf{\# Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{Error \%} \\ \hline
+    POST Request   & 80                  & 125.12                & 40.82             & 211.73            & 0                 \\ \hline
+    GET Request    & 80                  & 30.04                 & 12.30             & 47.57             & 0                 \\ \hline
+  \end{tabular}
+  \label{tab:k6-load-results}
+\end{table}
+
+\section{Stress test}
+\paragraph{}
+As it can be seen in Table~\ref{tab:jmeter-stress-results} and Table~\ref{tab:k6-stress-results},
+both JMeter and K6 stress tests met the defined performance criteria.
+The P(95) latencies for both the POST and GET requests were within the acceptable limits.
+
+\begin{table}[!ht]
+  \centering
+  \caption{JMeter Stress Test Results}
+  \begin{tabular}{|l|l|l|l|l|l|l|}
+    \hline
+    \textbf{Label} & \textbf{\# Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{P(95) (ms)} & \textbf{Error \%} \\ \hline
+    POST Request   & 36928               & 898                   & 5                 & 3454              & 1728                & 0                 \\ \hline
+    GET Request    & 874010              & 75                    & 2                 & 576               & 195                 & 0                 \\ \hline
+  \end{tabular}
+  \label{tab:jmeter-stress-results}
+\end{table}
+
+\begin{table}[!ht]
+  \centering
+  \caption{K6 Stress Test Results}
+  \begin{tabular}{|l|l|l|l|l|l|l|}
+    \hline
+    \textbf{Label} & \textbf{\# Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{P(95) (ms)} & \textbf{Error \%} \\ \hline
+    POST Request   & 28931               & 145.17                & 3.57              & 1829.44           & 475.96              & 0                 \\ \hline
+    GET Request    & 32776               & 8.79                  & 1.67              & 74.43             & 17.02               & 0                 \\ \hline
+  \end{tabular}
+  \label{tab:k6-stress-results}
+\end{table}
+
+To analyse the degradation point, a javascript script was created to analyse the raw data from K6. Since there
+was a lot of data, the response times were averaged every 10 seconds to create a trend line.
+
+As seen in the Figure \ref{fig:k6-stress-post-degradation}, for the POST request,
+there was a peak way above the baseline (125.12ms avg from the load test).
+However, it quickly returned to levels below the baseline as soon it started to ramp down the concurrent users.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\textwidth]{./figs/POST_stressTest_degradation.png}
+  \caption{K6 POST Stress Test Degradation Trend}
+  \label{fig:k6-stress-post-degradation}
+\end{figure}
+
+Since the goal was to verify if the degradation threshold was reached, another graph was created to
+show the percentage increase compared to the baseline, as shown in
+Figure \ref{fig:k6-stress-post-degradation-percent}. As it is visible, the degradation threshold
+(200\% increase), on average, was never reached during the test, being
+the highest point between 150\%-199\% increase.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\textwidth]{./figs/POST_stressTest_degradation_percent.png}
+  \caption{K6 POST Stress Test Degradation Percentage Trend}
+  \label{fig:k6-stress-post-degradation-percent}
+\end{figure}
+
+The GET request, as shown in Figure \ref{fig:k6-stress-get-degradation}
+and Figure \ref{fig:k6-stress-get-degradation-percent}, the degradation threshold was never reached,
+with the response times remaining consistently below the baseline (30ms avg from the load test).
+Even under stress, the system maintained stable performance for GET requests getting better
+average response times than during the load test.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\textwidth]{./figs/GET_stressTest_degradation.png}
+  \caption{K6 GET Stress Test Degradation Trend}
+  \label{fig:k6-stress-get-degradation}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\textwidth]{./figs/GET_stressTest_degradation_percent.png}
+  \caption{K6 GET Stress Test Degradation Percentage Trend}
+  \label{fig:k6-stress-get-degradation-percent}
+\end{figure}
+
+\subsection{Academic experiment}
+\paragraph{}
+Since the degradation point was not clearly identified during the stress test,
+an academic experiment was conducted to push the limits of the system.
+Using K6, the number of concurrent users was increased to 10000 threads
+with a ramp-up period of 10 seconds and a test duration of 30 seconds.
+
+As it can be seen in Table~\ref{tab:k6-stress-academic-experiment-results},
+the results of the academic experiment stress test showed a significant increase
+in average response times and P(95) latencies for both the POST and GET requests.
+It can be conclued that the system reached its degradation point under this extreme load,
+as the average response times and P(95) latencies exceeded the defined acceptable limits.
+
+\begin{table}[!ht]
+  \centering
+  \caption{K6 Stress Test Results - Academic Experiment}
+  \begin{tabular}{|l|l|l|l|l|l|l|}
+    \hline
+    \textbf{Label} & \textbf{\# Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{P(95) (ms)} & \textbf{Error \%} \\ \hline
+    POST Request   & 10631               & 21285.43              & 0.00              & 52341.05          & 48947.44               & 0                 \\ \hline
+    GET Request    & 80015               & 1858.37               & 0                 & 3512.71           & 3036.74             & 2                 \\ \hline
+  \end{tabular}
+  \label{tab:k6-stress-academic-experiment-results}
+\end{table}
+
+\section{Soak test}
+
+As seen in Table~\ref{tab:jmeter-soak-results} and Table~\ref{tab:k6-soak-results}, although
+the results differ between JMeter and K6, both soak tests presented good results.
+Both had 95th percentile response times below $500$ms and even $100$ms.
+
+\begin{table}[!ht]
+  \centering
+  \caption{JMeter Soak Test Results}
+  \begin{tabular}{|l|l|l|l|l|l|l|}
+    \hline
+    \textbf{Label} & \textbf{\# Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{P(95) (ms)} & \textbf{Error \%} \\ \hline
+    POST Request   & 47005               & 247                   & 3                 & 3014              & 483                 & 0                 \\ \hline
+    GET Request    & 709599              & 16                    & 1                 & 99                & 31                  & 0                 \\ \hline
+  \end{tabular}
+  \label{tab:jmeter-soak-results}
+\end{table}
+
+\begin{table}[!ht]
+  \centering
+  \caption{K6 Soak Test Results}
+  \begin{tabular}{|l|l|l|l|l|l|l|}
+    \hline
+    \textbf{Label} & \textbf{\# Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{P(95) (ms)} & \textbf{Error \%} \\ \hline
+    POST Request   & 11421               & 17.15                 & 3.43              & 112.71            & 33.41               & 0                 \\ \hline
+    GET Request    & 11505               & 8.74                  & 1.95              & 50.44             & 15.11               & 0                 \\ \hline
+  \end{tabular}
+  \label{tab:k6-soak-results}
+\end{table}
+
+To analyse the variation in response time during the soak test, a javascript script was created
+to analyse the raw data from K6. Since there was a lot of data, the response times were averaged every 10 seconds
+to create a trend line with the baseline being calculated from the first 20 seconds of data (avg time response).
+The results are shown in the Figures \ref{fig:k6-soak-post-variation-trend}
+and \ref{fig:k6-soak-get-variation-trend}. It was possible to observe on the POST request
+that the response time variation was above the baseline although the difference between each point in the graph
+was not very high, indicating that although the average response time was increasing, there were no spikes.
+The GET request faced a similar situation, with the response time variation being above the baseline but with
+small differences between each point in the graph. It is possible to observe that the GET request
+had more ups and downs compared to the POST request, indicating a less stable response time variation.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\textwidth]{./figs/POST_soakTest_responseTime_variation.png}
+  \caption{K6 POST Soak Test Response Time Variation Trend}
+  \label{fig:k6-soak-post-variation-trend}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\textwidth]{./figs/GET_soakTest_responseTime_variation.png}
+  \caption{K6 GET Soak Test Variation Trend}
+  \label{fig:k6-soak-get-variation-trend}
+\end{figure}
+
+\section{Conclusion}
+
+\paragraph{}
+The performance evaluation of the work logging endpoints demonstrated that the system meets
+the defined requirements for load, stress, and soak tests. Both JMeter and K6 results
+showed that the average and the 95th percentile response times remained well within acceptable
+thresholds, with no errors observed during testing. Under typical and peak loads,
+the system maintained stable performance, and no significant degradation or instability
+was detected, even as the number of concurrent users increased. These results indicate
+that the application is capable of supporting the expected usage patterns and can handle
+short-term spikes and sustained activity without compromising responsiveness or reliability.
+Continued monitoring and periodic retesting are recommended as the system evolves, but current
+evidence supports the system's readiness for production use from a performance perspective.
+%% =================================
+\chapter{Security}
+
+\section{Overview}
+\paragraph{}
+This chapter focuses on evaluating the security of production code related to
+\textbf{work logging}. The primary goals are to analyse the dependencies vulnerabilities
+and to identify potential security vulnerabilities due to lack of validation in
+the data received by the application on its endpoints. For this analyse, the
+OWASP Dependency-Check tool \cite{OWASPDependencyCheckOWASP} and the Semgrep tool \cite{DocsHomeSemgrep2025}
+to verify the following metrics:
+
+\textbf{Dependency Vulnerabilities}
+\begin{itemize}
+  \item \textbf{Critical vulnerabilities:} 0 allowed.
+        Any critical vulnerability must be fixed before reuse.
+  \item \textbf{High vulnerabilities:} $\leq 2$; \textbf{medium:} $\leq 5$.
+        Acceptable exposure according to OWASP Dependency-Check.
+\end{itemize}
+
+\textbf{Entries Validation}
+\begin{itemize}
+  \item \textbf{Input validation enforcement rate:} $\geq 95\%$.
+        Nearly all endpoints must validate inputs.
+  \item \textbf{Critical validation weaknesses:} 0 critical, $\leq 2$ high.
+        Prevents injection or data corruption risks.
+\end{itemize}
+
+\section{Dependency Vulnerabilities}
+\paragraph{}
+Two dependencies of the project were chosed to be analysed with the OWASP Dependency-Check tool:
+\begin{itemize}
+  \item Swagger UI (swagger-ui-5.13.0.jar: swagger-ui-bundle.js): Medium Severity; 3 vulnerabilities found
+  \item Spring Core (spring-core-6.1.6.jar): Medium Severity; 1 vulnerability found
+\end{itemize}
+
+\subsection*{Swagger UI}
+The following vulnerabilities were found in the Swagger UI dependency:
+\begin{itemize}
+  \item \textbf{CVE-2024-45801} (Medium 6.1): DOMPurify was vulnerable to XSS via crafted HTML
+        in SVG elements. \cite{NVDCVE202445801}
+  \item \textbf{CVE-2024-47875} (Medium 6.1): DOMPurify was vulnerable to nesting-based
+        mXSS (mutation cross-site scripting). \cite{NVDCVE202447875}
+  \item \textbf{CVE-2025-26791} (Medium 6.1): DOMPurify before 3.2.4 has an incorrect template
+        literal regular expression, leading to potential mXSS vulnerabilities. \cite{NVDCVE202526791}
+\end{itemize}
+
+To fix these vulnerabilities, it is necessary to update the Swagger UI dependency
+to a version that includes the patched DOMPurify library. The project uses
+the Springdoc OpenAPI library to integrate Swagger UI, so updating the
+Springdoc OpenAPI dependency to version 2.5.0 or later will resolve these vulnerabilities.
+The Maven dependency for Springdoc OpenAPI Swagger UI is shown in Listing \ref{lst:springdoc-swagger-dependency}.
+If Springdoc doesn't yet include the fixed version of Swagger UI, it may be necessary to
+manually override the Swagger UI version in the project's dependency management.
+\begin{figure}[H]
+  \centering
+  \scriptsize
+  \begin{lstlisting}[language=xml, caption=Springdoc OpenAPI Swagger UI Maven dependency, 
+  label={lst:springdoc-swagger-dependency}]
+  <dependency>
+    <groupId>org.springdoc</groupId>
+    <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+    <version>2.5.0</version>
+  </dependency>
+\end{lstlisting}
+\end{figure}
+
+The estimated effort to fix these vulnerabilities is around 30 minutes to 1 hour,
+mainly involving updating the dependency version and testing to ensure compatibility.
+
+\subsection*{Spring Core}
+The following vulnerability was found in the Spring Core dependency:
+\begin{itemize}
+  \item \textbf{CVE-2024-38820} (Medium 5.3): DataBinder's disallowedFields patterns became
+        case insensitive after a previous fix, but String.toLowerCase() can behave differently
+        by locale, potentially leaving some fields unprotected. \cite{NVDCVE202438820}
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \scriptsize
+  \begin{lstlisting}[language=xml, caption=Spring Boot Parent Maven dependency, 
+  label={lst:springdoc-swagger-dependency}]
+  <parent>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-parent</artifactId>
+      <version>3.2.5</version>
+  </parent>
+\end{lstlisting}
+\end{figure}
+
+To fix this vulnerability, it is necessary to bump the Spring Boot version to 3.2.6 or later,
+which will update the Spring Core dependency to a version that includes the fix for this vulnerability.
+The estimated effort to fix this vulnerability is around 1 to 2 hours, mainly involving updating the
+Spring Boot version and testing to ensure compatibility.
+
+\section{Entries Validation}
+\paragraph{}
+To analyse the input validation on the work logging related endpoints,
+the Semgrep tool was used to scan the production code for potential validation weaknesses. For this,
+a custom validation rule was created to identify endpoints that do not validate
+the input data received in the request body. The rule checks for the presence of
+the \texttt{@Valid} annotation on the request body parameters of controller methods and
+on the DTO classes used in the request body checks for validation annotations on the fields such as
+\texttt{@NotNull}, \texttt{@Size}, \texttt{@Pattern}, among others.
+After running the Semgrep scan, it was found that all work logging related endpoints
+have proper input validation enforced, resulting in an input validation enforcement rate of 100\%.
+
+\section{Conclusion}
+\paragraph{}
+Based on the security analysis, the work logging functionality demonstrates a strong
+security posture in terms of input validation. For the two chosen dependencies, the OWASP
+Dependency-Check tool identified only medium severity vulnerabilities in Swagger UI
+and Spring Core, with no critical or high vulnerabilities present. These issues can be
+remediated with straightforward dependency updates, requiring minimal effort. Additionally,
+the Semgrep scan confirmed that all relevant endpoints enforce proper input validation,
+achieving a 100\% enforcement rate and no critical validation weaknesses. Overall, the
+current state of security for this part of the project is satisfactory, with no major risks
+identified. Addressing the detected medium vulnerabilities will further strengthen the system's
+security and support its safe reuse.
+
+%% =================================
+\chapter{Architectural compliance}
+
+\section{Overview}
+\paragraph{}
+This chapter focuses on evaluating the architectural compliance of the application by implementing
+fitness functions. Fitness functions are automated tests that verify whether the code adheres to
+the defined architectural rules and constraints \cite{ford2017building}. The goal is to ensure that the architecture
+remains consistent and that any deviations are identified and addressed promptly.
+For this analysis, two fitness functions were implemented using the ArchUnit
+library \cite{gafertUnitTestYour}.
+The fitness functions were designed to check specific architectural constraints:
+\begin{itemize}
+  \item \textbf{Class and package containment:} Ensure that all classes are located
+        in their respective packages and that they do not depend on classes from other packages.
+  \item \textbf{Inheritance:} Ensure that certain classes inherit from specific base classes or implement
+        specific interfaces as per the architectural design.
+\end{itemize}
+
+\section{Class and package containment}
+\paragraph{}
+The fitness functions shown in Listing \ref{lst:class-and-package-containment}
+checks that all classes are located in their respective packages and it is available in the repository
+at \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/main/Part1/project/src/test/java/com/example/projectmanagement/ArchitecturalTests.java}.
+
+\begin{figure}[H]
+  \centering
+  \scriptsize
+  \begin{lstlisting}[language=java, caption=Class and package containment fitness functions, label={lst:class-and-package-containment}]
+  @ArchTest
+  public static final ArchRule ONLY_CONTROLLERS_IN_CONTROLLER_PACKAGE = 
+    ArchRuleDefinition.classes()
+    .that().resideInAPackage("..controller..")
+    .should().beAnnotatedWith(RestController.class)
+    .orShould().beAnnotatedWith(Controller.class)
+    .because("Only controller classes should reside in the controller package.");
+
+  @ArchTest
+  public static final ArchRule ONLY_REPOSITORIES_IN_REPOSITORY_PACKAGE = 
+    ArchRuleDefinition.classes()
+    .that().resideInAPackage("..repository..")
+    .should().haveSimpleNameEndingWith("Repository").andShould()
+    .beAssignableTo(JpaRepository.class)
+    .because("Only repository classes should reside in the repository package.");
+
+  @ArchTest
+  public static final ArchRule ONLY_SERVICES_IN_SERVICE_PACKAGE = 
+    ArchRuleDefinition.classes()
+    .that().resideInAPackage("..service..")
+    .should().haveSimpleNameContaining("Service")
+    .because("Only service classes should reside in the service package.");
+
+  @ArchTest
+  public static final ArchRule ONLY_SERVICES_IMPL_IN_SERVICE_IMPL_PACKAGE = 
+    ArchRuleDefinition.classes()
+    .that().resideInAPackage("..service.impl..")
+    .should().haveSimpleNameEndingWith("ServiceImpl")
+    .because("Only service implementation classes should reside 
+    in the service.impl package.");
+\end{lstlisting}
+\end{figure}
+
+In the Surefire report, it is possible to see that all fitness functions passed successfully,
+indicating that the code adheres to the defined architectural constraints regarding class and package containment.
+To make these fitness functions fail, one could move a Controller class to a different package,
+such as the service package. This would violate the rule that only service classes should reside
+in the service package, causing the fitness function to fail.
+
+\section{Inheritance}
+\paragraph{}
+Since the project does not have inheritance relationships defined in its architecture,
+fitness functions were created to check implementation of interfaces and, in the respository layer,
+to check if the repositories extend the JpaRepository interface. The fitness functions shown in Listing \ref{lst:inheritance}
+checks if the ServiceImpl classes implement their respective interfaces and if the repositories
+extend the JpaRepository interface. These fitness functions are available at
+at \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/main/Part1/project/src/test/java/com/example/projectmanagement/ArchitecturalTests.java}.
+
+\begin{figure}[H]
+  \centering
+  \scriptsize % or \tiny
+  \begin{lstlisting}[language=java, caption=Inheritance fitness functions, label={lst:inheritance}]
+  @ArchTest
+  public static final ArchRule REPOSITORIES_EXTEND_JPA_REPOSITORY =
+    ArchRuleDefinition.classes()
+      .that().resideInAPackage("..repository..")
+      .should().beAssignableTo(JpaRepository.class)
+      .because("Repository classes should extend JpaRepository 
+      to provide CRUD operations and Spring Data integration.");
+
+    @ArchTest
+    public static final ArchRule AUTHSERVICEIMPL_IMPLEMENTS_AUTHSERVICE =
+      ArchRuleDefinition.classes()
+        .that().haveSimpleName("AuthServiceImpl")
+        .should().implement(AuthService.class)
+        .because("AuthServiceImpl must implement AuthService interface.");
+
+    @ArchTest
+    public static final ArchRule PROJECTSERVICEIMPL_IMPLEMENTS_PROJECTSERVICE =
+      ArchRuleDefinition.classes()
+        .that().haveSimpleName("ProjectServiceImpl")
+        .should().implement(ProjectService.class)
+        .because("ProjectServiceImpl must implement ProjectService interface.");
+
+    // Additional fitness functions for other ServiceImpl classes...
+\end{lstlisting}
+\end{figure}
+
+In the Surefire report, it is possible to see that all fitness functions passed successfully,
+indicating that the code adheres to the defined architectural constraints regarding inheritance.
+To make these fitness functions fail, one could modify a ServiceImpl class to not implement
+its respective interface. For example, removing the implementation of the AuthService interface
+from the AuthServiceImpl class would violate the rule that AuthServiceImpl must implement
+the AuthService interface, causing the fitness function to fail.
+
+\section{Conclusion}
+\paragraph{}
+In conclusion, the architectural fitness functions proved to be an effective means of verifying
+the adherence of the codebase to the defined architectural constraints. The use of ArchUnit
+allowed for the automated testing of these constraints, providing quick feedback during the
+development process. By enforcing these architectural rules, the team can ensure a more
+maintainable and scalable codebase.
+
+%% =================================
+\chapter{Other issues}
+\paragraph{}
+As a group we agreed on the following conventions to be followed during the analyse of the project:
+\begin{itemize}
+  \item \textbf{Commit convention:} All commit messages should follow the
+        Conventional Commits specification mentioned in the Global Report.
+        Here's an example of a valid commit message: \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/commit/a797d1d4dd4959a4827b69fc63b3cd8c3beb3e54}
+  \item \textbf{Global reports:} All the reports generated by the used tools that are common to all
+        the elements of the group, should be placed in the \texttt{Part1/documentation/shared/toolsReports} available at \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/tree/main/Part1/documentation/shared/toolsReports}.
+  \item \textbf{Common scripts:} All the scripts created to analyse data from the tools that are common to all
+        the elements of the group, should be placed in the \texttt{Part1/documentation/shared/scripts} available at \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/tree/main/Part1/documentation/shared/scripts}.
+  \item \textbf{Performance tests raw data:} The raw data generated from performance tests that is
+        bigger than 100MB should not be committed to the repository due to size limitations but it is available
+        upon request.
+\end{itemize}
+
+
+%% =================================
+\chapter{Conclusions}\label{conclusions}
+\paragraph{}
+Based on the analysis performed throughout this report, several key findings emerged regarding
+the quality and reusability of the evaluated project. The automated and manual tests provided
+strong evidence of functional correctness, with all the test cases passing but on the other hand,
+the test coverage could be higher and cover more branches in order to improve overall code quality and
+guarantee that all scenarios are tested. The test schools should also be addressed to improve the
+quality of the test suite.
+
+Maintainability metrics and static analysis tools indicated that the code is generally
+well-structured, with manageable complexity and few code smells.
+
+Performance testing showed that the system meets expected benchmarks under typical load,
+and no significant degradation was observed.
+
+Security analysis did not
+reveal any critical vulnerabilities in dependencies or input validation mechanisms.
+
+Architectural compliance was thoroughly assessed using ArchUnit
+fitness functions, which confirmed that the codebase adheres to the defined architectural rules,
+such as proper class/package containment and interface implementation.
+
+In summary, given this evidence, the project demonstrates a good degree of quality
+on work loggings related functionality and
+is suitable for reuse with confidence in its functionality, maintainability,
+performance, security, and architectural integrity. The project team should continue to monitor
+these aspects to ensure sustained quality over time but given the context where it will be used,
+the observed quality is satisfactory.
+
+
+
+\bibliographystyle{plainurl}
+\renewcommand\bibname{References}
+\bibliography{ref}
+\label{references}
+\addcontentsline{toc}{chapter}{References}
+
+\end{document}

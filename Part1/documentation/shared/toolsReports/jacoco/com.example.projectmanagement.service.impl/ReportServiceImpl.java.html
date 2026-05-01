@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReportServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.service.impl</a> &gt; <span class="el_source">ReportServiceImpl.java</span></div><h1>ReportServiceImpl.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.service.impl;
+
+import com.example.projectmanagement.dto.request.ReportRequest;
+import com.example.projectmanagement.dto.response.ReportResponse;
+import com.example.projectmanagement.exception.BusinessException;
+import com.example.projectmanagement.exception.ResourceNotFoundException;
+import com.example.projectmanagement.mapper.ReportMapper;
+import com.example.projectmanagement.model.Project;
+import com.example.projectmanagement.model.Report;
+import com.example.projectmanagement.model.ReportComment;
+import com.example.projectmanagement.repository.ProjectRepository;
+import com.example.projectmanagement.repository.ReportRepository;
+import com.example.projectmanagement.service.ReportService;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Service
+@Transactional
+public class ReportServiceImpl implements ReportService {
+
+    private final ReportRepository reportRepository;
+    private final ProjectRepository projectRepository;
+    private final ReportMapper reportMapper;
+
+    public ReportServiceImpl(ReportRepository reportRepository,
+                             ProjectRepository projectRepository,
+<span class="fc" id="L33">                             ReportMapper reportMapper) {</span>
+<span class="fc" id="L34">        this.reportRepository = reportRepository;</span>
+<span class="fc" id="L35">        this.projectRepository = projectRepository;</span>
+<span class="fc" id="L36">        this.reportMapper = reportMapper;</span>
+<span class="fc" id="L37">    }</span>
+
+    @Override
+    public ReportResponse create(ReportRequest request) {
+<span class="fc" id="L41">        Project project = getProjectByIdentifier(request.getProjectName());</span>
+<span class="nc" id="L42">        reportRepository.findByProject(project).ifPresent(report -&gt; {</span>
+<span class="fc" id="L43">            throw new BusinessException(&quot;Report already exists for this project&quot;);</span>
+        });
+<span class="nc" id="L45">        Report report = buildReport(project, null);</span>
+<span class="nc" id="L46">        appendCommentIfPresent(report, request.getComment());</span>
+<span class="nc" id="L47">        return reportMapper.toResponse(reportRepository.save(report));</span>
+    }
+
+    @Override
+    public ReportResponse updateByProject(String projectIdentifier, ReportRequest request) {
+<span class="fc" id="L52">        Report report = getReportByProjectIdentifier(projectIdentifier);</span>
+
+<span class="fc" id="L54">        Project targetProject = getProjectByIdentifier(request.getProjectName());</span>
+<span class="fc" id="L55">        reportRepository.findByProject(targetProject)</span>
+<span class="pc bpc" id="L56" title="1 of 2 branches missed.">                .filter(existing -&gt; !existing.getId().equals(report.getId()))</span>
+<span class="nc" id="L57">                .ifPresent(existing -&gt; {</span>
+<span class="fc" id="L58">                    throw new BusinessException(&quot;Another report already exists for this project&quot;);</span>
+                });
+
+<span class="nc" id="L61">        report.setProject(targetProject);</span>
+<span class="nc" id="L62">        updateReportMetrics(report, targetProject);</span>
+<span class="nc" id="L63">        appendCommentIfPresent(report, request.getComment());</span>
+<span class="nc" id="L64">        return reportMapper.toResponse(reportRepository.save(report));</span>
+    }
+
+    @Override
+    public void delete(String publicId) {
+<span class="nc" id="L69">        Report report = getReport(publicId);</span>
+<span class="nc" id="L70">        reportRepository.delete(report);</span>
+<span class="nc" id="L71">    }</span>
+
+    @Override
+    @Transactional(readOnly = true)
+    public ReportResponse getById(String publicId) {
+<span class="nc" id="L76">        return reportMapper.toResponse(getReport(publicId));</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;ReportResponse&gt; getAll() {
+<span class="nc" id="L82">        return reportRepository.findAll().stream()</span>
+<span class="nc" id="L83">                .map(reportMapper::toResponse)</span>
+<span class="nc" id="L84">                .toList();</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ReportResponse getByProject(String projectId) {
+<span class="fc" id="L90">        Project project = getProjectByIdentifier(projectId);</span>
+<span class="fc" id="L91">        Report report = reportRepository.findByProject(project)</span>
+<span class="pc" id="L92">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Report not found for project&quot;));</span>
+<span class="fc" id="L93">        return reportMapper.toResponse(report);</span>
+    }
+
+    private Project getProjectByIdentifier(String identifier) {
+<span class="fc" id="L97">        return projectRepository.findByPublicId(identifier)</span>
+<span class="fc" id="L98">                .orElseGet(() -&gt; projectRepository.findByName(identifier)</span>
+<span class="pc" id="L99">                        .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Project not found&quot;)));</span>
+    }
+
+    private Report getReport(String publicId) {
+<span class="nc" id="L103">        return reportRepository.findByPublicId(publicId)</span>
+<span class="nc" id="L104">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Report not found&quot;));</span>
+    }
+
+    private Report getReportByProjectIdentifier(String identifier) {
+<span class="fc" id="L108">        return reportRepository.findByProject_PublicId(identifier)</span>
+<span class="pc" id="L109">                .or(() -&gt; reportRepository.findByProject_Name(identifier))</span>
+<span class="pc" id="L110">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Report not found for project&quot;));</span>
+    }
+
+    private Report buildReport(Project project, Report existing) {
+<span class="nc" id="L114">        Report report = existing;</span>
+<span class="nc bnc" id="L115" title="All 2 branches missed.">        if (report == null) {</span>
+<span class="nc" id="L116">            report = new Report(null, UUID.randomUUID().toString(), project,</span>
+<span class="nc" id="L117">                    project.getTotalEstimatedHours(), project.getTotalWorkedHours(), BigDecimal.ZERO, false, new ArrayList&lt;&gt;());</span>
+        }
+<span class="nc" id="L119">        updateReportMetrics(report, project);</span>
+<span class="nc" id="L120">        return report;</span>
+    }
+
+    private void updateReportMetrics(Report report, Project project) {
+<span class="nc" id="L124">        BigDecimal remainingBudget = project.getBudget()</span>
+<span class="nc" id="L125">                .subtract(project.getHourlyRate().multiply(project.getTotalWorkedHours()));</span>
+<span class="nc bnc" id="L126" title="All 2 branches missed.">        boolean overBudget = remainingBudget.signum() &lt; 0;</span>
+<span class="nc" id="L127">        report.setTotalEstimatedHours(project.getTotalEstimatedHours());</span>
+<span class="nc" id="L128">        report.setTotalWorkedHours(project.getTotalWorkedHours());</span>
+<span class="nc" id="L129">        report.setRemainingBudget(remainingBudget);</span>
+<span class="nc" id="L130">        report.setOverBudget(overBudget);</span>
+<span class="nc" id="L131">    }</span>
+
+    private void appendCommentIfPresent(Report report, String commentText) {
+<span class="nc bnc" id="L134" title="All 2 branches missed.">        if (commentText == null) {</span>
+<span class="nc" id="L135">            return;</span>
+        }
+<span class="nc" id="L137">        String trimmed = commentText.trim();</span>
+<span class="nc bnc" id="L138" title="All 2 branches missed.">        if (trimmed.isEmpty()) {</span>
+<span class="nc" id="L139">            return;</span>
+        }
+<span class="nc" id="L141">        report.addComment(new ReportComment(LocalDateTime.now(), trimmed));</span>
+<span class="nc" id="L142">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

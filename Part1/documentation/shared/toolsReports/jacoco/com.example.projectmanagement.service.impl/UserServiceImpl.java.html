@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.service.impl</a> &gt; <span class="el_source">UserServiceImpl.java</span></div><h1>UserServiceImpl.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.service.impl;
+
+import com.example.projectmanagement.dto.request.UserRequest;
+import com.example.projectmanagement.dto.response.UserResponse;
+import com.example.projectmanagement.exception.BusinessException;
+import com.example.projectmanagement.exception.ResourceNotFoundException;
+import com.example.projectmanagement.mapper.UserMapper;
+import com.example.projectmanagement.model.User;
+import com.example.projectmanagement.repository.UserRepository;
+import com.example.projectmanagement.service.UserService;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.UUID;
+
+@Service
+@Transactional
+public class UserServiceImpl implements UserService {
+
+    private final UserRepository userRepository;
+    private final UserMapper userMapper;
+    private final PasswordEncoder passwordEncoder;
+
+    public UserServiceImpl(UserRepository userRepository,
+                           UserMapper userMapper,
+<span class="fc" id="L28">                           PasswordEncoder passwordEncoder) {</span>
+<span class="fc" id="L29">        this.userRepository = userRepository;</span>
+<span class="fc" id="L30">        this.userMapper = userMapper;</span>
+<span class="fc" id="L31">        this.passwordEncoder = passwordEncoder;</span>
+<span class="fc" id="L32">    }</span>
+
+    @Override
+    public UserResponse create(UserRequest request) {
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        if (userRepository.existsByUsername(request.getUsername())) {</span>
+<span class="fc" id="L37">            throw new BusinessException(&quot;Username already exists&quot;);</span>
+        }
+<span class="fc" id="L39">        User user = new User(</span>
+                null,
+<span class="fc" id="L41">                UUID.randomUUID().toString(),</span>
+<span class="fc" id="L42">                request.getUsername(),</span>
+<span class="fc" id="L43">                passwordEncoder.encode(request.getPassword()),</span>
+<span class="fc" id="L44">                request.getRole()</span>
+        );
+<span class="fc" id="L46">        return userMapper.toResponse(userRepository.save(user));</span>
+    }
+
+    @Override
+    public UserResponse update(String publicId, UserRequest request) {
+<span class="fc" id="L51">        User user = getUserEntity(publicId);</span>
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        if (!user.getUsername().equals(request.getUsername()) &amp;&amp;</span>
+<span class="pc bpc" id="L53" title="1 of 2 branches missed.">                userRepository.existsByUsername(request.getUsername())) {</span>
+<span class="nc" id="L54">            throw new BusinessException(&quot;Username already exists&quot;);</span>
+        }
+<span class="fc" id="L56">        user.setUsername(request.getUsername());</span>
+<span class="fc" id="L57">        user.setPassword(passwordEncoder.encode(request.getPassword()));</span>
+<span class="fc" id="L58">        user.setRole(request.getRole());</span>
+<span class="fc" id="L59">        return userMapper.toResponse(userRepository.save(user));</span>
+    }
+
+    @Override
+    public void delete(String publicId) {
+<span class="nc" id="L64">        User user = getUserEntity(publicId);</span>
+<span class="nc" id="L65">        userRepository.delete(user);</span>
+<span class="nc" id="L66">    }</span>
+
+    @Override
+    @Transactional(readOnly = true)
+    public UserResponse getById(String publicId) {
+<span class="nc" id="L71">        return userMapper.toResponse(getUserEntity(publicId));</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;UserResponse&gt; getAll() {
+<span class="fc" id="L77">        return userRepository.findAll()</span>
+<span class="fc" id="L78">                .stream()</span>
+<span class="fc" id="L79">                .map(userMapper::toResponse)</span>
+<span class="fc" id="L80">                .toList();</span>
+    }
+
+    private User getUserEntity(String publicId) {
+<span class="fc" id="L84">        return userRepository.findByPublicId(publicId)</span>
+<span class="pc" id="L85">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;User not found&quot;));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

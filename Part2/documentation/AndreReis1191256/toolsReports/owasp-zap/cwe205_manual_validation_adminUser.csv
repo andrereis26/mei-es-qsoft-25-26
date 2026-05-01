@@ -1,0 +1,1001 @@
+ID,Req. Timestamp,Resp. Timestamp,Method,URL,Code,Reason,RTT,Size Resp. Header,Size Resp. Body
+4920,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/swagger-ui/axios.min.js/,200,OK,3,823,54249
+4921,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-bundle.js/,200,OK,7,825,1468326
+4922,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-standalone-preset.js/,200,OK,3,824,229223
+4923,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui.css/,200,OK,3,817,154986
+4924,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/v3,200,OK,2,816,5046
+4925,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/v3/,200,OK,4,816,5046
+4926,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,10,824,85012
+4927,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/v3/api-docs/,404,Not Found,4,837,254
+4928,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/v3/api-docs/springdocDefault/,404,Not Found,6,837,305
+4929,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080,200,OK,2,816,5046
+4930,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,4,840,2461
+4931,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,2,824,0
+4932,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,4,837,246
+4933,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,5,983,2193
+4934,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=KxQhyAJSbNNGboEGHgvmUOjjVZqpcNVheEnODswBrOhTJGMLNvExRhmxiDACdGVxbfEZGbGYZGoRlpdQnlFCdnZBiNcVsuQPEvjQbREwlHXfXFtBdVSVlIBjKFBjbxCUmWIdQUIVaKacTouQhgEnQcFBEOjfVrHWRLFMlSmZXeMTeAxYKYZINbAgborUdbPlEtrJcVyfhICoimjenWgSivEUwcnPtwIOpNlOcIeGJeLPcpxUjBWPrgGwFFABAUkAGaSCjrfGpIneXilruQGuVlmoAcuNaQCYhajCkedwlAhQOKWXmwMdIAfYxuFDMDAoIIXSnteQLEHpTMXEWKLWlgWkkEZCbXZVAiHMCKGpyjSrMtQhJbRjDRKQDKZIVIVAsoEjiKGaoZRyRemFxxQFxUrbFxEkCcBLyIgYCNkmorkHkMUyGEyYoaOrKStNCHKWJCuYZMQHIKlIEkgjoIZVvUOGhrfZZksBPkWmkjlMXtVqTfnEspqUjTZBcDtexlXCLHrTXJuBOEPQVoiUfVosZHoFcGQpOKeSkcYDOjXHZEuYIFBgFbaDVPVkvMSsKCiKmMruWvMNaTTOPxTimarTVdKDRKiQcNpFNKNRUyygVpJJRFxYFUDjrtILUwjKQWQWiEwEHBZsRfJdEDYgAyhdqHHcjpaaVGpxVPqRgaMeVkuWufoXcIXbLPHpLXdaIIfFPOZGWKhgyFPyQlRPjSuIHkXenjesppaEPYnVDFZWBTonYbunxmMMkACZpakynsEsOkyuMdOxmxMnwDwtNUYaVJGDFEciaSHjXRWDEyxMTxabkavRfRdhObqMYhxnakMraVRvMXtRvkhpkOJjdJheDgaTKWLCWBTqTemRfTYadlbsNGoorrwpxPVtXxoFQQiCSJfhPAVDnsBBoqtawHaTkpExAlJMPKScAVLCmmlyjmphypwWCHUUubFwCaPSJflwQhguexHVNcIJAFRKLEDmqQXfYhhXkWWqKUhWmDRIBZcABndFILKHPoUVNkZPaJmTkLTAdJPgUoaRCPPpUNhxPMwKjqDJHWTJGjARAuisutJVLrMoHkbvAJRktAFBPfuAcXkHSNIMxjQccfelFVOemXdVEvHYPHrSdBYNDBSeJjhoHSnqkqypjalZXavXdagmouICpihHPqJmKnpEMTCqRkdpETkgTRxIRWDUvgrpcrJiftcXWFpRYTCUfvgXoNMIhMisoUKBTNxrOcEicUSaQUuvPjfYsbwBLRVlZerWIdguJJwLnpBNrltKcukkYHArWsdcDwHKZiuooqITKMgIvPAFIyegopjdRDPRmSWVUVZvZDlCCcUGaqAuYTHVfRSUSgVVGKMADJmLhgpHuSZhdcyNxrgNhqeUhPPCnbkSKgSueNoAMcmjZyUKKKsXoBYZCtCbhkIuoRloVfnMZwNTQGWxdiqvxohqnqLTtRrXDWcDDLCWJdetoUXIoueaMMSVIafkNjhVQQwgTYDOcaWavGgNwtxsuoQyHJNLcDQGSekIPtCULiscYUUaQHdAaAcRjhigFdXhnLxmZOjUfVopgVEfeCmliDSuOxpKLsfhQlVKZnxkFGEGmnHyuXymxejeWlgWsfUMkxNOXbSFBWngwqbccLuiZOmuYoBAxNtoTYsGyvExPBZEPMTgAeridYdrlNpNmrBMNMSCDFxjmPNpFqGxUQyrtEbVnMDKvXePOoKoxQDaDOlfCrCDwrxkybvIYwnnoOsrYCTlKVOLvLihpJbwvVPsfxKRWWLXIJPvDVksAQWuhtosEgyUdeZXCbUvjQrXYnnRvsUIMrmToybMNFOrPnyGBNxWctPDinmWjoXaJectSDvQMXBqYVMyrSdgiCswBlKoeLBtwLVgIuqUqtDjaSsVtwWqiKnoZwUnPaeJxSFxEpJMZuKDQCJxCphxPgfljqljMNQkOAyoSkthyTNPMJaPKXFxskbRswilRrkUcwWGOrrQqrvEPZXQnebKFrvKSgUeUDuraYNrSwSLWGjwDJHWOKOXftHHXTPwbBeIFSIBXJCcVkQeffamrJkvOLLECbRulFJdLqexlpOiBuigCSBAGBqSvqooMuphxMsqaSeEvtHw&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,9,1168,5454
+4935,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=bouOZRVoOwfftgLhpKxuevUkuJikQGIgoBwtmaDVjEwdgFSCtcbyhKwJFxpIFouLdDqyoSuFnGlsjHpZBSolYpbHALoYpxCGovbgdERerlLqGMShJQvHtRbmLWYbygmANPTBZpcayjvUbcYmUEfEOvsNShqCHQvwIBGALhpdwlvITdwDGLMHcUSeuJJKxIcApcXoPcXUfsDRNMVusPPLNDxHlRLUrLbWcNZjJYjRXNhceSHKUarAWfORgxPrtJqxTfHXLsbojiYUZnnnfCgHKKjbTWNlBXycjrvUkSdiJgOdUhyVcQQecwJPBdZFmTDxLkMZvGDPpolSPFLIlBpcjJqaXBStaTKUgcUiDmiRIHuIBNAkJeBwHHDqahtWZEiWAKjQuUUwuvWgAtLnCMToelvBrilwsNMmqWeeHMxaLnYueXkuWDnfhdnDRIoeCJyyjlNPJFZjYsSyWqjipfoLnvuluJuNjkiXiShswTJAWqoUtBoDphbroSasaVviHPTrCZBpKrofHWTRPnAsAOUhrEYGGAPSMRtPhKviQsWAFDnIXicZFmjqyciOgmKfpTnoZLsoqBOlgpjxeiWdPoJtwgOWMvGimAqeqvcZcadajTUAiuZtCifOFegDZNgAChJdYjyCuByYqMMZcOrIxeImkVHRYVOsFvtIadBhMLhEJIafULPDNUtqmntaiAyeBYpbdKdbEUwaYvseFhnIqrkFcIbdorgDfGKlFTGRMwHLpbFXMNRPOIqlmxpGdAHLAnCZaeHCAWAEovulJprQbqwHkcpWBBJAZntirHhghMsPJXMtSVolIWwbmVmFESntEPGqhOXmJKqOWQnctkNMDaBUMOItCeHJytWDPbvvVxDBxSNArkoebaAJKPLSKaWLesNAIqdGWnuNlHaHpjNKQiIXDqkSBZsskrKRYHVmMAmUOhNhBOcOkkNniranTtyuFMsgmxxsvgBGKpFkeSwBGAEnyaTNoIGfPsZlccmQCCatlRjVwWxSnXadUObJdDGqBUOkZaGcxRPccZSFFfpMftgdtNyjUUqacWSKWpJSpcrvKJFCOFCVbDSVKWDiSypmSiTOTgXBYmfLOOgNNrUyDyOMiLOfOXxDJAbUKFcgVAGbgNckRkomSGaqckQcSyqnisWZTeHWwAAYtNaiaEkYFwqICTuminnEoufglIVhNQLmQHRPMvHIuydUkhqmGjZGTxvjWqrQVqnoYwonHFpQdyUwxUjXnLaTKRHIryVqhOvulKBSjRTRtbbYSvBPdACHdyrhwkDKetQitCQcUlpiqxUfIBuHExyHsrURyGoXbaynJJnUJFgNZghVxxLjUnHMnigfTZVjEVOGTPIGGvEdIefbuppiSFajUBiEFyIKHSuFjrxHwcYpRxlAlDWvKqiilOcQmFSIsHdLXpEBxWpowCcNtgbQAlHfpEPCaYqrtLJGoLolqwTEGhWBCyBOCswLAEeNjpToOAXraDwtGBjlyTFGPyCLysTfOFcXMwQkwJtTWkCEIiRTwHIJKZvfFPvittACMPAZslkLgjMbNaFCWKrJXmdiRPOSoLliaifFqhNvVyETITQDXYcKiiIlrMONMpdrJVXCNjXKYdhNZVIPkZvHYHrRluaujBKKkftJyGakVWFAtxfAwdeWpExJGhRDykClepQKHnBKoSRAXaTglqwgvRQJldHdRibhGSBlEmEHsCWQYgegFpIJceefebyNHgEyJQKaafbMCCWiWboCAmdJDrbwdXDFPPhnmblGYLQKHBYYrqOlDnNjmNDVXnvZyjhvqFWbUWDJUWDUtqLvcicruPlqOAiuBiiCOeoFCZBwEqcvjmotoBGUYJMGcxwSmABpuaDWKIDRRBsSrhNAOXoIrmfFqtPpXMAJRNyVwtsGZCfaVpguseTFldqafAMehPOvEShbUqnEeQGRnixNkdMeWmtgndKIHhjJlChvSVAabOTcOouWMEGQvekPwXLtRRmDCRacdBUtumwgMBoOxwkFIioQiydMxbQHpJNbwkLuqqxygjZnyDhAeZwYpCPVljZsfjogqAHcUbwcHZPvNQjqMkxSCnNtipWpABufIQZqdFYiOrmnuPnb&size=20&sort=id%2Casc,200,OK,7,1015,2193
+4936,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/content,302,Found,0,144,0
+4937,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/content/css,302,Found,1,148,0
+4938,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/content/images,302,Found,0,151,0
+4939,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=BbZIVHceuniPFJBGnXWjNBbfteCdPDYCqJoQQXGeZWgVhfiRmEQullpsYWfkyIhyXirHaClnSbbYTHwSoUqjpRgvlieQDkGElaMhYHedLayGqTqLuqpxEQdCHBqGUKgeldQNetuynPEZUALdRCwbfKcpamBihiADCjKmYExvAHINuWTBOiComDsrUEZgSGsliVeVEJGBVMWnpYcoVWaJKmPPUsPetuyikDyXLWfTEaeYRSBnppXHZxDbTnTnUmxYVSvOIKUXXENkYlvTKkkfDHnIiUsbUcJUNytgQwSLPTvItrEwqeTkpnxquyENvMSAargChjgqJkcshUoipvDXUHFBdDLeWSoIZylLLOhLfibQjIemKsdZxywoaSjpiHGucAqiJvjBReWbYsqFfTKwiqgqacWkprEifraYIeGcPaiMXnWELoLsvqtveRnFpxUNSiHjrNgiWDvPpNTNNrUdRNRxdKdgxEJCLGrmcttSNxhoieAvekXqqrSjZLVmXgQUCNynbqWcTlRFeigcmIijUiZOktxAScgPlEKsAsSJryZFEUpDWVGvltwgKpCdbaXwXOwZjBBqStnOIHmDiKJcEOrqSlBktTVVYBaKaPwUQZHwBVKduxZqlEUcnjTNLyQMDEkjYcXkKhNxLWFtqsfYxkeXqUAGoRaAOEpTFpOLtmtURCujDGMQjncviGFMuORugcMOKwvXrvYUYZpQsULuFOZBSOpYLMEYuIbsbSrDjuANWMArXYiZEjtwQXOAgSWJSnqdrRRMUyEJLAXQDyjEHxQlMbAcmYtbREWoZTLiTVTehsdjWfrRTvScReNDBYdfwXuLKDjcSGebRMtOKtRnfDHYTfffHtiWmqdLTpLLvGrXPWYaubStkrhSGeaaMHWarnLXVChfjbNCIHKbfyJNlvaBjKFPmnckWwhUGKjLsDAfnrBMNwDSBIgYCFYCSVGOYXnFhtxgmnfmNABksLYpLlEqGUDcbYNILoZIIxwYmwpvoWNiHCQCvotcuwHvCjhAwehDtjNAavNggJQWgGRDXKMYjlMeoqUDYqfjRhYLHVMhPyJOigecWsbuGpTSwXZovNMiaMCHSlGpXZkbtEECQtxRTGDVMofAipplOkDYLOdOdrWufhAeNDSufWhdBtGrPkhKJKfwRrOJnBdFoPwpWxGNSpOIPionlTwbAxSeQTrUkhftXolsquPvfbwNFLPgYqChmgQDAxjqNaHQNDCedYcYkufvRJVXjrHVUmDxoVIiscXhUWTKJPJZWcDfJrRdEbkosfpenJBukABdFuKBjvYVthWNspVstJXeaaVnqjjmVWcaMcTrStYdVfYnsSxvIhoZXygmZWOefRrshcEvMacZImSyoPcQMkrvYcKZPTfmJsWsnKThIcUOVcwGcGmdiBIjuWgVgsqkDPqpjASOpwWRDARvJaWGMdaakjsgwMGoYYqZeKGEwoHqcYjoftXMnaYDwNGMkahKEEaNWXconMhMUpOvWPsByiwGwDmUAFMRZNuLemitDuWJmWCAYLwxwVhYTdcKdjGjChbuvHGBWSKhckpleCqLmiGoVtmkQBjArLkOXCjNMhkluMFhChVxYJSXjhrSjleIsQybPEXvJewlEeUvmkxSQTIahrGgbLtrZHshQkXdHLiGRYJBoAFCGXtaOJblQgRYpdDxBMnlpgvdGYuScdAUmjEYwLParDbamKfpfwGSvNhrqSmnnMigeAhOVkwonJOLvtjEaaSPnCEQclvyHlyLpplpNYsxUtrjRvSsmsLsmVQEvXjQhFclcXYnmkQBScdTjWLtctpJiUWWXppKHMbfIcmlWqIoRfsLVZkPgICYnTrstkqWitBtwIkSCisrrbuOSDEbGSJYYRCjXemKobRXxeRgSvuqEEOjnqIgibmYXURcJAgnHYoMFruhWSoylwaHtynBAZvBYvCsedVqIHPCnLUdHBnqTtsurUyZnZGnWUEiNDfHxrqbntuKvwBKjDIHVUsZEwYRiKmYYgGfJLPiAUhNoMagqaFcdXxMPkarMmpBtaEnjgNvTeopKsemhGCvfukrxcxWOhNdvmradXclwiytVcRBxHoBvtKDhcnq&sort=id%2Casc,200,OK,6,1015,2193
+4940,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/h2-console,302,Found,1,836,0
+4941,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=xZyDCTHEYJHjLyQyMnjJGLPpvuOosQWYNbKyJTRZDuyRpWYEmUhcDveOSWxnPorwmvLPDNhfxdebEhhPvUlmSAansXvSlEmKyXFrDSGcXorZHHsAHDIrEiQRHAtiujVFFpvtIvueRWKevYliqnjypFkVAeUUknufVqxkscxfNGdJmEZUilrxDorOxGaBdbsNpHUawvNTvJwFXrNsUCftUnYgXryiVlapjDrEUwlrQFAbMZVdYbPeeoMmwOcbKpwGioxleHjlaGNnuhqoabyVkqkCnbKmIfojAQRmFFgrNWBplKYEkNabNOiJIGFnkNWJSLXbnWuTZGvmrtZXqcSQDIiTctHPITfxQKjFaqRMjrkiABeQeiKQhjquPunqRVYBvouTrDKMbsdsRHmlspnifLajhIcGnCdMcJPyLqLLmdsvXctKCtkaEPEslluSjkyOKUQmPZNVZIhXKUSgBWjyvbDDoajRVJCAsijfyaixUbpethCRVfXHXNSoIVTVWolwMafDrTcuFAQXIYLRbFydbZjEIFZPINUpgAUCYQCTmuaXkqmJbDFjiQrVklnGIqlmcnOeoQIGkEpiUWBdffocmTOXDIZmaDprKlJYQZEJKaxLybtOPrWesLpAkgLSoahpRahctgrxkxvVuycpQPauoYqKJcMlmdCIrDbYlYnrqKuGQeejClWqmshwVKdMYCgLaaSrBSrHrGRFnjopLlQcTeaVSgRAvpqFkBIWBUMLHLcFFYqFEPprsODEMLMgeUYsjScIIXHyXsDuiBIWpfXrTSlMkxeYYGYfoLsfXnfpxHprRGOfqfXmvmEpCKeafqcSirPWLRNlbOCeFbXoauGJruxMwyTiEdPsHaXGWZOdqtkAmsVYxtnipLorjjipjUBUuucKdqMLebuXwKRTPVbRLDyQQnHVmKEwUiKWLpdKEIZnUApmhEeBVRIsgGeObqJDKXZHyfxgIuVDSltbEriafdTPHTiehWXyTKRoswTjyCXSSxmXBZZYPfEMpkgCLZewllqPAdquRigEOFSTGUtNIeMtBdlgYqFxYijVQZRqUEruKseTcWhlPHhuaKaqPYgFhLAWATaRtlneGcPGXpwqeCMyNNhpedjdEwAEHdUZZdIIeZSDcnwMPZIdKCMvGLGlZKlZgKOaxBbwVGwjTTiTFMOoHKHpgVDmuUQMUDAtQGMwwVgSaEOqaDenwochEVQLZgHqUfkbRAsacqYCNZnHKwVYRMMAcrPGdwoRrusPKqfwflanIDkYGMDKvMDEVfbPbZONqMmjwpuCqnhhuEFsjhKGhmaiaHZaSknBQWUsffnZZqcmKBQHNhijGlIOYvnHqTwPLDlgmZhXMAfaNhOTFjMijdHpDeBBQQcJXcwaOYOXbiZOIBcepxwIUjGrOadjyNjOoYSoASymtHInCgBvIMPJIPWDVKDoLNWuZUihRUGMFfQLtDoVAmBUMxaPtgQaBVbRlmyNwqWSHgEbbDxQIpVEaZAgciIwWbnrhruKfdtskypAuHMZkQFERasUPcfWjgKBOSflVHlFQwkDYbvLWywNMNZvBPWLTlcpakAtSndVMxUINnColjJfNRsyEiWGWbDCaEYNQYckPvJPYnObnmlKtkXSLgyBEUSoGRVQkRZFnQhJfuoROdWhwftHoKnBasVuHeEEISYnmXkaPyhdwDnKpEsSPblWCcKBdYvAibqsXZBWNUMwtWPFLtltKknbXWquDMupTaAWecYBVrXsivXDTnPuKkTNtChgHCoRnlPkQGpnlBaejWOxmdrtsWSXIOOwmBGYPfNRBBxlyhDqWspUvwrNSmtuttiJUBTXoqGrmbJoMXetujMXmZXfqPFJHXcLhgorsViFvfcdwsMVdRNmWaBOSxPsswfODlKVrfSypNYZIJCEoneHhGchWGpqSOUegBTDfJoWSHHQnydGhOrowAXfZYWWitIVohcjkESZkMQFSgiTILqJLMMJQnOMajWILjdOBHhMWRIAemgsbgVsnuteGFpZriOFJqDubFJnNhYxviydLUjDBUDFneNKvVVoGYRcElyfFCTFVqBFNqegGVIRBSryMaaNSeuhFBTIuvsYqcZp&sort=id%2Casc&cacheBuster=1764531247896,200,OK,9,1168,5454
+4942,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/i18n,302,Found,0,141,0
+4943,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=gWkIFxVOJgoYYRJJnmeaSRaPcTCfKxCKSaQcHspWvkqPejZTyFxqVipxdNQvqyfAKYfdGTLoojeLClYuNSpfOtEaIQuGAqNNGjJnxemQcxApOtfciorgCgDvJiRkEKuiyQwnKVjukKuNxrvOSLlrZrxWhTnfOAfyWodOYsjYuCEpZBBrPSJsbfyMGiDqpbWwLDBFlqbosPlcHxAfJLgDvncLAUkeKxdeHUBCNkNcRgQBcuqfsBLRaDacFvPJePQdnvsPjAVRhxlMMUtrNwACFrwVPeVJDkKtWUVfCfWojbKEpSwWJQeqBrKoFlgRYHaTIOViBUspdpkbOkDJbAmQSEWUFANRlJFjZrYAjAmsfwbnIXHLMuTKYdYLBNhFwIQSmBDANVVKmgoeUJoHfylRJfFecsdTqPwwgHDefBpavMvxSCCkiTDYJFjQrosSZrstOHsAMDolooOUvUnVRufKhvZYVRsRNVuluyhCwWZZabAKrnXqJNPigINQFoWvbGBZGDCfwBEQwamRsXMUlGApkCrFjnSksQkxBlXsuOuTLKEEnDsOrpFDyHcxpcLEYhPTbdjsTPUxHfPerUJNnPsNmZHvdkgVHveVdVAHijrJQVFWmpGbMjOhgjdwZOHRvMykgtQoXIvoQkMpooSVSmueUKwfZFDoUTPNetRPFmnCPvTiAFlDoKQENXdVkDoIuygsOcyFJDIhjWSDKWMQWFBeyntjEaUFMPTFQdAZMjpJhFRllRxxVvremqfSOikkeZWcwYpohDqteCufNWjWfrHuKwgGtlKODOOqmKKYvCaqaQwkGZVsQCRfyaLgWTvFpuLYCuVibiphdIWcQJZemMIiZHkWHgSHfbbshKJcHWFAlGwfwhyipJMlmHJjQPYFPIxauDKrYmSnyYMeNflPVtbpxlTjQqgeXptieZftDCmvIXavfOpZpONDKleiQJqrEIoitQJGJEhFvjwPyBEMRGrJavmnAPrHSaTbrrBbXadqIFLrZgIyORmpQwJNfwgaWFShtIvXODGenrnoeAgriNRpeOmcnwNilLoMLqaQqxjQewGYjwuOUoglcWOahZyWGrEcyPHglDSUGTuvxsscbGxlJYgmTJyDDfbienqTntZdZbQeYmlomvBTHiPKjPJcbBQGyAqKOOEkyFbhRXKIYDXirimdeKCKNvIZfxGqxVyUPMpZgHOyteucTiyLVeKUQMqHcQSUnviVTydXhWIGUVGBmETBvulmVQcAgCeoOsdBgaWUWYjsqdEVdVNuuvJnYXYKUopYkYqDwoNJteaLCKeDrqXMfnrnGYKAjKDgeTTSGHhZlqVLqhTFdbnwnRpbcHshWQwwijDaoNtiTMbXfRaPSneRTJNqdLLjbveHjBMJbKiKqkpWtNukVophYkNFuSwVCadCFxrsZAUDFLgcstPYbKeOHQybBJVBjfxmxHsepwKGWuKtntlAYuelfGlvqcfjuEuGuRsnLQATyEIIluRUsyqgdtWXeanOhKMQdfjomeVRWoVlNHFrNorOPBIYAUUarYkFifuFlRbEnhVUJyObiLPIXuSuONQQVkrmjRUytbJwPvGAGepmKyNKwyuxTsFUCKZCSUExpcgkuuIttqlHwgQArwptuGomITCiDpywqKInabEdnDblfqsiIDJYOpLRVJhEEruVXJNtxfBGfKNYGPKuWfMlrZUmxDItedjTrDkoGZxlduSTWapBAiJZSAhGOTZnbpbgleorbtOPfonOFVmkeqYXYDbWYVUjlMVFykCdNQSAZvfPPmCuQFWKqyGmdlFVBCHKHeUKDgoyWFrWyBYCaadFuqDpbPNksIUAISsilWgKKgauqiWuvUMEwuamoUMQheJbWwXHTAoEsOaaVQIvPMPfnXKBDCmhTDCRgMDkAfnFcaUhctOfRnJoRPPmUEJsOZLXcKNBpolDfbjugtTJmPaVAXsroMkDZTaweShJxVaaiZGOakcYOvcKSrtJjtMEaYoBpQPurZLTXVicIAtRpDKaDQpfHvwCcptyEdXDTKOJDZRottwpvxyTUeBBfuDwhpOtwOfTZNCayvfOQaMXeAjCUtjgnEkYOKFKRyUiamaCEsCU,400,Bad Request,5,797,0
+4944,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/i18n/en.json?_=DDtWOqUfgsJPOuMbEJbQcxCNEHltYVtiEraVHfltAkVGicAJwPTmDonbWlSURLHsvNsAvxcUThhcmMqWdrfsjwxnOaFawkhqlaUPumhXPDuDCjSQOgPwUtBVNJKdALoaYuvEbcJyNqYJRTSOVRFKaJOlyPfSyNsusKItgtZhAeJkNNYGPrXuRjNhGCxOgOkGMGvcZrCNcBNtMfYYkMWxekSKvClTOioqjNmKmkGpQMkXuLNsGaXpWHnXoLuQTfYbsgwguNepYXdgREvtOvvjpjrOoIryDnokCEKdWcUVTeZfBrexFqZFaMhpSXWakLxuLdXGLunENkMSXcRdLyLJvckcNURDHWpBJRkabpSdPYdcNqAqXdKqSEwCaqDtGrerTpjJixWHninxoYRAMpjNDwNqivpHYVPBqeOkMUeoFVDKmlbhTCjXYuOxnbvLhslhVvHfwONVnWReiNhQsUMevpHHYnkSEofhKyJTcwPWvFfxYwVhrkguBqDZrVnlfJkZNWevjEdVcZuFVAnCXuqXerAmcybRsiflaLhMPmbqvrESuaKcYOFhqpZZkEtbIcqmKwMlyCwYsNtpnyEFtQAeojwddqIYMuGnSGwVclcfMddfQPFMWbDqlLpAHOVMlKWFgajQaADIxMcJecYefFRNDLxKslaqowtoVQxILvwsaIWGAeMsYkhPaoJxhRUpRXFJpxXsjRIqdcamuJJjDclsMlgvsmPwNxeDQPWYtcsULHkZmDNcdWNtWSBSbKXlucIeyPoSWWRsuallhYnAjVYtmLJThqpmQomRYcEcBOBfBcoYsxOMAHnjBSUUywiCyrrrxOSKmwKhHDAbuSnDgwSmHprpprDxkscMpXllqLYsktyZKKruDYpBfgYhEYALNfDUJuHlCMSsqrgoigfgBwNDjLFRruVAfHjiOfgopoUhevZxtPUPWWARFeFXwvDijLYIxrDKCqldKZDyaSmmeNnufusiySOBrcClkYiYvcGstZfHQrIMKuWIDxlirUvKLvyHZTCSFPplXqjINvNfYaSTRwHvAXeunjUcrmMYRZcHwLTKXLeAgUlXBPBrVjNnqhIAUIlARGVoUjrLadpKIbXwrjIMbZHZkidQTtEcfTxyBbdefSHHFsrAVRvBTfMTwtfTbVdyZpvSQUhrMiaYyobBphhvFeDIGcwUWvRlERJvxZjbpMlkkbIfngfBcqFqYCbSYKcHrJrMbNiqSPoeyXlJNdoXHGUpOjAfNotcsqtVFJMOMCyQDegKOqDDuQWbGOFANDNNnTcFFlVwUnfGhxcPZLqjHhtjSaIpmCRkjsQJMSxHmsAfjytmSISWykVoNdOCOCgRwdOWTHSJTbosOCDabEZcCQyaajjhfaMlxDsHbcgoRlXRgieUZOIySQKCqMOvyVmZjbGSTykJxpNwbPnfKOvPUkjBwXwhjgdAFiZDrigTImyoqlVsCdYvxRdJpvixeEaQrxwEnSHmCfHjovfJdiKVoGGeirmdWKWyaQiikMDMNkgQcFhhkOBwTfyBEJZobSvqdtDExuITcSNstqUbITPhdnPUwKxyHaxZvsjXvOVmhKxUIdNLVpljCtFLumjqLFfYSLPHEttoKJSQkjkrXbTSsYoQTUEXnqaJYcjhYnLyENSDlrUraOxYetKdJkMQukEMgWaSeavlvweLGGQUykeagoGfmuiQAWhBvBPEjrOHkPJdMhfnVKRtkbCrlCcxWmFUVOaOKLyVRgGwbBuKfCrQUtAgGQhQyawLQhCLgDCcknvTqkDwulHmGHIpKJnFodkJnHwEUNsjKQAnmBdQshAjPBbARGIPsoFyScrIgMnhHYRolpQJbLOIUdXxtCLLHCNaSgtAQyxKgGqJFPCmhdPFetAkDSiyKeLtCAPYyKYZpRvpGvDaLCFwQJFStCgZIsBICDNJjrOYLBVgYHyKYmgVhsfoxXfSmKDWqfPYlCjxetWsmPJfOfvolCTcINiMVkDJwKWMIpADMPNcjmhiJjQfZwWCZaNZCwiGXhFPrXSAoqTCEAsmurfIxyrILkoLvWNMQYwlLEhSoNUVncYyOWxcjiOktbeBpsQtOSMXTdnGyAHGYniP,200,OK,2,824,15211
+4945,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,2,824,0
+4946,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/metadata,200,OK,1,816,5046
+4947,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/swagger-ui,302,Found,1,147,0
+4948,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/v3,200,OK,2,816,5046
+4949,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,5,824,85012
+4950,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=ZVDnDtlhCjrWWnxOAqRwTdnfPiiBiMUKKucFArhtgNVeOUdrsCrqsogLlVOJiXcrPRAYbiPwtZlPGdlNcdcZNkcMFrOJDqjudcsblmQOaopLxYGtuwgDYMIphHeMLGJCODOceFWxnoLAPbPmMqntGYiDTaMDcdbftssTGJlMpGfKRMfvtVHoWgjmQaImNMtVPgVqMaqABdjBPTgLGbRaXDrTBvivhCtjsLeLXUqAllnWgatdTCVylYRguDeoTuZBleArwNwoZeCKaRgUWpmTIOLcvdjSsFyKVZKFdcLtvyeJMwoaqYPqnHVsEMqVRKEUcNyNQoaPKKorcAitGYOlNELkoDGKdPMcEjwfKhLJpaLsmwBKtJKYRdCcDLbstcoLrZmkNcfdTqgmsDgOWfmOSMOjCgjeLkpfMorGhYjLeNKhPSweWSZQSlMvgGbKiscMaXRpGBmZyfEiOfMXbmvELlZQrTZVEtESZCMrByrtXmHSbWQSKlWnPeQSEqXPuveXisaVhdrsfqCvXrDyGgQukCRjZdEWBSkSSrgFYNeqlDrwJUUnhhtGENFgPTKIeQmtMVnNTVMNGuaVVRWJFWtQKiVJDCgyhyQyoTjTPGWGSexTeIfZUSyHBlxNxfkrJYBORmurZKFFQLptlfHWYMMtuubymaPPEHjwtuRnnLqJMwJgXWfWCqVElMPOopPRHcZquPmStfLkHUqAspxGrmpqqycBNtKbLfFuhSjGnaPmEdfdBuQHQJRRQUfEXbcogYkbamnDsQcUIjJnKTQhBgivxCLTSRyyVEoCdfPWqNQWBnkPyWouakgQLlZBpqyWqHqCvkpZYsFaBXoaVvdbFkiUNPRcNGWgTHbqFrVngvuBJFqYIPWNtxZltsWcIHAWHByBodIwfhHVbLckJbeYslUcHWBIDlqyDVOWIEgpGqUhvnZBnoaUBnigDygWRNSxvBxmsKCQcbYKkWsDqsBmhZatyyCOsMFddKEoqjPjMxhMyfRnxtrywBtqsPsSsUtHYOJTOLDsxJgBamKCkFivLdruWgnJAseelITuNbyhfpXOFpZUvlVGVeaQtiMuFwPYmRhCSTdWockLBsefsoOYfSxdeFBpwWugTpfspmZeqyWSbCcDueTCmZEEeYqZwxTcKIlZkbqRdNoltRSUKNSakiyuKQAXgGFiZaonVXhMeVHrflNAjwOjVuWfVccNnowKJhnkjiNjMSJuLenBOsNpOiihEHMBpAypLSenkAmqHbGqgcSiRCmwJTHGpNJetcPXipYBCOLQEZpKVkHLSouvdrasXEiQUpTebwWwUdNqMmVAcjUtnaMUrKVtuONlbywiohicpKYJwMiHbnmfGuRnSukcrwoEdVAjiEjgyhrahCjFMqpGLUrIAfJMgXuddrpQSSEUAUAXBCQgRIuBSjOBsXRtncIexeTQyVvfplbYJxGJchOjnZaXgbOGEbtHahbRTnAOvofJuIuynenrBjEWwCgeQZlZIVpFNDKloTwKRBhiCGCaeqtIMdvRwfcSVIOKZBOIkeoakYwGshjEfUOxoofPtyDSlHOisqANiCttgZVXaVPwgrJJVNbpdiTQuteCdGpvfoTiRLsCOepGwKqAXCbnZDaFWwANFaOveCISnAOpNpkFLeMGiQFimSfrwAmxFcqcsmEkHcULIVmhWMAkEXPnTtkMDoKqCckcJWPYcMeoACoMMmHqXZBhqEPaXtwnUbTaulgluOUdsLLQDSYqJNwJwAkMEgxOHoECcxcMRncLYvcoshcOpejDtmhCUTLmkXLCrOUhSPqTyEJUlBsWqLvPmmWOBsYXEZTGkoPXiWXqeWVXdKTQNhneiVwExLNWRfhYGJHLMkDVVGWcXVjZuJkPMPgZjFpOrGVbEexomZhXUqiLcPWTYdiaaqKMdHKbhgMJqCnXAGBTEyxashQchxwuFtsvwrwNmojlcwOBFoBXfAoglcSgtqajWiBfSeltuiFiRPsNABZxefqjOSCKBTpVaYoQXywFtCdsfnoEpEipuSDgRTBqZdbNksJgoZBgfjHNhNLXKaLEChaOgGxAvIMPVQLFOcFaVRtWXsxkpoeeRWrAaeAhGHqF&cacheBuster=1764531247896,500,Internal Server Error,106,850,2374
+4951,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=flyDIeDNeZOrLpFoJEYldYZNNRwjTXSpKTnAhHGbcMpCcJSboiJKfeTQZsjVsFhyxGiaLDUGJPJTQhxBKpIyJOmxmRcLhfggQXjBDvqCgAegsuHBNdvmsJoaVCHwMgKfwjWrFNRqhgSlBxOkePAHZQVKxeESDULPUiOqZYViJcxUhxpehhwjWrjGUdgDoYTxLPSKfREXfgWbipBovkeBVWNBmcKKJfUGLvivXrBHEmmWkvjMiwGZxprbMrWyXZuUcsZiJBcyWdBoZLtOHlntjIZrWsAWSylSaFhBvrYqZpNpXqKKHCqOOsFHCDZhkNYeUQUFINsqVSlrgLGuVianylxfSTOrVhTETqeFpCkkOQxXweKCXtXfNAyqVGpfcdKKYTgsykhiHRFNKeYdbvgbYJWlbGwVMjKkRrSTGGHuldwaiJACFSovejQQgrXFHNZKYVjKZZKrDYZkWCTOeVdOksoqvAJHjLSnqlYyIefGpOHMdyVNbfLuYULLFYNPsCUTvfhVRBtMPOofKisRMCKCiAiikDiwGRLQBwJTUQWxwqkgYrQbKLampAUQBWsObOoxETGdGhaRuypspPLZJfUqOsMZWhIkunYixKfHnsDJfRneIOGAJoaoAlSjPTrbLlLKOBQoXbAmyFufuOthoGjaeYAVDiFIqUkHwsUgrIMDpkBpxKcIlVYbbAowNmrTJKEkZelhteqnfIGoBmqnSILiWXZTsrvKDFBDmoFDLdwwmSPVpYumNfCpNoORSDYedXjnbPvoOgcHsSuaxHKycheFMwBPOxXXICByOQyRLwrlktlUAVOnFqRqXYRlgMtOnIDfsYwAASKCTRTkMNIbVSExXSAesCmwJtdoVqUpfenIvkbXfxSGVTIgYxkjPdtXnswscSsImrGToxVBSXayTPUcKluhyvdjVSZxmUHqWutAGtaNBoHtoYZEChCVpfwNwoTaRRKuwNdhWvjYkdbdmZeBlKxrXdLvVZOSZGykQRsuQikmsyQCLnOocHGdVcxUhUfFVLvZnGxoMkZXEklvoTkxdAsGUucXLlKOBKYIFvugPLtjxhGHnkHOmDfGNjundFqSSsUSxyVOaNqmbmueDtJHaQmnCHjNjrnXZBsyqsSZRpdOAJZrLgSuiGZvgOmxtaljspXXhvTgXJDUKoOZeXOrMttvoyNrwgxpORxhfUjUHLQCTtiKiGOipHRxSRoCUfDEVKstCIDlKTTjamsOhTPRrlhleBHdBObunMWvCJttmJVxOADKQdpQdWAqombrRVhYjPsrGoQpDakPJHsDcHISiXILKZGuucXMkJhKPlHAeFCeBiyiNWherAprqrDwoQDBKuhQIyxsaVRljgWuSFRIgxaSAmhIBwfdIZRRvayYNcoZAEiHAsuPZQbREFSZCWxoDIZDCwuWoiIaZBQfYxnyfaAfnlmopAUlxqaCoROchorrSvEBZpQeLhfmBKRJGPJaMNXcmebJQSbaYSbgByTpaNCXlsjnZcRNdpFMTTeHTxOSrhIxTYEpRUQbvCBrJKqVMSnmiPRvYcExQLNNIuxTMwZPqrJYlkBuCmlTDbIlrPrHyaDOoBqUJGKSUQkMsjKjcCMIDTEtbbnboHHQiNOclExqiJaSGYCmITfFYTIcWFteXFPrqhJJqXDLbVFEyIOlWxsIaTnCHaMAEFXHAuOyBdgoutLJxMyTQAGKKbyvcUcEtYOGRgyCdLdpajaUXQilisbWMixCwWCMgfScrehwxfoxHZdkbRQJVTWxgqWvADvCOxZqgtOUXGEBTpbVnWUUgTopSCTUoQDkckLHxVAKmYiEPfuqOMuVFbBsiaunpDDqcgwphnNKGFOGfHGBBalKvlfubiSkSoXEMjdgsVbCmTekjFsiJZybnWWDfJpFqLdUMoNiLwyFUAeIyOAPEkbJoGynRQUiGbgHjcNrZwZjbLhlapHShkAQbpwAGwaXhuDCaFoNepBOhuGGrKIIBEHbioHeDVSTjnSQEplnmHPILKCwtBvMenWffwPwCwqXvEEosVqampopEXaDZCapBQMTtHjYEZEcumRnPnpGCIygbhBTlOuhTERNkBgNisYrOfHdEuvcpOHu,200,OK,6,7429,5454
+4952,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080,200,OK,2,816,5046
+4953,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,2,824,0
+4954,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,5,839,364
+4955,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,3,837,246
+4956,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,4,839,446
+4957,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,5,983,2193
+4958,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,4,839,558
+4959,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/content,302,Found,0,144,0
+4960,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/content/css,302,Found,1,148,0
+4961,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/content/images,302,Found,1,151,0
+4962,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=ZAP&size=20&sort=id%2Casc,200,OK,6,1015,2193
+4963,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=ZAP&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,9,1168,5454
+4964,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/h2-console,302,Found,2,836,0
+4965,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/i18n,302,Found,0,141,0
+4966,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=ZAP%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%0A&size=20&sort=id%2Casc,200,OK,12,1015,2193
+4967,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=ZAP%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%0A&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,9,1168,5454
+4968,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/i18n/en.json?_=ZAP,200,OK,2,824,15211
+4969,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/i18n/en.json?_=ZAP%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%0A,200,OK,5,824,15211
+4970,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=ZAP+%251%21s%252%21s%253%21s%254%21s%255%21s%256%21s%257%21s%258%21s%259%21s%2510%21s%2511%21s%2512%21s%2513%21s%2514%21s%2515%21s%2516%21s%2517%21s%2518%21s%2519%21s%2520%21s%2521%21n%2522%21n%2523%21n%2524%21n%2525%21n%2526%21n%2527%21n%2528%21n%2529%21n%2530%21n%2531%21n%2532%21n%2533%21n%2534%21n%2535%21n%2536%21n%2537%21n%2538%21n%2539%21n%2540%21n%0A&size=20&sort=id%2Casc,200,OK,13,1015,2193
+4971,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/i18n/en.json?_=ZAP+%251%21s%252%21s%253%21s%254%21s%255%21s%256%21s%257%21s%258%21s%259%21s%2510%21s%2511%21s%2512%21s%2513%21s%2514%21s%2515%21s%2516%21s%2517%21s%2518%21s%2519%21s%2520%21s%2521%21n%2522%21n%2523%21n%2524%21n%2525%21n%2526%21n%2527%21n%2528%21n%2529%21n%2530%21n%2531%21n%2532%21n%2533%21n%2534%21n%2535%21n%2536%21n%2537%21n%2538%21n%2539%21n%2540%21n%0A,200,OK,5,824,15211
+4972,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,7,824,0
+4973,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/metadata,200,OK,4,816,5046
+4974,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/swagger-ui,302,Found,0,147,0
+4975,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=ZAP+%251%21s%252%21s%253%21s%254%21s%255%21s%256%21s%257%21s%258%21s%259%21s%2510%21s%2511%21s%2512%21s%2513%21s%2514%21s%2515%21s%2516%21s%2517%21s%2518%21s%2519%21s%2520%21s%2521%21n%2522%21n%2523%21n%2524%21n%2525%21n%2526%21n%2527%21n%2528%21n%2529%21n%2530%21n%2531%21n%2532%21n%2533%21n%2534%21n%2535%21n%2536%21n%2537%21n%2538%21n%2539%21n%2540%21n%0A&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,26,1168,5454
+4976,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=ZAP&sort=id%2Casc,200,OK,13,1015,2193
+4977,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/v3,200,OK,6,816,5046
+4978,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=ZAP%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%0A&sort=id%2Casc,200,OK,14,1015,2193
+4979,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=ZAP&sort=id%2Casc&cacheBuster=1764531247896,200,OK,18,1168,5454
+4980,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=ZAP+%251%21s%252%21s%253%21s%254%21s%255%21s%256%21s%257%21s%258%21s%259%21s%2510%21s%2511%21s%2512%21s%2513%21s%2514%21s%2515%21s%2516%21s%2517%21s%2518%21s%2519%21s%2520%21s%2521%21n%2522%21n%2523%21n%2524%21n%2525%21n%2526%21n%2527%21n%2528%21n%2529%21n%2530%21n%2531%21n%2532%21n%2533%21n%2534%21n%2535%21n%2536%21n%2537%21n%2538%21n%2539%21n%2540%21n%0A&sort=id%2Casc,200,OK,7,1015,2193
+4981,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,6,824,85012
+4982,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=ZAP,400,Bad Request,7,797,0
+4983,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=ZAP%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%0A&sort=id%2Casc&cacheBuster=1764531247896,200,OK,9,1168,5454
+4984,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=ZAP%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%0A,500,Internal Server Error,4,849,352
+4985,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=ZAP+%251%21s%252%21s%253%21s%254%21s%255%21s%256%21s%257%21s%258%21s%259%21s%2510%21s%2511%21s%2512%21s%2513%21s%2514%21s%2515%21s%2516%21s%2517%21s%2518%21s%2519%21s%2520%21s%2521%21n%2522%21n%2523%21n%2524%21n%2525%21n%2526%21n%2527%21n%2528%21n%2529%21n%2530%21n%2531%21n%2532%21n%2533%21n%2534%21n%2535%21n%2536%21n%2537%21n%2538%21n%2539%21n%2540%21n%0A&sort=id%2Casc&cacheBuster=1764531247896,200,OK,6,1168,5454
+4986,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=ZAP%25x%25x%25x%25x%25x%25x%25x%25x%25x%25x%0A,500,Internal Server Error,6,849,292
+4987,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=ZAP&cacheBuster=1764531247896,500,Internal Server Error,6,849,277
+4989,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=ZAP,200,OK,6,1138,5454
+4990,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=ZAP%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%0A,200,OK,9,1873,5454
+4991,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=ZAP+%251%21s%252%21s%253%21s%254%21s%255%21s%256%21s%257%21s%258%21s%259%21s%2510%21s%2511%21s%2512%21s%2513%21s%2514%21s%2515%21s%2516%21s%2517%21s%2518%21s%2519%21s%2520%21s%2521%21n%2522%21n%2523%21n%2524%21n%2525%21n%2526%21n%2527%21n%2528%21n%2529%21n%2530%21n%2531%21n%2532%21n%2533%21n%2534%21n%2535%21n%2536%21n%2537%21n%2538%21n%2539%21n%2540%21n%0A,200,OK,6,2689,5454
+4992,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080,200,OK,2,816,5046
+4993,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,7,839,416
+4994,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,4,824,0
+4995,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,8,839,423
+4996,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,8,837,246
+4997,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,9,839,424
+4998,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,8,983,2193
+4999,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,4,839,421
+5000,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,9,839,422
+5001,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/content,302,Found,1,144,0
+5002,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/content/css,302,Found,1,148,0
+5003,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=Set-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c&size=20&sort=id%2Casc,200,OK,18,1015,2193
+5004,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/content/images,302,Found,1,151,0
+5005,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,12,839,427
+5006,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=Set-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,28,1168,5454
+5007,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/h2-console,302,Found,4,836,0
+5008,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=any%0D%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c&size=20&sort=id%2Casc,200,OK,15,1015,2193
+5009,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,13,839,428
+5010,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/i18n,302,Found,1,141,0
+5011,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=any%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,14,1168,5454
+5012,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/i18n/en.json?_=Set-cookie%3A+Tamper%3Dc1259b02-c5fc-41dc-8219-c7bb5c007b56,200,OK,4,824,15211
+5013,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=any%3F%0D%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c&size=20&sort=id%2Casc,200,OK,14,1015,2193
+5014,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/i18n/en.json?_=any%0D%0ASet-cookie%3A+Tamper%3Dc1259b02-c5fc-41dc-8219-c7bb5c007b56,200,OK,4,824,15211
+5015,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,7,824,0
+5016,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/i18n/en.json?_=any%3F%0D%0ASet-cookie%3A+Tamper%3Dc1259b02-c5fc-41dc-8219-c7bb5c007b56,200,OK,4,824,15211
+5017,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/metadata,200,OK,3,816,5046
+5018,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=any%3F%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,15,1168,5454
+5019,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/swagger-ui,302,Found,1,147,0
+5020,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=any%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c&size=20&sort=id%2Casc,200,OK,19,1015,2193
+5021,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/i18n/en.json?_=any%0ASet-cookie%3A+Tamper%3Dc1259b02-c5fc-41dc-8219-c7bb5c007b56,200,OK,4,824,15211
+5022,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/i18n/en.json?_=any%3F%0ASet-cookie%3A+Tamper%3Dc1259b02-c5fc-41dc-8219-c7bb5c007b56,200,OK,4,824,15211
+5023,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/v3,200,OK,3,816,5046
+5024,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=any%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,14,1168,5454
+5025,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/i18n/en.json?_=any%0D%0ASet-cookie%3A+Tamper%3Dc1259b02-c5fc-41dc-8219-c7bb5c007b56%0D%0A,200,OK,3,824,15211
+5026,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=any%3F%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c&size=20&sort=id%2Casc,200,OK,11,1015,2193
+5027,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,7,824,85012
+5028,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/i18n/en.json?_=any%3F%0D%0ASet-cookie%3A+Tamper%3Dc1259b02-c5fc-41dc-8219-c7bb5c007b56%0D%0A,200,OK,2,824,15211
+5029,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=any%0D%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c%0D%0A&size=20&sort=id%2Casc,200,OK,7,1015,2193
+5030,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=any%3F%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,12,1168,5454
+5031,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=any%3F%0D%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c%0D%0A&size=20&sort=id%2Casc,200,OK,6,1015,2193
+5032,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=any%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d%0D%0A&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,5,1168,5454
+5033,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=Set-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c&sort=id%2Casc,200,OK,4,1015,2193
+5034,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:25 WET 2025,GET,http://localhost:8080/api/projects?page=any%3F%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d%0D%0A&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,6,1168,5454
+5035,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=any%0D%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c&sort=id%2Casc,200,OK,10,1015,2193
+5036,Sun Nov 30 19:39:25 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=Set-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d&sort=id%2Casc&cacheBuster=1764531247896,200,OK,9,1168,5454
+5037,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=any%3F%0D%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c&sort=id%2Casc,200,OK,5,1015,2193
+5038,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=any%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c&sort=id%2Casc,200,OK,5,1015,2193
+5039,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=any%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d&sort=id%2Casc&cacheBuster=1764531247896,200,OK,7,1168,5454
+5040,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=any%3F%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c&sort=id%2Casc,200,OK,5,1015,2193
+5041,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=any%3F%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d&sort=id%2Casc&cacheBuster=1764531247896,200,OK,6,1168,5454
+5042,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=any%0D%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c%0D%0A&sort=id%2Casc,200,OK,5,1015,2193
+5043,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=any%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d&sort=id%2Casc&cacheBuster=1764531247896,200,OK,6,1168,5454
+5044,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=any%3F%0D%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c%0D%0A&sort=id%2Casc,200,OK,5,1015,2193
+5045,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=Set-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c,400,Bad Request,3,797,0
+5046,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=any%3F%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d&sort=id%2Casc&cacheBuster=1764531247896,200,OK,10,1168,5454
+5047,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=any%0D%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c,400,Bad Request,3,797,0
+5048,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=any%3F%0D%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c,400,Bad Request,4,797,0
+5049,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=any%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d%0D%0A&sort=id%2Casc&cacheBuster=1764531247896,200,OK,6,1168,5454
+5050,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=any%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c,400,Bad Request,4,797,0
+5051,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=any%3F%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d%0D%0A&sort=id%2Casc&cacheBuster=1764531247896,200,OK,6,1168,5454
+5052,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=any%3F%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c,400,Bad Request,3,797,0
+5053,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=any%0D%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c%0D%0A,400,Bad Request,3,797,0
+5054,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=Set-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d&cacheBuster=1764531247896,500,Internal Server Error,9,849,329
+5055,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=any%3F%0D%0ASet-cookie%3A+Tamper%3D767ada42-4e3d-4c91-9700-10be295f1e3c%0D%0A,400,Bad Request,3,797,0
+5056,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=any%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d&cacheBuster=1764531247896,500,Internal Server Error,6,849,336
+5057,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=any%3F%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d&cacheBuster=1764531247896,500,Internal Server Error,5,849,337
+5058,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=any%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d&cacheBuster=1764531247896,500,Internal Server Error,5,849,334
+5059,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=any%3F%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d&cacheBuster=1764531247896,500,Internal Server Error,6,849,335
+5060,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=any%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d%0D%0A&cacheBuster=1764531247896,500,Internal Server Error,23,849,340
+5061,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=any%3F%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d%0D%0A&cacheBuster=1764531247896,500,Internal Server Error,7,849,341
+5062,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=Set-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d,200,OK,6,1318,5454
+5063,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=any%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d,200,OK,6,1357,5454
+5064,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=any%3F%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d,200,OK,5,1372,5454
+5065,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=any%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d,200,OK,6,1342,5454
+5066,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=any%3F%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d,200,OK,5,1357,5454
+5067,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=any%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d%0D%0A,200,OK,6,1387,5454
+5068,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=any%3F%0D%0ASet-cookie%3A+Tamper%3Dfa6fc492-06af-4961-854d-d5d5d29e4d2d%0D%0A,200,OK,5,1402,5454
+5069,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080,200,OK,2,816,5046
+5070,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,204,No Content,4,753,0
+5071,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,3,824,0
+5072,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,4,839,365
+5073,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,3,837,246
+5074,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,500,Internal Server Error,4,849,307
+5075,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,5,983,2193
+5076,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content,302,Found,1,144,0
+5077,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/css,302,Found,1,148,0
+5078,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,5,839,362
+5079,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/images,302,Found,0,151,0
+5080,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/h2-console,302,Found,1,836,0
+5081,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,OK,9,1011,2193
+5082,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,4,839,362
+5083,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,8,1162,5454
+5084,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n,302,Found,1,141,0
+5085,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,500,Internal Server Error,4,849,307
+5086,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,OK,3,824,15211
+5087,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?=&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,10,1168,5454
+5088,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?=&size=20&sort=id%2Casc,200,OK,11,1015,2193
+5089,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/en.json?=,200,OK,3,824,15211
+5090,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,6,839,362
+5091,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,4,824,0
+5092,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/en.json?_=,200,OK,3,824,15211
+5093,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/en.json?_=%40,200,OK,3,824,15211
+5094,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=&size=20&sort=id%2Casc,200,OK,13,1015,2193
+5095,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/metadata,200,OK,3,816,5046
+5096,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/en.json?_=%2B,200,OK,4,824,15211
+5097,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,17,1168,5454
+5098,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/swagger-ui,302,Found,1,147,0
+5099,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/en.json?_=%00,200,OK,3,824,15211
+5100,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3,200,OK,3,816,5046
+5101,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=%40&size=20&sort=id%2Casc,200,OK,12,1015,2193
+5102,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/en.json?_=%7C,200,OK,2,824,15211
+5103,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=%40&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,12,1168,5454
+5104,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,7,824,85012
+5105,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=%2B&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,7,1168,5454
+5106,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=%2B&size=20&sort=id%2Casc,200,OK,10,1015,2193
+5107,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=%00&size=20&sort=id%2Casc,200,OK,7,1015,2193
+5108,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=%00&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,7,1168,5454
+5109,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=%7C&size=20&sort=id%2Casc,200,OK,6,1015,2193
+5110,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=%7C&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,8,1168,5454
+5111,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,OK,7,1011,2193
+5112,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,8,1162,5454
+5113,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&=&sort=id%2Casc,200,OK,7,1015,2193
+5114,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&=&sort=id%2Casc&cacheBuster=1764531247896,200,OK,7,1168,5454
+5115,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=&sort=id%2Casc,200,OK,5,1015,2193
+5116,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=%40&sort=id%2Casc,200,OK,5,1015,2193
+5117,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=&sort=id%2Casc&cacheBuster=1764531247896,200,OK,9,1168,5454
+5118,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=%2B&sort=id%2Casc,200,OK,6,1015,2193
+5119,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=%00&sort=id%2Casc,200,OK,4,1015,2193
+5120,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=%40&sort=id%2Casc&cacheBuster=1764531247896,200,OK,9,1168,5454
+5121,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=%2B&sort=id%2Casc&cacheBuster=1764531247896,200,OK,5,1168,5454
+5122,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=%7C&sort=id%2Casc,200,OK,6,1015,2193
+5123,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=%00&sort=id%2Casc&cacheBuster=1764531247896,200,OK,6,1168,5454
+5124,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,OK,6,1011,2193
+5125,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=%7C&sort=id%2Casc&cacheBuster=1764531247896,200,OK,6,1168,5454
+5126,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&=,200,OK,5,983,2193
+5127,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,5,1162,5454
+5128,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=,200,OK,8,995,2193
+5129,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&=&cacheBuster=1764531247896,200,OK,6,1120,5454
+5130,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=%40,400,Bad Request,4,797,0
+5131,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=%2B,400,Bad Request,4,797,0
+5132,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=&cacheBuster=1764531247896,200,OK,7,1138,5454
+5133,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=%00,400,Bad Request,3,797,0
+5134,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=%40&cacheBuster=1764531247896,500,Internal Server Error,7,849,294
+5135,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=20&sort=%7C,400,Bad Request,7,797,0
+5136,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=%2B&cacheBuster=1764531247896,500,Internal Server Error,8,849,294
+5137,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=%00&cacheBuster=1764531247896,500,Internal Server Error,6,849,299
+5138,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=%7C&cacheBuster=1764531247896,500,Internal Server Error,14,849,294
+5139,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,6,1162,5454
+5140,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&=,200,OK,5,1090,5454
+5141,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=,200,OK,6,1129,5454
+5142,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=%40,200,OK,5,1144,5454
+5143,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=%2B,200,OK,6,1144,5454
+5144,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=%00,200,OK,6,1144,5454
+5145,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=20&sort=id%2Casc&cacheBuster=%7C,200,OK,6,1144,5454
+5146,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080,200,OK,2,816,5046
+5147,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/management/loggers/trace.axd,404,Not Found,4,795,0
+5148,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/elmah.axd,401,Unauthorized,4,824,0
+5149,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,5,824,0
+5150,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/trace.axd,401,Unauthorized,4,824,0
+5151,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,4,837,246
+5152,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/trace.axd,404,Not Found,6,881,258
+5153,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,6,983,2193
+5154,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content,302,Found,1,144,0
+5155,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/css,302,Found,1,148,0
+5156,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/trace.axd,404,Not Found,8,881,276
+5157,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/images,302,Found,1,151,0
+5158,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users/trace.axd,404,Not Found,12,881,262
+5159,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/trace.axd,404,Not Found,7,881,270
+5160,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/h2-console,302,Found,3,836,0
+5161,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/css/trace.axd,404,Not Found,7,881,282
+5162,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/images/trace.axd,404,Not Found,5,881,291
+5163,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n,302,Found,1,141,0
+5164,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/h2-console/trace.axd,401,Unauthorized,9,135,0
+5165,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/trace.axd,404,Not Found,4,881,261
+5166,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,3,824,0
+5167,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/management/trace.axd,401,Unauthorized,4,824,0
+5168,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/metadata,200,OK,3,816,5046
+5169,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/swagger-ui,302,Found,0,147,0
+5170,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/swagger-ui/trace.axd,404,Not Found,4,881,279
+5171,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3,200,OK,3,816,5046
+5172,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,6,824,85012
+5173,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3/api-docs/trace.axd,500,Internal Server Error,6,893,299
+5174,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3/trace.axd,401,Unauthorized,3,824,0
+5175,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080,200,OK,2,816,5046
+5176,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/management/loggers/.htaccess,404,Not Found,5,795,0
+5177,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/.htaccess,401,Unauthorized,3,824,0
+5178,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,4,824,0
+5179,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,4,837,246
+5180,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/.htaccess,404,Not Found,5,881,258
+5181,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,5,983,2193
+5182,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content,302,Found,1,144,0
+5183,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/css,302,Found,0,148,0
+5184,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/.htaccess,404,Not Found,4,881,276
+5185,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users/.htaccess,404,Not Found,8,881,262
+5186,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/images,302,Found,0,151,0
+5187,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/css/.htaccess,404,Not Found,5,881,282
+5188,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/.htaccess,404,Not Found,7,881,270
+5189,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/h2-console,302,Found,3,836,0
+5190,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/images/.htaccess,404,Not Found,7,881,291
+5191,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n,302,Found,2,141,0
+5192,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/h2-console/.htaccess,401,Unauthorized,12,135,0
+5193,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/.htaccess,404,Not Found,5,881,261
+5194,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,3,824,0
+5195,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/metadata,200,OK,3,816,5046
+5196,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/management/.htaccess,404,Not Found,4,881,279
+5197,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/swagger-ui,302,Found,0,147,0
+5198,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3,200,OK,2,816,5046
+5199,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/swagger-ui/.htaccess,404,Not Found,3,881,279
+5200,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,3,824,85012
+5201,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3/.htaccess,401,Unauthorized,2,824,0
+5202,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3/api-docs/.htaccess,500,Internal Server Error,5,893,299
+5203,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080,200,OK,1,816,5046
+5204,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/management/loggers/.env,404,Not Found,5,795,0
+5205,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/.env,401,Unauthorized,3,824,0
+5206,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,3,824,0
+5207,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/.env,404,Not Found,3,881,243
+5208,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,6,837,246
+5209,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,7,983,2193
+5210,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content,302,Found,1,144,0
+5211,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/css,302,Found,1,148,0
+5212,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/.env,404,Not Found,11,881,261
+5213,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/images,302,Found,2,151,0
+5214,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users/.env,404,Not Found,19,881,252
+5215,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/.env,404,Not Found,8,881,255
+5216,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/css/.env,404,Not Found,10,881,267
+5217,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/h2-console,302,Found,5,836,0
+5218,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/images/.env,404,Not Found,9,881,276
+5219,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n,302,Found,1,141,0
+5220,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/.env,404,Not Found,4,881,246
+5221,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/h2-console/.env,401,Unauthorized,13,135,0
+5222,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,3,824,0
+5223,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/metadata,200,OK,2,816,5046
+5224,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/management/.env,404,Not Found,5,881,264
+5225,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/swagger-ui,302,Found,0,147,0
+5226,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/swagger-ui/.env,404,Not Found,4,881,264
+5227,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3,200,OK,4,816,5046
+5228,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,6,824,85012
+5229,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3/.env,401,Unauthorized,3,824,0
+5230,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3/api-docs/.env,500,Internal Server Error,6,893,284
+5231,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080,200,OK,2,816,5046
+5232,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/management/loggers/actuator/health,404,Not Found,5,837,321
+5233,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,3,824,0
+5234,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,7,839,362
+5235,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/lfm.php,401,Unauthorized,3,824,0
+5236,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,5,839,417
+5237,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/management/loggers/actuator/health,404,Not Found,6,837,321
+5238,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,3,839,392
+5239,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/.idea/WebServers.xml,401,Unauthorized,2,824,0
+5240,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,5,839,425
+5241,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,6,837,246
+5242,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,7,839,421
+5243,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,7,983,2193
+5244,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=%3C&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,10,1168,5454
+5245,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=%3C&size=20&sort=id%2Casc,200,OK,6,1015,2193
+5246,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,6,839,419
+5247,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/config/databases.yml,401,Unauthorized,3,824,0
+5248,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content,302,Found,1,144,0
+5249,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/css,302,Found,1,148,0
+5250,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=%3Cxsl%3Avalue-of+select%3D%22system-property%28%27xsl%3Avendor%27%29%22%2F%3E&size=20&sort=id%2Casc,200,OK,8,1015,2193
+5251,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,7,839,623
+5252,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/config/database.yml,401,Unauthorized,3,824,0
+5253,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/content/images,302,Found,0,151,0
+5254,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=%3Cxsl%3Avalue-of+select%3D%22system-property%28%27xsl%3Avendor%27%29%22%2F%3E&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,10,1168,5454
+5255,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,400,Bad Request,5,839,437
+5256,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/.git/config,401,Unauthorized,2,824,0
+5257,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/h2-console,302,Found,1,836,0
+5258,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=system-property%28%27xsl%3Avendor%27%29%2F%3E&size=20&sort=id%2Casc,200,OK,9,1015,2193
+5259,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n,302,Found,0,141,0
+5260,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=system-property%28%27xsl%3Avendor%27%29%2F%3E&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,6,1168,5454
+5261,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/.svn/entries,401,Unauthorized,2,824,0
+5262,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/en.json?_=%3C,200,OK,2,824,15211
+5263,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=%22%2F%3E%3Cxsl%3Avalue-of+select%3D%22system-property%28%27xsl%3Avendor%27%29%22%2F%3E%3C%21--&size=20&sort=id%2Casc,200,OK,9,1015,2193
+5264,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/.svn/wc.db,401,Unauthorized,2,824,0
+5265,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=%22%2F%3E%3Cxsl%3Avalue-of+select%3D%22system-property%28%27xsl%3Avendor%27%29%22%2F%3E%3C%21--&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,9,1168,5454
+5266,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,3,824,0
+5267,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/en.json?_=%3Cxsl%3Avalue-of+select%3D%22system-property%28%27xsl%3Avendor%27%29%22%2F%3E,200,OK,2,824,15211
+5268,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/CVS/root,200,OK,3,816,5046
+5269,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/en.json?_=system-property%28%27xsl%3Avendor%27%29%2F%3E,200,OK,2,824,15211
+5270,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=%3Cxsl%3Avalue-of+select%3D%22system-property%28%27xsl%3Avendor%27%29%22%2F%3E%3C%21--&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,7,1168,5454
+5271,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=%3Cxsl%3Avalue-of+select%3D%22system-property%28%27xsl%3Avendor%27%29%22%2F%3E%3C%21--&size=20&sort=id%2Casc,200,OK,7,1015,2193
+5272,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/server-status,200,OK,4,816,5046
+5273,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/metadata,200,OK,1,816,5046
+5274,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/swagger-ui,302,Found,1,147,0
+5275,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/core,200,OK,2,816,5046
+5276,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/en.json?_=%22%2F%3E%3Cxsl%3Avalue-of+select%3D%22system-property%28%27xsl%3Avendor%27%29%22%2F%3E%3C%21--,200,OK,2,824,15211
+5277,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=%3Cxsl%3Avalue-of+select%3D%22document%28%27http%3A%2F%2Flocalhost%3A22%27%29%22%2F%3E&size=20&sort=id%2Casc,200,OK,7,1015,2193
+5278,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/sftp-config.json,404,Not Found,4,837,267
+5279,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/en.json?_=%3Cxsl%3Avalue-of+select%3D%22system-property%28%27xsl%3Avendor%27%29%22%2F%3E%3C%21--,200,OK,3,824,15211
+5280,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=%3Cxsl%3Avalue-of+select%3D%22document%28%27http%3A%2F%2Flocalhost%3A22%27%29%22%2F%3E&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,10,1168,5454
+5281,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3,200,OK,3,816,5046
+5282,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/en.json?_=%3Cxsl%3Avalue-of+select%3D%22document%28%27http%3A%2F%2Flocalhost%3A22%27%29%22%2F%3E,200,OK,3,824,15211
+5283,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/WS_FTP.ini,401,Unauthorized,2,824,0
+5284,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=%3Cxsl%3Avariable+name%3D%22rtobject%22+select%3D%22runtime%3AgetRuntime%28%29%22%2F%3E%0A%3Cxsl%3Avariable+name%3D%22process%22+select%3D%22runtime%3Aexec%28%24rtobject%2C%27erroneous_command%27%29%22%2F%3E%0A%3Cxsl%3Avariable+name%3D%22waiting%22+select%3D%22process%3AwaitFor%28%24process%29%22%2F%3E%0A%3Cxsl%3Avalue-of+select%3D%22%24process%22%2F%3E&size=20&sort=id%2Casc,200,OK,7,1015,2193
+5285,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/en.json?_=%3Cxsl%3Avariable+name%3D%22rtobject%22+select%3D%22runtime%3AgetRuntime%28%29%22%2F%3E%0A%3Cxsl%3Avariable+name%3D%22process%22+select%3D%22runtime%3Aexec%28%24rtobject%2C%27erroneous_command%27%29%22%2F%3E%0A%3Cxsl%3Avariable+name%3D%22waiting%22+select%3D%22process%3AwaitFor%28%24process%29%22%2F%3E%0A%3Cxsl%3Avalue-of+select%3D%22%24process%22%2F%3E,200,OK,2,824,15211
+5286,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,5,824,85012
+5287,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=%3Cxsl%3Avariable+name%3D%22rtobject%22+select%3D%22runtime%3AgetRuntime%28%29%22%2F%3E%0A%3Cxsl%3Avariable+name%3D%22process%22+select%3D%22runtime%3Aexec%28%24rtobject%2C%27erroneous_command%27%29%22%2F%3E%0A%3Cxsl%3Avariable+name%3D%22waiting%22+select%3D%22process%3AwaitFor%28%24process%29%22%2F%3E%0A%3Cxsl%3Avalue-of+select%3D%22%24process%22%2F%3E&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,7,1168,5454
+5288,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/ws_ftp.ini,401,Unauthorized,2,824,0
+5289,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/i18n/en.json?_=%3Cxsl%3Avalue-of+select%3D%22php%3Afunction%28%27exec%27%2C%27erroneous_command+2%3E%26amp%3B1%27%29%22%2F%3E,200,OK,2,824,15211
+5290,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/WS_FTP.INI,401,Unauthorized,2,824,0
+5291,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=%3Cxsl%3Avalue-of+select%3D%22php%3Afunction%28%27exec%27%2C%27erroneous_command+2%3E%26amp%3B1%27%29%22%2F%3E&size=20&sort=id%2Casc&cacheBuster=1764531247896,200,OK,7,1168,5454
+5292,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=%3Cxsl%3Avalue-of+select%3D%22php%3Afunction%28%27exec%27%2C%27erroneous_command+2%3E%26amp%3B1%27%29%22%2F%3E&size=20&sort=id%2Casc,200,OK,8,1015,2193
+5293,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/filezilla.xml,401,Unauthorized,2,824,0
+5294,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=%3C&sort=id%2Casc&cacheBuster=1764531247896,200,OK,6,1168,5454
+5295,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/sitemanager.xml,401,Unauthorized,2,824,0
+5296,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=%3C&sort=id%2Casc,200,OK,7,1015,2193
+5297,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/FileZilla.xml,401,Unauthorized,2,824,0
+5298,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=%3Cxsl%3Avalue-of+select%3D%22system-property%28%27xsl%3Avendor%27%29%22%2F%3E&sort=id%2Casc&cacheBuster=1764531247896,200,OK,8,1168,5454
+5299,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=%3Cxsl%3Avalue-of+select%3D%22system-property%28%27xsl%3Avendor%27%29%22%2F%3E&sort=id%2Casc,200,OK,9,1015,2193
+5300,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/winscp.ini,401,Unauthorized,2,824,0
+5301,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/WinSCP.ini,401,Unauthorized,3,824,0
+5302,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=system-property%28%27xsl%3Avendor%27%29%2F%3E&sort=id%2Casc,200,OK,6,1015,2193
+5303,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=system-property%28%27xsl%3Avendor%27%29%2F%3E&sort=id%2Casc&cacheBuster=1764531247896,200,OK,10,1168,5454
+5304,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/.DS_Store,401,Unauthorized,2,824,0
+5305,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/admin/users?page=0&size=%22%2F%3E%3Cxsl%3Avalue-of+select%3D%22system-property%28%27xsl%3Avendor%27%29%22%2F%3E%3C%21--&sort=id%2Casc,200,OK,10,1015,2193
+5306,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/.php_cs.cache,401,Unauthorized,3,824,0
+5307,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/api/projects?page=0&size=%22%2F%3E%3Cxsl%3Avalue-of+select%3D%22system-property%28%27xsl%3Avendor%27%29%22%2F%3E%3C%21--&sort=id%2Casc&cacheBuster=1764531247896,200,OK,6,1168,5454
+5308,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/DEADJOE,200,OK,2,816,5046
+5309,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/sites/default/private/files/backup_migrate/scheduled/test.txt,401,Unauthorized,1,824,0
+5310,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/app/etc/local.xml,404,Not Found,3,837,270
+5311,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/server.key,401,Unauthorized,2,824,0
+5312,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/privatekey.key,401,Unauthorized,1,824,0
+5313,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/myserver.key,401,Unauthorized,2,824,0
+5314,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/key.pem,401,Unauthorized,1,824,0
+5315,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/id_rsa,200,OK,2,816,5046
+5316,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/id_dsa,200,OK,2,816,5046
+5317,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/.ssh/id_rsa,401,Unauthorized,2,824,0
+5318,Sun Nov 30 19:39:26 WET 2025,Sun Nov 30 19:39:26 WET 2025,GET,http://localhost:8080/.ssh/id_dsa,401,Unauthorized,2,824,0
+5319,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/adminer.php,401,Unauthorized,2,824,0
+5320,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/vb_test.php,401,Unauthorized,2,824,0
+5321,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/CHANGELOG.txt,404,Not Found,3,837,258
+5322,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/sites/default/files/.ht.sqlite,401,Unauthorized,2,824,0
+5323,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/composer.json,404,Not Found,3,837,258
+5324,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/composer.lock,401,Unauthorized,2,824,0
+5325,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/vim_settings.xml,401,Unauthorized,2,824,0
+5326,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/server-info,200,OK,3,816,5046
+5327,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/phpinfo.php,401,Unauthorized,4,824,0
+5328,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/info.php,401,Unauthorized,5,824,0
+5329,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i.php,401,Unauthorized,6,824,0
+5330,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/test.php,401,Unauthorized,5,824,0
+5331,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/_wpeprivate/config.json,401,Unauthorized,3,824,0
+5332,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/_framework/blazor.boot.json,401,Unauthorized,3,824,0
+5333,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/.hg,401,Unauthorized,2,824,0
+5334,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/.bzr,401,Unauthorized,2,824,0
+5335,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/._darcs,401,Unauthorized,2,824,0
+5336,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/BitKeeper,200,OK,2,816,5046
+5338,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080,200,OK,2,816,5046
+5339,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,3,824,0
+5340,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,5,837,246
+5341,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,6,983,2193
+5342,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content,302,Found,1,144,0
+5343,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css,302,Found,1,148,0
+5344,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images,302,Found,1,151,0
+5345,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console,302,Found,2,836,0
+5346,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n,302,Found,0,141,0
+5347,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,2,824,0
+5348,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/metadata,200,OK,2,816,5046
+5349,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/swagger-ui,302,Found,0,147,0
+5350,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/v3,200,OK,2,816,5046
+5351,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,4,824,85012
+5352,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080,200,OK,2,816,5046
+5353,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,204,No Content,3,753,0
+5354,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/administration.9a01c0a4.chunk.js,200,OK,2,824,108301
+5355,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/,200,OK,4,816,5046
+5356,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/administration.9a01c0a4.chunk.js,200,OK,5,824,108301
+5357,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,204,No Content,6,753,0
+5358,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,5,824,0
+5359,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080,200,OK,5,816,5046
+5360,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/,200,OK,5,816,5046
+5361,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080,200,OK,5,816,5046
+5362,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/administration.9a01c0a4.chunk.js,200,OK,5,824,108301
+5363,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,6,824,0
+5364,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,204,No Content,8,753,0
+5365,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/account,200,OK,9,822,355
+5366,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/,200,OK,4,816,5046
+5367,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,13,837,246
+5368,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080,200,OK,5,816,5046
+5369,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/administration.9a01c0a4.chunk.js,200,OK,5,824,108301
+5370,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,7,824,0
+5371,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,204,No Content,7,753,0
+5372,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/,200,OK,4,816,5046
+5373,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080,200,OK,5,816,5046
+5374,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,9,837,246
+5375,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,204,No Content,5,753,0
+5376,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/,200,OK,4,816,5046
+5377,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/account,200,OK,11,822,355
+5378,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/administration.9a01c0a4.chunk.js,200,OK,3,824,108301
+5379,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,8,824,0
+5380,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,14,983,2193
+5381,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080,200,OK,3,816,5046
+5382,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/,200,OK,4,816,5046
+5383,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,4,824,0
+5384,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,8,837,246
+5385,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/administration.9a01c0a4.chunk.js,200,OK,4,824,108301
+5386,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,204,No Content,8,753,0
+5387,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/account,200,OK,10,822,355
+5388,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/authorities,200,OK,8,821,90
+5389,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users/admin,200,OK,9,822,355
+5390,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,5,824,0
+5391,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,8,837,246
+5392,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,11,983,2193
+5393,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content,302,Found,3,144,0
+5394,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/,200,OK,4,816,5046
+5395,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080,200,OK,4,816,5046
+5396,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,204,No Content,6,753,0
+5397,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/administration.9a01c0a4.chunk.js,200,OK,4,824,108301
+5398,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,OK,14,1011,2193
+5399,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css,302,Found,1,148,0
+5400,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,15,1162,5454
+5401,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/account,200,OK,5,822,355
+5402,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/,200,OK,4,816,5046
+5403,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,6,824,0
+5404,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080,200,OK,5,816,5046
+5405,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content,200,OK,0,816,5046
+5406,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images,302,Found,2,151,0
+5407,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users/admin,200,OK,12,822,355
+5409,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/,200,OK,8,816,5046
+5410,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080,200,OK,6,816,5046
+5411,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css/loading.css,200,OK,7,815,3479
+5412,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/account,200,OK,6,822,355
+5413,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,15,983,2193
+5414,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,4,824,0
+5415,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,OK,8,1011,2193
+5416,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,14,837,246
+5417,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/administration.9a01c0a4.chunk.js,200,OK,6,824,108301
+5418,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,204,No Content,9,753,0
+5419,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/authorities,200,OK,21,821,90
+5420,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,15,1162,5454
+5421,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images,200,OK,0,816,5046
+5423,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css,200,OK,0,816,5046
+5425,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/logo-jhipster.png,200,OK,2,815,605
+5426,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/jhipster_family_member_0.svg,200,OK,2,821,12225
+5428,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/,200,OK,1,816,5046
+5429,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/account,200,OK,6,822,355
+5430,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,4,837,246
+5427,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users/admin,200,OK,9,822,355
+5431,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080,200,OK,5,816,5046
+5432,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/administration.9a01c0a4.chunk.js,200,OK,3,824,108301
+5434,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css/loading.css,200,OK,3,815,3479
+5435,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,3,824,0
+5433,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/jhipster_family_member_0.svg,200,OK,3,821,12225
+5436,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/favicon.ico,200,OK,4,819,1574
+5437,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/logo-jhipster.png,200,OK,10,815,605
+5438,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,204,No Content,7,753,0
+5439,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,OK,10,1011,2193
+5440,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/jhipster_family_member_0.svg,200,OK,7,821,12225
+5441,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/favicon.ico,200,OK,2,819,1574
+5442,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080,200,OK,2,816,5046
+5443,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/logo-jhipster.png,200,OK,3,815,605
+5444,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console,302,Found,3,836,0
+5445,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,8,837,246
+5446,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/authorities,200,OK,13,821,90
+5447,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css/loading.css,200,OK,6,815,3479
+5448,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/administration.9a01c0a4.chunk.js,200,OK,7,824,108301
+5449,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users/admin,200,OK,11,822,355
+5450,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,17,983,2193
+5451,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/favicon.ico,200,OK,2,819,1574
+5452,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,8,824,0
+5453,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,16,1162,5454
+5455,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/jhipster_family_member_0.svg,200,OK,4,821,12225
+5456,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/,200,OK,7,816,5046
+5454,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/account,200,OK,8,822,355
+5457,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/favicon.ico,200,OK,2,819,1574
+5458,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,204,No Content,3,753,0
+5459,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/jhipster_family_member_0.svg,200,OK,3,821,12225
+5460,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080,200,OK,4,816,5046
+5461,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/background.gif,200,OK,6,795,169
+5462,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css/loading.css,200,OK,3,815,3479
+5463,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/jhipster_family_member_0.svg,200,OK,2,821,12225
+5464,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/logo-jhipster.png,200,OK,4,815,605
+5465,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/favicon.ico,200,OK,4,819,1574
+5466,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/administration.9a01c0a4.chunk.js,200,OK,3,824,108301
+5467,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css,200,OK,3,816,5046
+5468,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/stylesheet.css,200,OK,3,795,4967
+5469,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console,200,OK,7,747,938
+5470,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css/loading.css,200,OK,5,815,3479
+5471,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,13,983,2193
+5472,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/login.jsp?jsessionid=589c79d78b822e3e9d2e342bdec5a93c,200,OK,8,748,7814
+5473,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/,200,OK,9,816,5046
+5474,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/authorities,200,OK,14,821,90
+5475,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080,200,OK,6,816,5046
+5476,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n,302,Found,3,141,0
+5477,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,11,1162,5454
+5478,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users/admin,200,OK,11,822,355
+5479,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/account,200,OK,8,822,355
+5480,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,204,No Content,6,753,0
+5481,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,OK,14,1011,2193
+5482,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/favicon.ico,200,OK,4,819,1574
+5483,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content,200,OK,4,816,5046
+5484,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,5,824,0
+5485,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,8,837,246
+5486,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images,200,OK,6,816,5046
+5487,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/background.gif,200,OK,4,795,169
+5488,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/,200,OK,3,747,938
+5490,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/logo-jhipster.png,200,OK,1,815,605
+5491,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/jhipster_family_member_0.svg,200,OK,1,821,12225
+5494,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/account,200,OK,6,822,355
+5495,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/favicon.ico,200,OK,4,819,1574
+5496,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,12,1162,5454
+5497,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,OK,2,824,15211
+5498,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,POST,http://localhost:8080/management/loggers/ROOT,204,No Content,4,753,0
+5499,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/favicon.ico,200,OK,2,819,1574
+5500,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,10,983,2193
+5501,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,4,824,0
+5502,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n,200,OK,1,816,5046
+5503,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/authorities,200,OK,9,821,90
+5504,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users/admin,200,OK,6,822,355
+5505,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css/loading.css,200,OK,4,815,3479
+5506,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/administration.9a01c0a4.chunk.js,200,OK,4,824,108301
+5507,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/stylesheet.css,200,OK,3,795,4967
+5511,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/favicon.ico,200,OK,4,819,1574
+5513,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/jhipster_family_member_0.svg,200,OK,3,821,12225
+5514,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/logo-jhipster.png,200,OK,2,815,605
+5515,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/background.gif,200,OK,3,795,169
+5516,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/jhipster_family_member_0.svg,200,OK,2,821,12225
+5517,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/favicon.ico,200,OK,3,819,1574
+5518,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/background.gif,200,OK,2,795,169
+5519,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/favicon.ico,200,OK,1,819,1574
+5520,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,8,837,246
+5521,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/account,200,OK,5,822,355
+5522,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,OK,10,1011,2193
+5523,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/logo-jhipster.png,200,OK,3,815,605
+5524,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,OK,3,824,15211
+5525,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,3,824,0
+5526,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/jhipster_family_member_0.svg,200,OK,4,821,12225
+5527,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/favicon.ico,200,OK,2,819,1574
+5528,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/jhipster_family_member_0.svg,200,OK,2,821,12225
+5529,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/logo-jhipster.png,200,OK,3,815,605
+5530,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/background.gif,200,OK,4,795,169
+5531,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/stylesheet.css,200,OK,2,795,4967
+5532,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css/loading.css,200,OK,4,815,3479
+5533,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/jhipster_family_member_0.svg,200,OK,2,821,12225
+5534,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users/admin,200,OK,6,822,355
+5535,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/,200,OK,3,747,938
+5536,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/authorities,200,OK,9,821,90
+5537,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/logo-jhipster.png,200,OK,3,815,605
+5538,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,9,983,2193
+5540,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,10,1162,5454
+5541,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/logo-jhipster.png,200,OK,2,815,605
+5542,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/background.gif,200,OK,5,795,169
+5543,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/logo-jhipster.png,200,OK,2,815,605
+5544,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/background.gif,200,OK,2,795,169
+5545,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images/logo-jhipster.png,200,OK,3,815,605
+5546,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/background.gif,200,OK,2,795,169
+5547,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/background.gif,200,OK,2,795,169
+5548,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/background.gif,200,OK,2,795,169
+5549,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/background.gif,200,OK,2,795,169
+5550,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/background.gif,200,OK,1,795,169
+5551,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,OK,2,824,15211
+5552,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/account,200,OK,4,822,355
+5553,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css/loading.css,200,OK,2,815,3479
+5554,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/stylesheet.css,200,OK,2,795,4967
+5555,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,5,837,246
+5556,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/login.jsp?jsessionid=589c79d78b822e3e9d2e342bdec5a93c,200,OK,3,748,7814
+5558,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content,200,OK,0,816,5046
+5559,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,OK,8,1011,2193
+5560,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users/admin,200,OK,6,822,355
+5562,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,6,1162,5454
+5563,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,6,983,2193
+5564,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/authorities,200,OK,8,821,90
+5565,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,OK,1,824,15211
+5566,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console,200,OK,1,747,938
+5568,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css/loading.css,200,OK,2,815,3479
+5569,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/account,200,OK,5,822,355
+5570,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,5,837,246
+5571,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/stylesheet.css,200,OK,4,795,4967
+5572,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/,200,OK,3,747,938
+5573,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images,200,OK,0,816,5046
+5576,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n,200,OK,0,816,5046
+5577,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css,200,OK,1,816,5046
+5580,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,OK,7,1011,2193
+5581,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users/admin,200,OK,7,822,355
+5582,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,OK,2,824,15211
+5583,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,8,1162,5454
+5584,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/authorities,200,OK,8,821,90
+5585,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,10,983,2193
+5586,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css/loading.css,200,OK,3,815,3479
+5587,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,6,837,246
+5588,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/stylesheet.css,200,OK,4,795,4967
+5589,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/login.jsp?jsessionid=589c79d78b822e3e9d2e342bdec5a93c,200,OK,4,748,7814
+5591,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,OK,2,824,15211
+5592,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users/admin,200,OK,4,822,355
+5593,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css/loading.css,200,OK,2,815,3479
+5594,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/authorities,200,OK,6,821,90
+5595,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/,200,OK,4,747,938
+5596,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,4,837,246
+5597,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,OK,8,1011,2193
+5598,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/stylesheet.css,200,OK,3,795,4967
+5599,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,10,1162,5454
+5600,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,7,983,2193
+5602,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content,200,OK,0,816,5046
+5603,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console,200,OK,1,747,938
+5604,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,OK,2,824,15211
+5607,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css/loading.css,200,OK,2,815,3479
+5608,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,OK,9,1011,2193
+5609,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,8,1162,5454
+5610,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,7,983,2193
+5611,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/authorities,200,OK,7,821,90
+5612,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users/admin,200,OK,5,822,355
+5613,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/login.jsp?jsessionid=589c79d78b822e3e9d2e342bdec5a93c,200,OK,4,748,7814
+5614,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/stylesheet.css,200,OK,3,795,4967
+5615,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images,200,OK,0,816,5046
+5618,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n,200,OK,0,816,5046
+5619,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,OK,2,824,15211
+5620,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css,200,OK,1,816,5046
+5623,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/,200,OK,3,747,938
+5625,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,8,1162,5454
+5626,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,OK,7,1011,2193
+5627,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/stylesheet.css,200,OK,4,795,4967
+5628,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,9,983,2193
+5629,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users/admin,200,OK,8,822,355
+5630,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/authorities,200,OK,7,821,90
+5631,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,OK,4,824,15211
+5632,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/login.jsp?jsessionid=589c79d78b822e3e9d2e342bdec5a93c,200,OK,4,748,7814
+5633,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/stylesheet.css,200,OK,5,795,4967
+5634,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,11,983,2193
+5635,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/api/authorities,200,OK,9,821,90
+5636,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,OK,8,1011,2193
+5638,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764531247896",200,OK,15,1162,5454
+5639,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,OK,2,824,15211
+5640,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console,200,OK,2,747,938
+5641,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content,200,OK,1,816,5046
+5644,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/,200,OK,3,747,938
+5645,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images,200,OK,1,816,5046
+5647,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,OK,5,1011,2193
+5648,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/stylesheet.css,200,OK,3,795,4967
+5650,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css,200,OK,0,816,5046
+5651,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n,200,OK,1,816,5046
+5652,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,OK,2,824,15211
+5655,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/login.jsp?jsessionid=589c79d78b822e3e9d2e342bdec5a93c,200,OK,2,748,7814
+5657,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/stylesheet.css,200,OK,3,795,4967
+5658,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,OK,1,824,15211
+5659,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,6,824,0
+5660,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/,200,OK,5,747,938
+5662,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console,200,OK,2,747,938
+5663,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/main.90201ade.js,200,OK,12,825,6546323
+5664,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content,200,OK,0,816,5046
+5667,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/login.jsp?jsessionid=589c79d78b822e3e9d2e342bdec5a93c,200,OK,3,748,7814
+5669,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images,200,OK,0,816,5046
+5671,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,6,824,0
+5672,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/main.90201ade.js,200,OK,11,825,6546323
+5673,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management/jhimetrics,200,OK,50,824,13921
+5674,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management/threaddump,200,OK,40,825,341307
+5675,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n,200,OK,1,816,5046
+5676,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management/loggers,200,OK,38,825,118289
+5677,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css,200,OK,1,816,5046
+5678,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management/jhiopenapigroups,200,OK,37,822,245
+5679,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management/health,200,OK,11,822,486
+5681,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/metadata,200,OK,6,816,5046
+5682,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management/info,200,OK,7,822,252
+5688,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,6,824,0
+5689,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/swagger-ui,302,Found,0,147,0
+5690,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management/jhiopenapigroups,200,OK,4,822,245
+5691,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/,200,OK,2,747,938
+5692,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/metadata,200,OK,3,816,5046
+5693,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management/info,200,OK,4,822,252
+5695,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console/login.jsp?jsessionid=589c79d78b822e3e9d2e342bdec5a93c,200,OK,2,748,7814
+5697,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/main.90201ade.js,200,OK,26,825,6546323
+5698,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,5,824,0
+5699,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content,200,OK,0,816,5046
+5701,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/h2-console,200,OK,2,747,938
+5702,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/images,200,OK,0,816,5046
+5705,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management/health,200,OK,7,822,486
+5706,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/metadata,200,OK,8,816,5046
+5707,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/swagger-ui/axios.min.js,200,OK,6,823,54249
+5708,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management/jhiopenapigroups,200,OK,8,822,245
+5709,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui.css,200,OK,3,817,154986
+5710,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/v3,200,OK,2,816,5046
+5711,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-standalone-preset.js,200,OK,2,824,229223
+5712,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,3,824,0
+5713,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/swagger-ui,200,OK,1,816,5046
+5714,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/main.90201ade.js,200,OK,9,825,6546323
+5715,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management/jhimetrics,200,OK,53,824,13923
+5716,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management/threaddump,200,OK,51,825,244824
+5717,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-bundle.js,200,OK,37,825,1468326
+5718,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management/loggers,200,OK,44,825,118289
+5720,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/management/info,200,OK,9,822,252
+5721,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/swagger-ui/index.html,200,OK,6,816,3907
+5725,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/h2-console/login.jsp?jsessionid=589c79d78b822e3e9d2e342bdec5a93c,200,OK,6,748,7814
+5726,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/metadata,200,OK,4,816,5046
+5729,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/content/css,200,OK,2,816,5046
+5730,Sun Nov 30 19:39:27 WET 2025,Sun Nov 30 19:39:27 WET 2025,GET,http://localhost:8080/i18n,200,OK,1,816,5046
+5733,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/axios.min.js,200,OK,7,823,54249
+5734,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/jhiopenapigroups,200,OK,9,822,245
+5735,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,5,824,0
+5736,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/v3,200,OK,6,816,5046
+5737,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-standalone-preset.js,200,OK,5,824,229223
+5738,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui.css,200,OK,6,817,154986
+5739,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/h2-console/,200,OK,6,747,938
+5740,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/content/images,200,OK,0,816,5046
+5741,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/h2-console,200,OK,4,747,938
+5742,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/axios.min.js,200,OK,2,823,54249
+5743,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/metadata,200,OK,3,816,5046
+5744,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/content,200,OK,1,816,5046
+5745,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,6,824,85012
+5746,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/info,200,OK,7,822,252
+5747,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-bundle.js,200,OK,4,825,1468326
+5748,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/index.html,200,OK,2,816,3907
+5749,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/main.90201ade.js,200,OK,8,825,6546323
+5754,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/v3,200,OK,3,816,5046
+5755,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,3,824,0
+5756,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/jhiopenapigroups,200,OK,3,822,245
+5757,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-standalone-preset.js,200,OK,3,824,229223
+5758,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui.css,200,OK,5,817,154986
+5759,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/h2-console/login.jsp?jsessionid=589c79d78b822e3e9d2e342bdec5a93c,200,OK,5,748,7814
+5760,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/metadata,200,OK,3,816,5046
+5761,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/axios.min.js,200,OK,4,823,54249
+5763,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/index.html,200,OK,16,816,3907
+5764,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/i18n,200,OK,1,816,5046
+5765,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/axios.min.js,200,OK,2,823,54249
+5766,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/metadata,200,OK,1,816,5046
+5767,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui.css,200,OK,2,817,154986
+5768,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui,200,OK,2,816,5046
+5769,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/jhiopenapigroups,200,OK,7,822,245
+5770,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-standalone-preset.js,200,OK,3,824,229223
+5771,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,5,824,0
+5772,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/main.90201ade.js,200,OK,11,825,6546323
+5773,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/v3,200,OK,4,816,5046
+5774,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/content/css,200,OK,1,816,5046
+5775,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/jhimetrics,200,OK,41,824,13911
+5776,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/loggers,200,OK,37,825,118289
+5777,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/threaddump,200,OK,36,825,347905
+5778,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-bundle.js,200,OK,18,825,1468326
+5779,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,29,824,85012
+5780,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/health,200,OK,34,822,486
+5781,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/info,200,OK,27,822,252
+5789,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/h2-console/,200,OK,3,747,938
+5790,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-standalone-preset.js,200,OK,3,824,229223
+5791,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/metadata,200,OK,3,816,5046
+5792,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/axios.min.js,200,OK,3,823,54249
+5793,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/index.html,200,OK,5,816,3907
+5794,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/info,200,OK,4,822,252
+5795,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,5,824,85012
+5796,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-bundle.js,200,OK,5,825,1468326
+5797,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/main.90201ade.js,200,OK,8,825,6546323
+5798,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/v3,200,OK,2,816,5046
+5799,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,5,824,0
+5801,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/jhiopenapigroups,200,OK,5,822,245
+5802,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui.css,200,OK,4,817,154986
+5803,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/metadata,200,OK,4,816,5046
+5804,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/axios.min.js,200,OK,3,823,54249
+5805,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-standalone-preset.js,200,OK,3,824,229223
+5806,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/content/images,200,OK,1,816,5046
+5808,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/h2-console/login.jsp?jsessionid=589c79d78b822e3e9d2e342bdec5a93c,200,OK,4,748,7814
+5809,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/info,200,OK,4,822,252
+5810,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/content,200,OK,0,816,5046
+5811,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/index.html,200,OK,2,816,3907
+5814,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/h2-console,200,OK,2,747,938
+5816,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,8,824,85012
+5817,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-bundle.js,200,OK,3,825,1468326
+5818,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui.css,200,OK,3,817,154986
+5819,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,6,824,0
+5820,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/main.90201ade.js,200,OK,11,825,6546323
+5821,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/v3,200,OK,3,816,5046
+5822,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/metadata,200,OK,4,816,5046
+5823,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/jhiopenapigroups,200,OK,8,822,245
+5824,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/axios.min.js,200,OK,4,823,54249
+5825,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-standalone-preset.js,200,OK,4,824,229223
+5826,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/content/css,200,OK,1,816,5046
+5827,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/jhimetrics,200,OK,42,824,13942
+5828,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/threaddump,200,OK,37,825,349152
+5829,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/loggers,200,OK,36,825,118289
+5830,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/info,200,OK,21,822,252
+5831,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/index.html,200,OK,10,816,3907
+5832,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/health,200,OK,34,822,486
+5833,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,10,824,85012
+5834,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/i18n,200,OK,1,816,5046
+5838,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,3,824,0
+5839,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui.css,200,OK,4,817,154986
+5841,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-bundle.js,200,OK,2,825,1468326
+5842,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/h2-console/,200,OK,2,747,938
+5845,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui,200,OK,1,816,5046
+5846,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/v3,200,OK,3,816,5046
+5849,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/metadata,200,OK,5,816,5046
+5850,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/axios.min.js,200,OK,3,823,54249
+5851,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/jhiopenapigroups,200,OK,5,822,245
+5852,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/main.90201ade.js,200,OK,12,825,6546323
+5853,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/h2-console/login.jsp?jsessionid=589c79d78b822e3e9d2e342bdec5a93c,200,OK,3,748,7814
+5854,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-standalone-preset.js,200,OK,2,824,229223
+5856,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/jhiopenapigroups,200,OK,6,822,245
+5857,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/h2-console,200,OK,2,747,938
+5858,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/content,200,OK,0,816,5046
+5859,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/axios.min.js,200,OK,3,823,54249
+5860,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/metadata,200,OK,4,816,5046
+5861,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3,200,OK,3,816,5046
+5862,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-bundle.js,200,OK,4,825,1468326
+5863,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui.css,200,OK,3,817,154986
+5864,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,4,824,0
+5865,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,12,824,85012
+5866,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/content/images,200,OK,1,816,5046
+5867,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/management/info,200,OK,5,822,252
+5868,Sun Nov 30 19:39:28 WET 2025,Sun Nov 30 19:39:28 WET 2025,GET,http://localhost:8080/swagger-ui/index.html,200,OK,2,816,3907
+5872,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-standalone-preset.js,200,OK,4,824,229223
+5873,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui.css,200,OK,5,817,154986
+5874,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/threaddump,200,OK,40,825,273653
+5875,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/jhimetrics,200,OK,43,824,13933
+5877,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-bundle.js,200,OK,11,825,1468326
+5878,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/loggers,200,OK,36,825,118289
+5879,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3,200,OK,21,816,5046
+5881,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/jhiopenapigroups,200,OK,4,822,245
+5882,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/metadata,200,OK,2,816,5046
+5883,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/axios.min.js,200,OK,1,823,54249
+5884,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/health,200,OK,5,822,486
+5886,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/h2-console/,200,OK,4,747,938
+5888,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/info,200,OK,4,822,252
+5889,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/index.html,200,OK,3,816,3907
+5890,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/main.90201ade.js,200,OK,40,825,6546323
+5892,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,4,824,0
+5893,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-standalone-preset.js,200,OK,2,824,229223
+5894,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui,200,OK,1,816,5046
+5895,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/i18n,200,OK,1,816,5046
+5896,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/content/css,200,OK,1,816,5046
+5897,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,6,824,85012
+5901,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui.css,200,OK,6,817,154986
+5902,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/info,200,OK,5,822,252
+5903,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-bundle.js,200,OK,6,825,1468326
+5904,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/jhiopenapigroups,200,OK,6,822,245
+5905,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3,200,OK,4,816,5046
+5906,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/axios.min.js,200,OK,2,823,54249
+5907,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/index.html,200,OK,2,816,3907
+5908,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/content,200,OK,0,816,5046
+5910,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/main.90201ade.js,200,OK,14,825,6546323
+5911,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-standalone-preset.js,200,OK,2,824,229223
+5912,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/loggers,200,OK,12,825,118289
+5913,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/info,200,OK,7,822,252
+5914,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/health,200,OK,7,822,486
+5915,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,8,824,85012
+5916,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui.css,200,OK,3,817,154986
+5917,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/content/images,200,OK,0,816,5046
+5919,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/index.html,200,OK,5,816,3907
+5920,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3,200,OK,3,816,5046
+5923,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-bundle.js,200,OK,8,825,1468326
+5924,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/h2-console,200,OK,2,747,938
+5926,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/jhimetrics,200,OK,55,824,13946
+5927,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-standalone-preset.js,200,OK,3,824,229223
+5928,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/threaddump,200,OK,35,825,211765
+5929,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3/api-docs/springdocDefault,200,OK,42,824,85012
+5932,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui.css,200,OK,2,817,154986
+5933,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/main.90201ade.js,200,OK,17,825,6546323
+5934,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3,200,OK,4,816,5046
+5935,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,5,824,85012
+5936,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/index.html,200,OK,2,816,3907
+5937,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-bundle.js,200,OK,3,825,1468326
+5938,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/i18n,200,OK,1,816,5046
+5939,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui,200,OK,1,816,5046
+5942,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/loggers,200,OK,14,825,118289
+5943,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3/api-docs/springdocDefault,200,OK,10,824,85012
+5945,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/content/css,200,OK,2,816,5046
+5946,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/index.html,200,OK,4,816,3907
+5947,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3,200,OK,4,816,5046
+5949,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/health,200,OK,10,822,486
+5950,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,12,824,85012
+5951,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/content,200,OK,0,816,5046
+5954,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui/swagger-ui-bundle.js,200,OK,5,825,1468326
+5955,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3/api-docs/springdocDefault,200,OK,34,824,85012
+5956,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/threaddump,200,OK,58,825,204062
+5957,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/content/images,200,OK,1,816,5046
+5960,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,27,824,85012
+5961,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/h2-console,200,OK,2,747,938
+5963,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/jhimetrics,200,OK,72,824,13941
+5965,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/health,200,OK,10,822,486
+5966,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3/api-docs/springdocDefault,200,OK,5,824,85012
+5967,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/loggers,200,OK,8,825,118289
+5970,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/i18n,200,OK,1,816,5046
+5972,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/content/css,200,OK,1,816,5046
+5974,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui,200,OK,1,816,5046
+5976,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,6,824,85012
+5977,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3/api-docs/springdocDefault,200,OK,5,824,85012
+5978,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/loggers,200,OK,7,825,118289
+5979,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,19,824,85012
+5980,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/threaddump,200,OK,28,825,131300
+5983,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/h2-console,200,OK,1,747,938
+5985,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/jhimetrics,200,OK,42,824,13933
+5986,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/management/health,200,OK,5,822,486
+5989,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/v3/api-docs/springdocDefault,200,OK,5,824,85012
+5990,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/i18n,200,OK,1,816,5046
+5992,Sun Nov 30 19:39:29 WET 2025,Sun Nov 30 19:39:29 WET 2025,GET,http://localhost:8080/swagger-ui,200,OK,0,816,5046
+5994,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/v3/api-docs/springdocDefault,200,OK,45,824,85012
+5995,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management/health,200,OK,12,822,486
+5998,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management/loggers,200,OK,47,825,118289
+5997,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management/threaddump,200,OK,56,825,190257
+6001,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management/jhimetrics,200,OK,36,824,13931
+6003,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/v3/api-docs/springdocDefault,200,OK,16,824,85012
+6004,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/swagger-ui,200,OK,5,816,5046
+6006,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management/health,200,OK,13,822,486
+6008,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management/threaddump,200,OK,64,825,131300
+6010,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management/loggers,200,OK,65,825,118289
+6012,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/v3/api-docs/springdocDefault,200,OK,63,824,85012
+6013,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management/health,200,OK,4,822,486
+6015,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/swagger-ui,200,OK,7,816,5046
+6017,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management/jhimetrics,200,OK,79,824,13936
+6019,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/v3/api-docs/springdocDefault,200,OK,19,824,85012
+6020,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management/loggers,200,OK,69,825,118289
+6022,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/swagger-ui,200,OK,37,816,5046
+6024,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/v3/api-docs/springdocDefault,200,OK,56,824,85012
+6025,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management/threaddump,200,OK,83,825,205284
+6027,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management/jhimetrics,200,OK,68,824,13916
+6029,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/v3/api-docs/springdocDefault,200,OK,18,824,85012
+6030,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/swagger-ui,200,OK,13,816,5046
+6032,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management/threaddump,200,OK,91,825,131300
+6034,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management/jhimetrics,200,OK,89,824,13935
+6036,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/swagger-ui,200,OK,3,816,5046
+6038,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080,200,OK,8,816,5046
+6039,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,4,824,0
+6040,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,4,837,246
+6041,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,22,983,2193
+6042,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/content,302,Found,0,144,0
+6043,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/content/css,302,Found,3,148,0
+6044,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/content/images,302,Found,1,151,0
+6045,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/h2-console,302,Found,3,836,0
+6046,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/i18n,302,Found,0,141,0
+6047,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,4,824,0
+6048,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/metadata,200,OK,2,816,5046
+6049,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/swagger-ui,302,Found,0,147,0
+6050,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/v3,200,OK,3,816,5046
+6051,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,11,824,85012
+6052,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080,200,OK,3,816,5046
+6053,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/api,401,Unauthorized,4,824,0
+6054,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/api/admin,404,Not Found,6,837,246
+6055,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/api/admin/users,200,OK,7,983,2193
+6056,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/content,302,Found,0,144,0
+6057,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/content/css,302,Found,0,148,0
+6058,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/content/images,302,Found,0,151,0
+6059,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/h2-console,302,Found,1,836,0
+6060,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/i18n,302,Found,0,141,0
+6061,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/management,401,Unauthorized,3,824,0
+6062,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/metadata,200,OK,3,816,5046
+6063,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/swagger-ui,302,Found,1,147,0
+6064,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/v3,200,OK,3,816,5046
+6065,Sun Nov 30 19:39:30 WET 2025,Sun Nov 30 19:39:30 WET 2025,GET,http://localhost:8080/v3/api-docs,200,OK,6,824,85012

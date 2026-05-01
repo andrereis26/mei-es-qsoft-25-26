@@ -1,0 +1,278 @@
+{
+  "id": "jhipster-visual-tests",
+  "viewports": [
+    {
+      "label": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "label": "mobile",
+      "width": 375,
+      "height": 812
+    }
+  ],
+  "engine": "playwright",
+  "engineOptions": {
+    "browser": "chromium"
+  },
+  "onBeforeScript": "playwright/onBefore.js",
+  "onReadyScript": "playwright/onReady.js",
+  "scenarios": [
+    {
+      "label": "Home",
+      "url": "http://localhost:8080",
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Login Page",
+      "url": "http://localhost:8080/login",
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Admin - User Management Page",
+      "url": "http://localhost:8080/admin/user-management",
+      "requireAuthentication": true,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Admin - User Management - View User",
+      "url": "http://localhost:8080/admin/user-management/user",
+      "requireAuthentication": true,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Admin - User Management - Edit User",
+      "url": "http://localhost:8080/admin/user-management/user/edit",
+      "requireAuthentication": true,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Admin - User Management - Create User",
+      "url": "http://localhost:8080/admin/user-management/new",
+      "requireAuthentication": true,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Account Settings",
+      "url": "http://localhost:8080/account/settings",
+      "requireAuthentication": true,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Example",
+      "url": "http://localhost:8080/entity-example",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Task Page",
+      "url": "http://localhost:8080/task",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Task - View",
+      "url": "http://localhost:8080/task/1",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Task - Edit",
+      "url": "http://localhost:8080/task/1/edit",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Task - Create",
+      "url": "http://localhost:8080/task/new",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Project",
+      "url": "http://localhost:8080/project",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Project - View",
+      "url": "http://localhost:8080/project/1",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Project - Edit",
+      "url": "http://localhost:8080/project/1/edit",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Project - Create",
+      "url": "http://localhost:8080/project/new",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Work Log Page",
+      "url": "http://localhost:8080/work-log",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Work - View",
+      "url": "http://localhost:8080/work-log/1",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Work Log - Edit",
+      "url": "http://localhost:8080/work-log/1/edit",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Work Log - Create",
+      "url": "http://localhost:8080/work-log/new",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Report Page",
+      "url": "http://localhost:8080/report",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Report - View",
+      "url": "http://localhost:8080/report/1",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Report - Edit",
+      "url": "http://localhost:8080/report/1/edit",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Report - Create",
+      "url": "http://localhost:8080/report/new",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Report Comment Page",
+      "url": "http://localhost:8080/report-comment",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Report Comment - View",
+      "url": "http://localhost:8080/report-comment/1",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Report Comment - Edit",
+      "url": "http://localhost:8080/report-comment/1/edit",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    },
+    {
+      "label": "Entities - Report Comment - Create",
+      "url": "http://localhost:8080/report-comment/new",
+      "requireAuthentication": true,
+      "delay": 800,
+      "selectors": [
+        "document"
+      ]
+    }
+  ],
+  "paths": {
+    "bitmaps_reference": "backstop_data/bitmaps_reference",
+    "bitmaps_test": "backstop_data/bitmaps_test",
+    "engine_scripts": "backstop_data/engine_scripts",
+    "html_report": "backstop_data/html_report",
+    "ci_report": "backstop_data/ci_report"
+  },
+  "report": [
+    "browser"
+  ],
+  "misMatchThreshold": 0.2,
+  "debug": false
+}

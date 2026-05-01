@@ -1,0 +1,13 @@
+App;TestFileName;ProductionFileName;LOC;numberMethods;Assertion Roulette;Eager Test;Mystery Guest;Sleepy Test;Unknown Test;Redundant Assertion;Dependent Test;Magic Number Test;Conditional Test Logic;EmptyTest;General Fixture;IgnoredTest;Sensitive Equality;Verbose Test;Default Test;Resource Optimism;Duplicate Assert;Exception Catching Throwing;Constructor Initialization;Print Statement;Lazy Test
+Test;DomainEntitiesTest;;67;8;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0
+Test;UserServiceImplTest;/root/.jnose_projects/Test/QSOFT20252026_202-main/Part1/project/src/main/java/com/example/projectmanagement/service/impl/UserServiceImpl.java;96;8;2;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1
+Test;TaskServiceImplTest;/root/.jnose_projects/Test/QSOFT20252026_202-main/Part1/project/src/main/java/com/example/projectmanagement/service/impl/TaskServiceImpl.java;110;13;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;1
+Test;AuthServiceImplTest;/root/.jnose_projects/Test/QSOFT20252026_202-main/Part1/project/src/main/java/com/example/projectmanagement/service/impl/AuthServiceImpl.java;100;8;3;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;1
+Test;ProjectServiceImplTest;/root/.jnose_projects/Test/QSOFT20252026_202-main/Part1/project/src/main/java/com/example/projectmanagement/service/impl/ProjectServiceImpl.java;97;9;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1
+Test;WorkLogServiceImplTest;/root/.jnose_projects/Test/QSOFT20252026_202-main/Part1/project/src/main/java/com/example/projectmanagement/service/impl/WorkLogServiceImpl.java;117;14;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;1
+Test;ReportServiceImplTest;/root/.jnose_projects/Test/QSOFT20252026_202-main/Part1/project/src/main/java/com/example/projectmanagement/service/impl/ReportServiceImpl.java;83;8;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0
+Test;UserLondonTest;;63;6;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0
+Test;ProjectServiceImplDetroitTest;;72;7;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0
+Test;TaskDetroitTest;;150;20;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0
+Test;WorkLogDetroitTest;;142;21;0;0;0;0;0;0;0;2;0;0;0;0;0;0;0;0;0;0;0;0;0
+Test;WorkLogLondonTest;;65;4;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0

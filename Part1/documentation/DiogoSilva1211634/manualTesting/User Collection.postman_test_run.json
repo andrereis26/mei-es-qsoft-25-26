@@ -1,0 +1,908 @@
+{
+	"id": "9d78ad23-1f70-4739-937a-00093fc91b8c",
+	"name": "User Collection",
+	"timestamp": "2025-11-07T10:38:00.587Z",
+	"collection_id": "49508791-041c37d4-f3bd-444d-a556-f820f7c29977",
+	"folder_id": 0,
+	"environment_id": "30974898-700a3790-b225-4095-92bc-71600d1ed5fb",
+	"totalPass": 57,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2025-11-07T10:37:57.246Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "00cd8677-0359-4a08-a312-bd18b87b045a",
+			"name": "LoginAdmin",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 523,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				523
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "37ac66e4-ce19-4865-aded-50fbb07cfde2",
+			"name": "LoginManager",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 84,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				84
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "3a52f841-5371-4cad-b18b-8e03da84a80c",
+			"name": "Create User 201",
+			"url": "http://localhost:8080/api/users",
+			"time": 165,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Status code is 201": true,
+				"Response has 'id' field": true,
+				"Response 'username' matches request": true,
+				"Response 'role' matches request": true
+			},
+			"testPassFailCounts": {
+				"Status code is 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has 'id' field": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response 'username' matches request": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response 'role' matches request": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				165
+			],
+			"allTests": [
+				{
+					"Status code is 201": true,
+					"Response has 'id' field": true,
+					"Response 'username' matches request": true,
+					"Response 'role' matches request": true
+				}
+			]
+		},
+		{
+			"id": "826be982-efc1-4902-9178-b6556e5005e5",
+			"name": "Create User 400",
+			"url": "http://localhost:8080/api/users",
+			"time": 41,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400": true,
+				"Response is valid JSON object": true,
+				"Response contains all expected keys": true,
+				"'error' field is correct": true,
+				"'status' field equals 400": true,
+				"'errors' object has expected fields": true,
+				"Each validation message is a non-empty string": true,
+				"Timestamp field is a valid ISO date": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON object": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains all expected keys": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'error' field is correct": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'status' field equals 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'errors' object has expected fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Each validation message is a non-empty string": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Timestamp field is a valid ISO date": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				41
+			],
+			"allTests": [
+				{
+					"Status code is 400": true,
+					"Response is valid JSON object": true,
+					"Response contains all expected keys": true,
+					"'error' field is correct": true,
+					"'status' field equals 400": true,
+					"'errors' object has expected fields": true,
+					"Each validation message is a non-empty string": true,
+					"Timestamp field is a valid ISO date": true
+				}
+			]
+		},
+		{
+			"id": "39fd4e92-6ea1-432b-9bdb-6043901900d6",
+			"name": "Create User 401",
+			"url": "http://localhost:8080/api/users",
+			"time": 7,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Response body is empty": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is empty": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Response body is empty": true
+				}
+			]
+		},
+		{
+			"id": "3edb5813-c6ac-4267-8478-c0f7fde09c98",
+			"name": "Create User 403",
+			"url": "http://localhost:8080/api/users",
+			"time": 8,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Status code is 403": true,
+				"Response body contains required fields": true,
+				"Fields have correct types and values": true,
+				"Timestamp is valid ISO date": true
+			},
+			"testPassFailCounts": {
+				"Status code is 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains required fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Fields have correct types and values": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Timestamp is valid ISO date": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 403": true,
+					"Response body contains required fields": true,
+					"Fields have correct types and values": true,
+					"Timestamp is valid ISO date": true
+				}
+			]
+		},
+		{
+			"id": "918b27d8-64c2-43b8-b9fe-80d87469e987",
+			"name": "Get User by ID 200",
+			"url": "http://localhost:8080/api/users/18e1c028-72fb-4379-89c0-edc39e6b0404",
+			"time": 22,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response contains required user fields": true,
+				"Fields have correct types and non-empty values": true,
+				"User ID matches requested userId": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains required user fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Fields have correct types and non-empty values": {
+					"pass": 1,
+					"fail": 0
+				},
+				"User ID matches requested userId": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response contains required user fields": true,
+					"Fields have correct types and non-empty values": true,
+					"User ID matches requested userId": true
+				}
+			]
+		},
+		{
+			"id": "707c1cbd-e46b-479e-9bc9-880c98894694",
+			"name": "Get User by ID 401",
+			"url": "http://localhost:8080/api/users/18e1c028-72fb-4379-89c0-edc39e6b0404",
+			"time": 4,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Response body is empty": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is empty": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				4
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Response body is empty": true
+				}
+			]
+		},
+		{
+			"id": "d661d501-9b05-422b-800e-b7c63d5362ac",
+			"name": "Get User by ID 403",
+			"url": "http://localhost:8080/api/users/18e1c028-72fb-4379-89c0-edc39e6b0404",
+			"time": 9,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Status code is 403": true,
+				"Response body contains expected error message indicating access is denied": true,
+				"Timestamp is a valid ISO date": true
+			},
+			"testPassFailCounts": {
+				"Status code is 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains expected error message indicating access is denied": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Timestamp is a valid ISO date": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				9
+			],
+			"allTests": [
+				{
+					"Status code is 403": true,
+					"Response body contains expected error message indicating access is denied": true,
+					"Timestamp is a valid ISO date": true
+				}
+			]
+		},
+		{
+			"id": "37fc9721-e336-468a-b851-67e31cbeb9ca",
+			"name": "Get User by ID 404",
+			"url": "http://localhost:8080/api/users/38a91205-0cc7-4e99-a44d-5d947e1147d7",
+			"time": 12,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404": true,
+				"Response body contains required fields": true,
+				"Fields have correct types and values": true,
+				"Timestamp is a valid ISO date": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains required fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Fields have correct types and values": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Timestamp is a valid ISO date": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				12
+			],
+			"allTests": [
+				{
+					"Status code is 404": true,
+					"Response body contains required fields": true,
+					"Fields have correct types and values": true,
+					"Timestamp is a valid ISO date": true
+				}
+			]
+		},
+		{
+			"id": "6aee2ce3-f8f1-4c91-bd22-38026f596539",
+			"name": "Update User 200",
+			"url": "http://localhost:8080/api/users/18e1c028-72fb-4379-89c0-edc39e6b0404",
+			"time": 88,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response contains updated user data": true,
+				"User ID matches requested userId": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains updated user data": {
+					"pass": 1,
+					"fail": 0
+				},
+				"User ID matches requested userId": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				88
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response contains updated user data": true,
+					"User ID matches requested userId": true
+				}
+			]
+		},
+		{
+			"id": "1ac4b5c3-eedc-44e8-968a-d8a65a8b548e",
+			"name": "Update User 400",
+			"url": "http://localhost:8080/api/users/18e1c028-72fb-4379-89c0-edc39e6b0404",
+			"time": 8,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400": true,
+				"Response contains errors object": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains errors object": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 400": true,
+					"Response contains errors object": true
+				}
+			]
+		},
+		{
+			"id": "f5a41ced-0de3-4fdd-9e77-1720e5387e12",
+			"name": "Update User 401",
+			"url": "http://localhost:8080/api/users/18e1c028-72fb-4379-89c0-edc39e6b0404",
+			"time": 4,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Response body is empty": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is empty": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				4
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Response body is empty": true
+				}
+			]
+		},
+		{
+			"id": "ce37ac3b-87d5-4cf9-96fb-efa4de141d81",
+			"name": "Update User 403",
+			"url": "http://localhost:8080/api/users/18e1c028-72fb-4379-89c0-edc39e6b0404",
+			"time": 7,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Status code is 403": true,
+				"Response body contains expected error message indicating access is denied": true
+			},
+			"testPassFailCounts": {
+				"Status code is 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains expected error message indicating access is denied": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status code is 403": true,
+					"Response body contains expected error message indicating access is denied": true
+				}
+			]
+		},
+		{
+			"id": "e0074cd7-92ea-4071-a2e2-077a7316c84d",
+			"name": "Update User 404",
+			"url": "http://localhost:8080/api/users/0924ae18-41ed-44e4-8eef-8715828f91ee}",
+			"time": 10,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404": true,
+				"Response body contains required fields": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains required fields": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Status code is 404": true,
+					"Response body contains required fields": true
+				}
+			]
+		},
+		{
+			"id": "0a019ae4-fe64-4696-af7e-d22d9584a7b5",
+			"name": "List All Users 200",
+			"url": "http://localhost:8080/api/users",
+			"time": 9,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response is an array": true,
+				"Each user has required fields": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is an array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Each user has required fields": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				9
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response is an array": true,
+					"Each user has required fields": true
+				}
+			]
+		},
+		{
+			"id": "cf784ee8-86cc-4bf6-845b-cf65d9418311",
+			"name": "List All Users 401",
+			"url": "http://localhost:8080/api/users",
+			"time": 2,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Response body is empty": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is empty": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Response body is empty": true
+				}
+			]
+		},
+		{
+			"id": "6e4958b8-c3b4-4eb1-b90c-dba5304cdb40",
+			"name": "List All Users 403",
+			"url": "http://localhost:8080/api/users",
+			"time": 6,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Status code is 403": true,
+				"Response body contains expected error message indicating access is denied": true
+			},
+			"testPassFailCounts": {
+				"Status code is 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains expected error message indicating access is denied": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status code is 403": true,
+					"Response body contains expected error message indicating access is denied": true
+				}
+			]
+		},
+		{
+			"id": "8a548280-e7a4-4562-8642-585be2eb67fd",
+			"name": "Delete User 204",
+			"url": "http://localhost:8080/api/users/18e1c028-72fb-4379-89c0-edc39e6b0404",
+			"time": 18,
+			"responseCode": {
+				"code": 204,
+				"name": "No Content"
+			},
+			"tests": {
+				"Status code is 204": true,
+				"Response body is empty": true
+			},
+			"testPassFailCounts": {
+				"Status code is 204": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is empty": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				18
+			],
+			"allTests": [
+				{
+					"Status code is 204": true,
+					"Response body is empty": true
+				}
+			]
+		},
+		{
+			"id": "ebf01b65-0f82-442b-b783-7ef7c8268237",
+			"name": "Delete User 401",
+			"url": "http://localhost:8080/api/users/18e1c028-72fb-4379-89c0-edc39e6b0404",
+			"time": 3,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Response body is empty": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is empty": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				3
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Response body is empty": true
+				}
+			]
+		},
+		{
+			"id": "9ad2f0c1-9254-4c79-8381-1d89e2318f9c",
+			"name": "Delete User 403",
+			"url": "http://localhost:8080/api/users/18e1c028-72fb-4379-89c0-edc39e6b0404",
+			"time": 7,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Status code is 403": true,
+				"Response body contains expected error message indicating access is denied": true
+			},
+			"testPassFailCounts": {
+				"Status code is 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains expected error message indicating access is denied": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status code is 403": true,
+					"Response body contains expected error message indicating access is denied": true
+				}
+			]
+		},
+		{
+			"id": "94d11cb8-3397-4904-a7f2-8433ec1c7326",
+			"name": "Delete User 404",
+			"url": "http://localhost:8080/api/users/18e1c028-72fb-4379-89c0-edc39e6b0404",
+			"time": 8,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404": true,
+				"Response body contains required fields": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains required fields": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 404": true,
+					"Response body contains required fields": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 1045,
+	"collection": {
+		"requests": [
+			{
+				"id": "00cd8677-0359-4a08-a312-bd18b87b045a",
+				"method": "POST"
+			},
+			{
+				"id": "37ac66e4-ce19-4865-aded-50fbb07cfde2",
+				"method": "POST"
+			},
+			{
+				"id": "3a52f841-5371-4cad-b18b-8e03da84a80c",
+				"method": "POST"
+			},
+			{
+				"id": "826be982-efc1-4902-9178-b6556e5005e5",
+				"method": "POST"
+			},
+			{
+				"id": "39fd4e92-6ea1-432b-9bdb-6043901900d6",
+				"method": "POST"
+			},
+			{
+				"id": "3edb5813-c6ac-4267-8478-c0f7fde09c98",
+				"method": "POST"
+			},
+			{
+				"id": "918b27d8-64c2-43b8-b9fe-80d87469e987",
+				"method": "GET"
+			},
+			{
+				"id": "707c1cbd-e46b-479e-9bc9-880c98894694",
+				"method": "GET"
+			},
+			{
+				"id": "d661d501-9b05-422b-800e-b7c63d5362ac",
+				"method": "GET"
+			},
+			{
+				"id": "37fc9721-e336-468a-b851-67e31cbeb9ca",
+				"method": "GET"
+			},
+			{
+				"id": "6aee2ce3-f8f1-4c91-bd22-38026f596539",
+				"method": "PUT"
+			},
+			{
+				"id": "1ac4b5c3-eedc-44e8-968a-d8a65a8b548e",
+				"method": "PUT"
+			},
+			{
+				"id": "f5a41ced-0de3-4fdd-9e77-1720e5387e12",
+				"method": "PUT"
+			},
+			{
+				"id": "ce37ac3b-87d5-4cf9-96fb-efa4de141d81",
+				"method": "PUT"
+			},
+			{
+				"id": "e0074cd7-92ea-4071-a2e2-077a7316c84d",
+				"method": "PUT"
+			},
+			{
+				"id": "0a019ae4-fe64-4696-af7e-d22d9584a7b5",
+				"method": "GET"
+			},
+			{
+				"id": "cf784ee8-86cc-4bf6-845b-cf65d9418311",
+				"method": "GET"
+			},
+			{
+				"id": "6e4958b8-c3b4-4eb1-b90c-dba5304cdb40",
+				"method": "GET"
+			},
+			{
+				"id": "8a548280-e7a4-4562-8642-585be2eb67fd",
+				"method": "DELETE"
+			},
+			{
+				"id": "ebf01b65-0f82-442b-b783-7ef7c8268237",
+				"method": "DELETE"
+			},
+			{
+				"id": "9ad2f0c1-9254-4c79-8381-1d89e2318f9c",
+				"method": "DELETE"
+			},
+			{
+				"id": "94d11cb8-3397-4904-a7f2-8433ec1c7326",
+				"method": "DELETE"
+			}
+		]
+	}
+}

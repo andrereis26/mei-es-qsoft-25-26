@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DataInitializer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.config</a> &gt; <span class="el_source">DataInitializer.java</span></div><h1>DataInitializer.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.config;
+
+import com.example.projectmanagement.dto.request.ProjectRequest;
+import com.example.projectmanagement.dto.request.TaskRequest;
+import com.example.projectmanagement.dto.request.UserRequest;
+import com.example.projectmanagement.dto.request.WorkLogRequest;
+import com.example.projectmanagement.dto.response.ProjectResponse;
+import com.example.projectmanagement.dto.response.TaskResponse;
+import com.example.projectmanagement.dto.response.UserResponse;
+import com.example.projectmanagement.model.enums.TaskStatus;
+import com.example.projectmanagement.model.enums.UserRole;
+import com.example.projectmanagement.service.ProjectService;
+import com.example.projectmanagement.service.TaskService;
+import com.example.projectmanagement.service.UserService;
+import com.example.projectmanagement.service.WorkLogService;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
+
+@Component
+public class DataInitializer implements CommandLineRunner {
+
+    private final UserService userService;
+    private final ProjectService projectService;
+    private final TaskService taskService;
+    private final WorkLogService workLogService;
+
+    public DataInitializer(UserService userService,
+                           ProjectService projectService,
+                           TaskService taskService,
+<span class="fc" id="L34">                           WorkLogService workLogService) {</span>
+<span class="fc" id="L35">        this.userService = userService;</span>
+<span class="fc" id="L36">        this.projectService = projectService;</span>
+<span class="fc" id="L37">        this.taskService = taskService;</span>
+<span class="fc" id="L38">        this.workLogService = workLogService;</span>
+<span class="fc" id="L39">    }</span>
+
+    @Override
+    public void run(String... args) {
+<span class="pc bpc" id="L43" title="1 of 2 branches missed.">        if (!userService.getAll().isEmpty()) {</span>
+<span class="nc" id="L44">            return;</span>
+        }
+
+<span class="fc" id="L47">        UserResponse admin = userService.create(new UserRequest(&quot;adminUser&quot;, &quot;AdminPass123&quot;, UserRole.ADMIN));</span>
+<span class="fc" id="L48">        UserResponse manager = userService.create(new UserRequest(&quot;manager1&quot;, &quot;ManagerPass123&quot;, UserRole.MANAGER));</span>
+<span class="fc" id="L49">        UserResponse employee1 = userService.create(new UserRequest(&quot;employee1&quot;, &quot;EmployeePass123&quot;, UserRole.EMPLOYEE));</span>
+<span class="fc" id="L50">        UserResponse employee2 = userService.create(new UserRequest(&quot;employee2&quot;, &quot;EmployeePass123&quot;, UserRole.EMPLOYEE));</span>
+
+<span class="fc" id="L52">        ProjectResponse projectAlpha = projectService.create(new ProjectRequest(</span>
+                &quot;AlphaProject&quot;,
+<span class="fc" id="L54">                LocalDate.now().plusMonths(2),</span>
+                new BigDecimal(&quot;50000&quot;),
+                new BigDecimal(&quot;75&quot;),
+                new BigDecimal(&quot;400&quot;),
+<span class="fc" id="L58">                manager.getUsername()</span>
+        ));
+
+<span class="fc" id="L61">        ProjectResponse projectBeta = projectService.create(new ProjectRequest(</span>
+                &quot;BetaProject&quot;,
+<span class="fc" id="L63">                LocalDate.now().plusMonths(3),</span>
+                new BigDecimal(&quot;80000&quot;),
+                new BigDecimal(&quot;80&quot;),
+                new BigDecimal(&quot;600&quot;),
+<span class="fc" id="L67">                manager.getUsername()</span>
+        ));
+
+<span class="fc" id="L70">        TaskResponse alphaTask1 = taskService.create(new TaskRequest(</span>
+                &quot;DesignPhase&quot;,
+                new BigDecimal(&quot;120&quot;),
+                TaskStatus.IN_PROGRESS,
+<span class="fc" id="L74">                projectAlpha.getName(),</span>
+<span class="fc" id="L75">                employee1.getUsername()</span>
+        ));
+
+<span class="fc" id="L78">        TaskResponse alphaTask2 = taskService.create(new TaskRequest(</span>
+                &quot;Implementation&quot;,
+                new BigDecimal(&quot;200&quot;),
+                TaskStatus.PENDING,
+<span class="fc" id="L82">                projectAlpha.getName(),</span>
+<span class="fc" id="L83">                employee2.getUsername()</span>
+        ));
+
+<span class="fc" id="L86">        TaskResponse betaTask1 = taskService.create(new TaskRequest(</span>
+                &quot;Planning&quot;,
+                new BigDecimal(&quot;150&quot;),
+                TaskStatus.IN_PROGRESS,
+<span class="fc" id="L90">                projectBeta.getName(),</span>
+<span class="fc" id="L91">                employee1.getUsername()</span>
+        ));
+
+<span class="fc" id="L94">        List.of(</span>
+<span class="fc" id="L95">                new WorkLogRequest(alphaTask1.getTitle(), projectAlpha.getName(), employee1.getUsername(), LocalDate.now().minusDays(3), new BigDecimal(&quot;30&quot;)),</span>
+<span class="fc" id="L96">                new WorkLogRequest(alphaTask1.getTitle(), projectAlpha.getName(), employee1.getUsername(), LocalDate.now().minusDays(1), new BigDecimal(&quot;20&quot;)),</span>
+<span class="fc" id="L97">                new WorkLogRequest(alphaTask2.getTitle(), projectAlpha.getName(), employee2.getUsername(), LocalDate.now().minusDays(2), new BigDecimal(&quot;10&quot;)),</span>
+<span class="fc" id="L98">                new WorkLogRequest(betaTask1.getTitle(), projectBeta.getName(), employee1.getUsername(), LocalDate.now().minusDays(4), new BigDecimal(&quot;40&quot;))</span>
+<span class="fc" id="L99">        ).forEach(workLogService::create);</span>
+
+<span class="fc" id="L101">        projectService.getById(projectAlpha.getId());</span>
+<span class="fc" id="L102">        projectService.getById(projectBeta.getId());</span>
+<span class="fc" id="L103">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

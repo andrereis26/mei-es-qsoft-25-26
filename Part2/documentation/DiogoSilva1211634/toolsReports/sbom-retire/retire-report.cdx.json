@@ -1,0 +1,275 @@
+<?xml version="1.0"?>
+<bom xmlns="http://cyclonedx.org/schema/bom/1.4" serialNumber="urn:uuid:65a5f900-9809-48bd-88ec-c0377a201636" version="1">
+  <metadata>
+    <timestamp>2025-11-30T20:25:09.045Z</timestamp>
+    <tools>
+        <tool>
+            <vendor>RetireJS</vendor>
+            <name>retire.js</name>
+            <version>5.3.0</version>
+        </tool>
+    </tools>
+  </metadata>
+  <components>
+    <component type="library">
+      <name>err-code</name>
+      <version>1.1.1</version>
+          <hashes>
+            <hash alg="MD5">04670b176d682c1c0830a5199ecbffe7</hash>
+            <hash alg="SHA-1">96c36c660559cb15b9ebfeb11d36159ae206905d</hash>
+            <hash alg="SHA-256">df976fe4bf93ac8ff560126417996ebb67c60fb31e1b1ce38ed83ede7b859978</hash>
+            <hash alg="SHA-512">f41b08238c484bab99caa9eea8e337643d54b419482f88fed83a4a821e2e42f3b2e629c1f05f743c0630fe461b1e8e8631e8d5fc59027552362f63734352d758</hash>
+          </hashes>
+      <licenses></licenses>
+      <purl>pkg:npm/err-code@1.1.1</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>limiter</name>
+      <version>1.0.5</version>
+          <hashes>
+            <hash alg="MD5">efb74aff50a09ca7dc6a27dc5dd089e2</hash>
+            <hash alg="SHA-1">14ee657e68cde4d23d178336e4119577ee9180ea</hash>
+            <hash alg="SHA-256">0b72bb13e4af75739fc3068d64a248b36cb9cd69ce58d60d6ff21fe7d9c7502f</hash>
+            <hash alg="SHA-512">38ca91e9507ac0856a93d220cb5f6f24442334e32c3fe15a026f10c83420a5cf203e391cfcd2a6cd5b2c9b78438275c76658ceb6c0cdd4cbf3059fdb8ae81842</hash>
+          </hashes>
+      <licenses></licenses>
+      <purl>pkg:npm/limiter@1.0.5</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>lz-string</name>
+      <version>1.4.5</version>
+          <hashes>
+            <hash alg="MD5">d9d743c8407fa0771d24a06b8a14b402</hash>
+            <hash alg="SHA-1">7ba000e97da366b0fe7680609ff416498158bf1a</hash>
+            <hash alg="SHA-256">379110ee03421e3bd2e9cfa826a861b4a95034b09c8915aaadeb5139cf60ab39</hash>
+            <hash alg="SHA-512">dfeeb92a4d0efad45fb33c3f0ea3d3104fa00beb3f86ecb99f9542a8b5a09d0cd105b52bd4000942d8ae5217fc2325ea064d077b559b75d93fb4df90a3371b7c</hash>
+          </hashes>
+      <licenses></licenses>
+      <purl>pkg:npm/lz-string@1.4.5</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>mustache.js</name>
+      <version>4.2.0</version>
+          <hashes>
+            <hash alg="MD5">aa1ab2000737c645e2ce1df744424df4</hash>
+            <hash alg="SHA-1">576f004b533ea22dd4c072e3b6c7f6e0fb7abe84</hash>
+            <hash alg="SHA-256">d7fd0603512461e8edbd81686bead2ab82df3389b9cca235dd9d5b408848e02a</hash>
+            <hash alg="SHA-512">ae9866d605e5bf67c2d1a0707431531169f440d382f0a62ae3cdd05c5827cc98fda52fdb10c618bc2af8dbaba9254cf8dbe56cfffb014f96407bf402392fefa5</hash>
+          </hashes>
+      <licenses><expression>MIT</expression></licenses>
+      <purl>pkg:npm/mustache@4.2.0</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>lodash</name>
+      <version>4.17.21</version>
+          <hashes>
+            <hash alg="MD5">9becc40fb1d85d21d0ca38e2f7069511</hash>
+            <hash alg="SHA-1">ae854b04025db8b7f48fdd6dedf41e77eae44394</hash>
+            <hash alg="SHA-256">a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9</hash>
+            <hash alg="SHA-512">585374e3ce3ab1d28c20fe4b28da6131a5b353b629332094db8e5eb4ade0ff601161b3caf546f5f1e1be96353deaa29109687eaae098ef279f4a6964430d4035</hash>
+          </hashes>
+      <licenses><expression>MIT</expression></licenses>
+      <purl>pkg:npm/lodash@4.17.21</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>numeral</name>
+      <version>2.0.6</version>
+          <hashes>
+            <hash alg="MD5">4792803dc5b807b1b54022a4c9283e27</hash>
+            <hash alg="SHA-1">5de6f8397e79ee47f2ac3ac964e3674594b74878</hash>
+            <hash alg="SHA-256">ac4f86e18cb7d9efe391284b5197100df3543ae176ed43f786158d04cc8cea84</hash>
+            <hash alg="SHA-512">6aaf58ef09b156bb6e3bdbf86658241eb1a79e3d821937f8d746c35555b36ce62c17f467ce4ac113dec4dd9ff1db914aeee8bb32a0f8eaabaa36a475056b1460</hash>
+          </hashes>
+      <licenses></licenses>
+      <purl>pkg:npm/numeral@2.0.6</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>react-is</name>
+      <version>16.13.1</version>
+          <hashes>
+            <hash alg="MD5">28da9e5d1ab471ec8850073c95026fa8</hash>
+            <hash alg="SHA-1">d93dc0300e329a9b83903879383f74c553fb4bb5</hash>
+            <hash alg="SHA-256">5a24e9b72f5d33eee14cbe2035717a7c92fbb51727bbf9a9944f4ed1ed6ef7e0</hash>
+            <hash alg="SHA-512">63523b1301868ed1da8a8490ef4a02a1647bdc7a9437661d5664857fd1b4bb6727513a0621944f916f9034467beda7eaf21c5aa3b703f82ba059d648dd24142e</hash>
+          </hashes>
+      <licenses><expression>MIT</expression></licenses>
+      <purl>pkg:npm/react-is@16.13.1</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>sprintf</name>
+      <version>1.0.3</version>
+          <hashes>
+            <hash alg="MD5">00d4d441b7504d293df32b993d6ccd21</hash>
+            <hash alg="SHA-1">5d6555cca822adce55b880d6432b7cb4e986dcb6</hash>
+            <hash alg="SHA-256">8b3e0492f6fe368ec15547f409effc86dd933509e0e6fd49135ab6809b1ebc83</hash>
+            <hash alg="SHA-512">7122f569985daa5522fb3b766ed8bbece0115222c27ef5858e248d961b51f2e55c4ac796e210f434d655e05204166bdd9bcf8cab01356282aca7b8e206a00c50</hash>
+          </hashes>
+      <licenses></licenses>
+      <purl>pkg:npm/sprintf@1.0.3</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>DOMPurify</name>
+      <version>3.2.4</version>
+          <hashes>
+            <hash alg="MD5">6eff6606413cd6815b65e9c4982d4d3d</hash>
+            <hash alg="SHA-1">6dc753a9aa3fb08a590e8e5905b270cc15d5591c</hash>
+            <hash alg="SHA-256">f557db538d8969dc0f35d6b441b3c7cc0be845d9dc0fcfbf66ea67053ae8933b</hash>
+            <hash alg="SHA-512">984d79438a77a60d2cfc380985adb9b43f629bac8615c3049016795c3caccbb7a326158850db5c0019810fb884ef6f14f423e62aceb9abb5743c2717f25d1cc8</hash>
+          </hashes>
+      <licenses><expression>MPL-2.0 OR Apache-2.0</expression></licenses>
+      <purl>pkg:npm/dompurify@3.2.4</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>react-dom</name>
+      <version>18.3.1</version>
+          <hashes>
+            <hash alg="MD5">6eff6606413cd6815b65e9c4982d4d3d</hash>
+            <hash alg="SHA-1">6dc753a9aa3fb08a590e8e5905b270cc15d5591c</hash>
+            <hash alg="SHA-256">f557db538d8969dc0f35d6b441b3c7cc0be845d9dc0fcfbf66ea67053ae8933b</hash>
+            <hash alg="SHA-512">984d79438a77a60d2cfc380985adb9b43f629bac8615c3049016795c3caccbb7a326158850db5c0019810fb884ef6f14f423e62aceb9abb5743c2717f25d1cc8</hash>
+          </hashes>
+      <licenses><expression>MIT</expression></licenses>
+      <purl>pkg:npm/react-dom@18.3.1</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>axios</name>
+      <version>1.9.0</version>
+          <hashes>
+            <hash alg="MD5">115b1bc28622b29a034d3fc4d210095c</hash>
+            <hash alg="SHA-1">40c7f0664444a2dfc8326df459a35ef2f0c8cabc</hash>
+            <hash alg="SHA-256">0fe84a06c57aa99b758e2cd45e6690c6b62615549b39c9561296c5540e205d2e</hash>
+            <hash alg="SHA-512">193f0b314002b8c4584652062dc1349313110ff6fa01ce19a329be6e1ca8c5aeae3094215506bad7eced222aa31d250d7624324860bc04c237368c471df632ef</hash>
+          </hashes>
+      <licenses><expression>MIT</expression></licenses>
+      <purl>pkg:npm/axios@1.9.0</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>handlebars</name>
+      <version>4.7.8</version>
+          <hashes>
+            <hash alg="MD5">85cf31493f89b9266f3dd425762d5ca8</hash>
+            <hash alg="SHA-1">ab2cb6494baa84e6759970103178de0d27af953e</hash>
+            <hash alg="SHA-256">9609481aa437379b76df93838cd43066db8972ba2f2efb93ed47a54e5c56a4b4</hash>
+            <hash alg="SHA-512">ab08bd047c74f90b56f24acc69739b7bbe9b5243dff274493ae7e04f9192ec2ef8b36b15fa77a4b025548405ae3125f167328788cdd1b800cf9966e182e58423</hash>
+          </hashes>
+      <licenses><expression>MIT</expression></licenses>
+      <purl>pkg:npm/handlebars@4.7.8</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>react-dom</name>
+      <version>18.3.1.next.f1338f8080.20240426</version>
+          <hashes>
+            <hash alg="MD5">7d4842a904e5d5d1b19240075998b111</hash>
+            <hash alg="SHA-1">feb8ddc9d0566a4fa0971a6e1138658618cdacfe</hash>
+            <hash alg="SHA-256">35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d</hash>
+            <hash alg="SHA-512">e9ad75d3bad3940e2062980702a6f02c0b719968a905d24572af32e52fda4e07b7069f95024940066d8b3be2a0e75bce591f49319ab53af8e5e6da65b8da5379</hash>
+          </hashes>
+      <licenses><expression>MIT</expression></licenses>
+      <purl>pkg:npm/react-dom@18.3.1.next.f1338f8080.20240426</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>ua-parser-js</name>
+      <version>1.0.41</version>
+          <hashes>
+            <hash alg="MD5">4bbafea0ef4f949be7b18be918ddabfc</hash>
+            <hash alg="SHA-1">16ce68b1ad39161e4c24d998a3f41c0ca2bf17eb</hash>
+            <hash alg="SHA-256">85eb08619db38d97c90bab825e71972c66e970050539ed33a9c47247a0159f21</hash>
+            <hash alg="SHA-512">b5f6513b3f4dc0819522568d98b21e2cee6bb3919aa5678ad6d42f56237262339f4312f13785bcfad9f22d6c6a86b1fb92d68c793d54950279599b401b67f7c3</hash>
+          </hashes>
+      <licenses><expression>MIT</expression></licenses>
+      <purl>pkg:npm/ua-parser-js@1.0.41</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>bootstrap</name>
+      <version>5.3.6</version>
+          <hashes>
+            <hash alg="MD5">a87d54b3bd9ed0e485e802065a336be9</hash>
+            <hash alg="SHA-1">7d8b25af725d552fac04c38606a12cabf0a9c7e5</hash>
+            <hash alg="SHA-256">1ecf4736bd6abe2ecee8d3a7b35266c04d96db7c91dc2d2990e4c9c5f10a800e</hash>
+            <hash alg="SHA-512">dc5022a2464cd448696c5eeb35301d9a982120a343e623982e39e33f5097674255b6e8cbc114ad47cef2a0fa701282cfe92f52c5c336269490385abef4153260</hash>
+          </hashes>
+      <licenses><expression>MIT</expression></licenses>
+      <purl>pkg:npm/bootstrap@5.3.6</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>angularjs</name>
+      <version>1.8.2</version>
+          <hashes>
+            <hash alg="MD5">f84b4b303e447f6e64861c8945ccfa70</hash>
+            <hash alg="SHA-1">80974f4f0bc9d76c3fdf764b14383a75bb00a085</hash>
+            <hash alg="SHA-256">9763aaa87e09fa3422631937a395a76c028c8b4f2f27fd46a43a684cb57f9422</hash>
+            <hash alg="SHA-512">cb2abf890c9246f44126037c0f5fe9614cd5dd963bf4833d770322674a9ede4e75cd489f2c426cbf484b0b9bdca7e666cdad59f80c44d38588068800cd377052</hash>
+          </hashes>
+      <licenses><expression>MIT</expression></licenses>
+      <purl>pkg:npm/angular@1.8.2</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>react-is</name>
+      <version>17.0.2</version>
+          <hashes>
+            <hash alg="MD5">53af80f631c1eaf4ef36b963df23916a</hash>
+            <hash alg="SHA-1">6e66000a27a9b8f23de792eee4c7d4da464b2997</hash>
+            <hash alg="SHA-256">5a7d386bd9f36d1f6bb7f7518a3d5c0ab88c6e1194d01a564989f67016c38a71</hash>
+            <hash alg="SHA-512">49165d09cf4defdad114a92ca26dddaa30985e46457f9ab78251f463877d3cc946157b98eb90409d332dace32e48311df5e1c705b672ce82cb42cec8c00c7584</hash>
+          </hashes>
+      <licenses><expression>MIT</expression></licenses>
+      <purl>pkg:npm/react-is@17.0.2</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>react</name>
+      <version>16.14.0</version>
+          <hashes>
+            <hash alg="MD5">7219e18f43cf5f06af286fd10b013a6a</hash>
+            <hash alg="SHA-1">c4ecea28355e0cd9d0d0e3cca02a039b27b8b3ac</hash>
+            <hash alg="SHA-256">b751ecbb9e9c2f272d1971d4bb6c15ac0dbd06560f1c799fb04e262dc5a08566</hash>
+            <hash alg="SHA-512">e93ea418f74aa6c680417da0ef15601b504593f4a579221cb5bb9ce041f1995424e2dc6274de109ed8385c17c4e9002959499da8dad6edf7f68f11fb42d0f135</hash>
+          </hashes>
+      <licenses><expression>MIT</expression></licenses>
+      <purl>pkg:npm/react@16.14.0</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>react-dom</name>
+      <version>16.14.0</version>
+          <hashes>
+            <hash alg="MD5">7219e18f43cf5f06af286fd10b013a6a</hash>
+            <hash alg="SHA-1">c4ecea28355e0cd9d0d0e3cca02a039b27b8b3ac</hash>
+            <hash alg="SHA-256">b751ecbb9e9c2f272d1971d4bb6c15ac0dbd06560f1c799fb04e262dc5a08566</hash>
+            <hash alg="SHA-512">e93ea418f74aa6c680417da0ef15601b504593f4a579221cb5bb9ce041f1995424e2dc6274de109ed8385c17c4e9002959499da8dad6edf7f68f11fb42d0f135</hash>
+          </hashes>
+      <licenses><expression>MIT</expression></licenses>
+      <purl>pkg:npm/react-dom@16.14.0</purl>
+      <modified>false</modified>
+    </component>
+    <component type="library">
+      <name>scheduler</name>
+      <version>0.19.1</version>
+          <hashes>
+            <hash alg="MD5">7219e18f43cf5f06af286fd10b013a6a</hash>
+            <hash alg="SHA-1">c4ecea28355e0cd9d0d0e3cca02a039b27b8b3ac</hash>
+            <hash alg="SHA-256">b751ecbb9e9c2f272d1971d4bb6c15ac0dbd06560f1c799fb04e262dc5a08566</hash>
+            <hash alg="SHA-512">e93ea418f74aa6c680417da0ef15601b504593f4a579221cb5bb9ce041f1995424e2dc6274de109ed8385c17c4e9002959499da8dad6edf7f68f11fb42d0f135</hash>
+          </hashes>
+      <licenses><expression>MIT</expression></licenses>
+      <purl>pkg:npm/scheduler@0.19.1</purl>
+      <modified>false</modified>
+    </component>
+  </components>
+</bom>

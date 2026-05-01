@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="9.3">
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\config\DataInitializer.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\config\JwtProperties.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\config\OpenApiConfig.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\config\PasswordConfig.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\config\SecurityConfig.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\ApiDocsController.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\AuthController.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\ProjectController.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\ReportController.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\TaskController.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\UserController.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\WorkLogController.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\LoginRequest.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\ProjectRequest.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\ReportRequest.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\TaskRequest.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\UserRequest.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\WorkLogRequest.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\AuthResponse.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\ProjectResponse.java">
+<error line="9" column="1" severity="info" message="O número total de métodos é 20 (o máximo permitido é 15)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodCountCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\ReportCommentResponse.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\ReportResponse.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\TaskResponse.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\UserResponse.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\WorkLogResponse.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\exception\BusinessException.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\exception\GlobalExceptionHandler.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\exception\ResourceNotFoundException.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\mapper\ProjectMapper.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\mapper\ReportMapper.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\mapper\TaskMapper.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\mapper\UserMapper.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\mapper\WorkLogMapper.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\enums\TaskStatus.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\enums\UserRole.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\Project.java">
+<error line="10" column="1" severity="info" message="O número total de métodos é 20 (o máximo permitido é 15)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodCountCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\Report.java">
+<error line="9" column="1" severity="info" message="O número total de métodos é 17 (o máximo permitido é 15)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodCountCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\ReportComment.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\Task.java">
+<error line="10" column="1" severity="info" message="O número total de métodos é 18 (o máximo permitido é 15)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodCountCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\User.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\WorkLog.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\ProjectManagementApplication.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\repository\ProjectRepository.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\repository\ReportRepository.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\repository\TaskRepository.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\repository\UserRepository.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\repository\WorkLogRepository.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\security\AuthenticatedUserService.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\security\CustomUserDetailsService.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\security\JwtAuthenticationFilter.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\security\JwtService.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\AuthService.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\AuthServiceImpl.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\ProjectServiceImpl.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\ReportServiceImpl.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\TaskServiceImpl.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\UserServiceImpl.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\WorkLogServiceImpl.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\ProjectService.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\ReportService.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\TaskService.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\UserService.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\WorkLogService.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\ArchitecturalTests.java">
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\integration\AuthorizationIT.java">
+<error line="29" severity="error" message="Eager Test detectado: 5 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="32" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="37" severity="error" message="Eager Test detectado: 6 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="52" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="55" severity="error" message="Eager Test detectado: 9 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="60" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="60" severity="info" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="61" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="62" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="63" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="77" severity="error" message="Eager Test detectado: 6 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\integration\ControllerFlowIT.java">
+<error line="42" severity="error" message="Eager Test detectado: 8 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="58" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="58" severity="info" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="61" severity="error" message="Eager Test detectado: 8 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="76" severity="info" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="89" severity="error" message="Eager Test detectado: 10 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="94" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="94" severity="info" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="95" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="96" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="97" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="107" severity="info" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="121" severity="error" message="Eager Test detectado: 11 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="122" severity="info" message="Verbose Test detected: method with 43 lines." source="br.ufba.arieslinter.checks.VerboseTestCheck"/>
+<error line="126" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="126" severity="info" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="127" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="128" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="129" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="140" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="152" severity="info" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="166" severity="error" message="Eager Test detectado: 12 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="167" severity="info" message="Verbose Test detected: method with 55 lines." source="br.ufba.arieslinter.checks.VerboseTestCheck"/>
+<error line="173" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="173" severity="info" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="174" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="175" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="176" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="186" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="200" severity="info" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="201" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="210" severity="info" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="220" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="223" severity="error" message="Eager Test detectado: 7 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\model\DomainEntitiesTest.java">
+<error line="29" severity="error" message="Eager Test detectado: 9 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="40" severity="error" message="Eager Test detectado: 8 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="42" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="49" severity="error" message="Eager Test detectado: 7 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="60" severity="error" message="Eager Test detectado: 3 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\ProjectTests\ProjectServiceImplDetroitTest.java">
+<error line="46" severity="error" message="Eager Test detectado: 9 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="48" severity="info" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="52" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="53" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="60" severity="error" message="Eager Test detectado: 9 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="62" severity="info" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="65" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="66" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\ReportTests\ReportServiceImplTestDetroit.java">
+<error line="52" severity="error" message="Eager Test detectado: 7 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="53" severity="warning" message="Unknown Test detected: without assertions" source="br.ufba.arieslinter.checks.UnkwonFixtureCheck"/>
+<error line="55" severity="info" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="58" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="73" severity="error" message="Eager Test detectado: 12 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="76" severity="info" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="79" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\ReportTests\ReportServiceImplTestLondon.java">
+<error line="50" severity="error" message="Eager Test detectado: 11 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="51" severity="warning" message="Unknown Test detected: without assertions" source="br.ufba.arieslinter.checks.UnkwonFixtureCheck"/>
+<error line="67" severity="error" message="Eager Test detectado: 14 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="68" severity="warning" message="Unknown Test detected: without assertions" source="br.ufba.arieslinter.checks.UnkwonFixtureCheck"/>
+<error line="74" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\service\AuthServiceImplTest.java">
+<error line="54" severity="error" message="Eager Test detectado: 20 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="69" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="74" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="82" severity="error" message="Eager Test detectado: 14 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="83" severity="warning" message="Unknown Test detected: without assertions" source="br.ufba.arieslinter.checks.UnkwonFixtureCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\service\ProjectServiceImplTest.java">
+<error line="66" severity="error" message="Eager Test detectado: 11 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="67" severity="warning" message="Unknown Test detected: without assertions" source="br.ufba.arieslinter.checks.UnkwonFixtureCheck"/>
+<error line="70" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="81" severity="error" message="Eager Test detectado: 13 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="82" severity="warning" message="Unknown Test detected: without assertions" source="br.ufba.arieslinter.checks.UnkwonFixtureCheck"/>
+<error line="86" severity="info" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\service\ReportServiceImplTest.java">
+<error line="50" severity="error" message="Eager Test detectado: 13 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="51" severity="warning" message="Unknown Test detected: without assertions" source="br.ufba.arieslinter.checks.UnkwonFixtureCheck"/>
+<error line="65" severity="error" message="Eager Test detectado: 15 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="66" severity="warning" message="Unknown Test detected: without assertions" source="br.ufba.arieslinter.checks.UnkwonFixtureCheck"/>
+<error line="68" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\service\TaskServiceImplTest.java">
+<error line="70" severity="error" message="Eager Test detectado: 18 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="71" severity="warning" message="Unknown Test detected: without assertions" source="br.ufba.arieslinter.checks.UnkwonFixtureCheck"/>
+<error line="79" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="91" severity="error" message="Eager Test detectado: 16 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="92" severity="warning" message="Unknown Test detected: without assertions" source="br.ufba.arieslinter.checks.UnkwonFixtureCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\service\UserServiceImplTest.java">
+<error line="48" severity="error" message="Eager Test detectado: 19 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="56" severity="info" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="72" severity="error" message="Eager Test detectado: 7 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="73" severity="warning" message="Unknown Test detected: without assertions" source="br.ufba.arieslinter.checks.UnkwonFixtureCheck"/>
+<error line="81" severity="error" message="Eager Test detectado: 10 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\service\WorkLogServiceImplTest.java">
+<error line="76" severity="error" message="Eager Test detectado: 18 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="77" severity="warning" message="Unknown Test detected: without assertions" source="br.ufba.arieslinter.checks.UnkwonFixtureCheck"/>
+<error line="97" severity="error" message="Eager Test detectado: 18 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="98" severity="warning" message="Unknown Test detected: without assertions" source="br.ufba.arieslinter.checks.UnkwonFixtureCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\TaskTests\TaskDetroitTest.java">
+<error line="113" severity="error" message="Eager Test detectado: 11 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="114" severity="warning" message="Unknown Test detected: without assertions" source="br.ufba.arieslinter.checks.UnkwonFixtureCheck"/>
+<error line="130" severity="error" message="Eager Test detectado: 14 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\UserTests\UserLondonTest.java">
+<error line="42" severity="error" message="Eager Test detectado: 14 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\UserTests\UserServiceImplTestDetroit.java">
+<error line="38" severity="error" message="Eager Test detectado: 8 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="63" severity="error" message="Eager Test detectado: 4 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\WrokLogTests\WorkLogDetroitTest.java">
+<error line="103" severity="error" message="Eager Test detectado: 10 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+<error line="123" severity="error" message="Eager Test detectado: 11 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\WrokLogTests\WorkLogLondonTest.java">
+<error line="40" severity="error" message="Eager Test detectado: 11 métodos chamados." source="br.ufba.arieslinter.checks.EagerTestCheck"/>
+</file>
+</checkstyle>

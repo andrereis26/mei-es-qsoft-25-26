@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Report.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.model</a> &gt; <span class="el_source">Report.java</span></div><h1>Report.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.model;
+
+import jakarta.persistence.*;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = &quot;reports&quot;)
+public class Report {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = &quot;public_id&quot;, nullable = false, unique = true, updatable = false)
+    private String publicId;
+
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;project_id&quot;, unique = true)
+    private Project project;
+
+    @Column(name = &quot;total_estimated_hours&quot;, nullable = false, precision = 10, scale = 2)
+    private BigDecimal totalEstimatedHours;
+
+    @Column(name = &quot;total_worked_hours&quot;, nullable = false, precision = 10, scale = 2)
+    private BigDecimal totalWorkedHours;
+
+    @Column(name = &quot;remaining_budget&quot;, nullable = false, precision = 15, scale = 2)
+    private BigDecimal remainingBudget;
+
+    @Column(name = &quot;over_budget&quot;, nullable = false)
+    private boolean overBudget;
+
+<span class="fc" id="L36">    @ElementCollection(fetch = FetchType.LAZY)</span>
+    @CollectionTable(name = &quot;report_comments&quot;, joinColumns = @JoinColumn(name = &quot;report_id&quot;))
+    @OrderBy(&quot;comment_timestamp ASC&quot;)
+    private List&lt;ReportComment&gt; comments = new ArrayList&lt;&gt;();
+
+<span class="fc" id="L41">    protected Report() {</span>
+<span class="fc" id="L42">    }</span>
+
+    public Report(Long id,
+                  String publicId,
+                  Project project,
+                  BigDecimal totalEstimatedHours,
+                  BigDecimal totalWorkedHours,
+                  BigDecimal remainingBudget,
+                  boolean overBudget,
+<span class="fc" id="L51">                  List&lt;ReportComment&gt; comments) {</span>
+<span class="fc" id="L52">        this.id = id;</span>
+<span class="fc" id="L53">        this.publicId = publicId;</span>
+<span class="fc" id="L54">        this.project = project;</span>
+<span class="fc" id="L55">        this.totalEstimatedHours = totalEstimatedHours;</span>
+<span class="fc" id="L56">        this.totalWorkedHours = totalWorkedHours;</span>
+<span class="fc" id="L57">        this.remainingBudget = remainingBudget;</span>
+<span class="fc" id="L58">        this.overBudget = overBudget;</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">        if (comments != null) {</span>
+<span class="fc" id="L60">            this.comments = comments;</span>
+        }
+<span class="fc" id="L62">    }</span>
+
+    public Long getId() {
+<span class="fc" id="L65">        return id;</span>
+    }
+
+    public void setId(Long id) {
+<span class="nc" id="L69">        this.id = id;</span>
+<span class="nc" id="L70">    }</span>
+
+    public String getPublicId() {
+<span class="nc" id="L73">        return publicId;</span>
+    }
+
+    public void setPublicId(String publicId) {
+<span class="nc" id="L77">        this.publicId = publicId;</span>
+<span class="nc" id="L78">    }</span>
+
+    public Project getProject() {
+<span class="nc" id="L81">        return project;</span>
+    }
+
+    public void setProject(Project project) {
+<span class="nc" id="L85">        this.project = project;</span>
+<span class="nc" id="L86">    }</span>
+
+    public BigDecimal getTotalEstimatedHours() {
+<span class="nc" id="L89">        return totalEstimatedHours;</span>
+    }
+
+    public void setTotalEstimatedHours(BigDecimal totalEstimatedHours) {
+<span class="fc" id="L93">        this.totalEstimatedHours = totalEstimatedHours;</span>
+<span class="fc" id="L94">    }</span>
+
+    public BigDecimal getTotalWorkedHours() {
+<span class="nc" id="L97">        return totalWorkedHours;</span>
+    }
+
+    public void setTotalWorkedHours(BigDecimal totalWorkedHours) {
+<span class="fc" id="L101">        this.totalWorkedHours = totalWorkedHours;</span>
+<span class="fc" id="L102">    }</span>
+
+    public BigDecimal getRemainingBudget() {
+<span class="fc" id="L105">        return remainingBudget;</span>
+    }
+
+    public void setRemainingBudget(BigDecimal remainingBudget) {
+<span class="fc" id="L109">        this.remainingBudget = remainingBudget;</span>
+<span class="fc" id="L110">    }</span>
+
+    public boolean isOverBudget() {
+<span class="fc" id="L113">        return overBudget;</span>
+    }
+
+    public void setOverBudget(boolean overBudget) {
+<span class="fc" id="L117">        this.overBudget = overBudget;</span>
+<span class="fc" id="L118">    }</span>
+
+    public List&lt;ReportComment&gt; getComments() {
+<span class="fc" id="L121">        return comments;</span>
+    }
+
+    public void setComments(List&lt;ReportComment&gt; comments) {
+<span class="nc" id="L125">        this.comments = comments;</span>
+<span class="nc" id="L126">    }</span>
+
+    public void addComment(ReportComment comment) {
+<span class="fc" id="L129">        this.comments.add(comment);</span>
+<span class="fc" id="L130">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

@@ -1,0 +1,22 @@
+{
+  "page": "Work Log Create Page",
+  "date": "2025-12-01T18:41:12Z",
+  "environment": {
+    "device": "Laptop (Debian GNU/Linux 12, Intel Core i5-13420H, 32GB RAM, SSD)",
+    "browser": "Brave v1.84.141 (Chromium v142)",
+    "location": "localhost (127.0.0.1)",
+    "networkProfiles": ["No throttling", "Fast 3G"],
+    "cpuThrottling": ["No throttling", "4x slowdown"]
+  },
+  "metrics": {
+    "no_throttling": { "LCP_ms": 5700, "INP_ms": 48, "CLS": 0.066, "TBT_ms": 120 },
+    "fast3g_4x": { "LCP_ms": 138190, "INP_ms": 83, "CLS": 0.13 }
+  },
+  "summary": {
+    "LCP_status": "poor",
+    "INP_status": "good",
+    "CLS_status": "good to moderate",
+    "TBT_note": "TBT not measured for throttled scenario; value provided for no-throttling only"
+  },
+  "notes": "Lighthouse summary exported by the automated test run and stored here for reproducibility and validation. Check individual Lighthouse reports in toolsReports/devTools for full JSON outputs."
+}

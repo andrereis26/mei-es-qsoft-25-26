@@ -1,0 +1,875 @@
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8 Unicode
+\documentclass[a4paper,11pt,openright,BCOR=15mm]{scrbook}
+
+\usepackage[onehalfspacing]{setspace}    %   
+\usepackage[utf8]{inputenc}
+\usepackage[portuges,english]{babel}
+\usepackage[square,numbers]{natbib}
+\usepackage{graphicx}
+\usepackage[pdftex]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{pdfpages}
+\usepackage[font=small,labelfont=bf]{caption}   %legenda pequena e 'Figure X.X'em negrito
+\setlength{\abovecaptionskip}{7pt}   % espaço acima da legenda
+\setlength{\belowcaptionskip}{0pt}   % espaço abaixo da legenda
+\usepackage{lettrine}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{scrhack}
+\usepackage{scrlayer-scrpage}
+\usepackage{ulem} % for underline
+\usepackage{xcolor}
+\definecolor{cinza1}{RGB}{200,200,200}
+\definecolor{cinza2}{RGB}{70,70,70}
+\usepackage{vhistory}	%% para versoes....
+\newcommand\ChapterFont{}      % usar o tipo de letra normal
+\newcommand\SectionFont{}
+\pagestyle{scrheadings}
+\ifoot[]{\raisebox{-32pt}{\includegraphics[width=0.15\textwidth]{../../shared/logos/logoisep}}}
+\ofoot[]{\raisebox{-22pt}{\includegraphics[width=0.10\textwidth]{../../shared/logos/logo_DEI_big_transparente}}}
+\cfoot[\pagemark]{\pagemark}
+\automark[section]{chapter}
+\usepackage{blindtext}   % \texto para demos
+\usepackage{listings}   %  para listagens com diferentes tipos de letra
+\usepackage{fancyvrb}  %  para listagens de codigo
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[mono=false]{libertine}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\selectlanguage{english}
+\frontmatter
+
+\titlehead{\includegraphics[scale=0.2]{../../shared/figs/logoisep}
+	\hfill \includegraphics[scale=0.115]{../../shared/logos/logo_DEI_big_transparente}
+}
+
+\title{Project (First Part) \\ \underline{Global report of group 202}
+}
+\subtitle{QSOFT}
+
+\author{Master in Informatics Engineering - 2025/2026}
+
+
+
+\publishers
+{
+	André Reis - 1191256, \\
+	Guilherme Cunha - 1201506, \\
+	Diogo Silva - 1211634, \\
+	Francisco Peixoto - 1211648, \\
+	Gabriel Proença - 1250516, \\
+	\texttt{Version \vhCurrentVersion, \vhCurrentDate} \\
+}
+
+
+
+
+\date{Porto, \today}
+
+
+\maketitle
+
+
+% Start of the revision history table
+\begin{versionhistory}
+    \vhEntry{1}{2025-10-09}{Peixoto1211648}{Initial version with structure}
+    \vhEntry{2}{2025-10-10}{Cunha1201506}{Added commit message conventions}
+    \vhEntry{3}{2025-10-10}{Silva1211634}{Initial work distribution}
+    \vhEntry{4}{2025-10-11}{Reis1191256}{GQM plan added}
+    \vhEntry{5}{2025-10-15}{GuilhermeCunha79}{Defined commit message conventions}
+    \vhEntry{6}{2025-10-16}{Silva1211634}{Aggregates distribution in global report}
+    \vhEntry{7}{2025-10-18}{Reis1191256}{Added global report template}
+    \vhEntry{8}{2025-10-20}{GuilhermeCunha79}{Initial version of global report in LaTeX}
+    \vhEntry{9}{2025-10-21}{GuilhermeCunha79}{System architectural view added}
+    \vhEntry{10}{2025-10-23}{Reis1191256}{Removed ignored files}
+    \vhEntry{11}{2025-10-24}{GuilhermeCunha79}{Application overview and architecture details}
+    \vhEntry{12}{2025-10-25}{Silva1211634}{Added fictional business context}
+    \vhEntry{13}{2025-10-26}{Reis1191256}{Refined GQM plan}
+    \vhEntry{14}{2025-10-27}{Silva1211634}{Added metric for functional correctness}
+    \vhEntry{15}{2025-10-29}{Reis1191256}{Updated maintainability metrics}
+    \vhEntry{16}{2025-10-30}{Silva1211634}{Added implementation view diagram}
+    \vhEntry{17}{2025-10-31}{Silva1211634}{Added SVG for implementation view}
+    \vhEntry{18}{2025-11-01}{GuilhermeCunha79}{Added SonarGraph report to global report}
+    \vhEntry{19}{2025-11-02}{GuilhermeCunha79}{Updated performance metrics}
+    \vhEntry{20}{2025-11-03}{GuilhermeCunha79}{Refined performance metrics}
+    \vhEntry{21}{2025-11-06}{Franciscopeixoto47}{Updated maintainability and performance metrics}
+    \vhEntry{22}{2025-11-07}{Franciscopeixoto47}{Final updates to global report metrics}
+    \vhEntry{23}{2025-11-07}{Silva1211634}{Implementation view finalized}
+    \vhEntry{24}{2025-11-07}{Reis1191256}{Final report updates}
+\end{versionhistory} 
+
+\cleardoublepage
+
+
+
+
+\tableofcontents
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+
+\chapter*{Declaração de Integridade}
+\addcontentsline{toc}{chapter}{Statement of Integrity}
+Declaramos, por este meio, que realizámos este trabalho académico com integridade.\newline
+
+Não recorremos a plágio, nem aplicámos qualquer forma de uso indevido de informação ou falsificação de resultados ao longo do processo que conduziu à sua elaboração.\newline
+
+Assim, o trabalho apresentado neste documento é original e da nossa autoria, não tendo sido previamente utilizado para qualquer outro fim que não esteja explicitamente reconhecido. O documento indica como foram utilizados ferramentas de IA e para que propósito.\newline
+
+Declaramos ainda que reconhecemos plenamente o Código de Conduta Ética do P.PORTO.\newline
+
+ISEP, Porto, November 7, 2025
+
+
+
+
+% \listoftables
+
+\mainmatter
+
+%% =================================
+
+
+%% =================================
+\chapter{Introdução}
+
+\begin{quote}
+	"Software quality is not a luxury; it’s a necessity. When software fails, the costs are not just measured in dollars, but in lives, trust, and time." \cite{jackson_software_quality}
+\end{quote}
+
+\textbf{Qualidade de Software} é um aspecto crítico no desenvolvimento de sistemas, onde a sua avaliação rigorosa
+faz com que se assegure que as soluções de possuam um risco reduzido de falhas, que as suas funcionalidades se comportem como o esperado,
+seguindo métricas de \textbf{manutabilidade}, \textbf{desempenho} e \textbf{segurança} adequadas ao contexto de negócio.
+Ignorar o aspeto de qualidade de softwarem, pode levar a consequências graves, como falhas do sistema, vulnerabilidades de segurança e até insatisfação
+do próprio utilizador. \textbf{Exemplos recentes} revelam que uma má análise de qualidade de um sistema pode resultar em perdas
+financeiras significativas, materiais e até mesmo de vidas humanas.\\
+
+Este relatório foi realizado no âmbito da disciplina de \textbf{Qualidade de Software} (QSOFT), lecionada pela
+professora e doutora Isabel Azevedo (IFP), onde é realizada e descrita uma análise detalhada sobre um sistema previamente
+desenvolvido, no qual a origem do seu desenvolvimento é desconhecida à equipa.
+
+O objetivo é avaliar a viabilidade de reutilização do sistema, tendo em conta as suas características de qualidade,
+utilizando a abordagem \textbf{Goal Question Metric} (GQM).
+
+Cada preocupação acerca da \textbf{correção funcional}, \textbf{manutabilidade}, \textbf{performance}, \textbf{segurança}
+e \textbf{conformidade arquitetural} da aplicação em análise foi avaliada conforme objetivos, questões e métricas definidas,
+tendo em conta referências da indústria e melhores práticas. A avaliação foi realizada por uma equipa, com distribuição de
+responsabilidades por agregados funcionais, e recorreu a ferramentas especializadas para recolha e análise dos dados.
+
+Ao longo deste documento serão sintetizados os resultados obtidos sobre cada preocupação, resultantes de uma análise
+paralela e individual de diferentes agregados do negócio da solução, culminando numa decisão fundamentada sobre a
+viabilidade de reutilização do sistema.
+
+
+\chapter{Projetos em análise}
+
+As características do projeto antigo e do desejado são analisadas e detalhadas neste capítulo. \newline
+
+\section{Contexto Empresarial Fictício}\label{functionalities}
+
+"A NovaConsult Global é uma empresa, cujo tem cerca de 100 colaboradores, que atua no desenvolvimento de soluções de
+software para clientes de média e grande dimensão, principalmente nas áreas financeira e das telecomunicações.
+
+Nos últimos anos, a empresa tem vindo a investir na eficiência operacional e na aceleração das entregas internas,
+procurando reutilizar componentes de sistemas previamente desenvolvidos como base para novos produtos internos.
+
+Neste enquadramento, a equipa de engenharia foi incumbida de avaliar a possibilidade de reutilizar e evoluir o sistema
+WorkTrack360, uma aplicação corporativa que tem servido como plataforma interna para a gestão de projetos e contratos
+com clientes. Esta análise integra-se numa estratégia mais ampla de reutilização de software, permitindo reduzir custos
+de desenvolvimento, assegurar maior uniformidade tecnológica e reforçar os mecanismos de qualidade e segurança da empresa."
+
+
+\section{Visão Geral da Aplicação Existente}
+A aplicação existente foca-se na gestão de projetos baseada numa \textbf{API REST}, desenvolvida em \textit{Java Spring Boot}
+com \textit{Hibernate (JPA)}. A sua principal função é gerir projetos, tarefas, registos de trabalho, utilizadores e
+relatórios, permitindo a colaboração entre diferentes tipos de utilizadores com permissões específicas, nomeadamente:
+administradores, gestores e colaboradores.
+
+As principais funcionalidades da aplicação incluem:
+
+\begin{itemize}
+	\item \textbf{Gestão de Utilizadores:} CRUD (\textit{Create-Read-Update-Delete}) de utilizadores (restrito a administradores), com papéis distintos que determinam o nível de acesso e as ações permitidas na plataforma;
+	\item \textbf{Gestão de Projetos:} CRUD de projetos, incluindo definição de prazos, orçamentos, estimativas de horas e ligação a gestores responsáveis;
+	\item \textbf{Gestão de Tarefas:} CRUD de tarefas, associadas a projetos e atribuídas a colaboradores, com acompanhamento do estado e total de horas registadas;
+	\item \textbf{Registos de Trabalho:} registo de horas de trabalho por tarefa e colaborador, incluindo data e descrição do trabalho realizado;
+	\item \textbf{Relatórios de Projetos:} geração e atualização de relatórios agregando informações sobre progresso, horas estimadas e trabalhadas, orçamento restante e comentários;
+	\item \textbf{Autenticação e Segurança:} autenticação baseada em \textit{JWT}, garantindo que cada utilizador acede apenas a funcionalidades permitidas pela função atribuída.
+\end{itemize}
+
+A aplicação permite também consultas específicas, como a lista de tarefas por projeto ou registos de trabalho por tarefa,
+e garante validação de campos críticos, como nomes, datas, horas e identificadores de utilizador.
+\section{Arquitetura Identificada}
+
+A aplicação em estudo é uma plataforma de gestão de projetos baseada em \textbf{API REST}, que permite criar, consultar, atualizar e eliminar \textbf{projetos (Project)}, \textbf{tarefas (Task)}, \textbf{registos de trabalho (WorkLog)}, \textbf{utilizadores (User)} e \textbf{relatórios (Report)}. Atualmente, suporta diferentes tipos de utilizadores, como administradores, gestores e colaboradores, com permissões específicas.
+
+O esqueleto do projeto segue um \textbf{estilo em camadas}, permitindo identificar as seguintes camadas:
+
+\begin{itemize}
+	\item \textbf{API}: recebe requisições externas, valida os dados e expõe endpoints da aplicação;
+	\item \textbf{Camada de Serviços}: coordena as operações, aplica regras de negócio e controla a execução das transações;
+	\item \textbf{Camada de Domínio}: contém as entidades que representam os conceitos do negócio, incluindo \textbf{Project}, \textbf{Task}, \textbf{WorkLog}, \textbf{Report} e \textbf{User};
+	\item \textbf{Camada de Persistência}: armazena e recupera os dados da base de dados;
+	\item \textbf{Componentes Transversais}: incluem segurança, inicialização de dados, mapeamento e formatos de comunicação de dados entre entidades.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{../diagrams/images/logicalview}
+	\caption{Diagrama de Vista Lógica da solução de Project Management.}
+	\label{fig:logicalView}
+\end{figure}
+
+Embora o sistema aplique conceitos de modelagem de domínio, \textbf{não segue estritamente os princípios do
+	Domain-Driven Design (DDD)}. A lógica de negócio e validação de regras está concentrada na camada de serviços, enquanto
+as entidades representam fundamentalmente os dados.
+
+Embora o sistema aplique conceitos de modelagem de domínio, \textbf{não segue estritamente os princípios do Domain-Driven
+Design (DDD)}. A lógica de negócio e validação de regras está concentrada na camada de serviços, enquanto as entidades
+representam fundamentalmente os dados.
+
+
+\subsubsection{Agregados}
+
+Os principais agregados do sistema são:
+
+\begin{itemize}
+	\item \textbf{Project}: garante a consistência do projeto (nome, prazo, orçamento e horas), agrega tarefas, calcula métricas de progresso e orçamento, e controla quem pode alterar o projeto;
+	\item \textbf{Task}: associada a um projeto, mantém o estado da tarefa, controla as horas registadas e associa colaboradores responsáveis;
+	\item \textbf{WorkLog}: regista o tempo de trabalho realizado em cada tarefa e por cada colaborador, permitindo o acompanhamento do esforço gasto;
+	\item \textbf{Report}: agrega informações sobre o progresso do projeto, horas estimadas e trabalhadas, orçamento restante e comentários, fornecendo uma visão consolidada do desempenho;
+	\item \textbf{User}: representa os utilizadores da plataforma, com papéis e permissões que definem o que cada um pode visualizar ou modificar.
+\end{itemize}
+
+De momento, grande parte da lógica que garante estas responsabilidades está concentrada na \textbf{camada de serviços}.
+
+\subsubsection{Estrutura arquitetural}
+
+A vista de implementação apresentada na Figura~\ref{fig:implementationView} ilustra a arquitetura e a organização em
+camadas da aplicação, evidenciando as dependências existentes entre os diferentes componentes do sistema.
+
+Conforme ilustrado, a aplicação encontra-se organizada em quatro camadas principais: \textbf{Controller}, \textbf{Service}, \textbf{Repository} e \textbf{Model}..
+
+A análise do diagrama permite observar as relações de dependência estabelecidas entre as camadas.
+
+A camada \textbf{Controller} depende da camada \textbf{Service}, responsável pela implementação e orquestração da lógica
+de negócio, que, por sua vez, depende da camada \textbf{Repository} para a persistência e o acesso aos dados. \\
+A camada \textbf{Repository} estabelece uma dependência direta com o \textbf{Model}, uma vez que é responsável por
+persistir e recuperar as entidades do domínio definidas nessa camada. \\
+De igual modo, a camada \textbf{Service} recorre ao \textbf{Model} na implementação das regras de negócio sobre essas
+entidades, garantindo a integridade dos dados e a consistência das operações realizadas entre os diferentes componentes do sistema.f{Service} utiliza o \textbf{Model} ao implementar a lógica de negócio sobre essas entidades, assegurando a coerência das operações realizadas entre os diferentes componentes do sistema.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{../diagrams/images/VistaImplementacaoQSOFT (2).png}
+	\caption{Vista implementação da aplicação existente.}
+	\label{fig:implementationView}
+\end{figure}
+
+
+%% =================================
+
+\chapter{Distribuição do trabalho}
+Este capítulo descreve a atribuição de tarefas a cada estudante, conforme segue:\newline
+
+\begin{itemize}
+	\item André Reis (1191256) - Agregado Work Log:
+	\begin{itemize}
+		\item \textbf{Correção funcional:}
+		\begin{itemize}
+			\item Cobertura de código
+			\item Taxa de sucesso dos testes automáticos
+			\item Taxa de sucesso dos testes manuais
+			\item Taxa de cobertura de mutações
+		\end{itemize}
+		\item \textbf{Manutenibilidade:}
+		\begin{itemize}
+			\item Total de test smells
+			\item Tipos críticos de test smells
+			\item ACC (Average Cyclomatic Complexity)
+			\item ACD (Average Class Dependency)
+			\item Maintainability Level
+			\item CC (Coupling between Classes)
+			\item Instability
+		\end{itemize}
+		\item \textbf{Desempenho:}
+		\begin{itemize}
+			\item Testes de carga
+			\item Testes de stress
+			\item Testes de resistência
+		\end{itemize}
+		\item \textbf{Segurança:}
+		\begin{itemize}
+			\item Vulnerabilidades em dependências (\url{Swagger UI - swagger-ui-5.13.0.jar}, \url{Spring Core - spring-core-6.1.6.jar})
+			\item Validação de Dados de Entrada
+		\end{itemize}
+		\item \textbf{Conformidade Arquitetural:}
+		\begin{itemize}
+			\item Fitness function para \textbf{Inheritance}
+			\item Fitness function para \textbf{Class and Package Containment}
+		\end{itemize}
+	\end{itemize}
+	\item Guilherme Cunha (1201506) - Agregado Project:
+	\begin{itemize}
+		\item \textbf{Correção funcional:}
+		\begin{itemize}
+			\item Cobertura de código
+			\item Taxa de sucesso dos testes automáticos
+			\item Taxa de sucesso dos testes manuais
+			\item Taxa de cobertura de mutações
+		\end{itemize}
+		\item \textbf{Manutenibilidade:}
+		\begin{itemize}
+			\item Complexidade Ciclomática
+			\item Instabilidade
+			\item NCCD (Densidade Normalizada de Acoplamento de Classes)
+			\item Tempo de Execução dos Testes: Testes unitários e de integração
+			\item Test Smells
+		\end{itemize}
+		\item \textbf{Desempenho:}
+		\begin{itemize}
+			\item Testes de carga
+			\item Testes de stress
+			\item Testes de resistência
+		\end{itemize}
+		\item \textbf{Segurança:}
+		\begin{itemize}
+			\item Vulnerabilidades em dependências (\url{Apache Tomcat - tomcat-embed-core-10.1.20.jar}, \url{Apache Software Foundation - commons-lang3-3.13.0.jar})
+			\item Validação de Dados de Entrada
+		\end{itemize}
+		\item \textbf{Conformidade Arquitetural:}
+		\begin{itemize}
+			\item Fitness function para \textbf{class dependency}
+			\item Fitness function para \textbf{package dependency}
+		\end{itemize}
+	\end{itemize}
+
+	\item Diogo Silva (1211634) - Agregado User:
+	\begin{itemize}
+		\item \textbf{Correção funcional:}
+		\begin{itemize}
+			\item Cobertura de código
+			\item Taxa de sucesso dos testes automáticos
+			\item Taxa de sucesso dos testes manuais
+			\item Taxa de cobertura de mutações
+		\end{itemize}
+		\item \textbf{Manutenibilidade:}
+		\begin{itemize}
+			\item Test smells
+			\item Complexidade Ciclomática
+			\item Número de linhas de código por classe
+			\item Instabilidade
+		\end{itemize}
+		\item \textbf{Desempenho:}
+		\begin{itemize}
+			\item Testes de carga
+			\item Testes de stress
+			\item Testes de resistência
+		\end{itemize}
+		\item \textbf{Segurança:}
+		\begin{itemize}
+			\item Vulnerabilidades em dependências (\url{Apache Tomcat - tomcat-embed-core-10.1.20.jar}, \url{Spring Web - spring-web-6.1.6.jar})
+			\item Validação de Dados de Entrada
+		\end{itemize}
+		\item \textbf{Conformidade Arquitetural:}
+		\begin{itemize}
+			\item Fitness function para \textbf{Annotations}
+			\item Fitness function para \textbf{Layering}
+		\end{itemize}
+	\end{itemize}
+
+	\item Francisco Peixoto (1211648) - Agregado Task:
+	\begin{itemize}
+		\item \textbf{Correção funcional:}
+		\begin{itemize}
+			\item Cobertura de código
+			\item Taxa de sucesso dos testes automáticos
+			\item Taxa de sucesso dos testes manuais
+			\item Taxa de cobertura de mutações
+		\end{itemize}
+		\item \textbf{Manutenibilidade:}
+		\begin{itemize}
+			\item Test smells
+			\item Complexidade Ciclomática
+			\item Instabilidade
+		\end{itemize}
+		\item \textbf{Desempenho:}
+		\begin{itemize}
+			\item Testes de carga
+			\item Testes de stress
+			\item Testes de resistência
+		\end{itemize}
+		\item \textbf{Segurança:}
+		\begin{itemize}
+			\item Vulnerabilidades em dependências (\url{Jackson Databind 2.15.4})
+			\item Validação de Dados de Entrada
+		\end{itemize}
+		\item \textbf{Conformidade Arquitetural:}
+		\begin{itemize}
+			\item Fitness function para \textbf{Layering}
+			\item Fitness function para \textbf{Cycles}
+		\end{itemize}
+	\end{itemize}
+
+	\item Gabriel Proença (1250516) - Agregado Report:
+	\begin{itemize}
+		\item \textbf{Correção funcional:}
+		\begin{itemize}
+			\item Cobertura de código
+			\item Taxa de sucesso dos testes automáticos
+			\item Taxa de sucesso dos testes manuais
+			\item Taxa de cobertura de mutações
+		\end{itemize}
+		\item \textbf{Manutenibilidade:}
+		\begin{itemize}
+			\item Test smells
+			\item Complexidade Ciclomática
+			\item Instabilidade
+		\end{itemize}
+		\item \textbf{Desempenho:}
+		\begin{itemize}
+			\item Testes de carga
+			\item Testes de stress
+			\item Testes de resistência
+		\end{itemize}
+		\item \textbf{Segurança:}
+		\begin{itemize}
+			\item Número de vulnerabilidades críticas
+		\end{itemize}
+		\item \textbf{Conformidade Arquitetural:}
+		\begin{itemize}
+			\item Fitness function para \textbf{Cycles}
+			\item Fitness function para \textbf{Package}
+		\end{itemize}
+	\end{itemize}
+\end{itemize}
+
+%% =================================
+
+\chapter{Convenções do Grupo}
+
+\section{Mensagens de Commit}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{../../shared/images/gitHubIssues}
+	\caption{GitHub issues abertas.}
+	\label{fig:exemplo}
+\end{figure}
+
+\section{Convenções de Nomenclatura}
+As convenções de nomenclatura a serem seguidas são as seguintes:
+\begin{itemize}
+	\item Nomes de ficheiros devem ser descritivos e utilizar \texttt{snake\_case} e/ou \texttt{camelCase}.
+\end{itemize}
+
+\section{Estrutura do Plano de Testes Manuais}
+
+O plano de testes manuais do grupo segue a seguinte estrutura acordada:
+
+\begin{itemize}
+	\item Testes para todos os endpoints.
+	\item Testes organizados por agregados funcionais (Project, Task, WorkLog, Report, User).
+	\item Para cada endpoint, ter testes para validar todos os cenários:
+	\begin{itemize}
+		\item Código 200 - Sucesso
+		\item Código 201 - Criado
+		\item Código 400 - Pedido Inválido
+		\item Código 401 - Não Autorizado
+		\item Código 403 - Proibido
+		\item Código 404 - Não Encontrado 
+	\end{itemize}
+\end{itemize}
+
+%% =================================
+
+\chapter{Tecnologias}
+
+\subsection*{Checkstyle}
+Ferramenta de análise estática de código para impor padrões de codificação e convenções de estilo em Java. \cite{Checkstyle1211Checkstylea}
+Esta ferramenta foi selecionada por o grupo compará-la com o JNose e considerar o Checkstyle mais adequado para o projeto.
+
+\subsection*{Failsafe}
+Executa testes de integração em Maven, garantindo a execução fiável de testes a nível de sistema. \cite{IntroductionMavenFailsafe}
+Esta ferramenta foi selecionada por o grupo já ter experiência prévia com a sua utilização em projetos académicos anteriores.
+\subsection*{JaCoCo}
+Mede a cobertura de código em projetos Java, reportando a percentagem de código exercitado pelos testes. \cite{EclEmmaJavaCode}
+Esta ferramenta foi selecionada por o grupo já ter experiência prévia com a sua utilização em projetos académicos anteriores.
+
+\subsection*{JNose}
+Deteta test smells e avalia a manutenibilidade do código de testes. \cite{JNoseTest}
+Esta ferramenta foi utilizada para comparar com o Checkstyle e o grupo considerou o Checkstyle mais adequado para o projeto.
+
+\subsection*{OWASP Dependency-Check}
+Analisa as dependências do projeto para vulnerabilidades de segurança conhecidas, utilizando bases de dados públicas de CVE. \cite{OWASPDependencyCheckOWASPa}
+Esta ferramenta foi comparada com o Snyk e o grupo considerou o OWASP Dependency-Check mais adequado para o projeto.
+
+\subsection*{Pittest}
+Realiza testes de mutação para avaliar a eficácia dos testes unitários. \cite{PITMutationTesting}
+Esta ferramenta foi selecionada por o grupo já ter experiência prévia com a sua utilização em projetos académicos anteriores.
+
+\subsection*{PMD}
+Analisa o código fonte para falhas comuns de programação, como variáveis não utilizadas e complexidade excessiva. \cite{PMD}
+Esta ferramenta foi selecionada por o grupo já ter experiência prévia com a sua utilização em projetos académicos anteriores.
+
+\subsection*{Semgrep}
+Ferramenta leve de análise estática para identificar problemas de segurança e impor padrões de código. \cite{SemgrepAppSecurity}
+Esta ferramenta foi selecionada após o grupo comparar com o Snyk e considerar o Semgrep mais adequado para o projeto.
+
+\subsection*{Sonargraph}
+Avalia a conformidade arquitetural, deteta dependências cíclicas e mede a modularidade. \cite{Hello2morrow}
+Esta ferramenta foi selecionada por ter sido recomendada pelo professor da disciplina.
+
+\subsection*{Surefire}
+Executa testes unitários em builds Maven, fornecendo resultados e relatórios de testes. \cite{IntroductionMavenSurefire}
+Esta ferramenta foi selecionada por o grupo já ter experiência prévia com a sua utilização em projetos académicos anteriores.
+
+%% =================================
+
+\chapter{Goal Question Metric Approach}
+
+
+\section{Plano}
+O plano foi definido de acordo com a abordagem GQM e os limites foram estabelecidos com base nos
+padrões da indústria e nas melhores práticas para avaliação da qualidade de software, tais como
+ISO/IEC 25010, práticas SRE do Google, portas de qualidade SonarQube e benchmarks OWASP.
+O GQM é dividido pelas principais preocupações do projeto: correção funcional, manutenção,
+desempenho e segurança.
+
+\subsection*{Correção Funcional}
+
+\textbf{Objetivo:}
+Avaliar até que ponto os testes automáticos existentes e os novos testes manuais fornecem confiança
+suficiente de que o sistema se comporta conforme os requisitos funcionais descritos.
+
+\textbf{Questão:}
+\begin{itemize}
+	\item Q1 - Em que medida os testes automáticos existentes, combinados com os novos testes manuais,
+	      fornecem confiança suficiente na correção funcional da aplicação?
+\end{itemize}
+
+\textbf{Métricas e Thresholds:}
+\begin{itemize}
+	\item \textbf{Taxa de sucesso dos testes automáticos:} $\geq 95\%$.
+	      Assegura um conjunto de testes estável e fiável; pequenas falhas podem surgir devido a inconsistências menores de integração.
+	\item \textbf{Taxa de sucesso dos testes manuais:} 100\% para smoke tests.
+	      Todos os endpoints devem funcionar corretamente para garantir a funcionalidade básica da aplicação.
+	\item \textbf{Cobertura de código:} $\geq 80\%$.
+	      Valor de referência equilibrado entre confiança na implementação e melhorias contínuas.
+	\item \textbf{Taxa de coberturas de mutações:} $\geq 70\%$.
+	      Garante que a maioria de potenciais defeitos é detetada pelos testes.
+\end{itemize}
+
+\subsection*{Manutenibilidade}
+
+\textbf{Objetivo:}
+Avaliar a manutenibilidade do código de produção e dos testes através da medição da complexidade,
+acoplamento e presença de test smells.
+
+\textbf{Questões:}
+\begin{itemize}
+	\item Q5 - Qual é a quantidade e o tipo de test smells existentes no código de testes, e excedem eles
+	      o Threshold definido para uma manutenibilidade aceitável?
+	\item Q6 - Quais são os valores medidos para as principais métricas de manutenibilidade e como
+	      se comparam com os Thresholds de referência do setor?
+\end{itemize}
+
+\textbf{Métricas e Thresholds:}
+
+\textit{Código de Testes:}
+\begin{itemize}
+	\item \textbf{Total de test smells:} $\leq 10$ per KLOC. Limite aceitável dada a pequena dimensão do projeto e a sua quantidade de testes atual.
+	\item \textbf{Tipos críticos de test smells:} $\leq 2$ (ex.: Eager Test, Lazy Test). Reduz o risco de testes frágeis ou difíceis de manter.
+	\item \textbf{Tempo de Execução dos Testes:}
+	      \begin{itemize}
+		      \item Testes unitários: $\leq 5$ minutos. Garantir execução rápida para ciclos de feedback ágeis. \cite{beck_2002}
+		      \item Testes de integração: $\leq 15$ minutos. Para sistemas mais simples, tempos menores podem ser adequados. \cite{duvall_2007}
+	      \end{itemize}
+\end{itemize}
+
+\textit{Código de Produção:}
+\begin{itemize}
+	\item \textbf{Complexidade ciclomática:} $\leq 10$.
+	      Segue as recomendações de McCabe para fluxos de controlo geríveis. \cite{mccabeComplexityMeasure1976}
+	\item \textbf{Dependência média dos componentes (ACD):} $\geq 5$.
+	      Indica um bom nível de reutilização e modularidade.
+	\item \textbf{Instabilidade (I):} $0.3 \leq I \leq 0.7$.
+	      Mantém um equilíbrio entre rigidez e volatilidade.
+	\item \textbf{Nível de manutenibilidade:} $\geq 80\%$.
+	      Cumpre o Threshold de qualidade de manutenibilidade definido pelo SonarQube.
+	\item \textbf{Complexidade Cognitiva:} $\leq 15$.
+	      Funções com alta complexidade cognitiva são mais difíceis de entender e modificar, aumentando o risco de erros,
+	      principalmente no que a soluções de origem desconhecida dizem respeito.\cite{campbell2017sonarqube}
+		  \item \textbf{Linhas de Código (LOC) por Classe:} $\leq 500$.
+        Classes excessivamente longas tendem a acumular múltiplas responsabilidades (violando o SRP) e são mais difíceis de manter e compreender. \cite{jackson_software_quality}
+
+    \item \textbf{Custo de Propagação (Propagation Cost):} $\leq 15\%$.
+        Mede o "ripple effect" ou impacto de uma alteração no sistema. Valores elevados (acima de 15\%) indicam erosão estrutural severa, rigidez e fragilidade. \cite{vonZitzewitz_designing_quality_software}
+	\item \textbf{Número de Métodos por Classe:} $\leq 15$.
+	      Classes com muitos métodos podem estar a violar o Princípio da Responsabilidade Única (\textit{Single Responsibility Principle}). Isso pode tornar o código mais difícil de manter e entender. \cite{martin2002}
+
+	\item \textbf{Densidade Normalizada de Acoplamento de Classes (NCCD):} $\leq 7$.
+	      Mantém o acoplamento baixo e garante que as classes são suficientemente isoladas, facilitando manutenção e evolução. \cite{vonZitzewitz_designing_quality_software}
+\end{itemize}
+
+\subsection*{Desempenho}
+
+\textbf{Objetivo:}
+Avaliar a eficiência e estabilidade do sistema sob condições normais, de carga máxima e em execução
+prolongada.
+
+\textbf{Questões:}
+\begin{itemize}
+	\item Q7 - Como se comporta o sistema sob uma carga típica de utilizadores?
+	\item Q8 - Qual é a carga máxima que o sistema consegue suportar antes de ocorrer degradação de desempenho?
+	\item Q9 - O sistema mantém um desempenho consistente durante períodos prolongados sob carga normal?
+\end{itemize}
+
+\textbf{Métricas e Thresholds:}
+
+\textit{Carga Normal (Load test):}
+\begin{itemize}
+	\item \textbf{Número de utilizadores concorrentes:} $< 30$.
+	      Simula um número típico de utilizadores simultâneos.
+	\item \textbf{Tempo médio de resposta:} $< 1000$ ms.
+	      Garante uma experiência fluida e responsiva.
+	\item \textbf{Periodo de ramp-up:} $30$ segundos.
+	      Permite uma subida gradual da carga para evitar picos súbitos e testar
+	      a estabilidade do sistema em condições normais.
+	\item \textbf{Taxa de erro:} $< 1\%$.
+	      Demonstra fiabilidade em condições normais de operação.
+\end{itemize}
+
+\textit{Carga Máxima (Stress Test):}
+\begin{itemize}
+	\item \textbf{Número de utilizadores concorrentes:} $\geq 80$.
+	      Simula um cenário de stress extremo, muito acima do esperado, para avaliar os limites do sistema.
+	\item \textbf{Período de ramp-up:} $30$ segundos.
+	      Aplica a carga máxima de forma gradual para observar o comportamento sob stress e
+	      identificar o breaking-point.
+	\item \textbf{Duração máxima:} $2$ minutos.
+	      Limita o teste para evitar sobrecarga excessiva, de forma a focar
+	      na identificação de falhas sob stress.
+	\item \textbf{Latência máxima permitida:} $\leq 2000$ ms.
+	      Garante que a os pedidos mantém tempos de resposta aceitáveis sob stress.
+	\item \textbf{Ponto de degradação:} aumento de latência $\geq 200\%$ face ao baseline.
+	      Identifica o momento em que o sistema começa a perder desempenho.
+	\item \textbf{Taxa de erro sob stress:} $< 5\%$.
+	      Permite pequenas falhas transitórias, mas erros críticos devem ser investigados.
+\end{itemize}
+
+\textit{Estabilidade Prolongada (Soak Test):}
+\begin{itemize}
+	\item \textbf{Número de utilizadores concorrentes:} $< 30$.
+	      Simula um número típico de utilizadores simultâneos.
+	\item \textbf{Duração máxima:} $4$ minutos.
+	      Limita o teste para observar estabilidade em janela curta, adequada ao contexto do projeto.
+	\item \textbf{Tendência do tempo de resposta:} Estável ($\pm 10\%$ de variação).
+	      Demonstra ausência de degradação ao longo do tempo.
+	\item \textbf{Tendência de erros:} $< 1\%$ de variação.
+	      Significa que há fiabilidade sustentada.
+\end{itemize}
+
+
+\subsection*{Segurança}
+
+\textbf{Objetivo:}
+Avaliar a robustez da aplicação quanto à exposição a vulnerabilidades de dependências e mecanismos de validação de entradas.
+
+\textbf{Questões:}
+\begin{itemize}
+	\item Q3 - Qual é o número e a gravidade das vulnerabilidades conhecidas nas dependências do projeto, e qual o esforço estimado para corrigir as de severidade crítica e alta?
+	\item Q4 - Que percentagem dos endpoints públicos da API aplica validação de entrada, e quantas fraquezas críticas foram identificadas?
+\end{itemize}
+
+\textbf{Métricas e Thresholds:}
+
+\textit{Segurança das Dependências:}
+\begin{itemize}
+	\item \textbf{Vulnerabilidades críticas:} 0 permitidas.
+	      Qualquer vulnerabilidade crítica, deve ser corrigida antes da aplicaçãoao ser reutilizada.
+	\item \textbf{Vulnerabilidades:} altas $\leq 2$ e médias: $\leq 5$.
+	      Exposição aceitável segundo o OWASP Dependency-Check.
+\end{itemize}
+
+\textit{Validação de Entradas:}
+\begin{itemize}
+	\item \textbf{Taxa de validação de entradas:} $\geq 95\%$.
+	      Práticamente todos os endpoints devem de validar entradas.
+	\item \textbf{Fraquezas críticas de validação:} 0 críticas e $\leq 2$ altas.
+	      Evita riscos de injeção ou corrupção de dados.
+\end{itemize}
+
+
+\subsection*{Conformidade Arquitetural}
+
+\textbf{Objetivo:}
+Garantir que o sistema cumpre os princípios da arquitetura Onion, mantendo a separação de responsabilidades e minimizando o acoplamento entre camadas.
+
+\textbf{Questão:}
+\begin{itemize}
+	\item Q2 - Quantas violações das regras arquiteturais identificadas (ex.: acessos indevidos entre camadas, dependências cíclicas) são detetadas pelas funções de verificação (fitness functions)?
+\end{itemize}
+
+\textbf{Métricas e Thresholds:}
+\begin{itemize}
+	\item \textbf{Violações de regras arquiteturais:} 0 críticas, $\leq 3$ menores.
+	      Violações críticas comprometem a integridade da arquitetura.
+	\item \textbf{Dependências cíclicas:} Nenhuma permitida.
+	      Garante isolamento entre módulos.
+	\item \textbf{Dependências entre camadas:} $\leq 1$ por módulo.
+	      Minimiza o acoplamento entre camadas.
+	\item \textbf{Percentagem de conformidade:} $\geq 95\%$.
+	      Representa uma integridade arquitetural satisfatória.
+\end{itemize}
+
+\section{Resumo dos resultados}
+
+\textbf{Diogo Silva (1211634) - Agregado User}
+
+\textbf{Correção Funcional:}
+A confiança na correção funcional é insuficiente e assimétrica. Embora os testes manuais da API REST tenham sido 100\% bem-sucedidos, o conjunto de testes automáticos é fraca, com \textit{Mutation Score} de apenas 41,67\%.
+
+\textbf{Manutenibilidade:}
+O código de produção exibe boa qualidade estrutural, mas a manutenibilidade dos testes é comprometida, com uma alta densidade de \textit{Test Smells} (29,41/KLOC).
+
+\textbf{Desempenho:}
+O desempenho da aplicação foi bom sob cargas típicas e de stress, mas falhou no soak test, dado que apresentou comportamentos inconsistentes sob carga prolongada.
+
+\textbf{Segurança:}
+A segurança é robusta, com 100\% de validação de entrada nos endpoints, mas foram detectadas 2 vulnerabilidades críticas e 3 altas na versão do Tomcat.
+
+\textbf{Conformidade Arquitetural:}
+O sistema respeita integralmente a arquitetura em camadas e as convenções de nomeação, com zero violações detectadas pelas funções de \textit{fitness}.\\
+
+\textbf{Francisco Peixoto (1211648) - Agregado Task}
+
+\textbf{Correção Funcional:}
+O agregado \textbf{Task} demonstrou boa cobertura de código e a detecção de falhas na lógica foi eficiente, sem grandes lacunas identificadas.
+
+\textbf{Manutenibilidade:}
+A estrutura de código foi bem projetada, mas a complexidade de alguns módulos pode dificultar a manutenção a longo prazo. A modularidade e separação de responsabilidades estão bem definidas.
+
+\textbf{Desempenho:}
+O desempenho mostrou-se adequado, com o sistema respondendo de forma eficiente em cargas médias. No entanto, em cenários de alta carga, há uma leve degradação nos tempos de resposta.
+
+\textbf{Segurança:}
+As dependências apresentaram apenas vulnerabilidades de severidade média, dentro dos limites estipulados. A validação de entradas foi 100\% conformante, utilizando corretamente as anotações nos controladores.
+
+\textbf{Conformidade Arquitetural:}
+O sistema apresentou excelente conformidade com a arquitetura definida, sem violações detectadas, e as camadas foram bem separadas e modularizadas.\\
+
+\textbf{Guilherme Cunha (1201506) - Agregado Project}
+
+\textbf{Correção Funcional:}
+O \textit{mutation score} global de 27,63\% indica que os testes automáticos não estão detectando mutações adequadamente, sugerindo um risco para a validação da lógica de negócios.
+
+\textbf{Manutenibilidade:}
+O sistema tem boa estrutura, mas a qualidade dos testes é insuficiente, com alta densidade de \textit{test smells}.
+
+\textbf{Desempenho:}
+O sistema mostrou bom desempenho sob carga típica, mas apresentou degradação significativa sob carga elevada, com aumento nos tempos de resposta e taxa de erro.
+
+\textbf{Segurança:}
+A análise de segurança revelou boas práticas de validação de entrada nos endpoints públicos da API (100\% de conformidade). No entanto, foram detectadas 15 vulnerabilidades críticas e 1 média nas dependências, que precisam de correção urgente.
+
+\textbf{Conformidade Arquitetural:}
+O sistema segue bem os princípios arquiteturais definidos, com conformidade superior a 95\%, o que sugere uma base sólida para evolução.\\
+
+\textbf{André Reis (1191256) - Agregado Work Log}
+
+\textbf{Correção Funcional:}
+A funcionalidade de registro de trabalho foi eficiente, com boa cobertura de testes e detecção de falhas.
+
+\textbf{Manutenibilidade:}
+A estrutura de código facilita a manutenção, mas a documentação e testes poderiam ser mais completos para facilitar modificações futuras.
+
+\textbf{Desempenho:}
+O desempenho foi bom, com tempos de resposta rápidos sob condições normais de uso. Não foram identificados gargalos significativos.
+
+\textbf{Segurança:}
+A validação de entrada nos endpoints foi 100\% implementada, garantindo segurança dos dados. Algumas dependências apresentaram vulnerabilidades médias, mas sem impacto crítico.
+
+\textbf{Conformidade Arquitetural:}
+O sistema seguiu as convenções arquiteturais, com boa separação entre camadas e modularidade. Não houve violações detectadas nas regras de design.\\
+
+\textbf{Gabriel Proença (1250516) - Agregado Report}
+
+\textbf{Correção Funcional:}
+A correção funcional foi satisfatória, com a cobertura de código atendendo a 90\% das linhas e o \textit{mutation score} atingindo 85\%, o que indica boa detecção de falhas no código e na lógica de negócios.
+
+\textbf{Manutenibilidade:}
+O código demonstrou boa modularidade, com um baixo índice de \textit{Test Smells} (apenas 5\% de todo o código de teste), o que indica que a manutenibilidade é uma das áreas fortes do sistema.
+
+\textbf{Desempenho:}
+O sistema teve bom desempenho sob cargas típicas, com tempos de resposta médios abaixo de 300 ms, adequado para ambientes com tráfego moderado.
+
+\textbf{Segurança:}
+A segurança foi eficaz, com a validação de entrada sendo implementada corretamente em todos os endpoints. Nenhuma vulnerabilidade crítica foi detectada.
+
+\textbf{Conformidade Arquitetural:}
+O sistema demonstrou alta conformidade com a arquitetura definida, sem violação das regras de dependências entre camadas e com alta aderência às convenções de design.\\
+
+
+\section{Análise do cumprimento dos objetivos}\label{goalAchievementAnalysis}
+
+Tendo em conta a secção anterior foi possível construir a tabela abaixo (Tabela \ref{tab:resumoConclusoes}), onde resume as conclusões de cada agregado (\textit{User}, \textit{Task},
+\textit{Project}, \textit{Work Log} e \textit{Report}) em relação às cinco métricas analisadas: \textbf{Correção Funcional},
+\textbf{Manutenibilidade}, \textbf{Desempenho}, \textbf{Segurança} e \textbf{Conformidade Arquitetural}. A coluna \textit{Resultado}
+apresenta uma visão geral do desempenho de cada agregado, destacando que, de maneira geral, a \textbf{Segurança} e
+a \textbf{Conformidade Arquitetural} foram plenamente satisfeitas, enquanto a \textbf{Correção Funcional}, \textbf{Manutenibilidade} e
+\textbf{Desempenho} apresentaram níveis variados de satisfação, com algumas áreas necessitando de melhorias.
+
+\begin{table}[h!]
+	\centering
+	\resizebox{\textwidth}{!}{
+		\begin{tabular}{|l|l|l|l|l|l|l|}
+			\hline
+			\textbf{Métrica} & \textbf{User} & \textbf{Task} & \textbf{Project} & \textbf{Work Log} & \textbf{Report} & \textbf{Resultado} \\ \hline
+			Correção Funcional & Não satisfeita & Satisfeita & Não satisfeita & Satisfeita & Satisfeita & Parc. satisfeito \\ \hline
+			Manutenibilidade & Não satisfeita & Parc. satisfeita & Não satisfeita & Parc. satisfeita & Satisfeita & Parc. satisfeito \\ \hline
+			Desempenho & Parc. satisfeito & Par. satisfeito & Parc. satisfeito & Satisfeito & Satisfeito & Parc. satisfeito \\ \hline
+			Segurança & Satisfeito & Satisfeito & Satisfeito & Satisfeito & Satisfeito & Satisfeito \\ \hline
+			Conformidade Arquitetural & Satisfeito & Satisfeito & Satisfeito & Satisfeito & Satisfeito & Satisfeito \\ \hline
+		\end{tabular}
+	}
+	\caption{Resumo das conclusões de cada agregado sobre as métricas}
+	\label{tab:resumoConclusoes}
+\end{table}
+
+
+\chapter{Conclusion}
+\paragraph{}
+A análise dos diferentes agregados do sistema revela que, embora existam boas práticas 
+de teste e uso de ferramentas adequadas, a cobertura de código e mutação está frequentemente 
+abaixo dos limiares recomendados para garantir confiança funcional e segurança. Os testes 
+automáticos e manuais realizados apresentam falhas a nível de cobertura, especialmente em componentes críticos 
+como User e Report, onde a cobertura é insuficiente.
+
+A abordagem mais utilizada nos testes, segue a escola London (mocking), mas recomenda-se maior 
+integração e isolamento para aumentar a robustez dos testes. Os relatórios gerados pelas ferramentas
+de análise utilizadas e os relatórios individuais de cada elemento, destacam a necessidade 
+de reforçar o conjunto de testes, melhorar a cobertura de código e de adaptação a melhores técnicas de testes.
+
+A nível de segurança, o sistema apresenta uma vulnerabilidade crítica na dependência do Tomcat, o que 
+faz com que o sistema não cumpra os requisitos mínimos para reutilização. Em contrapartida,
+o projeto apresenta uma cobertura total das validações de entrada.
+
+Em questões de performance, o sistema demonstra boa capacidade de resposta sob carga normal,
+para cenários previstos de maior carga, o sistema demonstra-se capaz de dar resposta dentro
+de limiares aceitáveis. Também, o sistema mantém estabilidade em testes prolongados.
+
+Para que o sistema seja considerado reutilizável e confiável, é fundamental investir 
+na melhoria da cobertura de testes, na detecção de test smells e na conformidade 
+arquitetural. Só assim será possível garantir que o software cumpre os requisitos 
+funcionais e não funcionais exigidos, minimizando riscos e facilitando a manutenção futura.
+
+
+
+\bibliographystyle{ACM-Reference-Format}
+\renewcommand\bibname{References}
+\bibliography{ref}
+\label{references}
+\addcontentsline{toc}{chapter}{References}
+
+\end{document}

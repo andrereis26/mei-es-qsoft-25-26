@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaskRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.dto.request</a> &gt; <span class="el_source">TaskRequest.java</span></div><h1>TaskRequest.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.dto.request;
+
+import com.example.projectmanagement.model.enums.TaskStatus;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
+import java.math.BigDecimal;
+
+@Schema(description = &quot;Payload to create or update a task&quot;)
+public class TaskRequest {
+
+    @NotBlank
+    @Pattern(regexp = &quot;^[A-Za-z0-9]+$&quot;, message = &quot;Task title must be alphanumeric&quot;)
+    @Size(min = 3, max = 120)
+    @Schema(description = &quot;Unique alphanumeric title for the task&quot;, example = &quot;DesignPhase&quot;)
+    private String title;
+
+    @NotNull
+    @Positive
+    @Schema(description = &quot;Estimated hours required to complete the task&quot;, example = &quot;160.0&quot;)
+    private BigDecimal estimatedHours;
+
+    @NotNull
+    @Schema(description = &quot;Current task status&quot;, example = &quot;IN_PROGRESS&quot;)
+    private TaskStatus status;
+
+    @NotBlank
+    @Pattern(regexp = &quot;^[A-Za-z0-9]+$&quot;, message = &quot;Project name must be alphanumeric&quot;)
+    @Size(min = 3, max = 120)
+    @Schema(description = &quot;Name of the project the task belongs to&quot;, example = &quot;AlphaProject&quot;)
+    private String projectName;
+
+    @NotBlank
+    @Pattern(regexp = &quot;^[A-Za-z0-9]+$&quot;, message = &quot;Employee username must be alphanumeric&quot;)
+    @Size(min = 3, max = 50)
+    @Schema(description = &quot;Username of the employee assigned to the task&quot;, example = &quot;employee1&quot;)
+    private String assignedEmployeeUsername;
+
+<span class="nc" id="L43">    public TaskRequest() {</span>
+<span class="nc" id="L44">    }</span>
+
+    public TaskRequest(String title,
+                       BigDecimal estimatedHours,
+                       TaskStatus status,
+                       String projectName,
+<span class="fc" id="L50">                       String assignedEmployeeUsername) {</span>
+<span class="fc" id="L51">        this.title = title;</span>
+<span class="fc" id="L52">        this.estimatedHours = estimatedHours;</span>
+<span class="fc" id="L53">        this.status = status;</span>
+<span class="fc" id="L54">        this.projectName = projectName;</span>
+<span class="fc" id="L55">        this.assignedEmployeeUsername = assignedEmployeeUsername;</span>
+<span class="fc" id="L56">    }</span>
+
+    public String getTitle() {
+<span class="fc" id="L59">        return title;</span>
+    }
+
+    public void setTitle(String title) {
+<span class="nc" id="L63">        this.title = title;</span>
+<span class="nc" id="L64">    }</span>
+
+    public BigDecimal getEstimatedHours() {
+<span class="fc" id="L67">        return estimatedHours;</span>
+    }
+
+    public void setEstimatedHours(BigDecimal estimatedHours) {
+<span class="nc" id="L71">        this.estimatedHours = estimatedHours;</span>
+<span class="nc" id="L72">    }</span>
+
+    public TaskStatus getStatus() {
+<span class="fc" id="L75">        return status;</span>
+    }
+
+    public void setStatus(TaskStatus status) {
+<span class="nc" id="L79">        this.status = status;</span>
+<span class="nc" id="L80">    }</span>
+
+    public String getProjectName() {
+<span class="fc" id="L83">        return projectName;</span>
+    }
+
+    public void setProjectName(String projectName) {
+<span class="nc" id="L87">        this.projectName = projectName;</span>
+<span class="nc" id="L88">    }</span>
+
+    public String getAssignedEmployeeUsername() {
+<span class="fc" id="L91">        return assignedEmployeeUsername;</span>
+    }
+
+    public void setAssignedEmployeeUsername(String assignedEmployeeUsername) {
+<span class="nc" id="L95">        this.assignedEmployeeUsername = assignedEmployeeUsername;</span>
+<span class="nc" id="L96">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

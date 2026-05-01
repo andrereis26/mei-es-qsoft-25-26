@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.dto.request</a> &gt; <span class="el_source">UserRequest.java</span></div><h1>UserRequest.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.dto.request;
+
+import com.example.projectmanagement.model.enums.UserRole;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+@Schema(description = &quot;Payload used to create or update a user&quot;)
+public class UserRequest {
+
+    @NotBlank
+    @Pattern(regexp = &quot;^[A-Za-z0-9]+$&quot;, message = &quot;Username must be alphanumeric&quot;)
+    @Size(min = 3, max = 50)
+    @Schema(description = &quot;Alphanumeric username (3-50 characters)&quot;, example = &quot;projectManager01&quot;)
+    private String username;
+
+    @NotBlank
+    @Size(min = 8, message = &quot;Password must have at least 8 characters&quot;)
+    @Schema(description = &quot;Password with a minimum length of 8 characters&quot;, example = &quot;StrongPass123!&quot;)
+    private String password;
+
+    @NotNull
+    @Schema(description = &quot;Role assigned to the user&quot;, example = &quot;MANAGER&quot;)
+    private UserRole role;
+
+<span class="nc" id="L28">    public UserRequest() {</span>
+<span class="nc" id="L29">    }</span>
+
+<span class="fc" id="L31">    public UserRequest(String username, String password, UserRole role) {</span>
+<span class="fc" id="L32">        this.username = username;</span>
+<span class="fc" id="L33">        this.password = password;</span>
+<span class="fc" id="L34">        this.role = role;</span>
+<span class="fc" id="L35">    }</span>
+
+    public String getUsername() {
+<span class="fc" id="L38">        return username;</span>
+    }
+
+    public void setUsername(String username) {
+<span class="nc" id="L42">        this.username = username;</span>
+<span class="nc" id="L43">    }</span>
+
+    public String getPassword() {
+<span class="fc" id="L46">        return password;</span>
+    }
+
+    public void setPassword(String password) {
+<span class="nc" id="L50">        this.password = password;</span>
+<span class="nc" id="L51">    }</span>
+
+    public UserRole getRole() {
+<span class="fc" id="L54">        return role;</span>
+    }
+
+    public void setRole(UserRole role) {
+<span class="nc" id="L58">        this.role = role;</span>
+<span class="nc" id="L59">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

@@ -1,0 +1,1506 @@
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8 Unicode 
+\documentclass[a4paper,11pt,openright,BCOR=15mm]{scrbook}
+
+\usepackage[onehalfspacing]{setspace}    %   
+\usepackage[utf8]{inputenc}
+\usepackage[portuges,english]{babel}     
+\usepackage[square,numbers]{natbib}
+\usepackage{changepage} 
+\usepackage{graphicx}               
+\usepackage[pdftex]{hyperref}
+\usepackage[T1]{fontenc}          
+\usepackage{pdfpages}
+\usepackage{xurl}
+\usepackage{lettrine}    
+\usepackage{booktabs}  
+\usepackage{scrhack}   
+\usepackage{scrlayer-scrpage}
+\usepackage{ulem} % for underline
+\usepackage{xcolor}
+\usepackage{float} % for figure placement
+\definecolor{cinza1}{RGB}{200,200,200}
+\definecolor{cinza2}{RGB}{70,70,70}
+\usepackage{vhistory}	%% para versoes....
+\newcommand\ChapterFont{}      % usar o tipo de letra normal
+\newcommand\SectionFont{}
+\pagestyle{scrheadings}
+\ifoot[]{\raisebox{-32pt}{\includegraphics[width=0.15\textwidth]{../../shared/logos/logoisep}}}
+\ofoot[]{\raisebox{-22pt}{\includegraphics[width=0.10\textwidth]{../../shared/logos/logo_DEI_big_transparente}}}
+\cfoot[\pagemark]{\pagemark}
+\automark[section]{chapter}
+\usepackage{blindtext}   % \texto para demos 
+\usepackage{listings}   %  para listagens com diferentes tipos de letra
+\usepackage{fancyvrb}  %  para listagens de codigo 
+
+
+\lstset{
+    breaklines=true,
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{gray!10},
+    frame=single
+}
+
+% Define JavaScript language for listings
+\lstdefinelanguage{JavaScript}{
+  keywords={break, case, catch, continue, debugger, default, delete, 
+  do, else, finally, for, function, if, in, instanceof, new, return, 
+  switch, this, throw, try, typeof, var, void, while, with, let, const},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywords={class, export, boolean, throw, implements, import, this},
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{gray}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+% Define Java language for listings
+\lstdefinelanguage{Java}{
+  keywords={abstract, assert, boolean, break, byte, case, catch, char, 
+  class, const,
+	continue, default, do, double, else, enum, extends, final, finally, 
+	float, for, goto, if, implements, import, instanceof, int, 
+	interface,
+	long, native, new, package, private, protected, public, return, 
+	short, static, strictfp, super, switch, synchronized, this, throw, 
+	throws, transient, try, void, volatile, while},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywords={},
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{gray}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[mono=false]{libertine}
+\usepackage{color}
+\usepackage{amsmath}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+	
+	\selectlanguage{portuges}  
+	\frontmatter
+	
+	\titlehead{\includegraphics[scale=0.2]{../../shared/figs/logoisep}
+		\hfill \includegraphics[scale=0.115]{../../shared/logos/logo_DEI_big_transparente}
+	}  
+	
+	\title{Project (First Part) \\ \underline{Individual report}
+		}
+	\subtitle{QSOFT}
+	
+	\author{Master in Informatics Engineering - 2025/2026}        
+	
+	
+\publishers
+{
+	Francisco Peixoto - 1211648\\    \texttt{Version \vhCurrentVersion, \vhCurrentDate}\\
+}         
+  
+	
+	
+	
+	\date{Porto, \today} 
+	
+	
+	\maketitle   
+	
+	
+	% Start of the revision history table
+	\begin{versionhistory}
+		\vhEntry{1}{2025-10-16}{Francisco Peixoto}{versão Inicial}
+		\vhEntry{2}{2025-10-23}{Francisco Peixoto}{Inicio da Introdução}
+		\vhEntry{3}{2025-11-01}{Francisco Peixoto}{Introdução e Inicio da Correção funcional}
+		\vhEntry{4}{2025-11-02}{Francisco Peixoto}{Correção funcional}
+		\vhEntry{5}{2025-11-03}{Francisco Peixoto}{Manutebilidade}
+		\vhEntry{6}{2025-11-04}{Francisco Peixoto}{Finalização da Manutebilidade e Desempenho}
+		\vhEntry{7}{2025-11-05}{Francisco Peixoto}{Desempenho e Conformidade Arquitetural}
+		\vhEntry{8}{2025-11-06}{Francisco Peixoto}{Segurança e revisões}
+		\vhEntry{8}{2025-11-07}{Francisco Peixoto}{Revisão e Conclusão}
+	\end{versionhistory}
+	
+	\cleardoublepage
+	
+
+	
+	
+	
+	\tableofcontents
+	\addcontentsline{toc}{chapter}{List of Figures}
+	\listoffigures
+	
+	\chapter*{Statement of Integrity}
+	\addcontentsline{toc}{chapter}{Statement of Integrity}
+	I hereby declare that I have conducted this academic work with integrity.\newline
+	
+	I have not plagiarised or applied any form of undue use of information or falsification of results along the process leading to its elaboration.\newline
+	
+	Therefore, the work presented in this document is original and authored by me, having not previously been used for any other purpose that is not explicitly recognised. The document states how AI tools were used and for what purpose.\newline
+	
+	I further declare that I have fully acknowledged the Code of Ethical Conduct of P.PORTO.\newline
+	
+	ISEP, Porto, November 7, 2025
+	
+	
+	% \listoftables 
+	
+	\mainmatter 
+	
+	%% =================================
+	
+
+	%% =================================
+	\chapter{Introdução}
+
+
+	Este documento relata a testagem de um sistema previamente desenvolvido capaz de realizar a gestão de tarefas. Não havendo nenhuma informação acerca do desenvolvimento, integridade e fiabilidade do mesmo, o objetivo deste trabaho é avaliar a qualidade de
+    uma API REST desenvolvida em Java Spring Boot com Hibernate (JPA), com vista averiguar a sua possível reutilização futura.
+
+	
+	Este relatório foca-se em cinco pontos fulcrais, seguindo a abordagem \textbf{\textit{Goal Question Metric} (GQM)}:
+	\begin{itemize}
+		\item \textbf{Correção funcional (\textit{Functional Correctness})} -- analisa o comportamento da API, assegurando que as funcionalidades pretendidas são atingidas e que tem um comportamento esperado em termos de retornos.
+		\item \textbf{Manutenibilidade (\textit{Maintainability})} -- avalia a modularidade, legibilidade  e qualidade do código.
+		\item \textbf{Desempenho (\textit{Performance})} -- verifica o desempenho da aplicação sobre várias situações.
+		\item \textbf{Segurança (\textit{Security})} -- verifica a robustez do código contra entradas inválidas ou potenciais ataques.
+		\item \textbf{Conformidade arquitetural (\textit{Architectural Compliance})} -- garante a  aderência do código aos padrões arquiteturais estabelecidos.
+	\end{itemize}
+
+	Este documento visa apenas registrar as práticas e resultados obtidos mas também refletir sobre os processos adotados, promovendo uma visão crítica e fundamentada sobre as melhorias contínuas necessárias no projeto.
+
+
+	%% =================================
+\chapter{Correção funcional}
+
+\section{Introdução}
+
+Este capítulo dedica-se a dar resposta à \textbf{Q1}, avaliando para isso a correção funcional do agregado Task.
+Seguidamente irá ser verificado o comportamento do software, e o cumprimento dos requisitos e métricas pré-especificados, analisando os resultados de testes
+automáticos bem como manuais.
+
+\section{Testes Manuais}
+
+Recorreu-se ao Postman com vista a realizar os testes manuais, verificando assim se os endpoint estavam a funcionar expectavelmente.
+Para criar os diferentes endpoints, foi utilizado o ChatGPT 5.0, com os seguintes prompts:
+			
+			- "generate json files to test all the endpoints for the response codes: 200, 201, 203, 400, 401, 403 and 404"\\
+			- "generate Postman scripts for this endpoint"
+
+
+			O resultado foram vários pedidos rest para testar o funcionamento em cada um dos diferentes casos, bem como o respetivo script com o objetivo de
+			validar a resposta obtida. Tal pode ser visto na figura abaixo (2.1), bem como no excerto de códio que demonstra um dos scripts de validação.
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\textwidth]{./figs/resultadosPostmanTests/TaskCollection_RunResults.png}
+  \caption{Resultado dos Testes Postman dos endpoints de Tasks}
+  \label{fig:worklog-postman-requests}
+\end{figure}
+
+\begin{lstlisting}[language=javascript, caption=Script do Postman para validar o resultado do CreateTask, label={lst:postman-tests}]
+
+// Test that response status is 201 Created
+pm.test("Status code is 201 Created", function () {
+    pm.response.to.have.status(201);
+    pm.response.to.have.status("Created");
+});
+
+// Test that Content-Type is application/json
+pm.test("Content-Type is application/json", function () {
+    pm.response.to.have.header("Content-Type");
+    pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json");
+});
+
+// Parse response JSON
+let jsonData;
+try {
+    jsonData = pm.response.json();
+} catch (e) {
+    jsonData = {};
+}
+
+
+// Test that response body contains the created task with expected properties and values
+pm.test("Response body contains created task with expected properties and values", function () {
+    pm.expect(jsonData).to.be.an("object");
+    pm.expect(jsonData).to.have.property("title", "FeatureB3");
+    pm.expect(jsonData).to.have.property("estimatedHours", 3);
+    pm.expect(jsonData).to.have.property("status", "PENDING");
+});
+\end{lstlisting}
+
+
+Os endpois criados e os resultados dos seus testes podem ser consultados em \url{Part1/documentation/FranciscoPeixoto1211648/manualTesting}.
+
+
+\section{Escolas de Testagem}
+
+Após a análise dos testes da classe TaskServiceImplTest, concluio-se que seguiam, quase na totalidade, a metodologia Mockist/London, sendo que dependiam bastante da criação de objetos por "mock" de modo a isolar o código alvo de testes.
+Esta abordagem permite que haja um desacopulamento e isolamento muito maior de serviços externos, focando-se assim nas funcionalidades da classe.\cite{rumyantsev2025}
+Apesar deste desacopulamento, são instanciadas as classes Project, User e Task, deixando assim margem para melhoramento dos testes de acordo com a abordagem de London.
+
+
+\begin{figure}[H]
+\centering
+\scriptsize
+\begin{lstlisting}[language=java, caption={Abordagem de London/Mockist}, label={lst:london-test}]
+@BeforeEach
+void setUp() {
+    taskService = new TaskServiceImpl(
+        taskRepository, projectRepository, userRepository,
+        workLogRepository, taskMapper, authenticatedUserService
+    );
+
+    assignedEmployee = new User(12L, "emp-12", "employeeAlpha", "pass", UserRole.EMPLOYEE);
+
+    storedProject = new Project(
+        4L, "proj-4", "AlphaPlan", LocalDate.now().plusDays(25),
+        new BigDecimal("8000"), new BigDecimal("50"),
+        new BigDecimal("200"), new BigDecimal("120"),
+        assignedEmployee
+    );
+
+    storedTask = new Task(
+        7L, "task-7", "Original", new BigDecimal("40"),
+        TaskStatus.IN_PROGRESS, new BigDecimal("10"),
+        storedProject, assignedEmployee
+    );
+}
+
+@Test
+void employeeCannotChangeProjectDuringUpdate() {
+    TaskRequest request = new TaskRequest(
+        storedTask.getTitle(),
+        storedTask.getEstimatedHours(),
+        storedTask.getStatus(),
+        "OtherProject",
+        assignedEmployee.getUsername()
+    );
+
+    Project otherProject = new Project(
+        5L, "proj-5", "OtherProject", LocalDate.now().plusDays(90),
+        new BigDecimal("6000"), new BigDecimal("45"),
+        new BigDecimal("180"), new BigDecimal("0"),
+        assignedEmployee
+    );
+
+    given(taskRepository.findByPublicId("task-7"))
+        .willReturn(Optional.of(storedTask));
+    given(projectRepository.findByName("OtherProject"))
+        .willReturn(Optional.of(otherProject));
+    given(userRepository.findByUsername(assignedEmployee.getUsername()))
+        .willReturn(Optional.of(assignedEmployee));
+    given(authenticatedUserService.getCurrentRole())
+        .willReturn(Optional.of(UserRole.EMPLOYEE));
+    given(authenticatedUserService.getCurrentUsername())
+        .willReturn(Optional.of(assignedEmployee.getUsername()));
+
+    assertThrows(BusinessException.class, () -> 
+        taskService.update("task-7", request)
+    );
+
+    verify(taskRepository, never()).save(any(Task.class));
+}
+
+  \end{lstlisting}
+\end{figure}
+
+
+	Tendo observado as principais caracteristicas da abordagem de London, bem como um exemplo da sua implementação, podemos,
+	por contraste, analizar a abordagem de Detroit/Classical.
+	Assim, temos que a abordagem Classical não recorre à criação de mocks para as dependencias dos testes. Seguindo esta metodologia, foca-se mais em testar o
+	comportamento real do sistema a ser testado, utilizando instâncias concretas das classes e acedendo a bases de dados e serviços reais.\cite{rumyantsev2025}
+	Durante o passo de "setUp", são criadas todas as entidades reais necessárias à execução dos testes, utilizando os correspondentes repositórios.
+	Como demonstração, os testes existentes foram adaptados para irem ao encontro à metodologia de Detroit, como se pode ver na Listing 2.3 abaixo apresentada.
+
+\begin{figure}[H]
+\centering
+\scriptsize
+\begin{minipage}{0.95\textwidth}
+\begin{lstlisting}[language=java, breaklines=true, caption={Abordagem de Detroit/Classical}, label={lst:detroit-test}]
+@BeforeEach
+void setUp() {
+    // Manager setup
+    ...
+    manager = userRepository.save(manager);
+
+    // Employees setup
+    ...
+    employee = userRepository.save(employee);
+    employee1 = userRepository.save(employee1);
+
+    // Projects setup
+    ...
+    project = projectRepository.save(project);
+    project1 = projectRepository.save(project1);
+
+    // Task setup
+    ...
+    task = taskRepository.save(task);
+}
+
+@Test
+void employeeCannotChangeProjectDuringUpdate_Detroit() {
+    SecurityContextHolder.getContext().setAuthentication(
+        new UsernamePasswordAuthenticationToken(
+            employee.getUsername(), employee.getPassword(),
+            List.of(new SimpleGrantedAuthority("EMPLOYEE"))
+        )
+    );
+
+    TaskRequest request = new TaskRequest(
+        task.getTitle(), task.getEstimatedHours(), task.getStatus(),
+        project1.getName(), employee.getUsername()
+    );
+
+    assertThrows(BusinessException.class, () ->
+        taskService.update(task.getPublicId(), request)
+    );
+}
+\end{lstlisting}
+\end{minipage}
+\end{figure}
+
+\section{Testes de Análise Automáticos}
+
+Foram definidas de antemão as segintes métricas para análise dos testes automáticos já existentes:
+\begin{itemize}
+  \item \textbf{Cobertura de Código:} A percentagem de código coberto pelos testes.
+  \item \textbf{Cobertura de Mutação:} A percentagem de mutantes mortos.
+  \item \textbf{Taxa de Sucesso:} A percentagem de testes bem sucessidos.
+\end{itemize}
+
+\subsection{Cobertura de Código}
+A Cobertura de Código é uma métrica definida pela percentagem de código fonte que foi coberta aquando da execução dos testes automáticos.
+Esta métrica permite medir a eficácia dos testes, possibilitando que sejam identificadas partes do código que não estão a ser cobertas pelos testes.
+Embora não garanta a ausência de erros, uma cobertura compreendida entre os 75\%-80\% é geralmente considerada aceitável.
+Esta percentagem de cobertura refere-se aos diferentes componentes da aplicação - Controller, Service, Mapper, Model, garantindo que o cálculo é referente à totalidade do código.
+
+A expressão matemática utilizada para o cálculo desta cobertura é obtida através da média ponderada da cobertura de cada classe:\\
+
+\setlength{\abovedisplayskip}{2pt}
+\begin{gather}
+    \text{Média ponderada} = \frac{\sum_{i=1}^{n} (\text{TotalInstruções}_i \times \text{Cobertura}_i)}{\sum_{i=1}^{n} \text{TotalInstruções}_i}
+    \label{eq:mediaPonderadaCoverage}
+\end{gather}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+
+
+    Com base nos resultados obtidos através da utilização da ferramenta Jacoco (Java Code Coverage Library), na tabela abaixo podemos observar a análise das coberturas dos diferentes componentes.
+    Estes dados encontram-se na secção
+	
+	"Part1/documentation/shared/toolsReports/jacoco".
+
+	\begin{table}[h!]
+		\centering
+		\resizebox{\textwidth}{!}{%
+			\begin{tabular}{|l|c|c|c|c|}
+				\hline
+				\textbf{Classe} & \textbf{Instruções Cobertas} & \textbf{Instruções não Cobertas} & \textbf{Total Instruções} & \textbf{Cobertura} \\
+				\hline
+				TaskController & 6   & 40  & 46  & 13\% \\
+				TaskMapper     & 40  & 2   & 42  & 95\% \\
+				TaskServiceImpl& 193 & 191  & 384 & 50\% \\
+				Task           & 85  & 18  & 103 & 82\% \\
+				\hline
+			\end{tabular}%
+		}
+		\caption{Cobertura das classes do agregado Task.}
+		\label{tab:coverage}
+	\end{table}
+
+
+
+
+Aplicando os valores da tabela acima na expressão matemática anteriormente definida, temos que:
+
+    {\setlength{\abovedisplayskip}{2pt}
+	\begin{gather*}
+		\text{Média ponderada} = \frac{46 \times 0.13 + 42 \times 0.95 + 384 \times 0.5 + 103 \times 0.862}{46 + 42 + 384 + 103} \\\\
+		\text{Média ponderada} = \frac{5.98 + 39.9 + 192 + 84.46}{575} = \frac{322.34}{575} \approx 0.561 \approx 56.1\%
+	\end{gather*}
+	}
+
+
+    Observando o resultado do cálculo da média ponderada, podemos observar que a cobertura de código é apenas de 56.1\%, o que se encontra muito abaixo do valor definido de 75\% a 80\%.
+    Como as classes TaskController e TaskServiceImpl apresentam resultados muito abaixo do esperado (13\% e 50\% respetivamente), influenciam bastante o resultado final do cálculo da média ponderada.
+    Como tal, a cobertura não seria suficiente para validar esta métrica.
+
+\subsection{Cobertura de Mutação}
+
+    A Cobertura de Mutação é uma métrica que avalia os testes automatizados, introduzindo pequenas modificações no código-fonte, criando assim "mutantes".
+    Esses mutantes alteram levemente a lógica original com o objetivo de verificar se os testes são capazes de detetar essas alterações.
+    Se o teste falhar quando corre o código mutado, o mutante “morre”. Por outro lado se o mutante “sobrevive”, é identificada uma falha nos testes.
+    É uma boa prática que os thresholds de mutation score sejam definidos com base na criticidade do código.
+    Ou seja, módulos mais críticos (com elevados níveis de segurança) devem atingir Scores de Mutação que rondem os 95\%.
+    Por outro lado, módulos meramente utilitários, que sejam menos críticos, são aceites com Scores de Mutação de 70\%.
+    O agregado Task, embora seja importante para a gestão de negócio, não se consideram crítica, uma vez que não lida com nenhuma área financeira, nem com nenhuma classe de segurança.
+    Como tal, o threshold para a métrica de cobertura de mutação é definido como sendo de 75\%.
+
+    Para chegar a este valor de Score de Mutação, é empregue a expressão matemática abaixo indicada:\\
+
+
+	\setlength{\abovedisplayskip}{2pt}
+	\begin{gather}
+		\textbf{Score de Mutação} = \frac{\sum_{i=1}^{n} \text{MutaçãoCoberta}}{\sum_{i=1}^{n} \text{TotalMutações}_i} \times 100
+		\label{eq:mutationScore}
+	\end{gather}
+
+
+    Com base nos resultados obtidos através da utilização da ferramenta Pittest, na tabela abaixo podemos ver a análise das coberturas dos diferentes componentes.
+    Estes dados encontram-se na secção "Part1/documentation/shared/toolsReports/pittest".
+    
+    \begin{table}[h!]
+		\centering
+		\resizebox{\textwidth}{!}{%
+			\begin{tabular}{|l|c|c|c|c|}
+				\hline
+				\textbf{Classe} & \textbf{\% Cobertura de Mutação} & \textbf{Mutação Coberta} & \textbf{Mutação Não Coberta} & \textbf{Total de Mutações} \\
+				\hline
+				TaskController & 29\% & 2 & 5 & 7 \\
+				TaskMapper     & 50\% & 1 & 1 & 2 \\
+				TaskServiceImpl& 29\% & 7 & 6 & 13 \\
+				Task           & 67\% & 6 & 3 & 9 \\
+				\hline
+			\end{tabular}%
+		}
+		\caption{Cobertura de mutação das classes do agregado Task.}
+		\label{tab:mutation-coverage}
+	\end{table}
+
+
+Aplicando os valores da tabela acima na expressão matemática anteriormente definidas, temos que:
+
+{\setlength{\abovedisplayskip}{2pt}
+	\begin{gather*}
+		\textbf{Mutation Score} = \frac{(2 + 1 + 7 + 6)}{(7 + 2 + 13 + 9)} \times 100\\
+        \textbf{Mutation Score} = \frac{16}{31} \times 100 \approx 51.6\%
+	\end{gather*}
+}
+
+
+    Observando o resultado do cálculo do Score de Mutação, podemos observar que a cobertura de mutação é apenas de 51.6\%, encontrando-se assim significativamente abaixo do valor definido de 75\%.
+    Não havendo nenhuma classe do agregado Task capaz de satisfazer a métrica definida, o valor final fica aquem do necessário.
+    Como tal, a cobertura não seria suficiente para validar esta métrica.
+
+
+\subsection{Taxa de Sucesso}
+
+A Taxa de Sucesso de Testes é uma métrica que indica a percentagem de testes automatizados que passaram com sucesso durante a sua execução.
+Tem como objetivo avaliar a estabilidade do sistema e a integridade dos testes existentes.
+Uma taxa de sucesso elevada sugere que as funcionalidades testadas comportam-se tal como esperado. 
+Por outro lado, uma baixa taxa de sucesso, pode indicar falhas no código ou problemas nos próprios testes.
+A Taxa de Sucesso, embora muito útil, deve ser analisada em conjunto com outras métricas, pois uma taxa elevada não garante que os testes sejam abrangentes ou eficazes.
+De acordo com definição prévia de métricas, o threshold para a métrica de Taxa de Sucesso é definido como sendo de 95\%.
+
+Pode ser calculada matemáticamente, fazendo a média entre o número de testes que passaram e o número total de testes. 
+
+
+	\setlength{\abovedisplayskip}{2pt}
+	\begin{gather}
+		\textbf{TaxaDeSucesso} = \frac{\sum_{i=1}^{n} \text{TestesBemSucedidos}}{\sum_{i=1}^{n} \text{TotalTestes}_i} \times 100
+		\label{eq:taxaSucesso}
+	\end{gather}
+
+Na tabela abaixo apresentada, podem ser observados os resultados dos testes automáticos já existentes, relativamente ao agregado Task.
+
+    \begin{table}[h!]
+		\centering
+		\resizebox{\textwidth}{!}{%
+			\begin{tabular}{|l|c|c|c|c|}
+				\hline
+				\textbf{Classe} & \textbf{\% Sucesso} & \textbf{Total} & \textbf{Sucesso} & \textbf{Falha} \\
+				\hline
+				TaskServiceImplTest & 100\% & 2 & 2 & 0 \\
+				ControllerFlowIT (taskControllerHandlesAssignments) & 100\% & 1 & 1 & 0 \\
+				\hline
+			\end{tabular}%
+		}
+		\caption{Taxa de Sucesso dos testes automáticos do agregado Task.}
+		\label{tab:taxa-Sucesso}
+	\end{table}
+
+
+
+{\setlength{\abovedisplayskip}{2pt}
+	\begin{gather*}
+		\textbf{Taxa de Sucesso} = \frac{(2+1)}{(3)} \times 100\\
+        \textbf{Taxa de Sucesso} = 100\%
+	\end{gather*}
+}
+
+Como se pode observar pelo resultado acima, a Taxa de Sucesso dos testes relativos a Task é de 100\%, pelo que este resultado, estando acima dos estipulados 95\%, pode validar a métrica.
+
+
+\section{Conclusão}
+
+\textbf{Q1 - Em que medida os testes automáticos existentes, combinados com os novos testes manuais, fornecem confiança suficiente na correção funcional da aplicação?}
+
+Os elementos necessários para dar resposta à questão acima apresentada foram apresentados nas sub-secções anteriores, pelo que nesta sub-secção, esses elementos serão analisados em conjunto de modo a chegar a uma conclusão concreta.
+
+Na tabela abaixo é possível ver os resultados obtidos nos pontos anteriores.
+
+	\begin{table}[ht]
+		\label{tbl:valoresMetricas}
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{|l|c|c|c|}
+				\hline
+				\textbf{Métrica} & \textbf{Esperado} & \textbf{Obtido} & \textbf{Métrica Alcançada} \\ \hline
+				Taxa de sucesso dos testes manuais & 100\% & 100\% & Sim \\ \hline
+				Cobertura de Código & $\geq 75\%$ & 56.1\% & Não \\ \hline
+				Cobertura de Mutação & $\geq 95\%$ & 51.6\% & Não \\ \hline
+				Taxa de Sucesso dos testes automáticos & $\geq 90\%$ & 100\% & Sim \\ \hline
+			\end{tabular}
+		}
+		\caption{Valores das métricas esperados, obtidos e análise final do objetivo}
+	\end{table}
+
+Apesar de os valores da Taxa de Sucesso dos Testes Manuais, e da Taxa de Sucesso dos Testes Automáticos serem de 100\%, os resultados das coberturas de Código e de Mutação apresentam valores muito baixos comparativamente ao threshold das métricas. 
+Como tal, pode ser concluido que estes resultados são insuficientes para garantir a viabilidade de reutilização do código.
+Possíveis melhoramentos seriam, por exemplo, o aumento da cobertura de código (com especial atenção à classe TaskController e TaskServiceImpl), bem como o aumento da cobertura de testes de mutação.
+
+	%% =================================	
+\chapter{Manutebilidade}
+\section{Introdução}
+
+Este capítulo dedica-se a dar resposta à \textbf{Q5} e \textbf{Q6}, avaliando para isso a manutebilidade do código.
+
+A manutebilidade reflete a facilidade com que um sistema pode ser corrigido, melhorado ou adaptado a novos requisitos ao longo do tempo,
+garantindo a sua sustentabilidade a longo prazo.
+Para além das duas métricas fixas (Complexidade Ciclomática e Instabilidade (I)), para esta secção foram escolhidas duas métricas de entre as préviamente definidas:\\
+
+\textit{Código de Testes:}
+\begin{itemize}
+	\item \textbf{Tempo de Execução dos Testes:}
+	\begin{itemize}
+		\item Testes de integração: $\leq 15$ mins.
+	\end{itemize}
+\end{itemize}
+
+\textit{Código de Produção:}
+\begin{itemize}
+	\item \textbf{Número de Métodos por Classe:} $\leq 15$.
+\end{itemize}
+
+Seguidamente irá ser verificado o comportamento do software, e o cumprimento dos requisitos e métricas pré-especificados, analisando os respetivos resultados.
+
+\section{Tempo de Execução dos Testes de Integração}
+
+O tempo de execução dos Testes de Integração (IT) representa a duração total necessária para executar todos os testes que verificam a interação entre diferentes módulos ou componentes de uma aplicação.
+Esse tempo é um fator crítico, uma vez que execuções longas podem atrasar feedbacks de qualidade e até tornar o processo de desenvolvimento menos ágil.
+A monitorização do tempo de execução dos Testes de Integração permite também identificar bottlenecks na arquitetura ou no ambiente de teste.
+Para o Tempo de Execução dos Testes de Integração foi definida a métrica de, no máximo, 15 minutos.
+
+A ferramenta "Failsafe"  é usada para executar Testes de Integração em projetos Maven, garantindo que apenas sejam rodados no ciclo de build.
+Também são gerados pelo Maven Failsafe Plugin relatórios sobre a execução dos testes que incluiem, para cada class de Integration Tests, o tempo total de execussão, sucesso, falhas e erros.
+
+Com vista a gerar estes relatórios, os seguintes comandos foram utilizados:\\
+
+\begin{lstlisting}[caption={Execução do Failsafe}, label={lst:checkstyle}]
+	mvn -Dtest=ControllerFlowIT verify
+	mvn -Dtest=AuthorizationIT verify
+\end{lstlisting}
+
+Da execussão destes dois comandos, foram gerados dois ficheiros presentes na pasta \url{Part1/documentation/shared/toolsReports/failsafe-reports},
+que indicam, entre outros dados acima mencionados, o Time Elapsed.
+O tempo para cada um dos Integration tests foi:\\
+- AuthorizationIT - 0.289 s\\
+- ControllerFlowIT - 6.711 s\\
+O que resulta num tempo total de 7 segundos.\\
+
+Devido ao baixo número de Testes de Integração, a duração dos mesmos (7 segundos) fica muito abaixo do limite máximo estipulado de 15 minutos, pelo que esta métrica é validada.
+No entanto, para desenvolvimentos futuros, é importante realizar esta análise novamente, de modo a garantir a mesma conformidade.
+
+
+\section{Número de Métodos por Classe}
+
+O número de métodos por classe é uma métrica de tamanho que tem o objetivo de avaliar quantas operações são definidas dentro de uma única classe.
+Embora as classes possam ter múltiplos comportamentos, um número elevado de métodos pode indicar responsabilidades excessivas ou violação do princípio de responsabilidade única (SRP).
+Classes muito grandes tendem a ser difíceis de entender, manter e testar, fazendo assim com que esta métrica esteja associada não só à legibilidade, como também à manutenibilidade do código.
+Assim, foi definida a métrica de, no máximo, 15 métodos por classe.
+
+Se mais de 10\% das classes excederem a métrica definida, pode ser interpretado como violação do SRP ou risco de ser uma "God Class". \cite{geeksforgeeks_srp_java}
+
+Após correr a análise da ferramente Checkstyle, foi possível confirmar, de entre as oitenta e quatro (84) classes analisadas, quatro (4) delas violavam esta métrica:
+
+ProjectResponse.java, com um total de 20 métodos.
+Project.java, com um total de 20 métodos.
+Report.java, com um total de 17 métodos.
+Task.java, com um total de 18 métodos.
+
+
+O commando utilizado para obter estes dados foi:
+
+\begin{lstlisting}[caption={Execução do Checkstyle}, label={lst:checkstyle}]
+	mvn checkstyle:checkstyle  
+\end{lstlisting}
+
+Os dados acima apresentados podem ser observados em \url{Part1/documentation/FranciscoPeixoto1211648/report/checkstyleReport/checkstyle-report.txt}.
+
+Analisando o checkstyle-report, temos que, apenas quatro (4) de entre as oitenta e quatro (84) classes, violam a métrica definida. 
+Assim, podemos calcular a percentagem de classes que seguem a conformidade:
+
+{\setlength{\abovedisplayskip}{2pt}
+	\begin{gather*}
+		\textbf{Percentagem de Conformidade} = \frac{(80)}{(84)} \times 100\\
+        \textbf{Percentagem de Conformidade} = 95.24\%
+	\end{gather*}
+}
+
+Como podemos calcular através da Percentagem de Conformidade, apenas 4.76\% das classes não obedecem à métrica de 15 métodos por classe.
+Estando este valor abaixo dos 10\% estipulados, esta métrica é validada.
+No entanto, para desenvolvimentos futuros, é importante realizar esta análise novamente, de modo a garantir a mesma conformidade.
+
+\section{Manutebilidade do código de produção}
+
+\subsection{Complexidade Ciclomática}
+
+Complexidade Ciclomática (CC) é uma métrica utilizada medir a complexidade lógica de um bloco de código (tal como um método), ajudando a identificar métodos difíceis de compreender ou manter.
+Para isso, esta métrica conta o número de caminhos de execução possíveis dentro do código. 
+Estes caminhos resumem-se às diferentes maneiras que o fluxo lógico pode tomar, devido a estruturas tais como if, while, for, switch, etc...
+Como threshold para esta métrica foi definido um valor máximo de 10.
+
+Assim sendo, quanto maior o valor, mais difícil é o código de testar, e mais propenso se torna a defeitos.
+
+A equação matemática que a define é\cite{wikipedia:complexidade_ciclomatica}:\\
+\[
+\mathrm{Complexidade Ciclomatica} = E - N + 2P
+\]
+
+onde:
+\begin{itemize}
+  \item $E$ é o número de arestas no grafo de fluxo de controlo (edges)
+  \item $N$ é o número de nós (nodes)
+  \item $P$ é o número de componentes conectados (geralmente $P = 1$)
+\end{itemize}
+
+\vspace{3em}
+No entanto também é possível defini-la através da equação simplificada:\\
+\[
+\mathrm{Complexidade Ciclomática} = 1 + D
+\]
+
+onde:
+\begin{itemize}
+  \item $D$ é o número de decisões
+\end{itemize}
+
+
+\subsubsection{Cálculos Manuais}
+Para podermos calcular a Complexidade Ciclomática \textbf{manualmente} alguns passos deverão ser seguidos:\\
+
+- Um gráfico de controlo de fluxo é construído.
+
+- Cada bloco de código sequencial é um nó (N)
+
+- Cada transição entre blocos (if, while, for, etc) é uma aresta (E).
+
+\vspace{4em}
+Analisando o método \textbf{"delete"} da class "TaskServiceImpl":\\
+
+\begin{lstlisting}[caption={Método create}, label={lst:create}]
+    public void delete(String publicId) {
+        Task task = getTask(publicId);
+        taskRepository.delete(task);
+    }
+\end{lstlisting}
+
+Vemos que não tem nenhuma decisão.
+
+\[
+\mathrm{Complexidade Ciclomática Create} = 1 + 0 = 1
+\]
+
+Portanto encontra-se dentro da métrica.
+
+
+
+\vspace{4em}
+Analisando o método \textbf{"create"} da class "TaskServiceImpl":
+
+\begin{lstlisting}[caption={Método create}, label={lst:create}]
+public TaskResponse create(TaskRequest request) {
+        Project project = getProjectByName(request.getProjectName());
+        User employee = getEmployeeByUsername(request.getAssignedEmployeeUsername());
+        if (taskRepository.existsByTitleAndProject(request.getTitle(), project)) {
+            throw new BusinessException("Task title already exists for this project");
+        }
+        if (request.getStatus() == TaskStatus.COMPLETED) {
+            throw new BusinessException("Task cannot start as COMPLETED");
+        }
+        Task task = new Task(
+                null,
+                UUID.randomUUID().toString(),
+                request.getTitle(),
+                request.getEstimatedHours(),
+                request.getStatus(),
+                BigDecimal.ZERO,
+                project,
+                employee
+        );
+        return taskMapper.toResponse(taskRepository.save(task));
+    }
+\end{lstlisting}
+
+Vemos que conta com duas instruções "if", ou seja, o número de decisões é 2.
+
+\[
+\mathrm{Complexidade Ciclomática Create} = 1 + 2 = 3
+\]
+
+Portanto encontra-se dentro da métrica:
+
+
+\vspace{4em}
+Analisando o método \textbf{"enforceTaskUpdatePermissions"} também da class "TaskServiceImpl":
+
+\begin{lstlisting}[caption={Método enforceTaskUpdatePermissions}, label={lst:enforceTaskUpdatePermissions}]
+private void enforceTaskUpdatePermissions(Task task, TaskRequest request) {
+    UserRole role = authenticatedUserService.getCurrentRole().orElse(null);
+    if (role != UserRole.EMPLOYEE) {
+        return;
+    }
+    String username = authenticatedUserService.getCurrentUsername()
+            .orElseThrow(() -> new BusinessException("Unable to determine current user"));
+    if (!task.getAssignedEmployee().getUsername().equals(username)) {
+        throw new BusinessException("Employees can only update tasks assigned to them");
+    }
+    if (!task.getProject().getName().equals(request.getProjectName())) {
+        throw new BusinessException("Employees cannot change the project for a task");
+    }
+    if (!task.getAssignedEmployee().getUsername().equals(request.getAssignedEmployeeUsername())) {
+        throw new BusinessException("Employees cannot reassign tasks");
+    }
+    if (request.getEstimatedHours().compareTo(task.getEstimatedHours()) != 0) {
+        throw new BusinessException("Employees cannot change estimated hours");
+    }
+    if (!task.getTitle().equals(request.getTitle())) {
+        throw new BusinessException("Employees cannot rename tasks");
+    }
+}
+\end{lstlisting}
+
+Vemos que tem seis instruções "if", ou seja, o número de decisões é 6.
+
+\[
+\mathrm{Complexidade Ciclomática Create} = 1 + 6 = 7
+\]
+
+Portanto encontra-se também dentro da métrica.
+
+
+\subsubsection{Cálculos Automáticos}
+
+Recorrendo à ferramente Sonograph, é possível obter automáticamente o valor da complexidade de cada um dos métodos do código. Assim, encontram-se abaixo expostos os resultados obtidos:\\
+
+\begin{itemize}
+  \item Método "delete" de TaskServiceImpl -> CC = 1
+  \item Método "create" de TaskServiceImpl -> CC = 3
+  \item Método "enforceTaskUpdatePermissions" de TaskServiceImpl -> CC = 5
+\end{itemize}
+
+(Estes dados podem ser condeferidos em \url{Part1/documentation/FranciscoPeixoto1211648/report/figs}.)
+
+
+\subsection{Instabilidade (I)}
+
+Instabilidade (I) é uma métrica usada para avaliar a “volatilidade” de um componente de software, do ponto de vista de dependências.
+Esta métrica mede o grau de dependência externa do componente, ou seja, a propensão a ser afetado aquando da mudança de outros componentes.
+Pode ser calculada através do número de classes dentro do pacote que dependem de outras fora do pacote e do número de classes
+fora do pacote que dependem de classes dentro do pacote.
+Os valores da Instabilidade variam entre 0 (totalmente estável) e 1 (altamente instável), sendo que os limites foram estipulados
+entre os 0.3 e os 0.7, mantendo assim um equilíbrio entre rigidez e volatilidade.
+Isto quer dizer que um pacote com um valor de \textbf{I} igual a \textbf{1} é \textbf{Instável}, o que significa que o pacote
+depende muito de outros pacotes, sendo portanto facilmente impactado por mudanças externas.
+Por outro lado, um pacote com um valor de \textbf{I} igual a \textbf{0} é \textbf{Estável}, o que significa que outros pacotes
+dependem muito dele, mas ele depende pouco de outros pacotes.
+A expressão matemática que a define é a seguinte:\\
+\[
+I = \frac{\text{Ce}}{\text{Ca} + \text{Ce}}
+\]
+
+
+onde:
+\begin{itemize}
+  \item $I$ é a Instabilidade
+  \item $Ce$ (Efferent Couplings) é o número de classes dentro do pacote que dependem de classes fora do pacote.
+  \item $Ca$ (Afferent Couplings) é o número de classes fora do pacote que dependem de classes dentro do pacote.
+\end{itemize}
+
+		
+\subsubsection{Cálculos Manuais}
+
+Na class TaskMapper podem ser identificadas as classes que dela dependem, bem como as suas próprias dependencias.
+TaskMapper depende das seguintes classes:\\
+\begin{itemize}
+  \item $1$ - ProjectResponse
+  \item $2$ - ProjectMapper
+  \item $3$ - UserResponse
+  \item $4$ - UserMapper
+  \item $5$ - TaskResponse
+  \item $6$ - Task
+\end{itemize}
+
+\vspace{4em}
+As seguintes classes dependem de TaskMapper:\\
+\begin{itemize}
+  \item $1$ - WorkLogMapper
+  \item $2$ - TaskServiceImpl
+  \item $3$ - TaskServiceImplTest 
+\end{itemize}
+
+\vspace{4em}
+Assim, aplicando a fórmula matemática, temos que:\\
+\[
+I = \frac{\text{6}}{\text{3} + \text{6}}
+\]
+
+\[
+I = \frac{\text{6}}{\text{9}} \approx(0.67)
+\]
+
+
+\subsubsection{Cálculos Automáticos}
+
+Recorrendo à ferramente Sonograph, é possível obter automáticamente o valor da instabilidade de cada uma das classes do código.
+Estando o threshold da Instabilidade  compreendido entre os 0.3 e 0.7, é possível afirmar que a classe taskMapper, encontra-se dentro
+dos limites, validando portanto a métrica.
+
+Assim, encontram-se abaixo expostos os resultados obtidos:\\
+
+\begin{itemize}
+  \item Class TaskMapper -> CC = 0.67
+\end{itemize}
+
+(Estes dados podem ser condeferidos em \url{Part1/documentation/FranciscoPeixoto1211648/report/figs}.)
+
+
+
+\section{Manutebilidade de Código de Teste}
+
+Com vista a analisar o número de Test Smells nas classes e métodos de teste relacionadas com o agregado Task, foi usada a ferramenta Checkstyle.
+Como tal, foi gerado o ficheiro "checkstyle-result.xml", e definido um threshold de, no máximo, 2 Critical test Smells. 
+Após a análise dos outputs referentes à classe de teste "TaskServiceImplTest" e aos métodos 
+taskControllerHandlesAssignments e aggregateProjectAndTaskState (das classes ControllerFlowIT e DomainEntitiesTest respetivamente), 
+os seguintes resultados foram obtidos:
+
+\begin{lstlisting}[language=XML, caption={Test smells detected in TaskServiceImplTest}]
+	<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\service\TaskServiceImplTest.java">
+	<error line="79" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+	</file>
+\end{lstlisting}
+
+\vspace{3em}
+\begin{lstlisting}[language=XML, caption={Test smells detected in ControllerFlowIT}]
+	<!-- ... -->
+	<error line="122" severity="error" message="Verbose Test detected: method with 43 lines." source="VerboseTestCheck"/>
+	<error line="126" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="MagicNumberCheck"/>
+	<error line="126" severity="error" message="Sensitive Equality detected: do not use toString()" source="SensitiveEqualityCheck"/>
+	<error line="127" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="MagicNumberCheck"/>
+	<error line="128" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="MagicNumberCheck"/>
+	<error line="129" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="MagicNumberCheck"/>
+	<error line="140" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="MagicNumberCheck"/>
+	<!-- ... -->
+\end{lstlisting}
+
+\vspace{3em}
+\begin{lstlisting}[language=XML, caption={Test smells detected in DomainEntitiesTest}]
+	<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\model\DomainEntitiesTest.java">
+	<error line="33" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+	<!-- ... -->
+	</file>
+\end{lstlisting}
+
+Na tabela abaixo é possível ver a distribuição por classe/método dos Test Smells relativos ao agregado Task:\\
+
+\begin{table}[ht]
+	\label{tbl:testSmells}
+	\centering
+	\resizebox{\textwidth}{!}{
+		\begin{tabular}{|l|c|c|c|}
+			\hline
+			\textbf{Class / Método} & \textbf{Num Test Smells} \\ \hline
+			TaskServiceImplTest & 1 \\ \hline
+			ControllerFlowIT (taskControllerHandlesAssignments) & 7 \\ \hline
+			DomainEntitiesTest (aggregateProjectAndTaskState) & 1 \\ \hline
+		\end{tabular}
+	}
+	\caption{Numero de Test Smells do agregado Task}
+\end{table}
+
+
+O cálculo do número de Smells por KLOC pode ser realizado pela seguinte expressão matemática:
+
+\[
+N = \frac{\text{N Test Smells}}{\text{N linhas código}} * 1000
+\]
+
+\[
+N = \frac{\text{9}}{\text{110}+\text{42}+\text{8}} * 1000
+\]
+
+\[
+N = \text{56.25}
+\]
+
+
+Na totalidade foram identificados 0 Critical Test Smells, e 9 Test Smells referentes a Task.
+Estando o limite definido para, no máximo, de 10 por KLOC, e para, no máximo, 2 Test Smells críticos,
+então temos que o agregado task falha no número de test smells por KLOC (apresentando 56.25), mas passa no número de test smells criticos.
+
+
+
+\section{Conclusão}
+
+\begin{itemize}
+	\item \textbf{Q5 - Qual é a quantidade e o tipo de test smells existentes no código de testes, e excedem eles
+	      o Threshold definido para uma manutenibilidade aceitável?}
+	\item \textbf{Q6 - Quais são os valores medidos para as principais métricas de manutenibilidade e como
+	      se comparam com os Thresholds de referência do setor?}
+\end{itemize}
+
+
+Com base nos resultados da secção "Tempo de Execução dos Testes de Integração", podemos observar que o tempo de execussão dos IT está
+perfeitamente dentro do limite pré-definido de 15 minutos. No entanto, é importante notar que tal acontece devido ao baixo
+número de Testes de Integração realizados.
+
+Na secção "Número de Métodos por Classe", observou-se que apenas 4.57\% das classes tinham um número de métodos superior ao
+threshold de 15 métodos por classe. Assim sendo, pode-se concluir que o Número de Métodos por Classe da aplicação encontra-se dentro da norma.
+
+Relativamente ao ponto "Complexidade Ciclomática", após observar os três métodos analisados, é possível afirmar que se encontram todos dentro do limite máximo definido de 10.
+
+Olhando para "Instabilidade", constata-se que o valor da instabilidade da class taskMapper é de 0.67, satisfazendo assim a métrica.
+
+Por último, no ponto "Manutebilidade de Código de Teste", é evidenciado que, no que diz respeito ao agregado Task, o número de
+Test Smells por KLOC é muito superior ao limite de 10, já o número de Test Smells Criticos é de 0, estando portanto abaixo do máximo de 2 anteriormente definido.
+
+\vspace{2em}
+Estes dados sugerem que o código é relativamente simples e de fácil manutenção.
+Além disso, o valor da Instabilidade do componente TaskMapper demonstra um equilíbrio saudável entre dependências internas e externas.
+Contudo, o número de test smells críticos compromete a legibilidade, fiabilidade e facilidade de manutenção do código de teste,
+indicando que os testes precisam de ser alvo de revisão com vista a garantir a evolução do sistema.
+
+
+%% =================================		
+\chapter{Desempenho}
+		
+\section{Introdução}
+
+Este capítulo dedica-se a dar resposta às \textbf{Q7}, \textbf{Q8} e \textbf{Q9}, avaliando para isso o Desempenho do agregado Task.
+
+Este capítulo dedica-se a dar resposta às Q7, Q8 e Q9, avaliando o Desempenho de dois endpoints do agregado Task (create-POST e getById-GET) sob diferentes tipos de carga.
+Para a análise, foram realizados três tipos de testes:\\
+
+\begin{itemize}
+	\item Load Test – Simula cenários de utilização típica.
+	\item Soak Test – Verifica a estabilidade da aplicação ao longo do tempo.
+	\item Stress Test – Mede a capacidade máxima da aplicação antes de degradação.
+\end{itemize}
+
+Foram utilizadas as ferramentas K6 e Apache JMeter, e os respetivos relatórios podem ser encontrados em
+\url{Part1/documentation/FranciscoPeixoto1211648/performanceTests}.\\
+
+As métricas definidas para cada uma das funções de avaliação de desempenho foram:
+
+\textit{Carga Normal (Load test):}
+\begin{itemize}
+	\item \textbf{Número de utilizadores concorrentes:} $< 30$.
+	\item \textbf{Tempo médio de resposta:} $< 1000$ ms.
+	\item \textbf{Periodo de ramp-up:} $30$ segundos.
+	\item \textbf{Taxa de erro:} $< 1\%$.
+\end{itemize}
+
+\vspace{2em}
+
+\textit{Carga Máxima (Stress Test):}
+\begin{itemize}
+	\item \textbf{Número de utilizadores concorrentes:} $\geq 80$.
+	\item \textbf{Período de ramp-up:} $30$ segundos.
+	\item \textbf{Duração máxima:} $2$ minutos.
+	\item \textbf{Latência máxima permitida:} $\leq 2000$ ms.
+	\item \textbf{Ponto de degradação:} aumento de latência $\geq 200\%$ face ao baseline.
+	\item \textbf{Taxa de erro sob stress:} $< 5\%$.
+\end{itemize}
+
+\vspace{2em}
+
+\textit{Estabilidade Prolongada (Soak Test):}
+\begin{itemize}
+	\item \textbf{Número de utilizadores concorrentes:} $< 30$.
+	\item \textbf{Duração máxima:} $4$ minutos.
+	\item \textbf{Tendência do tempo de resposta:} Estável ($\pm 10\%$ de variação).
+	\item \textbf{Tendência de erros:} Estável ($< 1\%$ de variação).
+\end{itemize}
+
+
+\section{Load test}
+
+Os Load Tests foram realizados para simular um cenário de uso típico com um número moderado de utilizadores concorrentes.
+para tal, realizaram-se 80 pedidos POST e 80 GET por cada ferramenta, cujos resultado se podem observar na tabela abaixo:\\
+
+
+\begin{table}[!ht]
+  \centering
+  \caption{Load Test Results}
+  \begin{tabular}{|l|l|l|l|l|l|l|}
+    \hline
+    \textbf{Tool} & \textbf{Label} & \textbf{\# Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{Error \%} \\ \hline
+        K6 & POST Request & 80 & 22.19 & 11.36 & 67.29 & 0.00\%\\ \hline
+        K6 & GET Request & 80 & 3.59 & 0.52 & 67.99 & 0.00\%\\ \hline
+        JMeter & Post Request & 80 & 8 & 3 & 25 & 0.00\%\\ \hline
+        JMeter & GET Request & 80 & 4 & 2 & 19 & 0.00\%\\ \hline
+\end{tabular}
+  \label{tab:load-results}
+\end{table}
+
+Analisando a tabela, podemos observar que ambas as ferramentas reportaram taxa de erro de 0\%, e um tempo médio de resposta no pedido GET.
+No entatanto, relativamente ao tempo médio de resposta do pedido POST, é possível constatar alguma diferença.
+
+Assim, podemos concluir que estes resultados indicam que o sistema suporta bem a carga típica, com tempos de resposta baixos e estáveis.
+
+
+\section{Soak test}
+
+Os Soak Tests foram realizados durante um período prolongado para avaliar a performance contínua da aplicação sujeita a uma carga constante durante dois minutos.
+Na tabela seguinte é possível constatar os resultados:
+
+\begin{table}[!ht]
+  \centering
+  \caption{Soak Test Results}
+  \begin{tabular}{|l|l|l|l|l|l|l|}
+    \hline
+    \textbf{Tool} & \textbf{Label} & \textbf{\# Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{Error \%} \\ \hline
+        K6 & POST Request & 5201 & 10.64 & 5.60 & 33.66 & 0.00\%\\ \hline
+        K6 & GET Request & 10426 & 3.64 & 0.51 & 42.64 & 0.00\%\\ \hline
+        JMeter & Post Request & 298746 & 18 & 0 & 30 & 86.85\%\\ \hline
+        JMeter & GET Request & 773224 & 3 & 1 & 118 & 0.00\%\\ \hline
+\end{tabular}
+  \label{tab:soak-results}
+\end{table}
+
+
+Relativamente aos pedidos GET, é possível ver que tanto o teste do K6 como do JMeter apresentam um erro de 0\%,
+com tempos médios de resposta rápidos (3.64ms e 3ms, respetivamente).
+
+Por outro lado, há uma grande disparidade entre as percentagens de erros dos testes POST realizados pelo k6 e pelo JMEter (0\% vs 86.85\%).
+Este resultado atipico do JMeter sugerindo que a aplicação não está a conseguir lidar com o número de pedidos (confirmado pelos códigos Non HTTP response code).
+Após a análise, é possível concluir que a aplicação parece manter uma estabilidade satisfatória sob carga contínua.
+
+
+\section{Stress test}
+
+Os Stress Tests foram usados para encontrar o ponto de saturação do sistema, através do aumento exponencial do número de
+pedidos.
+Os resultados podem ser encontrados na tabela abaixo:
+
+\begin{table}[!ht]
+  \centering
+  \caption{Stress Test Results}
+  \begin{tabular}{|l|l|l|l|l|l|l|}
+    \hline
+    \textbf{Tool} & \textbf{Label} & \textbf{\# Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{Error \%} \\ \hline
+        K6 & POST Request & 67716 & 20.68 & 5.95 & 185.28 & 0.00\%\\ \hline
+        K6 & GET Request & 73770 & 2.82 & 0.00 & 32.10 & 0.00\%\\ \hline
+        JMeter & Post Request & 122989 & 68 & 0 & 730 & 85.14\%\\ \hline
+        JMeter & GET Request & 378125 & 3 & 1 & 180 & 0.00\%\\ \hline
+\end{tabular}
+  \label{tab:stress-results}
+\end{table}
+
+
+Relativamente aos pedidos GET, é possível ver que tanto o teste do K6 como do JMeter apresentam um erro de 0\%,
+com tempos médios de resposta rápidos (2.82ms e 3ms, respetivamente), mesmo em cenários de cargas extremas (>60k requisições).
+
+Mais uma vez, pode-se observar que há uma grande diferença entre as percentagens de erros dos testes POST realizados pelo k6 e pelo JMEter (0\% vs 85.14\%).
+Este resultado atipico do JMeter, em conjunto com o ficheiro de output, indica que a aplicação, quando testada pelo JMeter, apresenta dificuldades quando a lidar com o elevado número de pedidos.
+Em suma, a aplicação mostra uma tolerância satisfatória a incremento de carga.
+
+
+\section{Conclusão}
+
+\begin{itemize}
+	\item \textbf{Q7 - Como se comporta o sistema sob uma carga típica de utilizadores?}
+	\item \textbf{Q8 - Qual é a carga máxima que o sistema consegue suportar antes de ocorrer degradação de desempenho?}
+	\item \textbf{Q9 - O sistema mantém um desempenho consistente durante períodos prolongados sob carga normal?}
+\end{itemize}
+
+
+Os elementos necessários para dar resposta às questões acima expostas foram apresentados nas sub-secções anteriores,
+pelo que nesta sub-secção, esses elementos serão analisados em conjunto de modo a chegar a uma conclusão concreta.
+
+\textbf{Q7} - Com base nos Load Tests realizados, é possível afirmar que o sistema responde de forma consistente,
+apresentando tempos de resposta baixos (<25ms) e 0\% de erros.
+Assim, pode-se afirmar que o sistema suporta adequadamente cargas típicas de utilização.
+
+\textbf{Q8} - Nos Stress Tests, utilizando o K6, a aplicação demonstrou-se capaz de suportar milhares de pedidos sem apresentar
+erros, provando que a API tem alta tolerância a picos de carga.
+Contudo, no caso dos testes do JMeter, essa mesma robustes não se verificou no caso do pedido POST.
+
+\textbf{Q9} - No Soak Test, a aplicação K6 manteve tempos de resposta estáveis e 0\% de erros durante milhares de requisições, o que demonstra que o sistema apresenta resistência a cargas duradouras.
+Por outro lado, no caso dos testes do JMeter tal não aconteceu, uma vez que a taxa de erro de bastante elevada.
+
+
+	%% =================================
+	\chapter{Segurança}
+	
+\section{Introdução}
+
+Neste capítulo são analisados os mecanismos de segurança implementados na aplicação, com o objetivo de responder à \textbf{Q3} e \textbf{Q4}.
+Para tal, este capítulo foca-se em dois aspetos fundamentais:
+
+\begin{itemize}
+	\item Vulnerabilidades das dependências externas, ou seja, o risco associado às bibliotecas de terceiros utilizadas no projeto.
+	\item Validação das entradas de dados, que visa mitigar riscos como injeções, corrupção de dados ou ataques de desserialização.
+\end{itemize}
+
+Para esta avaliação foram utilizadas as seguintes ferramentas:
+
+\begin{itemize}
+	\item OWASP Dependency-Check - para a identificação automática de vulnerabilidades conhecidas nas bibliotecas incluídas no projeto.\cite{hackerone2025_depcheck}
+	\item Semgrep - para análise estática do código-fonte com o objetivo de verificar a aplicação consistente de mecanismos de validação de entrada.
+\end{itemize}
+
+
+Os pontos seguintes deste capítulo apresentam os resultados desta análise e a sua interpretação face aos objetivos de segurança estabelecidos.
+
+\section{Vulnerabilidade de Dependências}
+Nesta secção avaliamos duas dependências críticas do projeto, através do relatório de análise de vulnerabilidades gerado pela ferramenta OWASP Dependency-Check:
+\begin{itemize}
+	\item Apache Commons Lang 3.13.0
+	\item Jackson Databind 2.15.4
+\end{itemize}
+
+
+\subsection{Apache Commons Lang 3.13.0}
+
+O relatório indica a existência de uma vulnerabilidade conhecida associada à versão 3.13.0 desta dependência \cite{apache_commons_lang3_vuln_2025}:
+
+\begin{itemize}
+	\item CVE-2025-48924 – Uncontrolled Recursion
+\end{itemize}
+
+Esta vulnerabilidade, que está classificada como Média (CVSS 5.3), é relacionada com método ClassUtils.getClass(...), que pode provocar um StackOverflowError
+ao processar entradas extremamente longas, potencialmente resultando na interrupção da aplicação. Todas as versões de Apache Commons Lang desde 3.0 até à 3.18.0
+encontram-se afetadas por esta vulneraboilidade, sendo portanto recomendada a sua atualização para a versão 3.18.0.
+
+Apesar de não ser uma vulnerabilidade crítica, mantém um nível de risco devido à possibilidade de negação de serviço (DoS), especialmente em aplicações que
+avaliam entradas de utilizador não confiáveis. O threshold estabelecido foi de 0 vulnerabilidades críticas e até 2 vulnerabilidades altas. 
+Como esta dependência apresenta apenas uma vulnerabilidade média, enquadra-se nos limites permitidos.
+
+
+\subsection{Jackson Databind 2.15.4}
+
+Em relação ao Jackson Databind, a versão 2.15.4 está marcada como vulnerável no relatório \cite{nvd_jackson_databind_2_15_4}:
+
+
+\begin{itemize}
+	\item CVE-2023-35116 – Deserialization Issue
+\end{itemize}
+
+Esta vulnerabilidade, que está classificada como Média (CVSS ~6.5), relaciona-se com jackson-databind, podendo permitir a execução de código malicioso se dados
+externos não validados forem processados. Este problema foi mitigado nas versões mais recentes, sendo portanto sugerido atualizar para a versão mais recente
+ou aplicar configurações de segurança adicionais.
+
+
+Tal como no caso anterior, esta dependência não apresenta vulnerabilidades críticas ou altas na versão utilizada.
+Como esta dependência apresenta apenas uma vulnerabilidade média, enquadra-se nos limites permitidos, , contudo é recomendado atenção contínua.
+
+
+\section{Entry Validation}
+Para avaliar a presença de validação de entradas na API, foi usada a ferramenta Semgrep com regras específicas para:
+
+\begin{itemize}
+	\item Identificar métodos de controlador com parâmetros sem quaisquer anotações de validação.
+	\item Verificar a presença de anotações adequadas nos campos dos DTOs usados em requisições.
+\end{itemize}
+
+O ficheiro de resultados "semgrep.sarif" não contém quaisquer findings, como se pode ver em \url{Part1/documentation/shared/toolsReports/semgrep/semgrep.sarif}
+
+Este resultado indica que todas as entradas expostas pela API se encontram adequadamente validadas, totalizando uma taxa de validação de 100\%.
+
+Assim, é possível concluir que a aplicação cumpre os thresholds definidos, apresentando uma validação consistente em todos os endpoints analisados
+e nenhuma fraqueza crítica identificada.
+
+
+\section{Conclusão}
+
+\begin{itemize}
+	\item \textbf{Q3 - Qual é o número e a gravidade das vulnerabilidades conhecidas nas dependências do projeto,
+	e qual o esforço estimado para corrigir as de severidade crítica e alta?}
+	\item \textbf{Q4 - Que percentagem dos endpoints públicos da API aplica validação de entrada,
+	e quantas fraquezas críticas foram identificadas?}
+\end{itemize}
+
+
+
+A análise realizada no âmbito da segurança do sistema permitiu avaliar a robustez das dependências externas e a consistência da validação de entradas expostas pela aplicação.
+Com base nos resultados obtidos podemos concluir que:\\
+
+
+Através da execução do OWASP Dependency-Check, não foram identificadas vulnerabilidades de severidade crítica ou alta nas duas dependências analisadas.
+Tanto o Apache Commons Lang 3.13.0, como o Jackson Databind 2.15.4 apresenta uma vulnerabilidade média, mitigável através da atualização para versões
+mais recentes, requerendo portanto um esforço mínimo.
+A situação enquadra-se nos limites definidos (0 críticas, no máximo 2 altas e no máximo 5 médias), pelo que não é exigida ação imediata,
+embora a atualização proativa destas bibliotecas seja recomendada para fortalecer a resistencia da aplicação.\\
+
+
+
+A análise de validação de entradas, efetuada com o Semgrep, demonstrou que 100\% dos endpoints públicos validam as entradas recebidas.
+Logo, não foram detetadas fraquezas críticas ou parametros expostos sem validação, o que cumpre integralmente o threshold definido (mais de 95\% de taxa de validação e 0 fraquezas críticas).
+Este resultado demonstra que a aplicação segue as boas práticas de segurança na gestão de dados de entrada, mitigando riscos.
+
+
+	%% =================================
+	\chapter{Conformidade Arquitetural} 
+\section{Introdução}
+
+Este capítulo dedica-se a dar resposta à \textbf{Q2}, avaliando para isso a Conformidade Arquitetural do agregado Task,
+através da execução de funções de fitness.
+Cada fitness function foi desenvolvida com o objetivo de garantir a aderência às regras arquiteturais previamente
+definidas para o sistema, de forma automática e contínua, e atuando como mecanismos de monitorização contínua,
+assegurando que a evolução do sistema não compromete a estrutura modular estabelecida.
+As fitness functions incluídas permitem:
+
+\begin{itemize}
+	\item DTOs Should Not Depend on Entities - avalia a separação entre as camadas de DTO e o modelo de persistência.\cite{venturelli2025dto}
+
+    \item Service Layer Statelessness - verifica se as classes de serviço mantêm-se livres de
+estado interno, assegurando assim a sua imutabilidade e conformidade com princípios de design robusto.\cite{mccaffrey2024}
+\end{itemize}
+
+
+Os resultados obtidos a partir da execução destas fitness functions encontram-se detalhados nas secções seguintes, e servem
+como evidência para a análise de conformidade global do sistema.
+Todos os testes foram executados através do \textbf{Maven Surefire Plugin}, com os relatórios localizados em:
+\url{Part1/documentation/shared/toolsReports/surefire-reports/}
+
+
+
+\section{DTOs Should Not Depend on Entities}
+
+
+Esta fitness function tem como objetivo garantir a separação entre as camadas de transferência de dados (DTO) e
+o modelo de persistência (entidades JPA).
+
+O método "DTOS\_SHOULD\_NOT\_DEPEND\_ON\_ENTITIES" garante que nenhuma classe DTO depende diretamente de classes anotadas com
+\texttt{@Entity}. 
+Seguindo as boas práticas arquiteturais, os DTOs devem ser independentes das entidades de domínio.
+Isto permite um maior desacoplamento, segurança e flexibilidade da aplicação.
+
+
+\begin{lstlisting}[caption={Método DTOS\_SHOULD\_NOT\_DEPEND\_ON\_ENTITIES}, label={lst:noControllDirectRepoAccess}]
+// DTO Independence
+@ArchTest
+public static final ArchRule DTOS_SHOULD_NOT_DEPEND_ON_ENTITIES = ArchRuleDefinition.noClasses()
+    .that().resideInAnyPackage("..dto..")
+    .should().dependOnClassesThat().areAnnotatedWith(Entity.class)
+    .because("DTOs devem ser independentes das entidades JPA para evitar o acoplamento entre camadas de apresentacao e persistencia.")
+    .allowEmptyShould(true);
+\end{lstlisting}
+
+A execução dos testes arquiteturais resultou sem falhas, indicando conformidade total com a regra imposta:\\
+
+\begin{lstlisting}[caption={Resultado dos ArchitecturalTests}, label={lst:ArchtestsResults}]
+-------------------------------------------
+Test set: com.example.projectmanagement.ArchitecturalTests
+-------------------------------------------
+Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.154 s -- in com.example.projectmanagement.ArchitecturalTests
+\end{lstlisting}
+
+Como se pode observar, não foram detetadas violações à fitness function, o que confirma que nenhum Controller acede diretamente a um Repository.
+O relatório detalhado pode ser consultado em:
+\url{Part1/documentation/shared/toolsReports/surefire-reports/com.example.projectmanagement.ArchitecturalTests.txt}
+
+
+Exemplo de violação:
+Abaixo é possível ver-se uma implementação incorreta, onde um DTO dependende diretamente da entidade:
+
+\begin{lstlisting}[caption={Exemplo de violação da regra Controller-Repository Coupling}, label={lst:controllerRepoViolation}]
+public class TaskResponse {
+    private String title;
+    private BigDecimal estimatedHours;
+    private TaskStatus status;
+    private Project project; //DTO nao deve depender de Entity
+}
+\end{lstlisting}
+
+Esta regra reforça a qualidade arquitetural do sistema, promovendo baixo acoplamento entre camadas e uma maior facilidade na evolução da API.
+
+
+\section{Service Layer Statelessness}
+
+Esta fitness function tem como propósito verificar se as classes da camada de Serviço são stateless, ou seja,
+não mantêm estado interno mutável entre execuções.
+Serviços sem estado são fundamentais, uma vez que permitem maior segurança, testabilidade, escalabilidade e thread-safety.
+
+O método "SERVICES\_SHOULD\_BE\_STATELESS"  analisa todas as classes anotadas com @Service, garantindo
+que os seus campos são declarados como final ou static.
+Esta regra assegura que as dependências injetadas são imutáveis e que a classe não retém informação entre
+invocações, reforçando o princípio de imutabilidade e consistência.
+
+
+\begin{lstlisting}[caption={Métodos SERVICES\_SHOULD\_BE\_STATELESS}, label={lst:statlessServices}]
+    //Stateless Services
+    @ArchTest
+    public static final ArchRule SERVICES_SHOULD_BE_STATELESS = ArchRuleDefinition.fields()
+            .that().areDeclaredInClassesThat().areAnnotatedWith(Service.class)
+            .should().beFinal()
+            .orShould().beStatic()
+            .because("Servicos devem ser stateless; todos os campos devem ser imutaveis para evitar dependencia de estado entre chamadas.");
+\end{lstlisting}
+
+
+O resultado da execução do teste foi positivo, não tendo sido detetadas violações:\\
+
+\begin{lstlisting}[caption={Resultado dos ArchitecturalTests}, label={lst:ArchtestsResults}]
+-------------------------------------------
+Test set: com.example.projectmanagement.ArchitecturalTests
+-------------------------------------------
+Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.154 s -- in com.example.projectmanagement.ArchitecturalTests
+\end{lstlisting}
+
+Tal como mostra o relatório, todas as classes de serviço cumprem a regra, não possuindo variáveis mutáveis.
+O ficheiro de relatório correspondente encontra-se em:
+\url{Part1/documentation/shared/toolsReports/surefire-reports/com.example.projectmanagement.ArchitecturalTests.txt}
+
+
+Exemplo de violação:
+O exemplo seguinte representa uma implementação incorreta, onde o serviço mantém um estado interno através de um contador mutável:\\
+
+\begin{lstlisting}[caption={Exemplo de violação da regra Service Layer Statelessness}, label={lst:statelessViolation}]
+@Service
+public class TaskServiceImpl implements TaskService {
+    private int counter = 0;
+
+    public TaskResponse create(TaskRequest request) {
+        counter++;
+        return null;
+    }
+}
+\end{lstlisting}
+
+Os resultados anteriores indicam que todos os serviços do sistema são stateless, assegurando imutabilidade, segurança em
+ambientes concorrentes e adesão a boas práticas arquiteturais.
+Esta fitness function contribui significativamente para a robustez e previsibilidade do comportamento da aplicação.
+
+
+\section{Conclusão}
+
+\begin{itemize}
+	\item \textbf{Q2 - Quantas violações das regras arquiteturais identificadas (ex.: acessos indevidos entre camadas,
+	dependências cíclicas) são detetadas pelas funções de verificação (fitness functions)?}
+\end{itemize}
+
+Os resultados obtidos através da execução das fitness functions demonstram que o agregado \textbf{Task} apresenta um elevado grau de conformidade com a arquitetura definida.
+Nenhuma das funções de verificação identificou violações, o que confirma que as restrições impostas estão a ser respeitadas de forma consistente.
+
+Em particular, a fitness function \textbf{Controller-Repository Coupling Constraint} confirmou que as classes DTO não dependem diretamente de entidades JPA.
+Assim, isto garante a separação entre a camada de apresentação e a camada de domínio/persistência. Esta regra reforça boas práticas como baixo acoplamento, modularidade
+e segurança.
+
+A fitness function \textbf{Service Layer Statelessness} demonstrou também que todas as classes de serviço são stateless
+(não mantendo estado interno mutável), reforçando assim a segurança e previsibilidade do sistema.
+
+Estas evidências demonstram uma implementação consistente com os princípios de arquitetura definidos, assegurando uma estrutura modular, coesa e facilmente evolutiva,
+reforçando assim a qualidade global do sistema.
+
+
+	%% =================================
+	\chapter{Outros Assuntos}
+	O nosso grupo definiu de antemão que as seguintes regras seriam seguidas:
+
+	\begin{itemize}
+  	\item \textbf{Convenções de Commit:} Todas as mensagens de commit deveriam segui as Convenções de Commits estipuladas no Relatório Geral.
+  		Um exemplo de uma mensagem de commit é:	\url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/commit/80e8f09fa5e9b49c5680971a49bb15940eea004e}
+  	\item \textbf{Relatórios gerais gerados:} Todos os relatórios gerados pelas ferramentas utilizadas, e que fossem de uso comum a todos os
+	elementos do grupo, seriam guardados na pasta \url{Part1/documentation/shared/toolsReports}.
+
+	\item \textbf{Scripts Comuns:} Todos os scripts criados para analizar rsultados, e que fossem de uso comum a todos os
+	elementos do grupo, seriam guardados na pasta \url{Part1/documentation/shared/scripts}.
+
+  	\item \textbf{Dados de relatórios de Desempenho:} Os ficheiros ".jtl" gerados pela ferramenta JMeter como resultado da execução de testes de Desempenho,
+  		não seriam submetidos no repositório, uma vez que excediam os 100MB, e iriam contra as limitações de tamanho do GitHub.
+		Encontram-se, no entanto, na pasta local de cada membro na diretória \url{Part1/documentation/membro/toolsReports/jmeter}.
+	\end{itemize}		
+	
+	
+
+	%% =================================
+	\chapter{Conclusões }\label{conclusions}
+
+	Neste relatório foi realizada uma análise da aplicação desenvolvida, avaliando-a de forma estruturada segundo cinco dimensões críticas para a sua possível reutilização:
+	
+	\begin{itemize}
+		\item Correção funcional
+		\item Manutenibilidade
+		\item Desempenho
+		\item Segurança
+		\item Conformidade arquitetural
+	\end{itemize}
+
+
+	\paragraph{Correção funcional}
+	Após a realização de toda a análise à correção funcional, foi revelada uma elevada confiança no comportamento esperado da aplicação através
+	de testes manuais e automáticos com 100\% de sucesso em todas as operações testadas.
+	Contudo, dados os valores reduzidos de cobertura de código (56.1\%) e da cobertura de mutação (51.6\%), é exposta uma fraca robustez da
+	suite de testes existente, comprometendo assim a verificação da qualidade do sistema sob alterações futuras.
+
+
+	\paragraph{Manutenibilidade}
+	Relativamente à manutenibilidade do código, as métricas analisadas indicam uma boa conformidade com as métricas definidas.
+	Sendo o tempo de execução dos testes de integração  (7 segundos) muito abaixo do limite (15 minutos), baixo número de classes com excesso de métodos (4.76\%),
+	valores satisfatórios de complexidade ciclomática e instabilidade dentro dos limites establecidos.
+	No entanto, o número de test smells por KLOC apresenta valores superior ao limite definido.
+	Isto indica a necessidade de melhorar a clareza e manutenção do código de teste.
+
+
+	\paragraph{Desempenho}
+	No domínio do desempenho, a aplicação demonstrou um comportamento estável nos Load Tests, Soak Tests e Stress tests com a ferramenta k6, demonstrando
+	tempos de resposta baixos e ausência de erros em ambos os endpoints.
+	No entanto, nos testes ao endpoit POST efetuados pela ferramenta JMeter, quando se encontra sob cargas altas, evidenciaram-se elevadas taxas de erro,
+	apontando para possíveis limitações de otimização ou configuração em cenários extremos.
+
+
+	\paragraph{Segurança}
+	Na análise da segurança, as dependências demonstraram apenas vulnerabilidades de severidade média, dentro dos limites definidos estipulados.
+	Os resultados de validação de entradas demonstraram 100\% de conformidade, graças à utilização correta de anotações	em todos os controladores.
+
+
+	\paragraph{Conformidade arquitetural}
+	Por fim, relativamente à conformidade arquitetural, ambas as fitness functions desenvolvidas confirmaram um elevado grau de aderencia às regras arquiteturais.
+	As classes DTO não dependem diretamente de entidades, e naõ foram identificados serviços com estado interno.
+	estas observações asseguram modularidade, imutabilidade e boas práticas de design.
+
+
+	\paragraph{Nota final}
+	Apesar de o sistema evidenciar uma boa segurança e uma estrutura arquitetural sólida, a reduzida cobertura de testes,
+	a presença de test smells e falhas sob determinadas cargas nos testes realizados pelo JMeter, fazem com que a recomendação imediata da
+	reutilização em produção não seja recomendada.
+
+	Para a aplicação poder ser reutilizada para produção, é recomendado que o projeto receba melhorias na cobertura de testes,
+	eliminação de test smells críticos e correção do comportamento sob cargas extremas, de modo a garantir robustez e fiabilidade.
+
+
+	
+	\bibliographystyle{ACM-Reference-Format}
+	\renewcommand\bibname{References}
+	\bibliography{ref}
+	\label{references}
+	\addcontentsline{toc}{chapter}{References}
+	
+\end{document}

@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Axe Report Summary</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2em; }
+    h1 { color: #2557a7; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 2em; }
+    th, td { border: 1px solid #ccc; padding: 0.5em; }
+    th { background: #f0f0f0; }
+    .critical { color: #b30000; }
+    .serious { color: #e67e22; }
+    .moderate { color: #2980b9; }
+    .minor { color: #27ae60; }
+    ul { margin: 0; padding-left: 1.2em; }
+  </style>
+</head>
+<body>
+  <h1>Axe DevTools Accessibility Summary</h1>
+  <p>Total issues: <strong>1</strong></p>
+  <table>
+    <thead>
+      <tr>
+        <th>Rule</th>
+        <th>Description</th>
+        <th>Impact</th>
+        <th>Occurrences</th>
+        <th>WCAG Level</th>
+        <th>WCAG Criteria</th>
+        <th>Selectors</th>
+        <th>Summary</th>
+      </tr>
+    </thead>
+    <tbody>
+
+    <tr>
+      <td>color-contrast</td>
+      <td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td>
+      <td class="serious">serious</td>
+      <td>1</td>
+      <td>WCAG 2.1 Level AA</td>
+      <td>1.4.3</td>
+      <td>
+        <ul>
+          <li>a[href=""] > span</li>
+        </ul>
+      </td>
+      <td>
+    <ul>
+      <li>Fix any of the following:</li><li>Element has insufficient color contrast of 3.12 (foreground color: #fefefe, background color: #b58585, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1</li>
+    </ul>
+  </td>
+    </tr>
+  
+    </tbody>
+  </table>
+</body>
+</html>

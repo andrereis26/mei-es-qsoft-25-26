@@ -1,0 +1,37 @@
+ID,Method,URL,Code,User,Authorized,Access Rule,Result
+138,GET,http://localhost:8080/api/account,200,admin,true,Allowed,Valid
+139,GET,http://localhost:8080/api/account,200,user,true,Allowed,Valid
+140,GET,http://localhost:8080/api/account,200,<< Unauthenticated >>,true,Denied,Invalid
+141,POST,http://localhost:8080/api/authenticate,200,admin,true,Allowed,Valid
+142,POST,http://localhost:8080/api/authenticate,200,user,true,Allowed,Valid
+143,POST,http://localhost:8080/api/authenticate,200,<< Unauthenticated >>,true,Denied,Invalid
+144,GET,"http://localhost:8080/api/tasks?page=0&size=20&sort=id,asc&cacheBuster=1764588064749",200,admin,true,Allowed,Valid
+145,GET,"http://localhost:8080/api/tasks?page=0&size=20&sort=id,asc&cacheBuster=1764588064749",200,user,true,Allowed,Valid
+146,GET,"http://localhost:8080/api/tasks?page=0&size=20&sort=id,asc&cacheBuster=1764588064749",200,<< Unauthenticated >>,true,Denied,Invalid
+147,GET,http://localhost:8080/content/css/loading.css,200,admin,true,Allowed,Valid
+148,GET,http://localhost:8080/content/css/loading.css,200,user,true,Allowed,Valid
+149,GET,http://localhost:8080/content/css/loading.css,200,<< Unauthenticated >>,true,Denied,Invalid
+150,GET,http://localhost:8080/content/images/jhipster_family_member_0_head-192.png,200,admin,true,Allowed,Valid
+151,GET,http://localhost:8080/content/images/jhipster_family_member_0_head-192.png,200,user,true,Allowed,Valid
+152,GET,http://localhost:8080/content/images/jhipster_family_member_0_head-192.png,200,<< Unauthenticated >>,true,Denied,Invalid
+153,GET,http://localhost:8080/content/images/logo-jhipster.png,200,admin,true,Allowed,Valid
+154,GET,http://localhost:8080/content/images/logo-jhipster.png,200,user,true,Allowed,Valid
+155,GET,http://localhost:8080/content/images/logo-jhipster.png,200,<< Unauthenticated >>,true,Denied,Invalid
+156,GET,http://localhost:8080/favicon.ico,200,admin,true,Allowed,Valid
+157,GET,http://localhost:8080/favicon.ico,200,user,true,Allowed,Valid
+158,GET,http://localhost:8080/favicon.ico,200,<< Unauthenticated >>,true,Denied,Invalid
+159,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,admin,true,Allowed,Valid
+160,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,user,true,Denied,Invalid
+161,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,<< Unauthenticated >>,true,Denied,Invalid
+162,GET,http://localhost:8080/main.90201ade.js,200,admin,true,Allowed,Valid
+163,GET,http://localhost:8080/main.90201ade.js,200,user,true,Allowed,Valid
+164,GET,http://localhost:8080/main.90201ade.js,200,<< Unauthenticated >>,true,Denied,Invalid
+165,GET,http://localhost:8080/management/info,200,admin,true,Allowed,Valid
+166,GET,http://localhost:8080/management/info,200,user,true,Denied,Invalid
+167,GET,http://localhost:8080/management/info,200,<< Unauthenticated >>,true,Denied,Invalid
+168,GET,http://localhost:8080/manifest.webapp,200,admin,true,Allowed,Valid
+169,GET,http://localhost:8080/manifest.webapp,200,user,true,Allowed,Valid
+170,GET,http://localhost:8080/manifest.webapp,200,<< Unauthenticated >>,true,Denied,Invalid
+171,GET,"http://localhost:8080/task?page=1&sort=id,asc",200,admin,true,Allowed,Valid
+172,GET,"http://localhost:8080/task?page=1&sort=id,asc",200,user,true,Allowed,Valid
+173,GET,"http://localhost:8080/task?page=1&sort=id,asc",200,<< Unauthenticated >>,true,Denied,Invalid

@@ -1,0 +1,235 @@
+ID,Method,URL,Code,User,Authorized,Access Rule,Result
+749,GET,http://localhost:8080/,200,admin,true,Allowed,Valid
+750,GET,http://localhost:8080/,200,user,true,Allowed,Valid
+751,GET,http://localhost:8080/,200,<< Unauthenticated >>,true,Allowed,Valid
+752,GET,http://localhost:8080/account.470ff8f3.chunk.js,200,admin,true,Allowed,Valid
+753,GET,http://localhost:8080/account.470ff8f3.chunk.js,200,user,true,Allowed,Valid
+754,GET,http://localhost:8080/account.470ff8f3.chunk.js,200,<< Unauthenticated >>,true,Allowed,Valid
+755,GET,http://localhost:8080/admin/content/css/loading.css,401,admin,false,Allowed,Invalid
+756,GET,http://localhost:8080/admin/content/css/loading.css,401,user,false,Denied,Valid
+757,GET,http://localhost:8080/admin/content/css/loading.css,401,<< Unauthenticated >>,false,Denied,Valid
+758,GET,"http://localhost:8080/admin/user-management?page=1&sort=id,asc",200,admin,true,Allowed,Valid
+759,GET,"http://localhost:8080/admin/user-management?page=1&sort=id,asc",200,user,true,Denied,Invalid
+760,GET,"http://localhost:8080/admin/user-management?page=1&sort=id,asc",200,<< Unauthenticated >>,true,Denied,Invalid
+761,GET,http://localhost:8080/administration.9a01c0a4.chunk.js,200,admin,true,Allowed,Valid
+762,GET,http://localhost:8080/administration.9a01c0a4.chunk.js,200,user,true,Allowed,Valid
+763,GET,http://localhost:8080/administration.9a01c0a4.chunk.js,200,<< Unauthenticated >>,true,Allowed,Valid
+764,GET,http://localhost:8080/api/account,401,admin,false,Allowed,Invalid
+765,GET,http://localhost:8080/api/account,401,user,false,Allowed,Invalid
+766,GET,http://localhost:8080/api/account,401,<< Unauthenticated >>,false,Allowed,Invalid
+767,POST,http://localhost:8080/api/account/reset-password/init,200,admin,true,Allowed,Valid
+768,POST,http://localhost:8080/api/account/reset-password/init,200,user,true,Allowed,Valid
+769,POST,http://localhost:8080/api/account/reset-password/init,200,<< Unauthenticated >>,true,Allowed,Valid
+770,POST,http://localhost:8080/api/account,200,admin,true,Allowed,Valid
+771,POST,http://localhost:8080/api/account,200,user,true,Allowed,Valid
+772,POST,http://localhost:8080/api/account,200,<< Unauthenticated >>,true,Denied,Invalid
+773,GET,http://localhost:8080/api/admin/users,200,admin,true,Allowed,Valid
+774,GET,http://localhost:8080/api/admin/users,200,user,true,Denied,Invalid
+775,GET,http://localhost:8080/api/admin/users,200,<< Unauthenticated >>,true,Denied,Invalid
+776,PUT,http://localhost:8080/api/admin/users,400,admin,true,Allowed,Valid
+777,PUT,http://localhost:8080/api/admin/users,400,user,true,Denied,Invalid
+778,PUT,http://localhost:8080/api/admin/users,400,<< Unauthenticated >>,true,Denied,Invalid
+779,GET,http://localhost:8080/api/admin/users/admin,200,admin,true,Allowed,Valid
+780,GET,http://localhost:8080/api/admin/users/admin,200,user,true,Denied,Invalid
+781,GET,http://localhost:8080/api/admin/users/admin,200,<< Unauthenticated >>,true,Denied,Invalid
+782,DELETE,http://localhost:8080/api/admin/users/teste01,204,admin,true,Allowed,Valid
+783,DELETE,http://localhost:8080/api/admin/users/teste01,204,user,true,Denied,Invalid
+784,DELETE,http://localhost:8080/api/admin/users/teste01,204,<< Unauthenticated >>,true,Denied,Invalid
+785,GET,http://localhost:8080/api/admin/users/teste01,404,admin,true,Allowed,Valid
+786,GET,http://localhost:8080/api/admin/users/teste01,404,user,true,Denied,Invalid
+787,GET,http://localhost:8080/api/admin/users/teste01,404,<< Unauthenticated >>,true,Denied,Invalid
+788,POST,http://localhost:8080/api/admin/users,201,admin,true,Allowed,Valid
+789,POST,http://localhost:8080/api/admin/users,400,user,true,Denied,Invalid
+790,POST,http://localhost:8080/api/admin/users,400,<< Unauthenticated >>,true,Denied,Invalid
+791,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,admin,true,Allowed,Valid
+792,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,user,true,Denied,Invalid
+793,GET,"http://localhost:8080/api/admin/users?page=0&size=20&sort=id,asc",200,<< Unauthenticated >>,true,Denied,Invalid
+794,POST,http://localhost:8080/api/authenticate,200,admin,true,Allowed,Valid
+795,POST,http://localhost:8080/api/authenticate,200,user,true,Allowed,Valid
+796,POST,http://localhost:8080/api/authenticate,200,<< Unauthenticated >>,true,Denied,Invalid
+797,GET,http://localhost:8080/api/authorities,200,admin,true,Allowed,Valid
+798,GET,http://localhost:8080/api/authorities,200,user,true,Allowed,Valid
+799,GET,http://localhost:8080/api/authorities,200,<< Unauthenticated >>,true,Allowed,Valid
+800,DELETE,http://localhost:8080/api/projects/1051,204,admin,true,Allowed,Valid
+801,DELETE,http://localhost:8080/api/projects/1051,204,user,true,Denied,Invalid
+802,DELETE,http://localhost:8080/api/projects/1051,204,<< Unauthenticated >>,true,Denied,Invalid
+803,GET,http://localhost:8080/api/projects/1051,404,admin,true,Allowed,Valid
+804,GET,http://localhost:8080/api/projects/1051,404,user,true,Allowed,Valid
+805,GET,http://localhost:8080/api/projects/1051,404,<< Unauthenticated >>,true,Denied,Invalid
+806,PUT,http://localhost:8080/api/projects/1051,400,admin,true,Allowed,Valid
+807,PUT,http://localhost:8080/api/projects/1051,400,user,true,Denied,Invalid
+808,PUT,http://localhost:8080/api/projects/1051,400,<< Unauthenticated >>,true,Denied,Invalid
+809,POST,http://localhost:8080/api/projects,500,admin,true,Allowed,Valid
+810,POST,http://localhost:8080/api/projects,500,user,true,Allowed,Valid
+811,POST,http://localhost:8080/api/projects,500,<< Unauthenticated >>,true,Denied,Invalid
+812,GET,http://localhost:8080/api/projects?cacheBuster=1764513877398,200,admin,true,Allowed,Valid
+813,GET,http://localhost:8080/api/projects?cacheBuster=1764513877398,200,user,true,Allowed,Valid
+814,GET,http://localhost:8080/api/projects?cacheBuster=1764513877398,200,<< Unauthenticated >>,true,Denied,Invalid
+815,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764524595302",200,admin,true,Allowed,Valid
+816,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764524595302",200,user,true,Allowed,Valid
+817,GET,"http://localhost:8080/api/projects?page=0&size=20&sort=id,asc&cacheBuster=1764524595302",200,<< Unauthenticated >>,true,Denied,Invalid
+818,POST,http://localhost:8080/api/register,201,admin,true,Allowed,Valid
+819,POST,http://localhost:8080/api/register,201,user,true,Allowed,Valid
+820,POST,http://localhost:8080/api/register,201,<< Unauthenticated >>,true,Denied,Invalid
+821,POST,http://localhost:8080/api/register,201,admin,true,Allowed,Valid
+822,POST,http://localhost:8080/api/register,201,user,true,Allowed,Valid
+823,POST,http://localhost:8080/api/register,201,<< Unauthenticated >>,true,Denied,Invalid
+824,DELETE,http://localhost:8080/api/report-comments/1251,204,admin,true,Allowed,Valid
+825,DELETE,http://localhost:8080/api/report-comments/1251,204,user,true,Allowed,Valid
+826,DELETE,http://localhost:8080/api/report-comments/1251,204,<< Unauthenticated >>,true,Denied,Invalid
+827,GET,http://localhost:8080/api/report-comments/1251,404,admin,true,Allowed,Valid
+828,GET,http://localhost:8080/api/report-comments/1251,404,user,true,Allowed,Valid
+829,GET,http://localhost:8080/api/report-comments/1251,404,<< Unauthenticated >>,true,Denied,Invalid
+830,PUT,http://localhost:8080/api/report-comments/1251,400,admin,true,Allowed,Valid
+831,PUT,http://localhost:8080/api/report-comments/1251,400,user,true,Allowed,Valid
+832,PUT,http://localhost:8080/api/report-comments/1251,400,<< Unauthenticated >>,true,Denied,Invalid
+833,POST,http://localhost:8080/api/report-comments,201,admin,true,Allowed,Valid
+834,POST,http://localhost:8080/api/report-comments,201,user,true,Allowed,Valid
+835,POST,http://localhost:8080/api/report-comments,201,<< Unauthenticated >>,true,Denied,Invalid
+836,GET,http://localhost:8080/api/report-comments?cacheBuster=1764513946073,200,admin,true,Allowed,Valid
+837,GET,http://localhost:8080/api/report-comments?cacheBuster=1764513946073,200,user,true,Allowed,Valid
+838,GET,http://localhost:8080/api/report-comments?cacheBuster=1764513946073,200,<< Unauthenticated >>,true,Denied,Invalid
+839,GET,"http://localhost:8080/api/report-comments?sort=id,asc&cacheBuster=1764513946250",200,admin,true,Allowed,Valid
+840,GET,"http://localhost:8080/api/report-comments?sort=id,asc&cacheBuster=1764513946250",200,user,true,Allowed,Valid
+841,GET,"http://localhost:8080/api/report-comments?sort=id,asc&cacheBuster=1764513946250",200,<< Unauthenticated >>,true,Denied,Invalid
+842,GET,http://localhost:8080/api/reports/1,200,admin,true,Allowed,Valid
+843,GET,http://localhost:8080/api/reports/1,200,user,true,Allowed,Valid
+844,GET,http://localhost:8080/api/reports/1,200,<< Unauthenticated >>,true,Denied,Invalid
+845,DELETE,http://localhost:8080/api/reports/50,204,admin,true,Allowed,Valid
+846,DELETE,http://localhost:8080/api/reports/50,204,user,true,Denied,Invalid
+847,DELETE,http://localhost:8080/api/reports/50,204,<< Unauthenticated >>,true,Denied,Invalid
+848,GET,http://localhost:8080/api/reports/50,404,admin,true,Allowed,Valid
+849,GET,http://localhost:8080/api/reports/50,404,user,true,Allowed,Valid
+850,GET,http://localhost:8080/api/reports/50,404,<< Unauthenticated >>,true,Denied,Invalid
+851,PUT,http://localhost:8080/api/reports/50,400,admin,true,Allowed,Valid
+852,PUT,http://localhost:8080/api/reports/50,400,user,true,Allowed,Valid
+853,PUT,http://localhost:8080/api/reports/50,400,<< Unauthenticated >>,true,Denied,Invalid
+854,POST,http://localhost:8080/api/reports,500,admin,true,Allowed,Valid
+855,POST,http://localhost:8080/api/reports,500,user,true,Allowed,Valid
+856,POST,http://localhost:8080/api/reports,500,<< Unauthenticated >>,true,Denied,Invalid
+857,POST,http://localhost:8080/api/reports,500,admin,true,Allowed,Valid
+858,POST,http://localhost:8080/api/reports,500,user,true,Allowed,Valid
+859,POST,http://localhost:8080/api/reports,500,<< Unauthenticated >>,true,Denied,Invalid
+860,GET,http://localhost:8080/api/reports?cacheBuster=1764513935391,200,admin,true,Allowed,Valid
+861,GET,http://localhost:8080/api/reports?cacheBuster=1764513935391,200,user,true,Allowed,Valid
+862,GET,http://localhost:8080/api/reports?cacheBuster=1764513935391,200,<< Unauthenticated >>,true,Denied,Invalid
+863,GET,"http://localhost:8080/api/reports?page=0&size=20&sort=id,desc&cacheBuster=1764513911040",200,admin,true,Allowed,Valid
+864,GET,"http://localhost:8080/api/reports?page=0&size=20&sort=id,desc&cacheBuster=1764513911040",200,user,true,Allowed,Valid
+865,GET,"http://localhost:8080/api/reports?page=0&size=20&sort=id,desc&cacheBuster=1764513911040",200,<< Unauthenticated >>,true,Denied,Invalid
+866,DELETE,http://localhost:8080/api/tasks/1101,204,admin,true,Allowed,Valid
+867,DELETE,http://localhost:8080/api/tasks/1101,204,user,true,Denied,Invalid
+868,DELETE,http://localhost:8080/api/tasks/1101,204,<< Unauthenticated >>,true,Denied,Invalid
+869,GET,http://localhost:8080/api/tasks/1101,404,admin,true,Allowed,Valid
+870,GET,http://localhost:8080/api/tasks/1101,404,user,true,Allowed,Valid
+871,GET,http://localhost:8080/api/tasks/1101,404,<< Unauthenticated >>,true,Denied,Invalid
+872,PUT,http://localhost:8080/api/tasks/1101,400,admin,true,Allowed,Valid
+873,PUT,http://localhost:8080/api/tasks/1101,400,user,true,Allowed,Valid
+874,PUT,http://localhost:8080/api/tasks/1101,400,<< Unauthenticated >>,true,Denied,Invalid
+875,POST,http://localhost:8080/api/tasks,500,admin,true,Allowed,Valid
+876,POST,http://localhost:8080/api/tasks,500,user,true,Allowed,Valid
+877,POST,http://localhost:8080/api/tasks,500,<< Unauthenticated >>,true,Denied,Invalid
+878,GET,http://localhost:8080/api/tasks?cacheBuster=1764513741801,200,admin,true,Allowed,Valid
+879,GET,http://localhost:8080/api/tasks?cacheBuster=1764513741801,200,user,true,Allowed,Valid
+880,GET,http://localhost:8080/api/tasks?cacheBuster=1764513741801,200,<< Unauthenticated >>,true,Denied,Invalid
+881,GET,"http://localhost:8080/api/tasks?page=0&size=20&sort=id,desc&cacheBuster=1764513712944",200,admin,true,Allowed,Valid
+882,GET,"http://localhost:8080/api/tasks?page=0&size=20&sort=id,desc&cacheBuster=1764513712944",200,user,true,Allowed,Valid
+883,GET,"http://localhost:8080/api/tasks?page=0&size=20&sort=id,desc&cacheBuster=1764513712944",200,<< Unauthenticated >>,true,Denied,Invalid
+884,GET,http://localhost:8080/api/users,200,admin,true,Allowed,Valid
+885,GET,http://localhost:8080/api/users,200,user,true,Allowed,Valid
+886,GET,http://localhost:8080/api/users,200,<< Unauthenticated >>,true,Denied,Invalid
+887,DELETE,http://localhost:8080/api/work-logs/1151,204,admin,true,Allowed,Valid
+888,DELETE,http://localhost:8080/api/work-logs/1151,204,user,true,Allowed,Valid
+889,DELETE,http://localhost:8080/api/work-logs/1151,204,<< Unauthenticated >>,true,Denied,Invalid
+890,GET,http://localhost:8080/api/work-logs/1151,404,admin,true,Allowed,Valid
+891,GET,http://localhost:8080/api/work-logs/1151,404,user,true,Allowed,Valid
+892,GET,http://localhost:8080/api/work-logs/1151,404,<< Unauthenticated >>,true,Denied,Invalid
+893,PUT,http://localhost:8080/api/work-logs/1151,400,admin,true,Allowed,Valid
+894,PUT,http://localhost:8080/api/work-logs/1151,400,user,true,Allowed,Valid
+895,PUT,http://localhost:8080/api/work-logs/1151,400,<< Unauthenticated >>,true,Denied,Invalid
+896,POST,http://localhost:8080/api/work-logs,500,admin,true,Allowed,Valid
+897,POST,http://localhost:8080/api/work-logs,500,user,true,Allowed,Valid
+898,POST,http://localhost:8080/api/work-logs,500,<< Unauthenticated >>,true,Denied,Invalid
+899,GET,http://localhost:8080/api/work-logs?cacheBuster=1764513757003,200,admin,true,Allowed,Valid
+900,GET,http://localhost:8080/api/work-logs?cacheBuster=1764513757003,200,user,true,Allowed,Valid
+901,GET,http://localhost:8080/api/work-logs?cacheBuster=1764513757003,200,<< Unauthenticated >>,true,Denied,Invalid
+902,GET,"http://localhost:8080/api/work-logs?page=0&size=20&sort=id,desc&cacheBuster=1764513757027",200,admin,true,Allowed,Valid
+903,GET,"http://localhost:8080/api/work-logs?page=0&size=20&sort=id,desc&cacheBuster=1764513757027",200,user,true,Allowed,Valid
+904,GET,"http://localhost:8080/api/work-logs?page=0&size=20&sort=id,desc&cacheBuster=1764513757027",200,<< Unauthenticated >>,true,Denied,Invalid
+905,GET,http://localhost:8080/content/css/loading.css,200,admin,true,Allowed,Valid
+906,GET,http://localhost:8080/content/css/loading.css,200,user,true,Allowed,Valid
+907,GET,http://localhost:8080/content/css/loading.css,200,<< Unauthenticated >>,true,Allowed,Valid
+908,GET,http://localhost:8080/content/images/jhipster_family_member_0.svg,200,admin,true,Allowed,Valid
+909,GET,http://localhost:8080/content/images/jhipster_family_member_0.svg,200,user,true,Allowed,Valid
+910,GET,http://localhost:8080/content/images/jhipster_family_member_0.svg,200,<< Unauthenticated >>,true,Allowed,Valid
+911,GET,http://localhost:8080/content/images/logo-jhipster.png,200,admin,true,Allowed,Valid
+912,GET,http://localhost:8080/content/images/logo-jhipster.png,200,user,true,Allowed,Valid
+913,GET,http://localhost:8080/content/images/logo-jhipster.png,200,<< Unauthenticated >>,true,Allowed,Valid
+914,GET,http://localhost:8080/favicon.ico,200,admin,true,Allowed,Valid
+915,GET,http://localhost:8080/favicon.ico,200,user,true,Allowed,Valid
+916,GET,http://localhost:8080/favicon.ico,200,<< Unauthenticated >>,true,Allowed,Valid
+917,GET,http://localhost:8080/h2-console/header.jsp?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,admin,true,Allowed,Valid
+918,GET,http://localhost:8080/h2-console/header.jsp?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,user,true,Denied,Invalid
+919,GET,http://localhost:8080/h2-console/header.jsp?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,<< Unauthenticated >>,true,Denied,Invalid
+920,GET,http://localhost:8080/h2-console/help.jsp?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,admin,true,Allowed,Valid
+921,GET,http://localhost:8080/h2-console/help.jsp?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,user,true,Denied,Invalid
+922,GET,http://localhost:8080/h2-console/help.jsp?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,<< Unauthenticated >>,true,Denied,Invalid
+923,POST,http://localhost:8080/h2-console/login.do?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,admin,true,Allowed,Valid
+924,POST,http://localhost:8080/h2-console/login.do?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,user,true,Denied,Invalid
+925,POST,http://localhost:8080/h2-console/login.do?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,<< Unauthenticated >>,true,Denied,Invalid
+926,GET,http://localhost:8080/h2-console/login.jsp?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,admin,true,Allowed,Valid
+927,GET,http://localhost:8080/h2-console/login.jsp?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,user,true,Denied,Invalid
+928,GET,http://localhost:8080/h2-console/login.jsp?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,<< Unauthenticated >>,true,Denied,Invalid
+929,GET,http://localhost:8080/h2-console/logout.do?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,admin,true,Allowed,Valid
+930,GET,http://localhost:8080/h2-console/logout.do?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,user,true,Denied,Invalid
+931,GET,http://localhost:8080/h2-console/logout.do?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,<< Unauthenticated >>,true,Denied,Invalid
+932,GET,http://localhost:8080/h2-console/query.jsp?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,admin,true,Allowed,Valid
+933,GET,http://localhost:8080/h2-console/query.jsp?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,user,true,Denied,Invalid
+934,GET,http://localhost:8080/h2-console/query.jsp?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,<< Unauthenticated >>,true,Denied,Invalid
+935,GET,http://localhost:8080/h2-console/stylesheet.css,200,admin,true,Allowed,Valid
+936,GET,http://localhost:8080/h2-console/stylesheet.css,200,user,true,Denied,Invalid
+937,GET,http://localhost:8080/h2-console/stylesheet.css,200,<< Unauthenticated >>,true,Denied,Invalid
+938,GET,http://localhost:8080/h2-console/tables.do?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,admin,true,Allowed,Valid
+939,GET,http://localhost:8080/h2-console/tables.do?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,user,true,Denied,Invalid
+940,GET,http://localhost:8080/h2-console/tables.do?jsessionid=1a2f1d265f23aedb7fade9876e9ac72f,200,<< Unauthenticated >>,true,Denied,Invalid
+941,GET,http://localhost:8080/h2-console/tree.js,200,admin,true,Allowed,Valid
+942,GET,http://localhost:8080/h2-console/tree.js,200,user,true,Denied,Invalid
+943,GET,http://localhost:8080/h2-console/tree.js,200,<< Unauthenticated >>,true,Denied,Invalid
+944,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,admin,true,Allowed,Valid
+945,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,user,true,Allowed,Valid
+946,GET,http://localhost:8080/i18n/en.json?_=f7b40589f78ae3df4fc4f41c5dead360,200,<< Unauthenticated >>,true,Allowed,Valid
+947,GET,http://localhost:8080/main.90201ade.js,200,admin,true,Allowed,Valid
+948,GET,http://localhost:8080/main.90201ade.js,200,user,true,Allowed,Valid
+949,GET,http://localhost:8080/main.90201ade.js,200,<< Unauthenticated >>,true,Denied,Invalid
+950,GET,http://localhost:8080/management/info,200,admin,true,Allowed,Valid
+951,GET,http://localhost:8080/management/info,200,user,true,Denied,Invalid
+952,GET,http://localhost:8080/management/info,200,<< Unauthenticated >>,true,Denied,Invalid
+953,GET,http://localhost:8080/project/1051/content/css/loading.css,401,admin,false,Allowed,Invalid
+954,GET,http://localhost:8080/project/1051/content/css/loading.css,401,user,false,Allowed,Invalid
+955,GET,http://localhost:8080/project/1051/content/css/loading.css,401,<< Unauthenticated >>,false,Denied,Valid
+956,GET,"http://localhost:8080/project/1051/delete?page=1&sort=id,desc",200,admin,true,Allowed,Valid
+957,GET,"http://localhost:8080/project/1051/delete?page=1&sort=id,desc",200,user,true,Denied,Invalid
+958,GET,"http://localhost:8080/project/1051/delete?page=1&sort=id,desc",200,<< Unauthenticated >>,true,Denied,Invalid
+959,GET,http://localhost:8080/report/50/content/css/loading.css,401,admin,false,Allowed,Invalid
+960,GET,http://localhost:8080/report/50/content/css/loading.css,401,user,false,Allowed,Invalid
+961,GET,http://localhost:8080/report/50/content/css/loading.css,401,<< Unauthenticated >>,false,Denied,Valid
+962,GET,"http://localhost:8080/report/50/delete?page=1&sort=id,desc",200,admin,true,Allowed,Valid
+963,GET,"http://localhost:8080/report/50/delete?page=1&sort=id,desc",200,user,true,Denied,Invalid
+964,GET,"http://localhost:8080/report/50/delete?page=1&sort=id,desc",200,<< Unauthenticated >>,true,Denied,Invalid
+965,GET,http://localhost:8080/report-comment/1251/content/css/loading.css,401,admin,false,Allowed,Invalid
+966,GET,http://localhost:8080/report-comment/1251/content/css/loading.css,401,user,false,Allowed,Invalid
+967,GET,http://localhost:8080/report-comment/1251/content/css/loading.css,401,<< Unauthenticated >>,false,Denied,Valid
+968,GET,http://localhost:8080/report-comment/1251/delete,200,admin,true,Allowed,Valid
+969,GET,http://localhost:8080/report-comment/1251/delete,200,user,true,Allowed,Valid
+970,GET,http://localhost:8080/report-comment/1251/delete,200,<< Unauthenticated >>,true,Denied,Invalid
+971,GET,http://localhost:8080/task/1101/content/css/loading.css,401,admin,false,Allowed,Invalid
+972,GET,http://localhost:8080/task/1101/content/css/loading.css,401,user,false,Allowed,Invalid
+973,GET,http://localhost:8080/task/1101/content/css/loading.css,401,<< Unauthenticated >>,false,Denied,Valid
+974,GET,"http://localhost:8080/task/1101/delete?page=1&sort=id,desc",200,admin,true,Allowed,Valid
+975,GET,"http://localhost:8080/task/1101/delete?page=1&sort=id,desc",200,user,true,Denied,Invalid
+976,GET,"http://localhost:8080/task/1101/delete?page=1&sort=id,desc",200,<< Unauthenticated >>,true,Denied,Invalid
+977,GET,http://localhost:8080/work-log/1151/content/css/loading.css,401,admin,false,Allowed,Invalid
+978,GET,http://localhost:8080/work-log/1151/content/css/loading.css,401,user,false,Allowed,Invalid
+979,GET,http://localhost:8080/work-log/1151/content/css/loading.css,401,<< Unauthenticated >>,false,Denied,Valid
+980,GET,"http://localhost:8080/work-log/1151/delete?page=1&sort=id,desc",200,admin,true,Allowed,Valid
+981,GET,"http://localhost:8080/work-log/1151/delete?page=1&sort=id,desc",200,user,true,Denied,Invalid
+982,GET,"http://localhost:8080/work-log/1151/delete?page=1&sort=id,desc",200,<< Unauthenticated >>,true,Denied,Invalid

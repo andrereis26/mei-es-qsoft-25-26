@@ -1,0 +1,3 @@
+Label,# Samples,Average,Min,Max,Std. Dev.,Error %,Throughput,Received KB/sec,Sent KB/sec,Avg. Bytes
+GET All Projects,80,12,9,26,2.52,0.000%,8.18582,576.65,2.97,72136.0
+TOTAL,80,12,9,26,2.52,0.000%,8.18582,576.65,2.97,72136.0

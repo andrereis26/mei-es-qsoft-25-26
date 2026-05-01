@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WorkLogServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.service.impl</a> &gt; <span class="el_source">WorkLogServiceImpl.java</span></div><h1>WorkLogServiceImpl.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.service.impl;
+
+import com.example.projectmanagement.dto.request.WorkLogRequest;
+import com.example.projectmanagement.dto.response.WorkLogResponse;
+import com.example.projectmanagement.exception.BusinessException;
+import com.example.projectmanagement.exception.ResourceNotFoundException;
+import com.example.projectmanagement.mapper.WorkLogMapper;
+import com.example.projectmanagement.model.Project;
+import com.example.projectmanagement.model.Report;
+import com.example.projectmanagement.model.Task;
+import com.example.projectmanagement.model.User;
+import com.example.projectmanagement.model.WorkLog;
+import com.example.projectmanagement.repository.ProjectRepository;
+import com.example.projectmanagement.repository.ReportRepository;
+import com.example.projectmanagement.repository.TaskRepository;
+import com.example.projectmanagement.repository.UserRepository;
+import com.example.projectmanagement.repository.WorkLogRepository;
+import com.example.projectmanagement.model.enums.UserRole;
+import com.example.projectmanagement.security.AuthenticatedUserService;
+import com.example.projectmanagement.service.WorkLogService;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Service
+@Transactional
+public class WorkLogServiceImpl implements WorkLogService {
+
+    private final WorkLogRepository workLogRepository;
+    private final TaskRepository taskRepository;
+    private final UserRepository userRepository;
+    private final ProjectRepository projectRepository;
+    private final ReportRepository reportRepository;
+    private final WorkLogMapper workLogMapper;
+    private final AuthenticatedUserService authenticatedUserService;
+
+    public WorkLogServiceImpl(WorkLogRepository workLogRepository,
+                              TaskRepository taskRepository,
+                              UserRepository userRepository,
+                              ProjectRepository projectRepository,
+                              ReportRepository reportRepository,
+                              WorkLogMapper workLogMapper,
+<span class="fc" id="L47">                              AuthenticatedUserService authenticatedUserService) {</span>
+<span class="fc" id="L48">        this.workLogRepository = workLogRepository;</span>
+<span class="fc" id="L49">        this.taskRepository = taskRepository;</span>
+<span class="fc" id="L50">        this.userRepository = userRepository;</span>
+<span class="fc" id="L51">        this.projectRepository = projectRepository;</span>
+<span class="fc" id="L52">        this.reportRepository = reportRepository;</span>
+<span class="fc" id="L53">        this.workLogMapper = workLogMapper;</span>
+<span class="fc" id="L54">        this.authenticatedUserService = authenticatedUserService;</span>
+<span class="fc" id="L55">    }</span>
+
+    @Override
+    public WorkLogResponse create(WorkLogRequest request) {
+<span class="fc" id="L59">        Project project = getProjectByIdentifier(request.getProjectName());</span>
+<span class="fc" id="L60">        Task task = getTaskByTitle(project, request.getTaskTitle());</span>
+<span class="fc" id="L61">        User employee = getEmployeeByUsername(request.getEmployeeUsername());</span>
+<span class="fc" id="L62">    enforceWorkLogCreationPermissions(task, employee);</span>
+<span class="fc" id="L63">        validateTaskAssignment(task, employee);</span>
+<span class="fc" id="L64">        WorkLog workLog = new WorkLog(</span>
+                null,
+<span class="fc" id="L66">                UUID.randomUUID().toString(),</span>
+                task,
+                employee,
+<span class="fc" id="L69">                request.getDate(),</span>
+<span class="fc" id="L70">                request.getHoursWorked()</span>
+        );
+<span class="fc" id="L72">        WorkLog saved = workLogRepository.save(workLog);</span>
+<span class="fc" id="L73">        recalculateAggregates(task);</span>
+<span class="fc" id="L74">        return workLogMapper.toResponse(saved);</span>
+    }
+
+    @Override
+    public WorkLogResponse update(String publicId, WorkLogRequest request) {
+<span class="nc" id="L79">        WorkLog workLog = getWorkLog(publicId);</span>
+<span class="nc" id="L80">    enforceWorkLogMutationPermissions(workLog);</span>
+<span class="nc" id="L81">        Task previousTask = workLog.getTask();</span>
+<span class="nc" id="L82">        Project project = getProjectByIdentifier(request.getProjectName());</span>
+<span class="nc" id="L83">        Task task = getTaskByTitle(project, request.getTaskTitle());</span>
+<span class="nc" id="L84">        User employee = getEmployeeByUsername(request.getEmployeeUsername());</span>
+<span class="nc" id="L85">    enforceWorkLogCreationPermissions(task, employee);</span>
+<span class="nc" id="L86">        validateTaskAssignment(task, employee);</span>
+<span class="nc" id="L87">        workLog.setTask(task);</span>
+<span class="nc" id="L88">        workLog.setEmployee(employee);</span>
+<span class="nc" id="L89">        workLog.setDate(request.getDate());</span>
+<span class="nc" id="L90">        workLog.setHoursWorked(request.getHoursWorked());</span>
+<span class="nc" id="L91">        WorkLog saved = workLogRepository.save(workLog);</span>
+<span class="nc bnc" id="L92" title="All 2 branches missed.">        if (!previousTask.getId().equals(task.getId())) {</span>
+<span class="nc" id="L93">            recalculateAggregates(previousTask);</span>
+        }
+<span class="nc" id="L95">        recalculateAggregates(task);</span>
+<span class="nc" id="L96">        return workLogMapper.toResponse(saved);</span>
+    }
+
+    @Override
+    public void delete(String publicId) {
+<span class="nc" id="L101">        WorkLog workLog = getWorkLog(publicId);</span>
+<span class="nc" id="L102">        Task task = workLog.getTask();</span>
+<span class="nc" id="L103">        workLogRepository.delete(workLog);</span>
+<span class="nc" id="L104">        recalculateAggregates(task);</span>
+<span class="nc" id="L105">    }</span>
+
+    @Override
+    @Transactional(readOnly = true)
+    public WorkLogResponse getById(String publicId) {
+<span class="nc" id="L110">        return workLogMapper.toResponse(getWorkLog(publicId));</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;WorkLogResponse&gt; getAll() {
+<span class="nc" id="L116">        return workLogRepository.findAll().stream()</span>
+<span class="nc" id="L117">                .map(workLogMapper::toResponse)</span>
+<span class="nc" id="L118">                .toList();</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;WorkLogResponse&gt; getByTask(String taskIdentifier, String projectName) {
+<span class="nc" id="L124">        Task task = getTaskByIdentifier(taskIdentifier, projectName);</span>
+<span class="nc" id="L125">        return workLogRepository.findAllByTask(task).stream()</span>
+<span class="nc" id="L126">                .map(workLogMapper::toResponse)</span>
+<span class="nc" id="L127">                .toList();</span>
+    }
+
+    private WorkLog getWorkLog(String publicId) {
+<span class="nc" id="L131">        return workLogRepository.findByPublicId(publicId)</span>
+<span class="nc" id="L132">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Work log not found&quot;));</span>
+    }
+
+    private Project getProjectByIdentifier(String identifier) {
+<span class="fc" id="L136">        return projectRepository.findByPublicId(identifier)</span>
+<span class="fc" id="L137">                .orElseGet(() -&gt; projectRepository.findByName(identifier)</span>
+<span class="pc" id="L138">                        .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Project not found&quot;)));</span>
+    }
+
+    private Task getTaskByIdentifier(String identifier, String projectName) {
+<span class="nc" id="L142">        return taskRepository.findByPublicId(identifier)</span>
+<span class="nc" id="L143">                .orElseGet(() -&gt; {</span>
+<span class="nc bnc" id="L144" title="All 4 branches missed.">                    if (projectName == null || projectName.isBlank()) {</span>
+<span class="nc" id="L145">                        throw new BusinessException(&quot;Project name is required when searching by task title&quot;);</span>
+                    }
+<span class="nc" id="L147">                    Project project = getProjectByIdentifier(projectName);</span>
+<span class="nc" id="L148">                    return taskRepository.findByTitleAndProject(identifier, project)</span>
+<span class="nc" id="L149">                            .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Task not found&quot;));</span>
+                });
+    }
+
+    private Task getTaskByTitle(Project project, String title) {
+<span class="fc" id="L154">        return taskRepository.findByTitleAndProject(title, project)</span>
+<span class="pc" id="L155">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Task not found&quot;));</span>
+    }
+
+    private User getEmployeeByUsername(String username) {
+<span class="fc" id="L159">        return userRepository.findByUsername(username)</span>
+<span class="pc" id="L160">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Employee not found&quot;));</span>
+    }
+
+    private void validateTaskAssignment(Task task, User employee) {
+<span class="fc bfc" id="L164" title="All 2 branches covered.">        if (!task.getAssignedEmployee().getId().equals(employee.getId())) {</span>
+<span class="fc" id="L165">            throw new BusinessException(&quot;Work log employee must match task assignee&quot;);</span>
+        }
+<span class="fc" id="L167">    }</span>
+
+    private void recalculateAggregates(Task task) {
+<span class="fc" id="L170">        BigDecimal taskHours = workLogRepository.sumHoursByTask(task);</span>
+<span class="fc" id="L171">        task.setTotalLoggedHours(taskHours);</span>
+<span class="fc" id="L172">        taskRepository.save(task);</span>
+
+<span class="fc" id="L174">        Project project = task.getProject();</span>
+<span class="fc" id="L175">        BigDecimal projectHours = workLogRepository.sumHoursByProject(project);</span>
+<span class="fc" id="L176">        project.setTotalWorkedHours(projectHours);</span>
+<span class="fc" id="L177">        projectRepository.save(project);</span>
+
+<span class="fc" id="L179">        BigDecimal remainingBudget = project.getBudget().subtract(project.getHourlyRate().multiply(projectHours));</span>
+<span class="pc bpc" id="L180" title="1 of 2 branches missed.">        boolean overBudget = remainingBudget.signum() &lt; 0;</span>
+<span class="fc" id="L181">    Report report = reportRepository.findByProject(project)</span>
+<span class="pc" id="L182">        .orElseGet(() -&gt; new Report(null, UUID.randomUUID().toString(), project,</span>
+<span class="nc" id="L183">            project.getTotalEstimatedHours(), projectHours, remainingBudget, overBudget, new ArrayList&lt;&gt;()));</span>
+<span class="fc" id="L184">        report.setTotalEstimatedHours(project.getTotalEstimatedHours());</span>
+<span class="fc" id="L185">        report.setTotalWorkedHours(projectHours);</span>
+<span class="fc" id="L186">        report.setRemainingBudget(remainingBudget);</span>
+<span class="fc" id="L187">        report.setOverBudget(overBudget);</span>
+<span class="fc" id="L188">        reportRepository.save(report);</span>
+<span class="fc" id="L189">    }</span>
+
+    private void enforceWorkLogCreationPermissions(Task task, User employee) {
+<span class="fc" id="L192">        UserRole role = authenticatedUserService.getCurrentRole().orElse(null);</span>
+<span class="fc bfc" id="L193" title="All 2 branches covered.">        if (role != UserRole.EMPLOYEE) {</span>
+<span class="fc" id="L194">            return;</span>
+        }
+<span class="fc" id="L196">        String username = authenticatedUserService.getCurrentUsername()</span>
+<span class="pc" id="L197">                .orElseThrow(() -&gt; new BusinessException(&quot;Unable to determine current user&quot;));</span>
+<span class="pc bpc" id="L198" title="1 of 2 branches missed.">        if (!username.equals(employee.getUsername())) {</span>
+<span class="fc" id="L199">            throw new BusinessException(&quot;Employees can only log hours for themselves&quot;);</span>
+        }
+<span class="nc bnc" id="L201" title="All 2 branches missed.">        if (!task.getAssignedEmployee().getUsername().equals(username)) {</span>
+<span class="nc" id="L202">            throw new BusinessException(&quot;Employees can only log hours for their assigned tasks&quot;);</span>
+        }
+<span class="nc" id="L204">    }</span>
+
+    private void enforceWorkLogMutationPermissions(WorkLog workLog) {
+<span class="nc" id="L207">        UserRole role = authenticatedUserService.getCurrentRole().orElse(null);</span>
+<span class="nc bnc" id="L208" title="All 2 branches missed.">        if (role != UserRole.EMPLOYEE) {</span>
+<span class="nc" id="L209">            return;</span>
+        }
+<span class="nc" id="L211">        String username = authenticatedUserService.getCurrentUsername()</span>
+<span class="nc" id="L212">                .orElseThrow(() -&gt; new BusinessException(&quot;Unable to determine current user&quot;));</span>
+<span class="nc bnc" id="L213" title="All 2 branches missed.">        if (!workLog.getEmployee().getUsername().equals(username)) {</span>
+<span class="nc" id="L214">            throw new BusinessException(&quot;Employees can only modify their own work logs&quot;);</span>
+        }
+<span class="nc" id="L216">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

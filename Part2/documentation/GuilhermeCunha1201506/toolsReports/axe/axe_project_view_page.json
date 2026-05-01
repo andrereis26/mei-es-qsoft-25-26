@@ -1,0 +1,93 @@
+{
+  "url": "http://localhost:9000/project/1",
+  "extensionVersion": "4.117.0",
+  "axeVersion": "4.10.3",
+  "standard": "WCAG 2.1 AA",
+  "testingStartDate": "2025-11-29T16:09:15.939Z",
+  "testingEndDate": "2025-11-29T16:09:16.211Z",
+  "bestPracticesEnabled": false,
+  "experimentalEnabled": false,
+  "issueSummary": {
+    "critical": 0,
+    "serious": 1,
+    "moderate": 0,
+    "minor": 0,
+    "bestPractices": 0,
+    "needsReview": 0
+  },
+  "remainingTestingSummary": {
+    "run": false
+  },
+  "igtSummary": [],
+  "failedRules": [
+    {
+      "name": "color-contrast",
+      "count": 1,
+      "mode": "automated"
+    }
+  ],
+  "needsReview": [],
+  "source": {
+    "productName": "axe-devtools-html",
+    "productVersion": "4.117.0",
+    "productComponentName": "extension-chrome"
+  },
+  "testDetails": {
+    "testId": "3cc26507-c0a1-4c35-be2b-458e116f5db0",
+    "testName": "projectManagementViewProjectPage",
+    "axeVersion": "4.10.3",
+    "engine": "axe-core",
+    "standard": "WCAG 2.1 AA",
+    "createdBy": "cunhagui17@gmail.com",
+    "startDate": "2025-11-29T16:09:15.939Z",
+    "endDate": "2025-11-29T16:09:16.211Z",
+    "bestPracticesEnabled": false,
+    "experimentalEnabled": false,
+    "integrationTestId": null
+  },
+  "allIssues": [
+    {
+      "issueId": "6b0cdade-252b-4224-95d2-f5924e001c1a",
+      "ruleId": "color-contrast",
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=AxeChrome",
+      "impact": "serious",
+      "needsReview": false,
+      "isManual": false,
+      "isAdvanced": false,
+      "selector": [
+        "a[href=\"\"] > span"
+      ],
+      "summary": "Fix any of the following:\\n  Element has insufficient color contrast of 3.12 (foreground color: #fefefe, background color: #b58585, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "source": "<span>Development</span>",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT"
+      ],
+      "igt": "",
+      "testName": "projectManagementViewProjectPage",
+      "shareURL": null,
+      "createdAt": "2025-11-29T16:09:16.212Z",
+      "isExperimental": false,
+      "foundBy": "cunhagui17@gmail.com",
+      "manifestId": null,
+      "integrationUrl": null,
+      "igtId": null,
+      "groupId": "3cc26507-c0a1-4c35-be2b-458e116f5db0",
+      "isIgnored": false,
+      "ignoreReason": null,
+      "ignoreNotes": null,
+      "testUrl": "http://localhost:9000/project/1",
+      "axeVersion": "4.10.3",
+      "testPageTitle": "projectManagement",
+      "screenshotURL": "https://axe.deque.com/api/screenshots/4d31d488-65ff-425a-8953-802d0fcb570b"
+    }
+  ]
+}

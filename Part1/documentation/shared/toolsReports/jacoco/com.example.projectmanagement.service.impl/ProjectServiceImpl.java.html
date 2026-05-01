@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProjectServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.service.impl</a> &gt; <span class="el_source">ProjectServiceImpl.java</span></div><h1>ProjectServiceImpl.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.service.impl;
+
+import com.example.projectmanagement.dto.request.ProjectRequest;
+import com.example.projectmanagement.dto.response.ProjectResponse;
+import com.example.projectmanagement.exception.BusinessException;
+import com.example.projectmanagement.exception.ResourceNotFoundException;
+import com.example.projectmanagement.mapper.ProjectMapper;
+import com.example.projectmanagement.model.Project;
+import com.example.projectmanagement.model.Report;
+import com.example.projectmanagement.model.User;
+import com.example.projectmanagement.model.enums.UserRole;
+import com.example.projectmanagement.repository.ProjectRepository;
+import com.example.projectmanagement.repository.ReportRepository;
+import com.example.projectmanagement.repository.UserRepository;
+import com.example.projectmanagement.service.ProjectService;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Service
+@Transactional
+public class ProjectServiceImpl implements ProjectService {
+
+    private final ProjectRepository projectRepository;
+    private final UserRepository userRepository;
+    private final ReportRepository reportRepository;
+    private final ProjectMapper projectMapper;
+
+    public ProjectServiceImpl(ProjectRepository projectRepository,
+                              UserRepository userRepository,
+                              ReportRepository reportRepository,
+<span class="fc" id="L37">                              ProjectMapper projectMapper) {</span>
+<span class="fc" id="L38">        this.projectRepository = projectRepository;</span>
+<span class="fc" id="L39">        this.userRepository = userRepository;</span>
+<span class="fc" id="L40">        this.reportRepository = reportRepository;</span>
+<span class="fc" id="L41">        this.projectMapper = projectMapper;</span>
+<span class="fc" id="L42">    }</span>
+
+    @Override
+    public ProjectResponse create(ProjectRequest request) {
+<span class="fc" id="L46">        validateProjectBusinessRules(request);</span>
+<span class="pc bpc" id="L47" title="1 of 2 branches missed.">        if (projectRepository.existsByName(request.getName())) {</span>
+<span class="nc" id="L48">            throw new BusinessException(&quot;Project name already exists&quot;);</span>
+        }
+<span class="fc" id="L50">    User manager = getManagerByUsername(request.getManagerUsername());</span>
+<span class="fc" id="L51">        Project project = new Project(</span>
+                null,
+<span class="fc" id="L53">                UUID.randomUUID().toString(),</span>
+<span class="fc" id="L54">                request.getName(),</span>
+<span class="fc" id="L55">                request.getDeadline(),</span>
+<span class="fc" id="L56">                request.getBudget(),</span>
+<span class="fc" id="L57">                request.getHourlyRate(),</span>
+<span class="fc" id="L58">                request.getTotalEstimatedHours(),</span>
+                BigDecimal.ZERO,
+                manager
+        );
+<span class="fc" id="L62">        Project saved = projectRepository.save(project);</span>
+<span class="fc" id="L63">        Report report = createOrUpdateReportForProject(saved);</span>
+<span class="fc" id="L64">        return projectMapper.toResponse(saved, report);</span>
+    }
+
+    @Override
+    public ProjectResponse update(String publicId, ProjectRequest request) {
+<span class="fc" id="L69">        validateProjectBusinessRules(request);</span>
+<span class="fc" id="L70">        Project project = getProjectEntity(publicId);</span>
+<span class="pc bpc" id="L71" title="2 of 4 branches missed.">        if (!project.getName().equals(request.getName()) &amp;&amp; projectRepository.existsByName(request.getName())) {</span>
+<span class="nc" id="L72">            throw new BusinessException(&quot;Project name already exists&quot;);</span>
+        }
+<span class="fc" id="L74">    User manager = getManagerByUsername(request.getManagerUsername());</span>
+<span class="fc" id="L75">        project.setName(request.getName());</span>
+<span class="fc" id="L76">        project.setDeadline(request.getDeadline());</span>
+<span class="fc" id="L77">        project.setBudget(request.getBudget());</span>
+<span class="fc" id="L78">        project.setHourlyRate(request.getHourlyRate());</span>
+<span class="fc" id="L79">        project.setTotalEstimatedHours(request.getTotalEstimatedHours());</span>
+<span class="fc" id="L80">        project.setManager(manager);</span>
+<span class="fc" id="L81">        Project saved = projectRepository.save(project);</span>
+<span class="fc" id="L82">        Report report = createOrUpdateReportForProject(saved);</span>
+<span class="fc" id="L83">        return projectMapper.toResponse(saved, report);</span>
+    }
+
+    @Override
+    public void delete(String publicId) {
+<span class="nc" id="L88">        Project project = getProjectEntity(publicId);</span>
+<span class="nc" id="L89">        reportRepository.findByProject(project).ifPresent(reportRepository::delete);</span>
+<span class="nc" id="L90">        projectRepository.delete(project);</span>
+<span class="nc" id="L91">    }</span>
+
+    @Override
+    @Transactional(readOnly = true)
+    public ProjectResponse getById(String publicId) {
+<span class="fc" id="L96">        Project project = getProjectEntity(publicId);</span>
+<span class="fc" id="L97">        Report report = reportRepository.findByProject(project).orElse(null);</span>
+<span class="fc" id="L98">        return projectMapper.toResponse(project, report);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;ProjectResponse&gt; getAll() {
+<span class="nc" id="L104">        return projectRepository.findAll().stream()</span>
+<span class="nc" id="L105">                .map(project -&gt; projectMapper.toResponse(project, reportRepository.findByProject(project).orElse(null)))</span>
+<span class="nc" id="L106">                .toList();</span>
+    }
+
+    public void updateTotals(Project project, BigDecimal totalWorkedHours) {
+<span class="nc" id="L110">        project.setTotalWorkedHours(totalWorkedHours);</span>
+<span class="nc" id="L111">        projectRepository.save(project);</span>
+<span class="nc" id="L112">        createOrUpdateReportForProject(project);</span>
+<span class="nc" id="L113">    }</span>
+
+    private void validateProjectBusinessRules(ProjectRequest request) {
+<span class="pc bpc" id="L116" title="1 of 4 branches missed.">        if (request.getDeadline() != null &amp;&amp; !request.getDeadline().isAfter(LocalDate.now())) {</span>
+<span class="fc" id="L117">            throw new BusinessException(&quot;Project deadline must be in the future&quot;);</span>
+        }
+<span class="fc" id="L119">    }</span>
+
+    private User getManagerByUsername(String username) {
+<span class="fc" id="L122">        User manager = userRepository.findByUsername(username)</span>
+<span class="pc" id="L123">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Manager not found&quot;));</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">        if (manager.getRole() == UserRole.EMPLOYEE) {</span>
+<span class="fc" id="L125">            throw new BusinessException(&quot;Assigned manager must have MANAGER or ADMIN role&quot;);</span>
+        }
+<span class="fc" id="L127">        return manager;</span>
+    }
+
+    private Project getProjectEntity(String publicId) {
+<span class="fc" id="L131">        return projectRepository.findByPublicId(publicId)</span>
+<span class="pc" id="L132">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Project not found&quot;));</span>
+    }
+
+    private Report createOrUpdateReportForProject(Project project) {
+<span class="fc" id="L136">        BigDecimal remainingBudget = project.getBudget()</span>
+<span class="fc" id="L137">                .subtract(project.getHourlyRate().multiply(project.getTotalWorkedHours()));</span>
+<span class="pc bpc" id="L138" title="1 of 2 branches missed.">        boolean overBudget = remainingBudget.signum() &lt; 0;</span>
+<span class="fc" id="L139">    Report report = reportRepository.findByProject(project)</span>
+<span class="fc" id="L140">        .orElseGet(() -&gt; new Report(null, UUID.randomUUID().toString(), project,</span>
+<span class="fc" id="L141">            project.getTotalEstimatedHours(), project.getTotalWorkedHours(), remainingBudget, overBudget, new ArrayList&lt;&gt;()));</span>
+<span class="fc" id="L142">        report.setTotalEstimatedHours(project.getTotalEstimatedHours());</span>
+<span class="fc" id="L143">        report.setTotalWorkedHours(project.getTotalWorkedHours());</span>
+<span class="fc" id="L144">        report.setRemainingBudget(remainingBudget);</span>
+<span class="fc" id="L145">        report.setOverBudget(overBudget);</span>
+<span class="fc" id="L146">        return reportRepository.save(report);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

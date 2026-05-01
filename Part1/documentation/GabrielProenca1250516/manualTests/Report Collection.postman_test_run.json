@@ -1,0 +1,1208 @@
+{
+	"id": "13a1d905-9d96-4514-9209-4239f4d0e707",
+	"name": "Report Collection",
+	"timestamp": "2025-11-05T22:19:31.251Z",
+	"collection_id": "49543490-e28bf548-fa48-4cfb-aed6-1c27495702de",
+	"folder_id": 0,
+	"environment_id": "30974898-700a3790-b225-4095-92bc-71600d1ed5fb",
+	"totalPass": 95,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2025-11-05T22:19:28.279Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "0be1b743-1b9f-436a-a19d-d872d01c8c7f",
+			"name": "LoginAdmin",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 86,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				86
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "360f134e-ac69-4fdc-9582-ee6fb4cd0c9f",
+			"name": "LoginManager",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 80,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				80
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "add39d02-8c1e-4c21-95be-2765c8539477",
+			"name": "LoginEmployee1",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 80,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				80
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "ff4d970a-a541-423e-90af-71857e5ab902",
+			"name": "Create Report 201 Copy",
+			"url": "http://localhost:8080/api/reports",
+			"time": 17,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Status code is 201": true,
+				"Response is valid JSON object": true,
+				"Response contains all expected keys": true,
+				"Response has 'id' field as REP-xxx or UUID": true,
+				"'project' object has expected fields": true,
+				"Numeric fields are valid": true,
+				"'overBudget' is a boolean": true,
+				"'comments' is an array": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON object": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains all expected keys": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has 'id' field as REP-xxx or UUID": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'project' object has expected fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Numeric fields are valid": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'overBudget' is a boolean": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'comments' is an array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				17
+			],
+			"allTests": [
+				{
+					"Status code is 201": true,
+					"Response is valid JSON object": true,
+					"Response contains all expected keys": true,
+					"Response has 'id' field as REP-xxx or UUID": true,
+					"'project' object has expected fields": true,
+					"Numeric fields are valid": true,
+					"'overBudget' is a boolean": true,
+					"'comments' is an array": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "46ed65be-93f2-4dc9-a6d6-31b9ffc0394f",
+			"name": "Create Report 400 Copy",
+			"url": "http://localhost:8080/api/reports",
+			"time": 7,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400": true,
+				"Response is valid JSON object": true,
+				"Response contains all expected keys": true,
+				"'error' field is correct": true,
+				"'status' field equals 400": true,
+				"'errors' object has expected fields": true,
+				"Each validation message is a non-empty string": true,
+				"Timestamp field is a valid ISO date": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON object": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains all expected keys": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'error' field is correct": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'status' field equals 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'errors' object has expected fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Each validation message is a non-empty string": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Timestamp field is a valid ISO date": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status code is 400": true,
+					"Response is valid JSON object": true,
+					"Response contains all expected keys": true,
+					"'error' field is correct": true,
+					"'status' field equals 400": true,
+					"'errors' object has expected fields": true,
+					"Each validation message is a non-empty string": true,
+					"Timestamp field is a valid ISO date": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "7e4b8bd4-37c7-4a56-9c1f-e6a0f7741543",
+			"name": "Create Report 401 Copy",
+			"url": "http://localhost:8080/api/reports",
+			"time": 4,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Response is valid JSON object if present": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON object if present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				4
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Response is valid JSON object if present": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "b30896fc-eb6d-4e70-abe5-78db3a1e1730",
+			"name": "Create Report 403 Copy",
+			"url": "http://localhost:8080/api/reports",
+			"time": 6,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Status code is 403": true,
+				"Response body contains required fields": true,
+				"Fields have correct types and values": true,
+				"Timestamp is valid ISO date": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains required fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Fields have correct types and values": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Timestamp is valid ISO date": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status code is 403": true,
+					"Response body contains required fields": true,
+					"Fields have correct types and values": true,
+					"Timestamp is valid ISO date": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "87737a9e-48f5-4a88-8ae8-c8949d8d053d",
+			"name": "Create Report 404 Copy",
+			"url": "http://localhost:8080/api/reports",
+			"time": 8,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 404": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "ea71f0ec-9f0a-4455-b20c-044f059c6508",
+			"name": "Update Report 200 Copy",
+			"url": "http://localhost:8080/api/reports/9d111a3d-752e-4027-a293-4ffe08f5ad49",
+			"time": 21,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response is valid JSON object": true,
+				"Response contains all expected keys": true,
+				"Response has 'id' field as string": true,
+				"'project' object has expected fields": true,
+				"Numeric fields are valid": true,
+				"'overBudget' is a boolean": true,
+				"'comments' is an array": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON object": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains all expected keys": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has 'id' field as string": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'project' object has expected fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Numeric fields are valid": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'overBudget' is a boolean": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'comments' is an array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response is valid JSON object": true,
+					"Response contains all expected keys": true,
+					"Response has 'id' field as string": true,
+					"'project' object has expected fields": true,
+					"Numeric fields are valid": true,
+					"'overBudget' is a boolean": true,
+					"'comments' is an array": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "013f0a2d-61cf-46ef-a141-62fc85455e29",
+			"name": "Update Report 400 Copy",
+			"url": "http://localhost:8080/api/reports/9d111a3d-752e-4027-a293-4ffe08f5ad49",
+			"time": 7,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400": true,
+				"Response is valid JSON object": true,
+				"Response contains all expected keys": true,
+				"'error' field is correct": true,
+				"'status' field equals 400": true,
+				"'errors' object has expected fields": true,
+				"Each validation message is a non-empty string": true,
+				"Timestamp field is a valid ISO date": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON object": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains all expected keys": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'error' field is correct": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'status' field equals 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'errors' object has expected fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Each validation message is a non-empty string": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Timestamp field is a valid ISO date": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status code is 400": true,
+					"Response is valid JSON object": true,
+					"Response contains all expected keys": true,
+					"'error' field is correct": true,
+					"'status' field equals 400": true,
+					"'errors' object has expected fields": true,
+					"Each validation message is a non-empty string": true,
+					"Timestamp field is a valid ISO date": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "c5829561-30f0-49d4-bc55-08cda0d1cb69",
+			"name": "Update Report 401 Copy",
+			"url": "http://localhost:8080/api/reports/9d111a3d-752e-4027-a293-4ffe08f5ad49",
+			"time": 3,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Response is valid JSON object if present": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON object if present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				3
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Response is valid JSON object if present": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "0d362f6e-c165-43b5-91ec-571f29f916df",
+			"name": "Update Report 403 Copy",
+			"url": "http://localhost:8080/api/reports/9d111a3d-752e-4027-a293-4ffe08f5ad49",
+			"time": 8,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Status code is 403": true,
+				"Response body contains required fields": true,
+				"Fields have correct types and values": true,
+				"Timestamp is valid ISO date": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains required fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Fields have correct types and values": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Timestamp is valid ISO date": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 403": true,
+					"Response body contains required fields": true,
+					"Fields have correct types and values": true,
+					"Timestamp is valid ISO date": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "b670e7c3-86d8-493d-8125-7f5fd9d272c8",
+			"name": "Update Report 404 Copy",
+			"url": "http://localhost:8080/api/reports/NonExistentProject",
+			"time": 9,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				9
+			],
+			"allTests": [
+				{
+					"Status code is 404": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "7ed1628a-de10-4365-a3c3-cd3171d3f70f",
+			"name": "Get Reports 200 Copy",
+			"url": "http://localhost:8080/api/reports",
+			"time": 9,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response is valid JSON array": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				9
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response is valid JSON array": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "5b441fe6-fc84-4c35-84bd-49f30c64756a",
+			"name": "Get Reports 401 Copy",
+			"url": "http://localhost:8080/api/reports/81927f0d-e7e0-4ecd-9084-52e1e75576a5",
+			"time": 2,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Response is valid JSON object if present": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON object if present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Response is valid JSON object if present": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "ac1bf907-bd2c-4e8b-a0c5-725babb46486",
+			"name": "Get Report by id 200 Copy",
+			"url": "http://localhost:8080/api/reports/81927f0d-e7e0-4ecd-9084-52e1e75576a5",
+			"time": 10,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response is valid JSON object": true,
+				"Response contains all expected keys": true,
+				"'id' matches request": true,
+				"'project.name' is valid": true,
+				"'comments' is an array": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON object": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains all expected keys": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'id' matches request": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'project.name' is valid": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'comments' is an array": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response is valid JSON object": true,
+					"Response contains all expected keys": true,
+					"'id' matches request": true,
+					"'project.name' is valid": true,
+					"'comments' is an array": true
+				}
+			]
+		},
+		{
+			"id": "3d64ae4f-36e6-49ed-8421-33a9cbc1938a",
+			"name": "Get Report by id 401 Copy",
+			"url": "http://localhost:8080/api/reports/81927f0d-e7e0-4ecd-9084-52e1e75576a5",
+			"time": 2,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Response is valid JSON object if present": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON object if present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Response is valid JSON object if present": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "2d75240c-d9ec-4a4c-b3e8-2b9b32c9b326",
+			"name": "Get Report by id 404 Copy",
+			"url": "http://localhost:8080/api/reports/a73e29b2-2213-4061-beb2-f3f7646b0c6f133",
+			"time": 6,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status code is 404": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "c56badde-5a99-407f-baea-2097fa4a8570",
+			"name": "Get Report by Project id 200 Copy",
+			"url": "http://localhost:8080/api/reports/project/9d111a3d-752e-4027-a293-4ffe08f5ad49",
+			"time": 10,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response is valid JSON object": true,
+				"Response contains all expected keys": true,
+				"'project.name' matches identifier": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON object": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains all expected keys": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'project.name' matches identifier": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response is valid JSON object": true,
+					"Response contains all expected keys": true,
+					"'project.name' matches identifier": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "3557b57d-4b77-4cab-a70b-8beb465d12a5",
+			"name": "Get Report by Project id 401 Copy",
+			"url": "http://localhost:8080/api/reports/81927f0d-e7e0-4ecd-9084-52e1e75576a5",
+			"time": 2,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Response is valid JSON object if present": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON object if present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Response is valid JSON object if present": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "6d48e7d5-c338-4bd5-ab75-f1c3f270cd4c",
+			"name": "Get Report by Project id 404 Copy",
+			"url": "http://localhost:8080/api/reports/1231245-345-3453453",
+			"time": 7,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status code is 404": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "7fb7c81f-fec8-4b09-a655-439580c37ff0",
+			"name": "Delete Report 204 Copy",
+			"url": "http://localhost:8080/api/reports/81927f0d-e7e0-4ecd-9084-52e1e75576a5",
+			"time": 8,
+			"responseCode": {
+				"code": 204,
+				"name": "No Content"
+			},
+			"tests": {
+				"Status code is 204": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 204": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 204": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "c17bbaf2-e0b6-4a5a-8c37-68c5cf337320",
+			"name": "Delete Report 401 Copy",
+			"url": "http://localhost:8080/api/reports/81927f0d-e7e0-4ecd-9084-52e1e75576a5",
+			"time": 2,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Response is valid JSON object if present": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON object if present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Response is valid JSON object if present": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "668f0683-470d-4ec6-9119-192b14f45954",
+			"name": "Delete Report 403 Copy",
+			"url": "http://localhost:8080/api/reports/81927f0d-e7e0-4ecd-9084-52e1e75576a5",
+			"time": 5,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Status code is 403": true,
+				"Response body contains required fields": true,
+				"Fields have correct types and values": true,
+				"Timestamp is valid ISO date": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains required fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Fields have correct types and values": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Timestamp is valid ISO date": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status code is 403": true,
+					"Response body contains required fields": true,
+					"Fields have correct types and values": true,
+					"Timestamp is valid ISO date": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "2059ca58-d8ad-4cff-888d-a232b809ee27",
+			"name": "Delete Report 404 Copy",
+			"url": "http://localhost:8080/api/reports/7cf15c11-d9ce-43e6-b025-fbb720180bcb23345",
+			"time": 7,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status code is 404": true,
+					"Response time is below 500ms": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 406,
+	"collection": {
+		"requests": [
+			{
+				"id": "0be1b743-1b9f-436a-a19d-d872d01c8c7f",
+				"method": "POST"
+			},
+			{
+				"id": "360f134e-ac69-4fdc-9582-ee6fb4cd0c9f",
+				"method": "POST"
+			},
+			{
+				"id": "add39d02-8c1e-4c21-95be-2765c8539477",
+				"method": "POST"
+			},
+			{
+				"id": "ff4d970a-a541-423e-90af-71857e5ab902",
+				"method": "POST"
+			},
+			{
+				"id": "46ed65be-93f2-4dc9-a6d6-31b9ffc0394f",
+				"method": "POST"
+			},
+			{
+				"id": "7e4b8bd4-37c7-4a56-9c1f-e6a0f7741543",
+				"method": "POST"
+			},
+			{
+				"id": "b30896fc-eb6d-4e70-abe5-78db3a1e1730",
+				"method": "POST"
+			},
+			{
+				"id": "87737a9e-48f5-4a88-8ae8-c8949d8d053d",
+				"method": "POST"
+			},
+			{
+				"id": "ea71f0ec-9f0a-4455-b20c-044f059c6508",
+				"method": "PUT"
+			},
+			{
+				"id": "013f0a2d-61cf-46ef-a141-62fc85455e29",
+				"method": "PUT"
+			},
+			{
+				"id": "c5829561-30f0-49d4-bc55-08cda0d1cb69",
+				"method": "PUT"
+			},
+			{
+				"id": "0d362f6e-c165-43b5-91ec-571f29f916df",
+				"method": "PUT"
+			},
+			{
+				"id": "b670e7c3-86d8-493d-8125-7f5fd9d272c8",
+				"method": "PUT"
+			},
+			{
+				"id": "7ed1628a-de10-4365-a3c3-cd3171d3f70f",
+				"method": "GET"
+			},
+			{
+				"id": "5b441fe6-fc84-4c35-84bd-49f30c64756a",
+				"method": "GET"
+			},
+			{
+				"id": "ac1bf907-bd2c-4e8b-a0c5-725babb46486",
+				"method": "GET"
+			},
+			{
+				"id": "3d64ae4f-36e6-49ed-8421-33a9cbc1938a",
+				"method": "GET"
+			},
+			{
+				"id": "2d75240c-d9ec-4a4c-b3e8-2b9b32c9b326",
+				"method": "GET"
+			},
+			{
+				"id": "c56badde-5a99-407f-baea-2097fa4a8570",
+				"method": "GET"
+			},
+			{
+				"id": "3557b57d-4b77-4cab-a70b-8beb465d12a5",
+				"method": "GET"
+			},
+			{
+				"id": "6d48e7d5-c338-4bd5-ab75-f1c3f270cd4c",
+				"method": "GET"
+			},
+			{
+				"id": "7fb7c81f-fec8-4b09-a655-439580c37ff0",
+				"method": "DELETE"
+			},
+			{
+				"id": "c17bbaf2-e0b6-4a5a-8c37-68c5cf337320",
+				"method": "DELETE"
+			},
+			{
+				"id": "668f0683-470d-4ec6-9119-192b14f45954",
+				"method": "DELETE"
+			},
+			{
+				"id": "2059ca58-d8ad-4cff-888d-a232b809ee27",
+				"method": "DELETE"
+			}
+		]
+	}
+}

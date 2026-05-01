@@ -1,0 +1,1555 @@
+{
+	"info": {
+		"_postman_id": "e28bf548-fa48-4cfb-aed6-1c27495702de",
+		"name": "Report Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49543490"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "LoginAdmin",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// parse the response body as JSON\r",
+									"var response = pm.response.json();\r",
+									"\r",
+									"// store the accessToken in an environment variable\r",
+									"pm.environment.set(\"accessToken\", response.accessToken);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"username\": \"{{adminUser}}\",\r\n \"password\": \"{{adminPassword}}\"   \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}auth/login",
+							"host": [
+								"{{baseUrl}}auth"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "LoginManager",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// parse the response body as JSON\r",
+									"var response = pm.response.json();\r",
+									"\r",
+									"// store the accessToken in an environment variable\r",
+									"pm.environment.set(\"managerAccessToken\", response.accessToken);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"username\": \"{{manager1User}}\",\r\n \"password\": \"{{manager1Password}}\"   \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}auth/login",
+							"host": [
+								"{{baseUrl}}auth"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "LoginEmployee1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// parse the response body as JSON\r",
+									"var response = pm.response.json();\r",
+									"\r",
+									"// store the accessToken in an environment variable\r",
+									"pm.environment.set(\"employeeAccessToken\", response.accessToken);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"username\": \"{{employee1User}}\",\r\n \"password\": \"{{employee1Password}}\"   \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}auth/login",
+							"host": [
+								"{{baseUrl}}auth"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Report",
+			"item": [
+				{
+					"name": "Create Report 201 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    let res = pm.response.json();",
+									"    if (res.id) {",
+									"        pm.collectionVariables.set(\"reportId\", res.id);",
+									"    }",
+									"    if (res.project && res.project.id) {",
+									"        pm.collectionVariables.set(\"projectIdentifier\", res.project.id);",
+									"    }",
+									"}",
+									"",
+									"//  1. Status code check",
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"//  2. Response body is valid JSON",
+									"pm.test(\"Response is valid JSON object\", function () {",
+									"    const res = pm.response.json();",
+									"    pm.expect(res).to.be.an(\"object\");",
+									"});",
+									"",
+									"//  3. Response has required fields (based on ReportResponse structure)",
+									"pm.test(\"Response contains all expected keys\", function () {",
+									"    const res = pm.response.json();",
+									"    const expectedKeys = [\"id\", \"project\", \"totalEstimatedHours\", \"totalWorkedHours\", \"remainingBudget\", \"overBudget\", \"comments\"];",
+									"    pm.expect(res).to.have.all.keys(expectedKeys);",
+									"});",
+									"",
+									"//  4. 'id' field exists and is a string (public ID like \"REP-xxx\" or UUID)",
+									"pm.test(\"Response has 'id' field as REP-xxx or UUID\", function () {",
+									"    const res = pm.response.json();",
+									"    pm.expect(res.id).to.be.a(\"string\");",
+									"    const uuidRegex = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;",
+									"    const repRegex = /^REP-/;",
+									"    pm.expect(",
+									"        uuidRegex.test(res.id) || repRegex.test(res.id),",
+									"        `id should be a UUID or start with 'REP-' but got: ${res.id}`",
+									"    ).to.be.true;",
+									"});",
+									"",
+									"//  5. 'project' object has expected subfields (based on ProjectResponse)",
+									"pm.test(\"'project' object has expected fields\", function () {",
+									"    const res = pm.response.json();",
+									"    pm.expect(res.project).to.be.an(\"object\");",
+									"    const expectedProjectKeys = [\"id\", \"name\", \"deadline\", \"budget\", \"hourlyRate\", \"totalEstimatedHours\", \"totalWorkedHours\", \"manager\", \"remainingBudget\", \"overBudget\"];",
+									"    pm.expect(res.project).to.have.all.keys(expectedProjectKeys);",
+									"    pm.expect(res.project.name).to.eql(\"AlphaProject\");  // Matches request",
+									"});",
+									"",
+									"//  6. Numeric fields are BigDecimal-like (strings or numbers)",
+									"pm.test(\"Numeric fields are valid\", function () {",
+									"    const res = pm.response.json();",
+									"    pm.expect(res.totalEstimatedHours).to.satisfy(val => typeof val === \"string\" || typeof val === \"number\");",
+									"    pm.expect(res.totalWorkedHours).to.satisfy(val => typeof val === \"string\" || typeof val === \"number\");",
+									"    pm.expect(res.remainingBudget).to.satisfy(val => typeof val === \"string\" || typeof val === \"number\");",
+									"});",
+									"",
+									"//  7. 'overBudget' is a boolean",
+									"pm.test(\"'overBudget' is a boolean\", function () {",
+									"    const res = pm.response.json();",
+									"    pm.expect(res.overBudget).to.be.a(\"boolean\");",
+									"});",
+									"",
+									"//  8. 'comments' is an array (may be empty)",
+									"pm.test(\"'comments' is an array\", function () {",
+									"    const res = pm.response.json();",
+									"    pm.expect(res.comments).to.be.an(\"array\");",
+									"});",
+									"",
+									"//  9. Response time is acceptable",
+									"pm.test(\"Response time is below 500ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"projectName\": \"AlphaProject\",\r\n  \"comment\": \"Sprint 5 review notes\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}reports",
+							"host": [
+								"{{baseUrl}}reports"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Report 400 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"//  1. Status code check\r",
+									"pm.test(\"Status code is 400\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"//  2. Response body is valid JSON\r",
+									"pm.test(\"Response is valid JSON object\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res).to.be.an(\"object\");\r",
+									"});\r",
+									"\r",
+									"//  3. Response has required top-level fields (Spring Boot validation error structure)\r",
+									"pm.test(\"Response contains all expected keys\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    const expectedKeys = [\"error\", \"errors\", \"timestamp\", \"status\"];\r",
+									"    pm.expect(res).to.have.all.keys(expectedKeys);\r",
+									"});\r",
+									"\r",
+									"//  4. 'error' field is 'Bad Request'\r",
+									"pm.test(\"'error' field is correct\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.error).to.eql(\"Bad Request\");\r",
+									"});\r",
+									"\r",
+									"//  5. 'status' field is 400\r",
+									"pm.test(\"'status' field equals 400\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.status).to.eql(400);\r",
+									"});\r",
+									"\r",
+									"//  6. 'errors' field exists and contains the expected subfields (e.g., for projectName)\r",
+									"pm.test(\"'errors' object has expected fields\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.errors).to.be.an(\"object\");\r",
+									"    pm.expect(res.errors).to.have.property(\"projectName\");  // At least projectName error\r",
+									"});\r",
+									"\r",
+									"//  7. Each field message is a non-empty string\r",
+									"pm.test(\"Each validation message is a non-empty string\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    Object.keys(res.errors).forEach(key => {\r",
+									"        pm.expect(res.errors[key]).to.be.a(\"string\").and.to.have.lengthOf.at.least(1, `${key} error message should not be empty`);\r",
+									"    });\r",
+									"});\r",
+									"\r",
+									"//  8. Timestamp field is in valid date format\r",
+									"pm.test(\"Timestamp field is a valid ISO date\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.timestamp).to.be.a(\"string\");\r",
+									"    const date = new Date(res.timestamp);\r",
+									"    pm.expect(date.toString()).not.to.eql(\"Invalid Date\");\r",
+									"});\r",
+									"\r",
+									"//  9. Response time is acceptable\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"projectName\": \"\",\r\n  \"comment\": \"This should fail validation\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}reports",
+							"host": [
+								"{{baseUrl}}reports"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Report 401 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"//  1. Status code check\r",
+									"pm.test(\"Status code is 401\", function () {\r",
+									"    pm.response.to.have.status(401);\r",
+									"});\r",
+									"\r",
+									"//  2. Response body is valid JSON (only if present and parseable)\r",
+									"pm.test(\"Response is valid JSON object if present\", function () {\r",
+									"    const responseText = pm.response.text();\r",
+									"    if (responseText && responseText.trim()) {\r",
+									"        try {\r",
+									"            const res = pm.response.json();\r",
+									"            pm.expect(res).to.be.an(\"object\");\r",
+									"        } catch (e) {\r",
+									"            // Skip if not JSON (e.g., plain text for 401)\r",
+									"            pm.expect(true).to.be.true;  // Pass silently\r",
+									"        }\r",
+									"    } else {\r",
+									"        pm.expect(true).to.be.true;  // No body, still pass\r",
+									"    }\r",
+									"});\r",
+									"\r",
+									"//  3. Response time is acceptable\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"projectName\": \"AlphaProject\",\r\n  \"comment\": \"Sprint 5 review notes\"\r\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}reports",
+							"host": [
+								"{{baseUrl}}reports"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Report 403 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"//  1. Status code check\r",
+									"pm.test(\"Status code is 403\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(403);\r",
+									"});\r",
+									"\r",
+									"//  2. Response body contains required fields\r",
+									"pm.test(\"Response body contains required fields\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res).to.be.an(\"object\");\r",
+									"    pm.expect(res).to.have.all.keys(\"error\", \"message\", \"timestamp\", \"status\");\r",
+									"});\r",
+									"\r",
+									"//  3. Fields have correct types and values\r",
+									"pm.test(\"Fields have correct types and values\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.error).to.be.a(\"string\").and.to.equal(\"Forbidden\");\r",
+									"    pm.expect(res.message).to.be.a(\"string\").and.to.equal(\"Access is denied\");\r",
+									"    pm.expect(res.status).to.be.a(\"number\").and.to.equal(403);\r",
+									"});\r",
+									"\r",
+									"//  4. Timestamp is a valid date\r",
+									"pm.test(\"Timestamp is valid ISO date\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    const ts = new Date(res.timestamp);\r",
+									"    pm.expect(ts.toString()).not.to.eql(\"Invalid Date\");\r",
+									"});\r",
+									"\r",
+									"//  5. Response time is acceptable\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employeeAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"projectName\": \"AlphaProject\",\r\n  \"comment\": \"Test comment\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}reports",
+							"host": [
+								"{{baseUrl}}reports"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Report 404 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"projectName\": \"NonExistentProject\",\r\n  \"comment\": \"Test comment\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}reports",
+							"host": [
+								"{{baseUrl}}reports"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Report 200 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"//  1. Status code check\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"//  2. Response body is valid JSON\r",
+									"pm.test(\"Response is valid JSON object\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res).to.be.an(\"object\");\r",
+									"});\r",
+									"\r",
+									"//  3. Response has required fields (based on ReportResponse)\r",
+									"pm.test(\"Response contains all expected keys\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    const expectedKeys = [\"id\", \"project\", \"totalEstimatedHours\", \"totalWorkedHours\", \"remainingBudget\", \"overBudget\", \"comments\"];\r",
+									"    pm.expect(res).to.have.all.keys(expectedKeys);\r",
+									"});\r",
+									"\r",
+									"//  4. 'id' field exists and is a string\r",
+									"pm.test(\"Response has 'id' field as string\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.id).to.be.a(\"string\").and.to.match(/^[a-f0-9\\-]+$/);  // UUID regex instead of /^REP-/\r",
+									"});\r",
+									"\r",
+									"//  5. 'project' object has expected fields\r",
+									"pm.test(\"'project' object has expected fields\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.project).to.be.an(\"object\");\r",
+									"    const expectedProjectKeys = [\"id\", \"name\", \"deadline\", \"budget\", \"hourlyRate\", \"totalEstimatedHours\", \"totalWorkedHours\", \"manager\", \"remainingBudget\", \"overBudget\"];\r",
+									"    pm.expect(res.project).to.have.all.keys(expectedProjectKeys);\r",
+									"    pm.expect(res.project.name).to.eql(\"AlphaProject\");\r",
+									"});\r",
+									"\r",
+									"//  6. Numeric fields are valid\r",
+									"pm.test(\"Numeric fields are valid\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.totalEstimatedHours).to.satisfy(val => typeof val === \"string\" || typeof val === \"number\");\r",
+									"    pm.expect(res.totalWorkedHours).to.satisfy(val => typeof val === \"string\" || typeof val === \"number\");\r",
+									"    pm.expect(res.remainingBudget).to.satisfy(val => typeof val === \"string\" || typeof val === \"number\");\r",
+									"});\r",
+									"\r",
+									"//  7. 'overBudget' is a boolean\r",
+									"pm.test(\"'overBudget' is a boolean\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.overBudget).to.be.a(\"boolean\");\r",
+									"});\r",
+									"\r",
+									"//  8. 'comments' is an array\r",
+									"pm.test(\"'comments' is an array\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.comments).to.be.an(\"array\");\r",
+									"});\r",
+									"\r",
+									"//  9. Response time is acceptable\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"projectName\": \"AlphaProject\",\r\n  \"comment\": \"Updated comment\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}reports/{{projectIdentifier}}",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"{{projectIdentifier}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Report 400 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"//  1. Status code check\r",
+									"pm.test(\"Status code is 400\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"//  2. Response body is valid JSON\r",
+									"pm.test(\"Response is valid JSON object\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res).to.be.an(\"object\");\r",
+									"});\r",
+									"\r",
+									"//  3. Response has required top-level fields\r",
+									"pm.test(\"Response contains all expected keys\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    const expectedKeys = [\"error\", \"errors\", \"timestamp\", \"status\"];\r",
+									"    pm.expect(res).to.have.all.keys(expectedKeys);\r",
+									"});\r",
+									"\r",
+									"//  4. 'error' field is 'Bad Request'\r",
+									"pm.test(\"'error' field is correct\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.error).to.eql(\"Bad Request\");\r",
+									"});\r",
+									"\r",
+									"//  5. 'status' field is 400\r",
+									"pm.test(\"'status' field equals 400\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.status).to.eql(400);\r",
+									"});\r",
+									"\r",
+									"//  6. 'errors' field has expected subfields\r",
+									"pm.test(\"'errors' object has expected fields\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.errors).to.be.an(\"object\");\r",
+									"    pm.expect(res.errors).to.have.property(\"projectName\");\r",
+									"});\r",
+									"\r",
+									"//  7. Each error message is non-empty\r",
+									"pm.test(\"Each validation message is a non-empty string\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    Object.keys(res.errors).forEach(key => {\r",
+									"        pm.expect(res.errors[key]).to.be.a(\"string\").and.to.have.lengthOf.at.least(1);\r",
+									"    });\r",
+									"});\r",
+									"\r",
+									"//  8. Timestamp is valid\r",
+									"pm.test(\"Timestamp field is a valid ISO date\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.timestamp).to.be.a(\"string\");\r",
+									"    const date = new Date(res.timestamp);\r",
+									"    pm.expect(date.toString()).not.to.eql(\"Invalid Date\");\r",
+									"});\r",
+									"\r",
+									"//  9. Response time is acceptable\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"projectName\": \"\",\r\n  \"comment\": \"Test\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}reports/{{projectIdentifier}}",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"{{projectIdentifier}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Report 401 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"//  1. Status code check\r",
+									"pm.test(\"Status code is 401\", function () {\r",
+									"    pm.response.to.have.status(401);\r",
+									"});\r",
+									"\r",
+									"//  2. Response body is valid JSON if present\r",
+									"pm.test(\"Response is valid JSON object if present\", function () {\r",
+									"    const responseText = pm.response.text();\r",
+									"    if (responseText && responseText.trim()) {\r",
+									"        const res = pm.response.json();\r",
+									"        pm.expect(res).to.be.an(\"object\");\r",
+									"    } else {\r",
+									"        pm.expect(true).to.be.true;\r",
+									"    }\r",
+									"});\r",
+									"\r",
+									"//  3. Response time is acceptable\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"projectName\": \"AlphaProject\",\r\n  \"comment\": \"Updated comment\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}reports/{{projectIdentifier}}",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"{{projectIdentifier}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Report 403 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 403\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(403);\r",
+									"});\r",
+									"pm.test(\"Response body contains required fields\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res).to.be.an(\"object\");\r",
+									"    pm.expect(res).to.have.all.keys(\"error\", \"message\", \"timestamp\", \"status\");\r",
+									"});\r",
+									"pm.test(\"Fields have correct types and values\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.error).to.be.a(\"string\").and.to.equal(\"Forbidden\");\r",
+									"    pm.expect(res.message).to.be.a(\"string\").and.to.equal(\"Access is denied\");\r",
+									"    pm.expect(res.status).to.be.a(\"number\").and.to.equal(403);\r",
+									"});\r",
+									"pm.test(\"Timestamp is valid ISO date\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    const ts = new Date(res.timestamp);\r",
+									"    pm.expect(ts.toString()).not.to.eql(\"Invalid Date\");\r",
+									"});\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employeeAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"projectName\": \"AlphaProject\",\r\n  \"comment\": \"Updated comment\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}reports/{{projectIdentifier}}",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"{{projectIdentifier}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Report 404 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"projectName\": \"AlphaProject\",\r\n  \"comment\": \"Test comment\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}reports/NonExistentProject",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"NonExistentProject"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Reports 200 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Response is valid JSON array\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res).to.be.an(\"array\");\r",
+									"});\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}reports",
+							"host": [
+								"{{baseUrl}}reports"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Reports 401 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", function () {\r",
+									"    pm.response.to.have.status(401);\r",
+									"});\r",
+									"pm.test(\"Response is valid JSON object if present\", function () {\r",
+									"    const responseText = pm.response.text();\r",
+									"    if (responseText && responseText.trim()) {\r",
+									"        const res = pm.response.json();\r",
+									"        pm.expect(res).to.be.an(\"object\");\r",
+									"    } else {\r",
+									"        pm.expect(true).to.be.true;\r",
+									"    }\r",
+									"});\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}reports/{{reportId}}",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"{{reportId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Report by id 200 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Response is valid JSON object\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res).to.be.an(\"object\");\r",
+									"});\r",
+									"pm.test(\"Response contains all expected keys\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    const expectedKeys = [\"id\", \"project\", \"totalEstimatedHours\", \"totalWorkedHours\", \"remainingBudget\", \"overBudget\", \"comments\"];\r",
+									"    pm.expect(res).to.have.all.keys(expectedKeys);\r",
+									"});\r",
+									"pm.test(\"'id' matches request\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    const requestId = pm.request.url.path[pm.request.url.path.length - 1];  // Extract {id} from URL\r",
+									"    pm.expect(res.id).to.eql(requestId);\r",
+									"});\r",
+									"pm.test(\"'project.name' is valid\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.project.name).to.be.a(\"string\");\r",
+									"});\r",
+									"pm.test(\"'comments' is an array\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.comments).to.be.an(\"array\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}reports/{{reportId}}",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"{{reportId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Report by id 401 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", function () {\r",
+									"    pm.response.to.have.status(401);\r",
+									"});\r",
+									"pm.test(\"Response is valid JSON object if present\", function () {\r",
+									"    const responseText = pm.response.text();\r",
+									"    if (responseText && responseText.trim()) {\r",
+									"        const res = pm.response.json();\r",
+									"        pm.expect(res).to.be.an(\"object\");\r",
+									"    } else {\r",
+									"        pm.expect(true).to.be.true;\r",
+									"    }\r",
+									"});\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}reports/{{reportId}}",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"{{reportId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Report by id 404 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}reports/a73e29b2-2213-4061-beb2-f3f7646b0c6f133",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"a73e29b2-2213-4061-beb2-f3f7646b0c6f133"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Report by Project id 200 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Response is valid JSON object\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res).to.be.an(\"object\");\r",
+									"});\r",
+									"pm.test(\"Response contains all expected keys\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    const expectedKeys = [\"id\", \"project\", \"totalEstimatedHours\", \"totalWorkedHours\", \"remainingBudget\", \"overBudget\", \"comments\"];\r",
+									"    pm.expect(res).to.have.all.keys(expectedKeys);\r",
+									"});\r",
+									"pm.test(\"'project.name' matches identifier\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.project.name).to.be.a(\"string\");\r",
+									"});\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}reports/project/{{projectIdentifier}}",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"project",
+								"{{projectIdentifier}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Report by Project id 401 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", function () {\r",
+									"    pm.response.to.have.status(401);\r",
+									"});\r",
+									"pm.test(\"Response is valid JSON object if present\", function () {\r",
+									"    const responseText = pm.response.text();\r",
+									"    if (responseText && responseText.trim()) {\r",
+									"        const res = pm.response.json();\r",
+									"        pm.expect(res).to.be.an(\"object\");\r",
+									"    } else {\r",
+									"        pm.expect(true).to.be.true;\r",
+									"    }\r",
+									"});\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}reports/{{reportId}}",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"{{reportId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Report by Project id 404 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}reports/1231245-345-3453453",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"1231245-345-3453453"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Report 204 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {\r",
+									"    pm.response.to.have.status(204);\r",
+									"});\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}reports/{{reportId}}",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"{{reportId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Report 401 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", function () {\r",
+									"    pm.response.to.have.status(401);\r",
+									"});\r",
+									"pm.test(\"Response is valid JSON object if present\", function () {\r",
+									"    const responseText = pm.response.text();\r",
+									"    if (responseText && responseText.trim()) {\r",
+									"        const res = pm.response.json();\r",
+									"        pm.expect(res).to.be.an(\"object\");\r",
+									"    } else {\r",
+									"        pm.expect(true).to.be.true;\r",
+									"    }\r",
+									"});\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}reports/{{reportId}}",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"{{reportId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Report 403 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 403\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(403);\r",
+									"});\r",
+									"pm.test(\"Response body contains required fields\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res).to.be.an(\"object\");\r",
+									"    pm.expect(res).to.have.all.keys(\"error\", \"message\", \"timestamp\", \"status\");\r",
+									"});\r",
+									"pm.test(\"Fields have correct types and values\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    pm.expect(res.error).to.be.a(\"string\").and.to.equal(\"Forbidden\");\r",
+									"    pm.expect(res.message).to.be.a(\"string\").and.to.equal(\"Access is denied\");\r",
+									"    pm.expect(res.status).to.be.a(\"number\").and.to.equal(403);\r",
+									"});\r",
+									"pm.test(\"Timestamp is valid ISO date\", function () {\r",
+									"    const res = pm.response.json();\r",
+									"    const ts = new Date(res.timestamp);\r",
+									"    pm.expect(ts.toString()).not.to.eql(\"Invalid Date\");\r",
+									"});\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employeeAccessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}reports/{{reportId}}",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"{{reportId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Report 404 Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});\r",
+									"pm.test(\"Response time is below 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}reports/7cf15c11-d9ce-43e6-b025-fbb720180bcb23345",
+							"host": [
+								"{{baseUrl}}reports"
+							],
+							"path": [
+								"7cf15c11-d9ce-43e6-b025-fbb720180bcb23345"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "The `/me` endpoints let you manage information about the authenticated user."
+		}
+	],
+	"variable": [
+		{
+			"key": "userId",
+			"value": ""
+		},
+		{
+			"key": "reportId",
+			"value": ""
+		},
+		{
+			"key": "projectIdentifier",
+			"value": ""
+		}
+	]
+}

@@ -1,0 +1,879 @@
+{
+	"id": "356a53cf-30ef-4827-a7a2-078074bb843d",
+	"name": "ProjectCollection",
+	"timestamp": "2025-10-30T19:18:30.238Z",
+	"collection_id": "23907447-113ad031-ea64-4b50-866b-d5c306a8c5b9",
+	"folder_id": 0,
+	"environment_id": "30974898-700a3790-b225-4095-92bc-71600d1ed5fb",
+	"totalPass": 61,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2025-10-30T19:18:27.369Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "1fd175dc-159c-4e7c-bd25-4402898837b4",
+			"name": "LoginAdmin",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 81,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				81
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "30014243-85ad-4b25-ad64-407400d8fc81",
+			"name": "LoginManager",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 99,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				99
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "62bfd8d8-f0d8-4f02-b8c5-7b53d75ec6c4",
+			"name": "LoginEmployee1",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 82,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				82
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "a501f06b-0e4f-4c62-9e02-3086c3a9a04d",
+			"name": "NewProject 201",
+			"url": "http://localhost:8080/api/projects",
+			"time": 9,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Status code is 201 Created": true,
+				"Response has all expected top-level fields": true,
+				"Manager object has expected fields": true
+			},
+			"testPassFailCounts": {
+				"Status code is 201 Created": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has all expected top-level fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Manager object has expected fields": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				9
+			],
+			"allTests": [
+				{
+					"Status code is 201 Created": true,
+					"Response has all expected top-level fields": true,
+					"Manager object has expected fields": true
+				}
+			]
+		},
+		{
+			"id": "7d442e76-c943-4bde-bbba-141690e08e1b",
+			"name": "NewProject 400",
+			"url": "http://localhost:8080/api/projects",
+			"time": 5,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400": true,
+				"Response has valid JSON": true,
+				"Response contains all top-level fields": true,
+				"Error type and status are correct": true,
+				"All expected validation fields are present": true,
+				"Validation messages are correct": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains all top-level fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Error type and status are correct": {
+					"pass": 1,
+					"fail": 0
+				},
+				"All expected validation fields are present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Validation messages are correct": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status code is 400": true,
+					"Response has valid JSON": true,
+					"Response contains all top-level fields": true,
+					"Error type and status are correct": true,
+					"All expected validation fields are present": true,
+					"Validation messages are correct": true
+				}
+			]
+		},
+		{
+			"id": "a62401fd-138d-4edb-bb4a-a2e86fbf8e25",
+			"name": "NewProject 401",
+			"url": "http://localhost:8080/api/projects",
+			"time": 3,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Response body is empty": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is empty": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				3
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Response body is empty": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "b74a1724-a841-4f55-aaf6-4c013c0568af",
+			"name": "NewProject 403 - Employee",
+			"url": "http://localhost:8080/api/projects",
+			"time": 5,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Status code is 403 (Forbidden)": true,
+				"Response body contains expected error message indicating access is denied": true
+			},
+			"testPassFailCounts": {
+				"Status code is 403 (Forbidden)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains expected error message indicating access is denied": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status code is 403 (Forbidden)": true,
+					"Response body contains expected error message indicating access is denied": true
+				}
+			]
+		},
+		{
+			"id": "32fd96b1-35e5-4cd4-91d9-afa74af77ca6",
+			"name": "GetAll",
+			"url": "http://localhost:8080/api/projects",
+			"time": 13,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Content-Type is application/json": true,
+				"Response body is a non-empty array": true,
+				"Each item matches the Project entity schema": true,
+				"All required fields are present in each project": true,
+				"Budget-related fields are numbers": true,
+				"overBudget is boolean": true
+			},
+			"testPassFailCounts": {
+				"Content-Type is application/json": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is a non-empty array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Each item matches the Project entity schema": {
+					"pass": 1,
+					"fail": 0
+				},
+				"All required fields are present in each project": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Budget-related fields are numbers": {
+					"pass": 1,
+					"fail": 0
+				},
+				"overBudget is boolean": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Content-Type is application/json": true,
+					"Response body is a non-empty array": true,
+					"Each item matches the Project entity schema": true,
+					"All required fields are present in each project": true,
+					"Budget-related fields are numbers": true,
+					"overBudget is boolean": true
+				}
+			]
+		},
+		{
+			"id": "dac771b1-feba-47e9-95fd-c6b668ad1caa",
+			"name": "GetProjectById 200",
+			"url": "http://localhost:8080/api/projects/dce0bd43-c66e-4503-a956-07bedbc76fd9",
+			"time": 9,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response time is less than 1000ms": true,
+				"Content-Type is application/json": true,
+				"project item has required fields and valid nested structure": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is less than 1000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is application/json": {
+					"pass": 1,
+					"fail": 0
+				},
+				"project item has required fields and valid nested structure": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				9
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response time is less than 1000ms": true,
+					"Content-Type is application/json": true,
+					"project item has required fields and valid nested structure": true
+				}
+			]
+		},
+		{
+			"id": "f06ceb7f-8ce8-49d1-846b-02760b984e13",
+			"name": "GetProjectById 401",
+			"url": "http://localhost:8080/api/projects/dce0bd43-c66e-4503-a956-07bedbc76fd9",
+			"time": 3,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Response body is empty": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is empty": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				3
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Response body is empty": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "72813fd2-253f-447d-96c3-ec9ff33c6ad9",
+			"name": "GetProjectById 404",
+			"url": "http://localhost:8080/api/projects/1",
+			"time": 6,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404 - Not Found": true,
+				"Content-Type is present": true,
+				"Response is valid JSON": true,
+				"404 response has error structure": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404 - Not Found": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"404 response has error structure": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status code is 404 - Not Found": true,
+					"Content-Type is present": true,
+					"Response is valid JSON": true,
+					"404 response has error structure": true
+				}
+			]
+		},
+		{
+			"id": "7ffef983-0e29-4a8c-9049-3deb10bd26e2",
+			"name": "UpdateById 200",
+			"url": "http://localhost:8080/api/projects/dce0bd43-c66e-4503-a956-07bedbc76fd9",
+			"time": 11,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200 - OK": true,
+				"Content-Type is present": true,
+				"Response is valid JSON": true,
+				"Response has required top-level fields": true,
+				"Manager object has required nested fields": true,
+				"Numeric fields have valid values": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200 - OK": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has required top-level fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Manager object has required nested fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Numeric fields have valid values": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				11
+			],
+			"allTests": [
+				{
+					"Status code is 200 - OK": true,
+					"Content-Type is present": true,
+					"Response is valid JSON": true,
+					"Response has required top-level fields": true,
+					"Manager object has required nested fields": true,
+					"Numeric fields have valid values": true
+				}
+			]
+		},
+		{
+			"id": "d113e5d1-2542-4e70-90bb-e4d50e78613e",
+			"name": "UpdateById 400",
+			"url": "http://localhost:8080/api/projects/dce0bd43-c66e-4503-a956-07bedbc76fd9",
+			"time": 5,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400": true,
+				"Response contains errors object": true,
+				"All required fields are validated": true,
+				"Validation messages are correct": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains errors object": {
+					"pass": 1,
+					"fail": 0
+				},
+				"All required fields are validated": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Validation messages are correct": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status code is 400": true,
+					"Response contains errors object": true,
+					"All required fields are validated": true,
+					"Validation messages are correct": true
+				}
+			]
+		},
+		{
+			"id": "3500423c-8ddc-4bb8-8681-ae0213695b4e",
+			"name": "UpdateById 401",
+			"url": "http://localhost:8080/api/projects/dce0bd43-c66e-4503-a956-07bedbc76fd9",
+			"time": 3,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Response body is empty": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is empty": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				3
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Response body is empty": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "4ca05307-d3f7-4f32-9eea-7f1489bf2168",
+			"name": "UpdateById 403 - Employee",
+			"url": "http://localhost:8080/api/projects/dce0bd43-c66e-4503-a956-07bedbc76fd9",
+			"time": 5,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Status code is 403 (Forbidden)": true,
+				"Response body contains expected error message indicating access is denied": true
+			},
+			"testPassFailCounts": {
+				"Status code is 403 (Forbidden)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains expected error message indicating access is denied": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status code is 403 (Forbidden)": true,
+					"Response body contains expected error message indicating access is denied": true
+				}
+			]
+		},
+		{
+			"id": "95d73447-5b48-4b85-ae97-d221092186f9",
+			"name": "UpdateById 404",
+			"url": "http://localhost:8080/api/projects/1",
+			"time": 6,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404 - Not Found": true,
+				"Content-Type is present": true,
+				"Response is valid JSON": true,
+				"404 response has error structure": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404 - Not Found": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"404 response has error structure": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status code is 404 - Not Found": true,
+					"Content-Type is present": true,
+					"Response is valid JSON": true,
+					"404 response has error structure": true
+				}
+			]
+		},
+		{
+			"id": "21f6cf4c-2281-4ec4-b983-ab908125cf6e",
+			"name": "DeleteById 204",
+			"url": "http://localhost:8080/api/projects/dce0bd43-c66e-4503-a956-07bedbc76fd9",
+			"time": 8,
+			"responseCode": {
+				"code": 204,
+				"name": "No Content"
+			},
+			"tests": {
+				"Status code is 204 No Content": true,
+				"Response body is empty for 204 No Content": true,
+				"No Content-Type header or empty for 204 No Content": true
+			},
+			"testPassFailCounts": {
+				"Status code is 204 No Content": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is empty for 204 No Content": {
+					"pass": 1,
+					"fail": 0
+				},
+				"No Content-Type header or empty for 204 No Content": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 204 No Content": true,
+					"Response body is empty for 204 No Content": true,
+					"No Content-Type header or empty for 204 No Content": true
+				}
+			]
+		},
+		{
+			"id": "5782033a-2aad-46af-828c-0bc981509f61",
+			"name": "DeleteById 401",
+			"url": "http://localhost:8080/api/projects/dce0bd43-c66e-4503-a956-07bedbc76fd9",
+			"time": 2,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Response body is empty": true,
+				"Response time is below 500ms": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is empty": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response time is below 500ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Response body is empty": true,
+					"Response time is below 500ms": true
+				}
+			]
+		},
+		{
+			"id": "a74fa506-f37f-4631-b002-d0ca9328fc90",
+			"name": "DeleteById 403 - Manager",
+			"url": "http://localhost:8080/api/projects/dce0bd43-c66e-4503-a956-07bedbc76fd9",
+			"time": 4,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Status code is 403 (Forbidden)": true,
+				"Response body contains expected error message indicating access is denied": true
+			},
+			"testPassFailCounts": {
+				"Status code is 403 (Forbidden)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains expected error message indicating access is denied": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				4
+			],
+			"allTests": [
+				{
+					"Status code is 403 (Forbidden)": true,
+					"Response body contains expected error message indicating access is denied": true
+				}
+			]
+		},
+		{
+			"id": "52c12263-fbcf-4c14-a5dd-7f2d216b1462",
+			"name": "DeleteById 404",
+			"url": "http://localhost:8080/api/projects/2",
+			"time": 7,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Content-Type is application/json": true,
+				"Status code is 404 Not Found": true,
+				"Response body has expected error structure for 404": true
+			},
+			"testPassFailCounts": {
+				"Content-Type is application/json": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Status code is 404 Not Found": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body has expected error structure for 404": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Content-Type is application/json": true,
+					"Status code is 404 Not Found": true,
+					"Response body has expected error structure for 404": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 366,
+	"collection": {
+		"requests": [
+			{
+				"id": "1fd175dc-159c-4e7c-bd25-4402898837b4",
+				"method": "POST"
+			},
+			{
+				"id": "30014243-85ad-4b25-ad64-407400d8fc81",
+				"method": "POST"
+			},
+			{
+				"id": "62bfd8d8-f0d8-4f02-b8c5-7b53d75ec6c4",
+				"method": "POST"
+			},
+			{
+				"id": "a501f06b-0e4f-4c62-9e02-3086c3a9a04d",
+				"method": "POST"
+			},
+			{
+				"id": "7d442e76-c943-4bde-bbba-141690e08e1b",
+				"method": "POST"
+			},
+			{
+				"id": "a62401fd-138d-4edb-bb4a-a2e86fbf8e25",
+				"method": "POST"
+			},
+			{
+				"id": "b74a1724-a841-4f55-aaf6-4c013c0568af",
+				"method": "POST"
+			},
+			{
+				"id": "32fd96b1-35e5-4cd4-91d9-afa74af77ca6",
+				"method": "GET"
+			},
+			{
+				"id": "dac771b1-feba-47e9-95fd-c6b668ad1caa",
+				"method": "GET"
+			},
+			{
+				"id": "f06ceb7f-8ce8-49d1-846b-02760b984e13",
+				"method": "GET"
+			},
+			{
+				"id": "72813fd2-253f-447d-96c3-ec9ff33c6ad9",
+				"method": "GET"
+			},
+			{
+				"id": "7ffef983-0e29-4a8c-9049-3deb10bd26e2",
+				"method": "PUT"
+			},
+			{
+				"id": "d113e5d1-2542-4e70-90bb-e4d50e78613e",
+				"method": "PUT"
+			},
+			{
+				"id": "3500423c-8ddc-4bb8-8681-ae0213695b4e",
+				"method": "PUT"
+			},
+			{
+				"id": "4ca05307-d3f7-4f32-9eea-7f1489bf2168",
+				"method": "PUT"
+			},
+			{
+				"id": "95d73447-5b48-4b85-ae97-d221092186f9",
+				"method": "PUT"
+			},
+			{
+				"id": "21f6cf4c-2281-4ec4-b983-ab908125cf6e",
+				"method": "DELETE"
+			},
+			{
+				"id": "5782033a-2aad-46af-828c-0bc981509f61",
+				"method": "DELETE"
+			},
+			{
+				"id": "a74fa506-f37f-4631-b002-d0ca9328fc90",
+				"method": "DELETE"
+			},
+			{
+				"id": "52c12263-fbcf-4c14-a5dd-7f2d216b1462",
+				"method": "DELETE"
+			}
+		]
+	}
+}

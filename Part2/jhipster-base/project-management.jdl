@@ -1,0 +1,104 @@
+/**
+ * JHipster Domain Language (JDL) for Project Management System
+ * Extracted from Part1 project to generate a uniform JHipster application
+ * Generated on: November 20, 2025
+ */
+
+// Application configuration
+application {
+  config {
+    baseName projectManagement
+    packageName com.example.projectmanagement
+    applicationType monolith
+    authenticationType jwt
+    databaseType sql
+    devDatabaseType h2Disk
+    prodDatabaseType postgresql
+    clientFramework react
+    buildTool maven
+    enableSwaggerCodegen true
+  }
+  entities Project, Task, WorkLog, Report, ReportComment
+}
+
+enum TaskStatus {
+  PENDING,
+  IN_PROGRESS,
+  COMPLETED,
+  CANCELLED
+}
+
+// Entities
+// Note: Using JHipster's built-in User entity
+// JHipster User has: id, login, firstName, lastName, email, activated, langKey, authorities
+// If you need to extend User with custom fields like UserRole, you can create a UserProfile entity
+// or add the role through JHipster's Authority system
+
+entity Project {
+  publicId String required unique
+  name String required unique maxlength(120) pattern(/^[A-Za-z0-9_-]+$/)
+  deadline LocalDate required
+  budget BigDecimal required min(0)
+  hourlyRate BigDecimal required min(0)
+  totalEstimatedHours BigDecimal required min(0)
+  totalWorkedHours BigDecimal required min(0)
+}
+
+entity Task {
+  publicId String required unique
+  title String required maxlength(120) pattern(/^[A-Za-z0-9_-]+$/)
+  estimatedHours BigDecimal required min(0)
+  status TaskStatus required
+  totalLoggedHours BigDecimal required min(0)
+}
+
+entity WorkLog {
+  publicId String required unique
+  date LocalDate required
+  hoursWorked BigDecimal required min(0)
+}
+
+entity Report {
+  publicId String required unique
+  totalEstimatedHours BigDecimal required min(0)
+  totalWorkedHours BigDecimal required min(0)
+  remainingBudget BigDecimal required
+  overBudget Boolean required
+}
+
+entity ReportComment {
+  timestamp Instant required
+  text String required maxlength(500)
+}
+
+// Relationships
+// Using JHipster's User entity with 'login' field (equivalent to username)
+relationship ManyToOne {
+  Project{manager(login) required} to User with builtInEntity
+  Task{assignedEmployee(login) required} to User with builtInEntity
+  WorkLog{employee(login) required} to User with builtInEntity
+}
+
+relationship OneToMany {
+  Project{tasks} to Task{project(name) required}
+  Task{workLogs} to WorkLog{task(title) required}
+  Report{comments} to ReportComment{report}
+}
+
+relationship OneToOne {
+  Report{project(name) required} to Project
+}
+
+// Options
+
+// Set service options to all (Interface + Implementation)
+service Project, Task, WorkLog, Report with serviceImpl
+
+// Use Data Transfer Objects (DTO)
+dto Project, Task, WorkLog, Report with mapstruct
+
+// Set filters (filters functionality)
+filter Project, Task, WorkLog, Report
+
+// Set pagination options
+paginate Project, Task, WorkLog, Report with pagination

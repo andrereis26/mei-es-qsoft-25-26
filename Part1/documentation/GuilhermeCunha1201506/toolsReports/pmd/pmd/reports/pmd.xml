@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 https://pmd.github.io/schema/report_2_0_0.xsd" version="7.3.0" timestamp="2025-11-02T19:42:37.069">
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\ProjectManagementApplication.java">
+<violation beginline="10" endline="10" begincolumn="8" endcolumn="13" rule="UseUtilityClass" ruleset="Design" package="com.example.projectmanagement" class="ProjectManagementApplication" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#useutilityclass" priority="3">
+This utility class has a non-private constructor
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\config\DataInitializer.java">
+<violation beginline="42" endline="42" begincolumn="17" endcolumn="20" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.config" class="DataInitializer" method="run" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'run(String[])' has a cognitive complexity of 1, current threshold is 1
+</violation>
+<violation beginline="47" endline="47" begincolumn="22" endcolumn="27" rule="UnusedLocalVariable" ruleset="Best Practices" package="com.example.projectmanagement.config" class="DataInitializer" method="run" variable="admin" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_bestpractices.html#unusedlocalvariable" priority="3">
+Avoid unused local variables such as 'admin'.
+</violation>
+<violation beginline="47" endline="47" begincolumn="22" endcolumn="27" rule="UnusedLocalVariable" ruleset="Best Practices" package="com.example.projectmanagement.config" class="DataInitializer" method="run" variable="admin" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_bestpractices.html#unusedlocalvariable" priority="3">
+Avoid unused local variables such as 'admin'.
+</violation>
+<violation beginline="97" endline="97" begincolumn="138" endcolumn="158" rule="BigIntegerInstantiation" ruleset="Performance" package="com.example.projectmanagement.config" class="DataInitializer" method="run" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_performance.html#bigintegerinstantiation" priority="3">
+Don't create instances of already existing BigInteger and BigDecimal (ZERO, ONE, TEN)
+</violation>
+<violation beginline="97" endline="97" begincolumn="138" endcolumn="158" rule="BigIntegerInstantiation" ruleset="Performance" package="com.example.projectmanagement.config" class="DataInitializer" method="run" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_performance.html#bigintegerinstantiation" priority="3">
+Don't create instances of already existing BigInteger and BigDecimal (ZERO, ONE, TEN)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\config\JwtProperties.java">
+<violation beginline="6" endline="6" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.config" class="JwtProperties" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'JwtProperties' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=4, WMC=4)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\config\SecurityConfig.java">
+<violation beginline="42" endline="42" begincolumn="71" endcolumn="87" rule="SignatureDeclareThrowsException" ruleset="Design" package="com.example.projectmanagement.config" class="SecurityConfig" method="securityFilterChain" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#signaturedeclarethrowsexception" priority="3">
+A method/constructor should not explicitly throw java.lang.Exception
+</violation>
+<violation beginline="77" endline="77" begincolumn="99" endcolumn="115" rule="SignatureDeclareThrowsException" ruleset="Design" package="com.example.projectmanagement.config" class="SecurityConfig" method="authenticationManager" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#signaturedeclarethrowsexception" priority="3">
+A method/constructor should not explicitly throw java.lang.Exception
+</violation>
+<violation beginline="82" endline="82" begincolumn="32" endcolumn="51" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.config" class="SecurityConfig" method="accessDeniedHandler" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'accessDeniedHandler()' has a cognitive complexity of 3, current threshold is 1
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\ProjectController.java">
+<violation beginline="42" endline="42" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ProjectController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "401" appears 5 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="42" endline="42" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ProjectController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "401" appears 5 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="42" endline="42" begincolumn="62" endcolumn="76" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ProjectController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Unauthorized" appears 5 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="42" endline="42" begincolumn="62" endcolumn="76" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ProjectController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Unauthorized" appears 5 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="43" endline="43" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ProjectController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "403" appears 5 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="43" endline="43" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ProjectController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "403" appears 5 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="43" endline="43" begincolumn="62" endcolumn="73" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ProjectController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Forbidden" appears 5 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="43" endline="43" begincolumn="62" endcolumn="73" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ProjectController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Forbidden" appears 5 times in this file; the first occurrence is on line 43
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\ReportController.java">
+<violation beginline="42" endline="42" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ReportController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "401" appears 6 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="42" endline="42" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ReportController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "401" appears 6 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="42" endline="42" begincolumn="62" endcolumn="76" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ReportController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Unauthorized" appears 6 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="42" endline="42" begincolumn="62" endcolumn="76" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ReportController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Unauthorized" appears 6 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="43" endline="43" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ReportController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "403" appears 6 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="43" endline="43" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ReportController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "403" appears 6 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="43" endline="43" begincolumn="62" endcolumn="73" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ReportController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Forbidden" appears 6 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="43" endline="43" begincolumn="62" endcolumn="73" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ReportController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Forbidden" appears 6 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="55" endline="55" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ReportController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "200" appears 4 times in this file; the first occurrence is on line 55
+</violation>
+<violation beginline="55" endline="55" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ReportController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "200" appears 4 times in this file; the first occurrence is on line 55
+</violation>
+<violation beginline="60" endline="60" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ReportController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "404" appears 4 times in this file; the first occurrence is on line 60
+</violation>
+<violation beginline="60" endline="60" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ReportController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "404" appears 4 times in this file; the first occurrence is on line 60
+</violation>
+<violation beginline="60" endline="60" begincolumn="62" endcolumn="80" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ReportController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Report not found" appears 4 times in this file; the first occurrence is on line 60
+</violation>
+<violation beginline="60" endline="60" begincolumn="62" endcolumn="80" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="ReportController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Report not found" appears 4 times in this file; the first occurrence is on line 60
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\TaskController.java">
+<violation beginline="42" endline="42" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="TaskController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "401" appears 6 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="42" endline="42" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="TaskController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "401" appears 6 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="42" endline="42" begincolumn="62" endcolumn="76" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="TaskController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Unauthorized" appears 6 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="42" endline="42" begincolumn="62" endcolumn="76" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="TaskController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Unauthorized" appears 6 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="43" endline="43" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="TaskController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "403" appears 6 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="43" endline="43" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="TaskController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "403" appears 6 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="43" endline="43" begincolumn="62" endcolumn="73" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="TaskController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Forbidden" appears 6 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="43" endline="43" begincolumn="62" endcolumn="73" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="TaskController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Forbidden" appears 6 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="51" endline="51" begincolumn="19" endcolumn="61" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="TaskController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "hasAnyRole(\'ADMIN\',\'MANAGER\',\'EMPLOYEE\')" appears 4 times in this file; the first occurrence is on line 51
+</violation>
+<violation beginline="51" endline="51" begincolumn="19" endcolumn="61" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="TaskController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "hasAnyRole(\'ADMIN\',\'MANAGER\',\'EMPLOYEE\')" appears 4 times in this file; the first occurrence is on line 51
+</violation>
+<violation beginline="55" endline="55" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="TaskController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "200" appears 4 times in this file; the first occurrence is on line 55
+</violation>
+<violation beginline="55" endline="55" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="TaskController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "200" appears 4 times in this file; the first occurrence is on line 55
+</violation>
+<violation beginline="60" endline="60" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="TaskController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "404" appears 4 times in this file; the first occurrence is on line 60
+</violation>
+<violation beginline="60" endline="60" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="TaskController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "404" appears 4 times in this file; the first occurrence is on line 60
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\UserController.java">
+<violation beginline="35" endline="35" begincolumn="19" endcolumn="37" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="UserController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "hasRole(\'ADMIN\')" appears 5 times in this file; the first occurrence is on line 35
+</violation>
+<violation beginline="35" endline="35" begincolumn="19" endcolumn="37" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="UserController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "hasRole(\'ADMIN\')" appears 5 times in this file; the first occurrence is on line 35
+</violation>
+<violation beginline="42" endline="42" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="UserController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "401" appears 5 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="42" endline="42" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="UserController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "401" appears 5 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="42" endline="42" begincolumn="62" endcolumn="76" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="UserController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Unauthorized" appears 5 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="42" endline="42" begincolumn="62" endcolumn="76" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="UserController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Unauthorized" appears 5 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="43" endline="43" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="UserController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "403" appears 5 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="43" endline="43" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="UserController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "403" appears 5 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="43" endline="43" begincolumn="62" endcolumn="73" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="UserController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Forbidden" appears 5 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="43" endline="43" begincolumn="62" endcolumn="73" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="UserController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Forbidden" appears 5 times in this file; the first occurrence is on line 43
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\WorkLogController.java">
+<violation beginline="35" endline="35" begincolumn="19" endcolumn="61" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="WorkLogController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "hasAnyRole(\'ADMIN\',\'MANAGER\',\'EMPLOYEE\')" appears 5 times in this file; the first occurrence is on line 35
+</violation>
+<violation beginline="35" endline="35" begincolumn="19" endcolumn="61" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="WorkLogController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "hasAnyRole(\'ADMIN\',\'MANAGER\',\'EMPLOYEE\')" appears 5 times in this file; the first occurrence is on line 35
+</violation>
+<violation beginline="42" endline="42" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="WorkLogController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "401" appears 6 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="42" endline="42" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="WorkLogController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "401" appears 6 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="42" endline="42" begincolumn="62" endcolumn="76" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="WorkLogController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Unauthorized" appears 6 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="42" endline="42" begincolumn="62" endcolumn="76" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="WorkLogController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Unauthorized" appears 6 times in this file; the first occurrence is on line 42
+</violation>
+<violation beginline="43" endline="43" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="WorkLogController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "403" appears 6 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="43" endline="43" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="WorkLogController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "403" appears 6 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="43" endline="43" begincolumn="62" endcolumn="73" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="WorkLogController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Forbidden" appears 6 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="43" endline="43" begincolumn="62" endcolumn="73" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="WorkLogController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Forbidden" appears 6 times in this file; the first occurrence is on line 43
+</violation>
+<violation beginline="55" endline="55" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="WorkLogController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "200" appears 4 times in this file; the first occurrence is on line 55
+</violation>
+<violation beginline="55" endline="55" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="WorkLogController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "200" appears 4 times in this file; the first occurrence is on line 55
+</violation>
+<violation beginline="60" endline="60" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="WorkLogController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "404" appears 4 times in this file; the first occurrence is on line 60
+</violation>
+<violation beginline="60" endline="60" begincolumn="41" endcolumn="46" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.projectmanagement.controller" class="WorkLogController" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "404" appears 4 times in this file; the first occurrence is on line 60
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\LoginRequest.java">
+<violation beginline="7" endline="7" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.dto.request" class="LoginRequest" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'LoginRequest' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=4, WMC=6)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\ProjectRequest.java">
+<violation beginline="15" endline="15" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.dto.request" class="ProjectRequest" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'ProjectRequest' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=12, WMC=14)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\ReportRequest.java">
+<violation beginline="9" endline="9" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.dto.request" class="ReportRequest" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'ReportRequest' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=4, WMC=6)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\TaskRequest.java">
+<violation beginline="14" endline="14" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.dto.request" class="TaskRequest" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'TaskRequest' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=10, WMC=12)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\UserRequest.java">
+<violation beginline="11" endline="11" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.dto.request" class="UserRequest" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'UserRequest' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=6, WMC=8)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\WorkLogRequest.java">
+<violation beginline="14" endline="14" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.dto.request" class="WorkLogRequest" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'WorkLogRequest' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=10, WMC=12)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\AuthResponse.java">
+<violation beginline="6" endline="6" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.dto.response" class="AuthResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'AuthResponse' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=6, WMC=8)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\ProjectResponse.java">
+<violation beginline="10" endline="10" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.dto.response" class="ProjectResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'ProjectResponse' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=20, WMC=22)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\ReportCommentResponse.java">
+<violation beginline="8" endline="8" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.dto.response" class="ReportCommentResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'ReportCommentResponse' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=4, WMC=6)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\ReportResponse.java">
+<violation beginline="9" endline="9" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.dto.response" class="ReportResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'ReportResponse' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=14, WMC=16)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\TaskResponse.java">
+<violation beginline="9" endline="9" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.dto.response" class="TaskResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'TaskResponse' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=14, WMC=16)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\UserResponse.java">
+<violation beginline="7" endline="7" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.dto.response" class="UserResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'UserResponse' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=6, WMC=8)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\WorkLogResponse.java">
+<violation beginline="9" endline="9" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.dto.response" class="WorkLogResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'WorkLogResponse' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=10, WMC=12)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\exception\BusinessException.java">
+<violation beginline="3" endline="3" begincolumn="8" endcolumn="13" rule="MissingSerialVersionUID" ruleset="Error Prone" package="com.example.projectmanagement.exception" class="BusinessException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#missingserialversionuid" priority="3">
+Classes implementing Serializable should set a serialVersionUID
+</violation>
+<violation beginline="3" endline="3" begincolumn="8" endcolumn="13" rule="MissingSerialVersionUID" ruleset="Error Prone" package="com.example.projectmanagement.exception" class="BusinessException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#missingserialversionuid" priority="3">
+Classes implementing Serializable should set a serialVersionUID
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\exception\GlobalExceptionHandler.java">
+<violation beginline="29" endline="29" begincolumn="48" endcolumn="73" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.exception" class="GlobalExceptionHandler" method="handleValidationException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'handleValidationException(MethodArgumentNotValidException)' has a cognitive complexity of 1, current threshold is 1
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\exception\ResourceNotFoundException.java">
+<violation beginline="3" endline="3" begincolumn="8" endcolumn="13" rule="MissingSerialVersionUID" ruleset="Error Prone" package="com.example.projectmanagement.exception" class="ResourceNotFoundException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#missingserialversionuid" priority="3">
+Classes implementing Serializable should set a serialVersionUID
+</violation>
+<violation beginline="3" endline="3" begincolumn="8" endcolumn="13" rule="MissingSerialVersionUID" ruleset="Error Prone" package="com.example.projectmanagement.exception" class="ResourceNotFoundException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#missingserialversionuid" priority="3">
+Classes implementing Serializable should set a serialVersionUID
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\mapper\ProjectMapper.java">
+<violation beginline="20" endline="20" begincolumn="28" endcolumn="38" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.mapper" class="ProjectMapper" method="toResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'toResponse(Project, Report)' has a cognitive complexity of 3, current threshold is 1
+</violation>
+<violation beginline="29" endline="29" begincolumn="31" endcolumn="58" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.mapper" class="ProjectMapper" method="toResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getRemainingBudget` on foreign value `report` (degree 1)
+</violation>
+<violation beginline="32" endline="32" begincolumn="37" endcolumn="60" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.mapper" class="ProjectMapper" method="toResponse" variable="hourlyRate" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getHourlyRate` on foreign value `project` (degree 1)
+</violation>
+<violation beginline="33" endline="33" begincolumn="31" endcolumn="50" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.mapper" class="ProjectMapper" method="toResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getBudget` on foreign value `project` (degree 1)
+</violation>
+<violation beginline="33" endline="33" begincolumn="31" endcolumn="93" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.mapper" class="ProjectMapper" method="toResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `subtract` on foreign value `project.getBudget()` (degree 2)
+</violation>
+<violation beginline="34" endline="34" begincolumn="26" endcolumn="50" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.mapper" class="ProjectMapper" method="toResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `signum` on foreign value `remainingBudget` (degree 2)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\mapper\ReportMapper.java">
+<violation beginline="20" endline="20" begincolumn="27" endcolumn="37" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.mapper" class="ReportMapper" method="toResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'toResponse(Report)' has a cognitive complexity of 1, current threshold is 1
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\mapper\TaskMapper.java">
+<violation beginline="20" endline="20" begincolumn="25" endcolumn="35" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.mapper" class="TaskMapper" method="toResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'toResponse(Task)' has a cognitive complexity of 1, current threshold is 1
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\mapper\UserMapper.java">
+<violation beginline="10" endline="10" begincolumn="25" endcolumn="35" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.mapper" class="UserMapper" method="toResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'toResponse(User)' has a cognitive complexity of 1, current threshold is 1
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\mapper\WorkLogMapper.java">
+<violation beginline="20" endline="20" begincolumn="28" endcolumn="38" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.mapper" class="WorkLogMapper" method="toResponse" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'toResponse(WorkLog)' has a cognitive complexity of 1, current threshold is 1
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\Project.java">
+<violation beginline="12" endline="12" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.model" class="Project" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'Project' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=20, WMC=22)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\Report.java">
+<violation beginline="11" endline="11" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.model" class="Report" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'Report' is suspected to be a Data Class (WOC=5.882%, NOPA=0, NOAM=16, WMC=20)
+</violation>
+<violation beginline="44" endline="44" begincolumn="12" endcolumn="18" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.model" class="Report" method="Report" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The constructor 'Report(Long, String, Project, BigDecimal, BigDecimal, BigDecimal, boolean, List&lt;ReportComment&gt;)' has a cognitive complexity of 1, current threshold is 1
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\ReportComment.java">
+<violation beginline="9" endline="9" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.model" class="ReportComment" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'ReportComment' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=4, WMC=6)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\Task.java">
+<violation beginline="12" endline="12" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.model" class="Task" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'Task' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=18, WMC=20)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\User.java">
+<violation beginline="8" endline="8" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.model" class="User" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'User' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=10, WMC=12)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\WorkLog.java">
+<violation beginline="10" endline="10" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.example.projectmanagement.model" class="WorkLog" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'WorkLog' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=12, WMC=14)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\security\AuthenticatedUserService.java">
+<violation beginline="21" endline="21" begincolumn="27" endcolumn="41" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.security" class="AuthenticatedUserService" method="getCurrentUser" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'getCurrentUser()' has a cognitive complexity of 7, current threshold is 1
+</violation>
+<violation beginline="26" endline="26" begincolumn="28" endcolumn="57" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.security" class="AuthenticatedUserService" method="getCurrentUser" variable="principal" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getPrincipal` on foreign value `authentication` (degree 1)
+</violation>
+<violation beginline="31" endline="31" begincolumn="17" endcolumn="32" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.example.projectmanagement.security" class="AuthenticatedUserService" method="getCurrentUser" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+<violation beginline="31" endline="31" begincolumn="17" endcolumn="32" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.example.projectmanagement.security" class="AuthenticatedUserService" method="getCurrentUser" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\security\CustomUserDetailsService.java">
+<violation beginline="20" endline="20" begincolumn="67" endcolumn="92" rule="AvoidUncheckedExceptionsInSignatures" ruleset="Design" package="com.example.projectmanagement.security" class="CustomUserDetailsService" method="loadUserByUsername" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#avoiduncheckedexceptionsinsignatures" priority="3">
+A method or constructor should not explicitly declare unchecked exceptions in its 'throws' clause
+</violation>
+<violation beginline="27" endline="27" begincolumn="40" endcolumn="54" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.security" class="CustomUserDetailsService" method="loadUserByUsername" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getRole` on foreign value `user` (degree 1)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\security\JwtAuthenticationFilter.java">
+<violation beginline="31" endline="31" begincolumn="20" endcolumn="36" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.security" class="JwtAuthenticationFilter" method="doFilterInternal" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'doFilterInternal(HttpServletRequest, HttpServletResponse, FilterChain)' has a cognitive complexity of 7, current threshold is 1
+</violation>
+<violation beginline="44" endline="44" begincolumn="18" endcolumn="27" rule="AvoidCatchingGenericException" ruleset="Design" package="com.example.projectmanagement.security" class="JwtAuthenticationFilter" method="doFilterInternal" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\security\JwtService.java">
+<violation beginline="62" endline="62" begincolumn="20" endcolumn="32" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.security" class="JwtService" method="isTokenValid" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'isTokenValid(String, UserDetails)' has a cognitive complexity of 1, current threshold is 1
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\AuthServiceImpl.java">
+<violation beginline="40" endline="40" begincolumn="47" endcolumn="76" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="AuthServiceImpl" method="login" variable="principal" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getPrincipal` on foreign value `authentication` (degree 1)
+</violation>
+<violation beginline="46" endline="46" begincolumn="71" endcolumn="85" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="AuthServiceImpl" method="login" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getRole` on foreign value `user` (degree 1)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\ProjectServiceImpl.java">
+<violation beginline="45" endline="45" begincolumn="28" endcolumn="34" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="ProjectServiceImpl" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'create(ProjectRequest)' has a cognitive complexity of 1, current threshold is 1
+</violation>
+<violation beginline="68" endline="68" begincolumn="28" endcolumn="34" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="ProjectServiceImpl" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'update(String, ProjectRequest)' has a cognitive complexity of 2, current threshold is 1
+</violation>
+<violation beginline="115" endline="115" begincolumn="18" endcolumn="46" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="ProjectServiceImpl" method="validateProjectBusinessRules" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'validateProjectBusinessRules(ProjectRequest)' has a cognitive complexity of 2, current threshold is 1
+</violation>
+<violation beginline="116" endline="116" begincolumn="47" endcolumn="68" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="ProjectServiceImpl" method="validateProjectBusinessRules" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getDeadline` on foreign value `request` (degree 1)
+</violation>
+<violation beginline="121" endline="121" begincolumn="18" endcolumn="38" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="ProjectServiceImpl" method="getManagerByUsername" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'getManagerByUsername(String)' has a cognitive complexity of 1, current threshold is 1
+</violation>
+<violation beginline="124" endline="124" begincolumn="13" endcolumn="30" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="ProjectServiceImpl" method="getManagerByUsername" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getRole` on foreign value `manager` (degree 1)
+</violation>
+<violation beginline="136" endline="136" begincolumn="38" endcolumn="57" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="ProjectServiceImpl" method="createOrUpdateReportForProject" variable="remainingBudget" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getBudget` on foreign value `project` (degree 1)
+</violation>
+<violation beginline="137" endline="137" begincolumn="27" endcolumn="50" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="ProjectServiceImpl" method="createOrUpdateReportForProject" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getHourlyRate` on foreign value `project` (degree 1)
+</violation>
+<violation beginline="138" endline="138" begincolumn="30" endcolumn="54" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="ProjectServiceImpl" method="createOrUpdateReportForProject" variable="overBudget" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `signum` on foreign value `remainingBudget` (degree 2)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\ReportServiceImpl.java">
+<violation beginline="113" endline="113" begincolumn="20" endcolumn="31" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="ReportServiceImpl" method="buildReport" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'buildReport(Project, Report)' has a cognitive complexity of 1, current threshold is 1
+</violation>
+<violation beginline="124" endline="124" begincolumn="38" endcolumn="57" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="ReportServiceImpl" method="updateReportMetrics" variable="remainingBudget" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getBudget` on foreign value `project` (degree 1)
+</violation>
+<violation beginline="125" endline="125" begincolumn="27" endcolumn="50" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="ReportServiceImpl" method="updateReportMetrics" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getHourlyRate` on foreign value `project` (degree 1)
+</violation>
+<violation beginline="126" endline="126" begincolumn="30" endcolumn="54" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="ReportServiceImpl" method="updateReportMetrics" variable="overBudget" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `signum` on foreign value `remainingBudget` (degree 2)
+</violation>
+<violation beginline="133" endline="133" begincolumn="18" endcolumn="40" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="ReportServiceImpl" method="appendCommentIfPresent" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'appendCommentIfPresent(Report, String)' has a cognitive complexity of 2, current threshold is 1
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\TaskServiceImpl.java">
+<violation beginline="52" endline="52" begincolumn="25" endcolumn="31" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="TaskServiceImpl" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'create(TaskRequest)' has a cognitive complexity of 2, current threshold is 1
+</violation>
+<violation beginline="58" endline="58" begincolumn="13" endcolumn="32" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="TaskServiceImpl" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getStatus` on foreign value `request` (degree 1)
+</violation>
+<violation beginline="75" endline="75" begincolumn="25" endcolumn="31" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="TaskServiceImpl" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'update(String, TaskRequest)' has a cognitive complexity of 2, current threshold is 1
+</violation>
+<violation beginline="142" endline="142" begincolumn="18" endcolumn="39" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="TaskServiceImpl" method="getEmployeeByUsername" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'getEmployeeByUsername(String)' has a cognitive complexity of 3, current threshold is 1
+</violation>
+<violation beginline="145" endline="145" begincolumn="13" endcolumn="27" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="TaskServiceImpl" method="getEmployeeByUsername" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getRole` on foreign value `user` (degree 1)
+</violation>
+<violation beginline="148" endline="148" begincolumn="13" endcolumn="27" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="TaskServiceImpl" method="getEmployeeByUsername" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getRole` on foreign value `user` (degree 1)
+</violation>
+<violation beginline="148" endline="148" begincolumn="52" endcolumn="66" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="TaskServiceImpl" method="getEmployeeByUsername" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getRole` on foreign value `user` (degree 1)
+</violation>
+<violation beginline="154" endline="154" begincolumn="18" endcolumn="42" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="TaskServiceImpl" method="validateTaskStatusChange" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'validateTaskStatusChange(Task, TaskStatus)' has a cognitive complexity of 3, current threshold is 1
+</violation>
+<violation beginline="163" endline="163" begincolumn="18" endcolumn="46" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="TaskServiceImpl" method="enforceTaskUpdatePermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'enforceTaskUpdatePermissions(Task, TaskRequest)' has a cognitive complexity of 6, current threshold is 1
+</violation>
+<violation beginline="163" endline="163" begincolumn="18" endcolumn="46" rule="CyclomaticComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="TaskServiceImpl" method="enforceTaskUpdatePermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cyclomaticcomplexity" priority="3">
+The method 'enforceTaskUpdatePermissions(Task, TaskRequest)' has a cyclomatic complexity of 12.
+</violation>
+<violation beginline="170" endline="170" begincolumn="14" endcolumn="40" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="TaskServiceImpl" method="enforceTaskUpdatePermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getAssignedEmployee` on foreign value `task` (degree 1)
+</violation>
+<violation beginline="173" endline="173" begincolumn="14" endcolumn="31" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="TaskServiceImpl" method="enforceTaskUpdatePermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getProject` on foreign value `task` (degree 1)
+</violation>
+<violation beginline="176" endline="176" begincolumn="14" endcolumn="40" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="TaskServiceImpl" method="enforceTaskUpdatePermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getAssignedEmployee` on foreign value `task` (degree 1)
+</violation>
+<violation beginline="179" endline="179" begincolumn="13" endcolumn="40" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="TaskServiceImpl" method="enforceTaskUpdatePermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getEstimatedHours` on foreign value `request` (degree 1)
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\UserServiceImpl.java">
+<violation beginline="35" endline="35" begincolumn="25" endcolumn="31" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="UserServiceImpl" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'create(UserRequest)' has a cognitive complexity of 1, current threshold is 1
+</violation>
+<violation beginline="50" endline="50" begincolumn="25" endcolumn="31" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="UserServiceImpl" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'update(String, UserRequest)' has a cognitive complexity of 2, current threshold is 1
+</violation>
+</file>
+<file name="C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\WorkLogServiceImpl.java">
+<violation beginline="78" endline="78" begincolumn="28" endcolumn="34" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="WorkLogServiceImpl" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'update(String, WorkLogRequest)' has a cognitive complexity of 1, current threshold is 1
+</violation>
+<violation beginline="92" endline="92" begincolumn="14" endcolumn="34" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="WorkLogServiceImpl" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getId` on foreign value `previousTask` (degree 2)
+</violation>
+<violation beginline="141" endline="141" begincolumn="18" endcolumn="37" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="WorkLogServiceImpl" method="getTaskByIdentifier" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'getTaskByIdentifier(String, String)' has a cognitive complexity of 3, current threshold is 1
+</violation>
+<violation beginline="163" endline="163" begincolumn="18" endcolumn="40" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="WorkLogServiceImpl" method="validateTaskAssignment" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'validateTaskAssignment(Task, User)' has a cognitive complexity of 1, current threshold is 1
+</violation>
+<violation beginline="164" endline="164" begincolumn="14" endcolumn="40" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="WorkLogServiceImpl" method="validateTaskAssignment" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getAssignedEmployee` on foreign value `task` (degree 1)
+</violation>
+<violation beginline="176" endline="176" begincolumn="9" endcolumn="50" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="WorkLogServiceImpl" method="recalculateAggregates" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `setTotalWorkedHours` on foreign value `project` (degree 2)
+</violation>
+<violation beginline="179" endline="179" begincolumn="38" endcolumn="57" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="WorkLogServiceImpl" method="recalculateAggregates" variable="remainingBudget" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getBudget` on foreign value `project` (degree 2)
+</violation>
+<violation beginline="179" endline="179" begincolumn="67" endcolumn="90" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="WorkLogServiceImpl" method="recalculateAggregates" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getHourlyRate` on foreign value `project` (degree 2)
+</violation>
+<violation beginline="183" endline="183" begincolumn="13" endcolumn="45" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="WorkLogServiceImpl" method="recalculateAggregates" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getTotalEstimatedHours` on foreign value `project` (degree 2)
+</violation>
+<violation beginline="184" endline="184" begincolumn="39" endcolumn="71" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="WorkLogServiceImpl" method="recalculateAggregates" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getTotalEstimatedHours` on foreign value `project` (degree 2)
+</violation>
+<violation beginline="191" endline="191" begincolumn="18" endcolumn="51" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="WorkLogServiceImpl" method="enforceWorkLogCreationPermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'enforceWorkLogCreationPermissions(Task, User)' has a cognitive complexity of 3, current threshold is 1
+</violation>
+<violation beginline="201" endline="201" begincolumn="14" endcolumn="40" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="WorkLogServiceImpl" method="enforceWorkLogCreationPermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getAssignedEmployee` on foreign value `task` (degree 1)
+</violation>
+<violation beginline="206" endline="206" begincolumn="18" endcolumn="51" rule="CognitiveComplexity" ruleset="Design" package="com.example.projectmanagement.service.impl" class="WorkLogServiceImpl" method="enforceWorkLogMutationPermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'enforceWorkLogMutationPermissions(WorkLog)' has a cognitive complexity of 2, current threshold is 1
+</violation>
+<violation beginline="213" endline="213" begincolumn="14" endcolumn="35" rule="LawOfDemeter" ruleset="Design" package="com.example.projectmanagement.service.impl" class="WorkLogServiceImpl" method="enforceWorkLogMutationPermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getEmployee` on foreign value `workLog` (degree 1)
+</violation>
+</file>
+<configerror rule="LoosePackageCoupling" msg="No packages or classes specified"/>
+</pmd>

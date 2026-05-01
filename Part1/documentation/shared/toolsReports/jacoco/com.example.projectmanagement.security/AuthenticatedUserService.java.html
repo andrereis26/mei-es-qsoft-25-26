@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthenticatedUserService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.security</a> &gt; <span class="el_source">AuthenticatedUserService.java</span></div><h1>AuthenticatedUserService.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.security;
+
+import com.example.projectmanagement.model.User;
+import com.example.projectmanagement.model.enums.UserRole;
+import com.example.projectmanagement.repository.UserRepository;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Component;
+
+import java.util.Optional;
+
+@Component
+public class AuthenticatedUserService {
+
+    private final UserRepository userRepository;
+
+<span class="fc" id="L17">    public AuthenticatedUserService(UserRepository userRepository) {</span>
+<span class="fc" id="L18">        this.userRepository = userRepository;</span>
+<span class="fc" id="L19">    }</span>
+
+    public Optional&lt;User&gt; getCurrentUser() {
+<span class="fc" id="L22">        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();</span>
+<span class="pc bpc" id="L23" title="3 of 4 branches missed.">        if (authentication == null || !authentication.isAuthenticated()) {</span>
+<span class="fc" id="L24">            return Optional.empty();</span>
+        }
+<span class="nc" id="L26">        Object principal = authentication.getPrincipal();</span>
+        String username;
+<span class="nc bnc" id="L28" title="All 2 branches missed.">        if (principal instanceof org.springframework.security.core.userdetails.User userDetails) {</span>
+<span class="nc" id="L29">            username = userDetails.getUsername();</span>
+<span class="nc bnc" id="L30" title="All 2 branches missed.">        } else if (principal instanceof String strPrincipal) {</span>
+<span class="nc bnc" id="L31" title="All 2 branches missed.">            if (&quot;anonymousUser&quot;.equals(strPrincipal)) {</span>
+<span class="nc" id="L32">                return Optional.empty();</span>
+            }
+<span class="nc" id="L34">            username = strPrincipal;</span>
+        } else {
+<span class="nc" id="L36">            return Optional.empty();</span>
+        }
+<span class="nc" id="L38">        return userRepository.findByUsername(username);</span>
+    }
+
+    public Optional&lt;String&gt; getCurrentUsername() {
+<span class="nc" id="L42">        return getCurrentUser().map(User::getUsername);</span>
+    }
+
+    public Optional&lt;UserRole&gt; getCurrentRole() {
+<span class="fc" id="L46">        return getCurrentUser().map(User::getRole);</span>
+    }
+
+    public boolean hasRole(UserRole role) {
+<span class="nc" id="L50">        return getCurrentRole().map(role::equals).orElse(false);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

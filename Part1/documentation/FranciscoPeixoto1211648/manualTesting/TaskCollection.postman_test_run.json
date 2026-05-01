@@ -1,0 +1,916 @@
+{
+	"id": "47dd6756-4211-49ac-bbc7-6f2761c9d01d",
+	"name": "TaskCollection",
+	"timestamp": "2025-11-07T16:30:34.518Z",
+	"collection_id": "49447284-919be207-2c26-4374-b7b5-2c2b9bf886b7",
+	"folder_id": 0,
+	"environment_id": "30974898-700a3790-b225-4095-92bc-71600d1ed5fb",
+	"totalPass": 62,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2025-11-07T16:30:32.225Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "0b4a4b68-49da-469f-a628-b323054b9e99",
+			"name": "LoginAdmin",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 99,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				99
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "8d82b8aa-e231-4dee-841c-5711d6b6a7af",
+			"name": "NewProject 201",
+			"url": "http://localhost:8080/api/projects",
+			"time": 10,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Status code is 201 Created": true,
+				"Response has all expected top-level fields": true,
+				"Manager object has expected fields": true
+			},
+			"testPassFailCounts": {
+				"Status code is 201 Created": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has all expected top-level fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Manager object has expected fields": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Status code is 201 Created": true,
+					"Response has all expected top-level fields": true,
+					"Manager object has expected fields": true
+				}
+			]
+		},
+		{
+			"id": "4283917f-c821-4782-8787-8f7cd6459e4c",
+			"name": "Create Task - 201",
+			"url": "http://localhost:8080/api/tasks",
+			"time": 13,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Status code is 201 Created": true,
+				"Content-Type is application/json": true,
+				"Response body contains created task with expected properties and values": true
+			},
+			"testPassFailCounts": {
+				"Status code is 201 Created": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is application/json": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains created task with expected properties and values": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Status code is 201 Created": true,
+					"Content-Type is application/json": true,
+					"Response body contains created task with expected properties and values": true
+				}
+			]
+		},
+		{
+			"id": "0fa06616-c121-4aa7-a142-b90356440d2e",
+			"name": "Create Task - 400",
+			"url": "http://localhost:8080/api/tasks",
+			"time": 7,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400": true,
+				"Content-Type is application/json": true,
+				"Response has all required properties": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is application/json": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has all required properties": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status code is 400": true,
+					"Content-Type is application/json": true,
+					"Response has all required properties": true
+				}
+			]
+		},
+		{
+			"id": "1078b868-99b2-4325-90b4-458617aa71af",
+			"name": "Create Task - 401",
+			"url": "http://localhost:8080/api/tasks",
+			"time": 4,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				4
+			],
+			"allTests": [
+				{
+					"Status code is 401": true
+				}
+			]
+		},
+		{
+			"id": "923f0762-d5b8-4549-b667-83a44dab878e",
+			"name": "Update Task - 200",
+			"url": "http://localhost:8080/api/tasks/a1ed76de-6ff6-418a-a140-ce962f11e914",
+			"time": 15,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Content-Type is application/json": true,
+				"Response has 'title'": true,
+				"Response values match request body": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is application/json": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has 'title'": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response values match request body": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Content-Type is application/json": true,
+					"Response has 'title'": true,
+					"Response values match request body": true
+				}
+			]
+		},
+		{
+			"id": "865f5857-2671-4253-b75d-58522aa78568",
+			"name": "Update Task - 400",
+			"url": "http://localhost:8080/api/tasks/a1ed76de-6ff6-418a-a140-ce962f11e914",
+			"time": 6,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400": true,
+				"Content-Type is application/json": true,
+				"Response has 'error' property": true,
+				"Error type is 'Bad Request'": true,
+				"Response has 'status' property": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is application/json": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has 'error' property": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Error type is 'Bad Request'": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has 'status' property": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status code is 400": true,
+					"Content-Type is application/json": true,
+					"Response has 'error' property": true,
+					"Error type is 'Bad Request'": true,
+					"Response has 'status' property": true
+				}
+			]
+		},
+		{
+			"id": "d933c95d-2c36-45eb-9018-e413115b25bc",
+			"name": "Update Task - 401",
+			"url": "http://localhost:8080/api/tasks/a1ed76de-6ff6-418a-a140-ce962f11e914",
+			"time": 6,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Content-Type é adequado quando há body": true,
+				"WWW-Authenticate (se existir) inclui Bearer": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é adequado quando há body": {
+					"pass": 1,
+					"fail": 0
+				},
+				"WWW-Authenticate (se existir) inclui Bearer": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Content-Type é adequado quando há body": true,
+					"WWW-Authenticate (se existir) inclui Bearer": true
+				}
+			]
+		},
+		{
+			"id": "b4d4e906-c9bf-45f5-a174-e168d5c65ee1",
+			"name": "Update Task - 404",
+			"url": "http://localhost:8080/api/tasks/TSK-nonexistent",
+			"time": 8,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404": true,
+				"Content-Type é adequado quando há body": true,
+				"Body vazio OU JSON com info de erro": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type é adequado quando há body": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Body vazio OU JSON com info de erro": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 404": true,
+					"Content-Type é adequado quando há body": true,
+					"Body vazio OU JSON com info de erro": true
+				}
+			]
+		},
+		{
+			"id": "12b70385-ce43-4831-a237-785125643342",
+			"name": "Get Task - 200",
+			"url": "http://localhost:8080/api/tasks/a1ed76de-6ff6-418a-a140-ce962f11e914",
+			"time": 11,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Content-Type is application/json": true,
+				"Response body has 'title' property of type string": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is application/json": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body has 'title' property of type string": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				11
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Content-Type is application/json": true,
+					"Response body has 'title' property of type string": true
+				}
+			]
+		},
+		{
+			"id": "e0660c7a-b887-4db4-9599-fcca8d3df452",
+			"name": "Get Task - 401",
+			"url": "http://localhost:8080/api/tasks/a1ed76de-6ff6-418a-a140-ce962f11e914",
+			"time": 3,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Content-Type is correct when a body is present": true,
+				"Response body contains error information when JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is correct when a body is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains error information when JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				3
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Content-Type is correct when a body is present": true,
+					"Response body contains error information when JSON": true
+				}
+			]
+		},
+		{
+			"id": "484c5df0-52a8-40ed-9f33-cdb5e7b1d81f",
+			"name": "Get Task - 404",
+			"url": "http://localhost:8080/api/tasks/TSK-00000000",
+			"time": 6,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404": true,
+				"Content-Type is correct when a body is present": true,
+				"Response body contains error details when JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is correct when a body is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains error details when JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status code is 404": true,
+					"Content-Type is correct when a body is present": true,
+					"Response body contains error details when JSON": true
+				}
+			]
+		},
+		{
+			"id": "19d1a571-70a5-498d-a409-f292ea2ce467",
+			"name": "Get All Tasks - 200",
+			"url": "http://localhost:8080/api/tasks",
+			"time": 23,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Content-Type is application/json": true,
+				"Response body is an array": true,
+				"First element has a 'title' property of type string (if array is not empty)": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is application/json": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is an array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"First element has a 'title' property of type string (if array is not empty)": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Content-Type is application/json": true,
+					"Response body is an array": true,
+					"First element has a 'title' property of type string (if array is not empty)": true
+				}
+			]
+		},
+		{
+			"id": "bf880e22-c5c3-423d-a2dd-ec57b96fc2a6",
+			"name": "Get All Tasks - 401",
+			"url": "http://localhost:8080/api/tasks/a1ed76de-6ff6-418a-a140-ce962f11e914",
+			"time": 3,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401 (Unauthorized)": true,
+				"Content-Type header is absent or not application/json": true,
+				"Response body is empty": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401 (Unauthorized)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type header is absent or not application/json": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is empty": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				3
+			],
+			"allTests": [
+				{
+					"Status code is 401 (Unauthorized)": true,
+					"Content-Type header is absent or not application/json": true,
+					"Response body is empty": true
+				}
+			]
+		},
+		{
+			"id": "435dd421-9be5-4d27-9e7d-5be73d570bb6",
+			"name": "Get All Tasks - 404",
+			"url": "http://localhost:8080/api/tasks/TSK",
+			"time": 10,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404 (Forbidden)": true,
+				"Content-Type is application/json": true,
+				"Response body contains 'error' property of type string": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404 (Forbidden)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is application/json": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains 'error' property of type string": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Status code is 404 (Forbidden)": true,
+					"Content-Type is application/json": true,
+					"Response body contains 'error' property of type string": true
+				}
+			]
+		},
+		{
+			"id": "04b06845-8ec7-4d75-bd77-11f35003a16b",
+			"name": "Get Tasks by Project - 200",
+			"url": "http://localhost:8080/api/tasks/project/ProjectB3903",
+			"time": 12,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Content-Type is application/json": true,
+				"Response body is an array": true,
+				"First element has a 'title' property of type string if array is not empty": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is application/json": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is an array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"First element has a 'title' property of type string if array is not empty": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				12
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Content-Type is application/json": true,
+					"Response body is an array": true,
+					"First element has a 'title' property of type string if array is not empty": true
+				}
+			]
+		},
+		{
+			"id": "b33c281a-0db0-45f5-9b5d-c6e08c0e77b3",
+			"name": "Get Tasks by Project - 401",
+			"url": "http://localhost:8080/api/tasks/project/ProjectB3903",
+			"time": 3,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Content-Type is correct when a body is present": true,
+				"Response body contains error information when JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is correct when a body is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains error information when JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				3
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Content-Type is correct when a body is present": true,
+					"Response body contains error information when JSON": true
+				}
+			]
+		},
+		{
+			"id": "da0e3e15-aa04-4146-88e5-6a3b5d5ceae9",
+			"name": "Get Tasks by Project - 404",
+			"url": "http://localhost:8080/api/tasks/project/PRJ-00000000",
+			"time": 9,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404": true,
+				"Content-Type is correct when a body is present": true,
+				"Response body contains error information when JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is correct when a body is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains error information when JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				9
+			],
+			"allTests": [
+				{
+					"Status code is 404": true,
+					"Content-Type is correct when a body is present": true,
+					"Response body contains error information when JSON": true
+				}
+			]
+		},
+		{
+			"id": "21859131-d3ac-42ae-8b96-ac188637e327",
+			"name": "Delete Task - 204",
+			"url": "http://localhost:8080/api/tasks/a1ed76de-6ff6-418a-a140-ce962f11e914",
+			"time": 11,
+			"responseCode": {
+				"code": 204,
+				"name": "No Content"
+			},
+			"tests": {
+				"Status code is 204 (No Content)": true,
+				"Response body is empty": true
+			},
+			"testPassFailCounts": {
+				"Status code is 204 (No Content)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is empty": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				11
+			],
+			"allTests": [
+				{
+					"Status code is 204 (No Content)": true,
+					"Response body is empty": true
+				}
+			]
+		},
+		{
+			"id": "7f4b4a39-9bd2-41c8-bba6-a7bb6360d3fd",
+			"name": "Delete Task - 401",
+			"url": "http://localhost:8080/api/tasks/a1ed76de-6ff6-418a-a140-ce962f11e914",
+			"time": 3,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code is 401": true,
+				"Content-Type is correct when a body is present": true,
+				"Response body contains error details when JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is correct when a body is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains error details when JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				3
+			],
+			"allTests": [
+				{
+					"Status code is 401": true,
+					"Content-Type is correct when a body is present": true,
+					"Response body contains error details when JSON": true
+				}
+			]
+		},
+		{
+			"id": "80cfcb8f-4b06-4d94-a789-7233fa17dcf4",
+			"name": "Delete Task - 404",
+			"url": "http://localhost:8080/api/tasks/TSK-00000000",
+			"time": 8,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404": true,
+				"Content-Type is correct when a body is present": true,
+				"Response body contains error details when JSON": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is correct when a body is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains error details when JSON": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 404": true,
+					"Content-Type is correct when a body is present": true,
+					"Response body contains error details when JSON": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 270,
+	"collection": {
+		"requests": [
+			{
+				"id": "0b4a4b68-49da-469f-a628-b323054b9e99",
+				"method": "POST"
+			},
+			{
+				"id": "8d82b8aa-e231-4dee-841c-5711d6b6a7af",
+				"method": "POST"
+			},
+			{
+				"id": "4283917f-c821-4782-8787-8f7cd6459e4c",
+				"method": "POST"
+			},
+			{
+				"id": "0fa06616-c121-4aa7-a142-b90356440d2e",
+				"method": "POST"
+			},
+			{
+				"id": "1078b868-99b2-4325-90b4-458617aa71af",
+				"method": "POST"
+			},
+			{
+				"id": "923f0762-d5b8-4549-b667-83a44dab878e",
+				"method": "PUT"
+			},
+			{
+				"id": "865f5857-2671-4253-b75d-58522aa78568",
+				"method": "PUT"
+			},
+			{
+				"id": "d933c95d-2c36-45eb-9018-e413115b25bc",
+				"method": "PUT"
+			},
+			{
+				"id": "b4d4e906-c9bf-45f5-a174-e168d5c65ee1",
+				"method": "PUT"
+			},
+			{
+				"id": "12b70385-ce43-4831-a237-785125643342",
+				"method": "GET"
+			},
+			{
+				"id": "e0660c7a-b887-4db4-9599-fcca8d3df452",
+				"method": "GET"
+			},
+			{
+				"id": "484c5df0-52a8-40ed-9f33-cdb5e7b1d81f",
+				"method": "GET"
+			},
+			{
+				"id": "19d1a571-70a5-498d-a409-f292ea2ce467",
+				"method": "GET"
+			},
+			{
+				"id": "bf880e22-c5c3-423d-a2dd-ec57b96fc2a6",
+				"method": "GET"
+			},
+			{
+				"id": "435dd421-9be5-4d27-9e7d-5be73d570bb6",
+				"method": "GET"
+			},
+			{
+				"id": "04b06845-8ec7-4d75-bd77-11f35003a16b",
+				"method": "GET"
+			},
+			{
+				"id": "b33c281a-0db0-45f5-9b5d-c6e08c0e77b3",
+				"method": "GET"
+			},
+			{
+				"id": "da0e3e15-aa04-4146-88e5-6a3b5d5ceae9",
+				"method": "GET"
+			},
+			{
+				"id": "21859131-d3ac-42ae-8b96-ac188637e327",
+				"method": "DELETE"
+			},
+			{
+				"id": "7f4b4a39-9bd2-41c8-bba6-a7bb6360d3fd",
+				"method": "DELETE"
+			},
+			{
+				"id": "80cfcb8f-4b06-4d94-a789-7233fa17dcf4",
+				"method": "DELETE"
+			}
+		]
+	}
+}

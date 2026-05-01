@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Modify foreign key constraint to add ON DELETE CASCADE for Task -> Project relationship.
+        This ensures that when a Project is deleted, all associated Tasks are automatically deleted.
+    -->
+    <changeSet id="20251120234000-1" author="jhipster">
+        <!-- Drop the existing foreign key constraint -->
+        <dropForeignKeyConstraint baseTableName="task"
+                                  constraintName="fk_task__project_id"/>
+
+        <!-- Re-create the foreign key constraint with ON DELETE CASCADE -->
+        <addForeignKeyConstraint baseColumnNames="project_id"
+                                 baseTableName="task"
+                                 constraintName="fk_task__project_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="project"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+</databaseChangeLog>
+

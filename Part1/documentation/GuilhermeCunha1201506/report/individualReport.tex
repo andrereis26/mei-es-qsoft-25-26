@@ -1,0 +1,2934 @@
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8 Unicode 
+\documentclass[a4paper,11pt,openright,BCOR=15mm]{scrbook}
+
+\usepackage[onehalfspacing]{setspace}    %   
+\usepackage[utf8]{inputenc}
+\setlength{\abovecaptionskip}{0pt}   % espaço acima da legenda
+\setlength{\belowcaptionskip}{0pt}   % espaço abaixo da legenda
+\usepackage[portuges,english]{babel}     
+\usepackage[square,numbers]{natbib}
+\usepackage{changepage} % para ajustar margens localmente
+\usepackage{graphicx}
+\usepackage[pdftex]{hyperref}
+\usepackage{float}
+\usepackage[T1]{fontenc}          
+\usepackage{pdfpages}
+\usepackage{xurl}
+\usepackage{lettrine}    
+\usepackage{booktabs}  
+\usepackage{scrhack}   
+\usepackage{scrlayer-scrpage}
+\usepackage{ulem} % for underline
+\usepackage{xcolor}
+\definecolor{cinza1}{RGB}{200,200,200}
+\definecolor{cinza2}{RGB}{70,70,70}
+\usepackage{vhistory}	%% para versoes....
+\newcommand\ChapterFont{}      % usar o tipo de letra normal
+\newcommand\SectionFont{}
+\pagestyle{scrheadings}
+\ifoot[]{\raisebox{-32pt}{\includegraphics[width=0.15\textwidth]{../../shared/logos/logoisep}}}
+\ofoot[]{\raisebox{-22pt}{\includegraphics[width=0.10\textwidth]{../../shared/logos/logo_DEI_big_transparente}}}
+\cfoot[\pagemark]{\pagemark}
+\automark[section]{chapter}
+\usepackage{blindtext}   % \texto para demos 
+\usepackage{listings}   %  para listagens com diferentes tipos de letra
+\usepackage{fancyvrb}  %  para listagens de codigo
+\lstset{
+	basicstyle=\ttfamily\footnotesize, % fonte monoespaçada e menor
+	breaklines=true,                    % quebra automática de linhas longas
+	breakatwhitespace=true,             % quebra apenas em espaços
+	frame=single,                       % adiciona uma moldura ao redor do código
+	numbers=left,                       % mostra número das linhas (podes remover se quiseres)
+	numberstyle=\tiny\color{gray},      % estilo dos números de linha
+	keywordstyle=\color{blue}\bfseries, % palavras-chave em azul e negrito
+	commentstyle=\color{gray},          % comentários em cinza
+	stringstyle=\color{orange},         % strings em laranja
+	captionpos=b,                       % legenda em baixo
+	showstringspaces=false,             % não mostra espaços em strings
+	tabsize=2                           % tamanho do tab
+	inputencoding=utf8,
+	extendedchars=true,
+	literate={á}{{\'a}}1 {ã}{{\~a}}1 {â}{{\^a}}1 {à}{{\`a}}1
+		{Á}{{\'A}}1 {Ã}{{\~A}}1 {Â}{{\^A}}1 {À}{{\`A}}1
+		{é}{{\'e}}1 {ê}{{\^e}}1 {É}{{\'E}}1 {Ê}{{\^E}}1
+		{í}{{\'i}}1 {Í}{{\'I}}1
+		{ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1 {Ó}{{\'O}}1 {Ô}{{\^O}}1 {Õ}{{\~O}}1
+		{ú}{{\'u}}1 {Ú}{{\'U}}1
+		{ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[mono=false]{libertine}
+\usepackage{color}
+\usepackage{amsmath}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+\begin{document}
+	
+	\selectlanguage{portuges}
+	\frontmatter
+	
+	\titlehead{\includegraphics[scale=0.2]{../../shared/figs/logoisep}
+		\hfill \includegraphics[scale=0.115]{../../shared/logos/logo_DEI_big_transparente}
+	}  
+	
+	\title{Project (First Part) \\ \underline{Individual report}
+		}
+	\subtitle{QSOFT}
+	
+	\author{Master in Informatics Engineering - 2025/2026}        
+	
+	
+\publishers
+{
+	Guilherme Cunha - 1201506\\    \texttt{Version \vhCurrentVersion, \vhCurrentDate}\\
+}         
+  
+	
+	
+	
+	\date{Porto, \today} 
+	
+	
+	\maketitle
+
+
+	\begin{versionhistory}
+		\vhEntry{1}{2025-10-16}{Cunha1201506}{Versão inicial do relatório.}
+		\vhEntry{2}{2025-10-22}{Cunha1201506}{Introdução ao relatório individual, com detalhes sobre os objetivos e o escopo do projeto.}
+		\vhEntry{3}{2025-10-25}{Cunha1201506}{Atualização da análise de conformidade arquitetural com a adição de novos testes de dependências entre pacotes e classes.}
+		\vhEntry{4}{2025-10-26}{Cunha1201506}{Adição da visão lógica da arquitetura do sistema no relatório de grupo.}
+		\vhEntry{5}{2025-10-30}{Cunha1201506}{Descreveu os objetivos do capítulo de Correção Funcional e apresentou o relatório de testes manuais realizados.}
+		\vhEntry{6}{2025-11-02}{Cunha1201506}{Adicionada análise de complexidade cíclica e suas métricas conforme relatórios do Sonargraph.}
+		\vhEntry{7}{2025-11-03}{Cunha1201506}{Finalizada a descrição do capítulo de Manutenibilidade, com foco na complexidade cognitiva e métricas de manutenção do código.}
+		\vhEntry{8}{2025-11-04}{Cunha1201506}{Finalização do capítulo de Performance, incluindo a análise de métricas de desempenho e sua importância na avaliação do sistema.}
+		\vhEntry{9}{2025-11-06}{Cunha1201506}{Análise de Test Smells e Complexidade Cognitiva Arquitetural, como ferramentas utilizadas para identificar pontos de melhoria no código.}
+		\vhEntry{10}{2025-11-07}{Cunha1201506}{Finalização do capítulo de Segurança, concluindo a revisão e implementação das melhores práticas para garantir a integridade e proteção dos dados.}
+		\vhEntry{11}{2025-11-07}{Cunha1201506}{Atualização do capítulo de Conformidade Arquitetural, incluindo a aplicação de novos testes e ferramentas para validar as dependências e arquitetura do código.}
+	\end{versionhistory}
+
+
+
+	\cleardoublepage
+
+
+
+
+
+	\tableofcontents
+	\addcontentsline{toc}{chapter}{Lista de Figuras}
+	\listoffigures
+
+	\addcontentsline{toc}{chapter}{Lista de Tabelas}
+	\listoftables
+
+
+	\chapter*{Declaração de Integridade}
+	\addcontentsline{toc}{chapter}{Declaração de Integridade}
+	Eu, abaixo assinado, declaro que realizei este trabalho académico com integridade.\newline
+
+	Não plagiei nem apliquei qualquer forma de uso indevido de informações ou falsificação de resultados ao longo do
+	processo de elaboração deste trabalho.\newline
+
+	Portanto, o trabalho apresentado neste documento é original e de minha autoria, não tendo sido utilizado previamente
+	para qualquer outro propósito que não esteja explicitamente reconhecido. O documento explica como as ferramentas de
+	IA foram utilizadas e para que fim.\newline
+
+	Declaro ainda que cumpri integralmente o Código de Conduta Ética do P.PORTO.\newline
+
+	ISEP, Porto, 7 de Novembro de 2025
+	
+	
+	% \listoftables 
+	
+	\mainmatter 
+	
+	%% =================================
+	
+
+	%% =================================
+	\chapter{Introdução}
+
+	A \textbf{qualidade de software} é determinada pela capacidade do sistema em satisfazer requisitos funcionais e não funcionais,
+	sendo essencial para garantir a confiabilidade e manutenibilidade ao longo do ciclo de vida do produto. \cite{iso_iec_25010_2011}
+
+	O trabalho descrito nas próximas secções foca-se no estudo e análise de um sistema desenvolvido \textit{a priori},
+	sobre o qual não existem informações, quer acerca da sua origem, quer no que diz respeito à sua fiabilidade.
+	O principal objetivo é avaliar a qualidade de uma API REST desenvolvida em Java Spring Boot com Hibernate (JPA),
+	responsável pela gestão de projetos, identificando possíveis vulnerabilidades e recolhendo métricas para fundamentar
+	a decisão sobre uma possível reutilização do código.
+
+	A análise segue uma abordagem \textbf{\textit{Goal Question Metric} (GQM)}, focando aspetos como:
+	\begin{itemize}
+		\item \textbf{Correção funcional (\textit{Functional Correctness})} -- analisa comportamento da API de acordo com a funcionalidade pretendida e retorno de dados expectáveis.
+		\item \textbf{Manutenibilidade (\textit{Maintainability})} -- avalia a legibilidade do código, modularidade e facilidade de modificação ou extensão.
+		\item \textbf{Desempenho (\textit{Performance})} -- avalia tempos de resposta, utilização de recursos e eficiência sob diferentes cargas.
+		\item \textbf{Segurança (\textit{Security})} -- verifica vulnerabilidades, autenticação e proteção de dados.
+		\item \textbf{Conformidade arquitetural (\textit{Architectural Compliance})} -- garante a adesão a princípios de design, padrões e estrutura modular consistente.
+	\end{itemize}
+
+	A responsabilidade atribuída ao aluno diz respeito ao \textbf{agregado de projeto}, com o propósito de gerir,
+	persistir e expor dados associados às entidades de projeto. A análise deste agregado pretende avaliar os aspetos
+	mencionados, contribuindo para uma avaliação global do sistema em estudo.
+
+	Todos os artefactos gerados para apoiar a análise mencionada podem ser encontrados na pasta \url{Part1/documentation/GuilhermeCunha1201506}.
+
+	%% =================================
+\chapter{Correção Funcional}
+
+	\section{Visão geral}
+
+	A \textbf{correção funcional} (\textit{functional correctness}) representa o grau em que um sistema executa as suas
+	funções corretamente segundo as especificações definidas. De acordo com a norma \textbf{ISO/IEC 25010:2011}, corresponde
+    ``ao nível em que um produto ou sistema fornece resultados corretos com o grau de precisão necessário''.
+
+	Com isto, a avaliação da correção funcional deve garantir que o software cumpre os seus requisitos funcionais,
+	produzindo resultados precisos e consistentes. Esta secção visa avaliar esta confiança validando se os componentes
+	de \textit{Project} cumprem a funcionalidade pretendida, verificando que todas as funcionalidades funcionam como esperado,
+	considerando casos limite e assegurando que o comportamento do sistema permanece previsível e correto sob diferentes
+	condições. Esta validação identifica áreas que podem necessitar de maior atenção, em vez de garantir que todos os
+	defeitos estão totalmente corrigidos.
+
+	No final deste capítulo, pretende-se ser capaz responder à seguinte questão:\\
+
+	\textbf{Q1:} Em que medida os testes automáticos existentes, combinados com os novos
+	testes manuais, fornecem confiança suficiente na correção funcional da aplicação?
+
+	\subsection{Cobertura de código}
+
+	A cobertura de código é uma métrica utilizada em testes de software para medir o grau em que o código-fonte de um
+	programa é executado durante os testes. Ela ajuda a identificar até que ponto o código-fonte está a ser testado,
+	permitindo ter uma melhor compreensão dos esforços de teste e onde testes adicionais podem ser necessários. \cite{sonarsource_code_coverage}
+
+	Embora não exista um consenso absoluto sobre o valor ideal da cobertura de código, muitos especialistas sugerem que
+	uma cobertura de pelo menos 75–80\% é desejável \cite{sonarsource_code_coverage,testlio_code_coverage}. No entanto,
+	a cobertura de código por si só não garante a qualidade dos testes, sendo essencial considerar também a eficácia dos
+	casos de teste e a sua capacidade de identificar defeitos.\\
+
+	\textbf{Métrica em estudo}
+	\begin{itemize}
+		\item \textbf{Cobertura de código}: $ \ge 80\% $ de linhas e ramos cobertos pelos testes automáticos, por componente
+		(\textit{Controller, Service, Mapper, Model, ect.}), para evitar que nenhuma área crítica fica subtestada, aumentando a
+		confiabilidade dos resultados e por sua vez da aplicação.
+	\end{itemize}\\
+
+	O cálculo da cobertura de código pode ser realizado calculando a média ponderada da cobertura de cada classe,
+	utilizando a seguinte fórmula:\\
+
+	\setlength{\abovedisplayskip}{2pt}
+	\begin{gather}
+		\text{Média ponderada} = \frac{\sum_{i=1}^{n} (\text{TotalInstruções}_i \times \text{Cobertura}_i)}{\sum_{i=1}^{n} \text{TotalInstruções}_i}
+		\label{eq:mediaPonderadaCoverage}
+	\end{gather}
+
+	\subsubsection{Ferramentas utilizadas}
+
+	Para avaliar a cobertura de código, foi utilizado o \textbf{JaCoCo} (Java Code Coverage Library)~\cite{jacoco_code_coverage_library},
+	uma ferramenta popular para medir a cobertura de código em projetos Java. Esta ferramenta permite calcular de forma precisa a
+	percentagem de linhas e ramos do código que são executados pelos testes automáticos, fornecendo uma visão objetiva
+	sobre a extensão da cobertura. JaCoCo é amplamente utilizada na indústria devido à sua integração com o ecossistema
+	Java (que é o caso do projeto em mãos), facilidade de geração de relatórios detalhados e capacidade de trabalhar com diferentes tipos de testes
+	(unitários, integração).
+
+	A utilização desta ferramenta permite avaliar não apenas a quantidade de código coberto, mas também identificar
+	áreas do módulo que necessitam de testes adicionais.
+
+	\subsubsection{Análise}
+
+	Os resultados obtidos nesta subsecção, gerados pelo JaCoCo, podem ser consultados em "Part1/documentation/shared/toolsReports/jacoco/index.html".
+
+	Na Tabela \ref{tab:coverage} é apresentada a cobertura de instruções das classes do agregado de projeto geradas pelo
+	JaCoCO. Observa-se uma variação significativa: ProjectMapper apresenta uma cobertura elevada de 93\%, enquanto
+	ProjectController tem apenas 15\%. As classes de serviço (ProjectServiceImpl) e domínio (Project)
+	situam-se em valores intermédios, com 76\% e 86\%, respetivamente.
+
+	\begin{table}[h!]
+		\centering
+		\resizebox{\textwidth}{!}{%
+			\begin{tabular}{|l|c|c|c|c|}
+				\hline
+				\textbf{Classe} & \textbf{Instruções Cobertas} & \textbf{Instruções não Cobertas} & \textbf{Total Instruções} & \textbf{Cobertura} \\
+				\hline
+				ProjectController & 6   & 34  & 40  & 15\% \\
+				ProjectMapper     & 61  & 4   & 65  & 93\% \\
+				ProjectServiceImpl& 248 & 76  & 324 & 76\% \\
+				Project           & 98  & 15  & 113 & 86\% \\
+				\hline
+			\end{tabular}%
+		}
+		\caption{Cobertura de instruções das classes do agregado de projeto.}
+		\label{tab:coverage}
+	\end{table}
+
+	Para avaliar a cobertura global do agregado, calculou-se a média ponderada (Fórmula \ref{eq:mediaPonderadaCoverage}),
+	considerando o peso de cada classe pelo número total de instruções,para obter uma visão mais precisa e justa da
+	cobertura geral do módulo:
+
+	{\setlength{\abovedisplayskip}{2pt}
+	\begin{gather*}
+		\text{Média ponderada} = \frac{40 \times 0.15 + 65 \times 0.93 + 324 \times 0.76 + 113 \times 0.86}{40 + 65 + 324 + 113} \\\\
+		\text{Média ponderada} = \frac{6 + 60.45 + 246.24 + 97.18}{542} = \frac{409.87}{542} \approx 0.756 \approx 75.6\%
+	\end{gather*}
+	}
+
+	Deste cálculo conclui-se que a cobertura média do agregado Project é de aproximadamente 75,6\%,
+	abaixo do mínimo definido de 80\%, indicando que a cobertura atual \textbf{não} seria suficiente para validar a métrica definida.
+
+	\subsection{Cobertura de Mutação}
+
+	O teste de mutação é um tipo de técnica de teste de caixa branca (\textit{white box}) utilizada para avaliar a
+	eficácia de um conjunto de testes, introduzindo pequenas alterações (mutantes) no código-fonte.
+	Essas alterações simulam potenciais falhas ou erros para verificar se os testes existentes são capazes de
+	detectá-los. \cite{browserstack_mutation_analysis}
+
+	De acordo com as práticas recomendadas na indústria, os thresholds de mutation score devem ser definidos baseados na
+	criticidade do código. Módulos críticos como processamento de pagamentos devem atingir mutation scores de 95\% ou
+	superior, enquanto utilitários menos críticos podem aceitar 70\%.
+
+	Como o agregado de Projeto é um agregado central e crítico para a solução, uma vez que lida com gestão de \textit{budjets},
+	\textit{hourly Rate}, calculo de custos, contratos com clientes e tem um impacto direto com o negócio, o
+	\textit{threshold} definido para a métrica de cobertura global de mutação é de 85\%. No entanto, classes de controlador e
+	serviço, por serem mais críticas, por lidarem com lógica de negócio e cálculos devem atingir um valor mínimo de
+	85\% e 90\%, respetivamente.\\
+
+	\textbf{Métrica em estudo}
+	\begin{itemize}
+		\item \textbf{Cobertura de mutantes (\textit{Mutation Score})}: valor global de $ \ge 80\% $. $ \ge 85\% $ para
+		classe de controlador e $ \ge 90\% $ para classe de serviço.
+	\end{itemize}\\
+
+	Valor mutação (\textit{Mutation Score}) é calculado como a proporção de mutações detectadas (mutantes mortos/cobertos)
+	em relação ao total de mutações, podendo ser calculada usando a seguinte fórmula:
+
+	\setlength{\abovedisplayskip}{2pt}
+	\begin{gather}
+		\textbf{Mutation Score} = \frac{\sum_{i=1}^{n} \text{MutaçãoCoberta}}{\sum_{i=1}^{n} \text{TotalMutações}_i} \times 100
+		\label{eq:mutationScore}
+	\end{gather}
+
+	\subsubsection{Ferramentas utilizadas}
+	Para avaliar a cobertura de mutação, foi utilizada a ferramenta \textbf{PIT} (Pitest)~\cite{pitest_code_coverage},
+	uma ferramenta de teste de mutação projetada para projetos Java. Como mencionado, o teste de mutação é uma técnica
+	de validação da qualidade dos testes unitários, que introduz pequenas modificações (ou mutações) no código-fonte e
+	verifica se os testes existentes são capazes de detectar essas alterações. O PIT automatiza este processo, gerando
+	mutantes do código e executando os testes para avaliar o comportamento dos mesmos.
+
+
+	\subsubsection{Análise}
+
+	Com o relatórios gerados pelo PIT, disponíveis em \url{Part1/documentation/shared/toolsReports/pitest/}, foi possível
+	construir a Tabela \ref{tab:mutation-coverage}, que apresenta a cobertura de mutação das classes do agregado de Project,
+	reunindo valores como cobertura de mutação, mutação coberta e não coberta e total de mutações, que serão fundamentais,
+	para o cálculo da \textit{mutation score}.
+
+	\begin{table}[h!]
+		\centering
+		\resizebox{\textwidth}{!}{%
+			\begin{tabular}{|l|c|c|c|c|}
+				\hline
+				\textbf{Classe} & \textbf{\% Cobertura de Mutação} & \textbf{Mutação Coberta} & \textbf{Mutação Não Coberta} & \textbf{Total de Mutações} \\
+				\hline
+				ProjectController & 33\% & 2 & 6 & 8 \\
+				ProjectMapper     & 20\% & 1 & 5 & 6 \\
+				ProjectServiceImpl& 29\% & 10 & 34 & 44 \\
+				Project           & 80\% & 8 & 10 & 18 \\
+				\hline
+			\end{tabular}%
+		}
+		\caption{Cobertura de mutação das classes do agregado de projeto.}
+		\label{tab:mutation-coverage}
+	\end{table}
+
+	Seguindo a fórmula apresentada anteriormente (Fórmula \ref{eq:mutationScore}), o cálculo da \textit{mutation score} global do agregado de Project é
+	o seguinte:
+
+	{\setlength{\abovedisplayskip}{2pt}
+	\begin{gather*}
+		\textbf{Mutation Score} = \frac{\left(2 + 1 + 10 + 8)}{(8 + 6 + 44 + 18)} \times 100
+	\end{gather*}
+	}
+
+			{\setlength{\abovedisplayskip}{2pt}
+	\begin{gather*}
+		\textbf{Mutation Score} = \frac{21}{76} \times 100 \approx 27.63\%
+	\end{gather*}
+	}
+
+
+	Os resultados obtidos revelam uma discrepância significativa entre os valores esperados e alcançados. O
+	\textit{mutation score} global do agregado de Projeto é de \textbf{27.63\%}, ficando \textbf{52.37 pontos percentuais}
+	abaixo do \textit{threshold} mínimo estabelecido de 80\%. Apenas a entidade \textbf{Project} atinge o valor mínimo com 80\% de cobertura.
+
+	Estes valores indicam que aproximadamente \textbf{72\% das mutações} introduzidas não são detetadas pelos testes
+	atuais, o que significa que a maioria das alterações potencialmente defeituosas passa despercebida. A classe
+	\textbf{ProjectServiceImpl}, responsável por cálculos financeiros críticos, apresenta apenas 10 de 44 mutantes
+	mortos, revelando fragilidades severas na validação de comportamentos essenciais.
+
+	De acordo com práticas recomendadas na indústria\footnote{Master Software Testing, ``Mutation Testing: The Ultimate Guide,'' 2025.},
+	módulos de processamento financeiro devem atingir \textit{mutation scores} superiores a 90\%. O valor atual está
+	muito aquém dos padrões necessários para garantir a fiabilidade de um sistema que poderá vir a ser reutilizado.
+
+
+	\section{Testes Manuais}
+
+	\begin{quote}
+		\textit{``Manual testing is an essential activity in software development, allowing testers to explore the
+		application and identify defects that automated tests might miss.''}~\cite{kaner_manual_1999}
+	\end{quote}
+
+	Testes manuais são uma forma de \textbf{testes de \textit{software}} na qual os testes são executados \textbf{manualmente}
+	sem o uso de ferramentas de automação. O seu propósito é identificar \textbf{\textit{bugs}}, \textbf{falhas} ou
+	\textbf{comportamentos inesperados} no \textit{software}, garantindo que o sistema funciona conforme os
+	\textbf{requisitos especificados}, verificando a \textbf{qualidade do sistema} e aumentando as probabilidades de
+	produzir uma solução \textbf{\textit{bug-free}}\cite{testdevlab_manual_2025}.
+
+	É uma técnica que por norma consome mais tempo e recursos do que os \textbf{testes automáticos}, mas é
+	particularmente útil para avaliar \textbf{aspetos visuais e interativos} da aplicação,
+	realizar \textbf{testes exploratórios} sem casos de teste pré-definidos, e testar de forma eficiente quando o
+	\textit{software} ainda está em \textbf{desenvolvimento}, \textbf{instável}, demasiado \textbf{complexo}, ou mesmo quando
+	se desconhece a \textbf{origem do \textit{software}} (que é o caso da solução em estudo) para ser totalmente
+	automático \cite{testdevlab_manual_2025}.
+
+	Para ajudar a responder à Q1, realizaram-se testes manuais aos \textit{endpoints} disponibilizados pelo
+	\textbf{ProjectController} do agregado Project. Estes testes foram conduzidos para validar o cumprimento dos
+	requisitos funcionais cobrir operações, na verificação de respostas adequadas a diferentes cenários de entrada
+	(incluindo casos inválidos) para as operações CRUD (\textit{Create, Read, Update, Delete}) que o \textit{controller}
+	expõe, respeitando as restrições de \textit{roles} definidas no sistema e verificando os códigos de resposta HTTP esperados
+	(\textbf{200, 201, 400, 401, 403 e 404}).\\
+
+	\textbf{Métrica em estudo}
+	\begin{itemize}
+		\item \textbf{Taxa de sucesso dos testes manuais}: 100\% para smoke tests.
+		Todos os endpoints devem ser bem-sucedidos para validar se o \textit{software} está corretamente funcional.
+	\end{itemize}\\
+
+	\subsection{Taxa de sucesso dos testes manuais}
+
+	A \textbf{taxa de sucesso dos testes manuais} é uma métrica utilizada para avaliar a eficácia da execução de testes
+	realizados manualmente sobre o sistema. Esta métrica reflete a proporção de casos de teste que foram concluídos com
+	sucesso em relação ao total de casos de teste executados, permitindo assim uma avaliação direta da qualidade e
+	confiabilidade do \textit{software} testado.
+
+	Matematicamente, a taxa de sucesso dos testes manuais pode ser definida como:
+
+	{\setlength{\abovedisplayskip}{2pt}
+	\begin{gather*}
+		\textbf{Taxa de Sucesso} = \frac{\textbf{Número de casos de teste manuais bem-sucedidos}}{\textbf{Número total de casos de teste manuais executados}} \times 100
+	\end{gather*}
+	}
+
+	Uma alta taxa de sucesso indica que a maior parte dos casos de teste atingiu os resultados esperados, evidenciando
+	que o \textit{software} cumpre os requisitos definidos. Por outro lado,uma taxa mais baixa pode sinalizar falhas no sistema,
+	sendo um indicador importante para a tomada de decisões na melhoria da qualidade do produto.
+
+	\subsubsection{Ferramentas utilizadas}
+
+	Para os testes manuais realizados, foi utilizado o \textbf{Postman}~\cite{postman_home_2025}, uma ferramenta que
+	permite enviar pedido HTTP para os \textit{endpoints} do \textit{ProjectController} e analisar as respostas recebidas,
+	permitindo testar e verificar as respostas com o uso de \textit{scripts} de validação. Esta funcionalidade permite
+	automatzar algumas verificações, como validar códigos de resposta HTTP, analisar o conteúdo das respostas e
+	garantir que os dados retornados estão de acordo com as especificações.
+
+	Em comparação com outras ferramentas, como Swagger UI ou Insomnia, o Postman foi preferido devido à combinação de
+	execução de pedidos, \textit{scripts} de validação e gestão de coleções em um único ambiente.
+
+	\subsubsection{Preparação dos testes}
+	Recorreu-se a ferramentas de IA, nomeadamente, o agente embutido no Postman para gerar alguns do cenários de teste,
+	bem como scripts de validação, de acordo com os \textit{endpoints} expostos pelo \textbf{ProjectController},
+	cobrindo diferentes códigos de resposta e assegurando que cada operação CRUD se comporta
+	conforme especificado. Abaixo seguem os prompts passados à IA para gerar os artefactos necessários (os comandos foram
+	ajustados manualmente para cada cenário específico):
+
+	\begin{adjustwidth}{0.5cm}{0cm}
+		\begin{lstlisting}[language=bash,caption={Prompt para gerar pedidos de teste}]
+Gerar pedidos HTTP para testar todos os endpoints do ProjectController:
+- Criar um novo projeto (POST /api/projects)
+- Atualizar um projeto existente (PUT /api/projects/{id})
+- Obter um projeto pelo ID (GET /api/projects/{id})
+- Listar todos os projetos (GET /api/projects)
+- Remover um projeto (DELETE /api/projects/{id})
+
+Incluir diferentes cenários de entrada válidos e inválidos, com respostas esperadas:
+- 200 OK
+- 201 Created
+- 400 Bad Request
+- 404 Not Found
+- 403 Forbidden (para roles não autorizadas)
+		\end{lstlisting}
+
+		\begin{lstlisting}[language=bash,caption={Prompt para gerar scripts de validação.}]
+Gerar scripts de teste para cada requisição:
+- Validar o código de resposta HTTP
+- Validar o esquema do corpo da resposta (JSON)
+- Validar campos obrigatórios (ex: projectId, nome, budget)
+- Validar mensagens de erro em respostas 400 e 404
+- Validar que roles não autorizadas recebem 403
+		\end{lstlisting}
+	\end{adjustwidth}
+
+	\subsubsection{Exemplos de teste manual}
+
+	Abaixo segue um exemplo de pedido HTTP POST (Figura \ref{fig:newProjectPostPostman}) para a criação de um novo projeto,
+	bem como o respetivo \textit{script} (Listagem lst:postman-tests) de validação utilizado para confirmar se a operação foi concluída com sucesso.
+
+	O script garante que a resposta HTTP apresenta o código correto (201 Created), que todos os campos esperados estão
+	presentes no corpo da resposta e que o objeto manager contém as propriedades obrigatórias. Além disso, o ID do
+	projeto criado é armazenado numa variável de coleção, permitindo a sua reutilização em testes subsequentes para
+	de leitura, atualização ou remoção.
+
+	A coleção completa pode ser consultada em
+	\href{https://instituto-superior-de-engenharia-do-porto-student-plan.postman.co/workspace/QSOFT~e4cc64fa-af6c-492e-87ed-298ab5e285be/run/23907447-356a53cf-30ef-4827-a7a2-078074bb843d}{\textbf{coleção Postman QSOFT 2025}} \cite{postman_qsoft_2025}
+	, ou em \url{"manualTesting/ProjectCollection.postman\_collection.json"} e seus resultados em
+	\url{"Part1/documentation/GuilhermeCunha1201506/toolsReports/postman/ProjectCollection.postman_test_run.json"}.
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{../figs/postman/newProjectPostPostman}
+		\caption{Exemplo de pedido HTTP POST para a crição de projeto.}
+		\label{fig:newProjectPostPostman}
+	\end{figure}
+
+	\begin{lstlisting}[language=JavaScript, caption={Exemplo de \textit{script} de validação para o \textit{endpoint} de criação de projeto}, label={lst:postman-tests}]
+ // Test that the response status code is 201
+ pm.test("Status code is 201 Created", function () {
+     pm.response.to.have.status(201);
+ });
+
+ // Parse the response body as JSON
+ var response = pm.response.json();
+
+ // Store the new project ID in a collection variable
+ pm.collectionVariables.set("newProjectId", response.id);
+
+ // Test that all expected fields are present in the response body
+ pm.test("Response has all expected top-level fields", function () {
+     pm.expect(response).to.have.property("id");
+     pm.expect(response).to.have.property("name");
+     pm.expect(response).to.have.property("deadline");
+     pm.expect(response).to.have.property("budget");
+     pm.expect(response).to.have.property("hourlyRate");
+     pm.expect(response).to.have.property("totalEstimatedHours");
+     pm.expect(response).to.have.property("totalWorkedHours");
+     pm.expect(response).to.have.property("manager");
+     pm.expect(response).to.have.property("remainingBudget");
+     pm.expect(response).to.have.property("overBudget");
+ });
+
+ // Test that the manager object contains the expected fields
+ pm.test("Manager object has expected fields", function () {
+     pm.expect(response.manager).to.be.an("object");
+     pm.expect(response.manager).to.have.property("id");
+     pm.expect(response.manager).to.have.property("username");
+     pm.expect(response.manager).to.have.property("role");
+ });
+	\end{lstlisting}
+
+	\subsubsection{Análise}
+	Como é possível observar na \textbf{Figura \ref{fig:manualTestsResultsPostman}}, foram executados
+	\textbf{17 testes manuais} aos \textit{endpoints} disponibilizados pelo \textbf{ProjectController},
+	tendo todos sido bem-sucedidos. Durante a execução de cada pedido, foram utilizados
+	\textbf{scripts de validação do Postman} (\textit{total de 61}), responsáveis por verificar o \textit{status code}
+	da resposta, a estrutura do corpo JSON e a presença dos campos obrigatórios.
+
+	Os testes cobriram uma variedade de cenários, incluindo \textbf{entradas válidas e inválidas} e verificaram que
+	as \textbf{respostas HTTP} estavam de acordo com as expectativas, incluindo \textbf{códigos de resposta}
+	e \textbf{estrutura dos dados retornados}.
+
+	Para a análise desta figura, convém realçar que os \textbf{pedidos HTTP relativos ao \textit{login}} serviram apenas
+	de auxílio para obter o \textbf{token JWT} necessário para autenticação nos \textit{endpoints} do
+	\textbf{ProjectController}, os quais não devem ser considerados para a análise da taxa de sucesso.
+
+	\textbf{Nota:} o \textbf{quadrado verde} junto aos pedidos, simboliza que os testes e suas validações foram
+	bem-sucedidos na sua totalidade.
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{../figs/postman/manualTestsResultsPostman}
+		\caption{Resultados obtidos nos testes manuais realizados no Postman.}
+		\label{fig:manualTestsResultsPostman}
+	\end{figure}
+
+	Assim sendo a \textbf{taxa de sucesso dos testes manuais} pode ser calculada pela seguinte expressão:
+
+				{\setlength{\abovedisplayskip}{2pt}
+	\begin{gather*}
+		\textbf{Taxa de Sucesso} =
+		\frac{\text{Número de testes manuais bem-sucedidos}}{\text{Número total de testes manuais executados}}
+		\times 100 \\\\
+		\textbf{Taxa de Sucesso} =
+		\frac{61}{61} \times 100 = \textbf{100\%}
+	\end{gather*}
+	}
+
+	Este resultado demonstra que todas as operações CRUD testadas  responderam conforme o esperado,
+	incluindo os códigos de resposta \textbf{200 (OK)}, \textbf{201 (Created)}, \textbf{400 (Bad Request)},
+	\textbf{401 (Unauthorized)}, \textbf{403 (Forbidden)} e \textbf{404 (Not Found)}, validando assim o correto
+	funcionamento do sistema de acordo com os requisitos funcionais definidos.
+
+
+	\section{Testing Schools}
+
+	\begin{quote}
+		\textit{``There are a lot of definitions of a unit test. Stripped of their non-essential bits, the definitions all have the following three most important attributes. A unit test is an automated test that verifies a small piece of code, does it quickly, and does it in an isolated manner.''} \cite{khorikov_unit_2020}
+	\end{quote}
+
+	Embora as duas primeiras características (\textbf{rapidez} e \textbf{foco em pequenas unidades de código}) sejam
+	consensuais, as opiniões são divididas no que toca ao \textbf{isolamento}, ramificando-se em duas principais
+	correntes de pensamento em testes unitários: a \textbf{Escola Clássica/Detroit/Chicago} e a \textbf{Escola de Londres/Mockist}.
+
+	A \textbf{Escola Clássica}, associada a autores como \textit{Vladimir Khorikov}, \textit{Michael Feathers} e
+	\textit{Martin Fowler} (nas suas fases iniciais), defende que um teste unitário deve isolar apenas a
+	\textbf{unidade lógica}, ou seja, um \textbf{método} ou \textbf{classe}. Isto significa que não existe a necessidade
+	de substituir dependências concretas por \textit{mocks}, desde que o teste permaneça rápido e confiável. Para esta
+	perspetiva de \textit{unit testing}, a interação entre unidades próximas pode ser testada em conjunto, desde que o
+	foco continue a ser o \textbf{comportamento interno e previsível do código}.
+
+	Em contrapartida, a \textbf{Escola de Londres}, inspirada por práticas de \textit{Test-Driven Development (TDD)} de
+	\textit{Kent Beck} e defendida pela comunidade da \textit{London School}, sugere um \textbf{isolamento mais rigoroso}.
+	Nesta ótica, cada teste unitário deve verificar apenas uma unidade em total isolamento, substituindo dependências
+	externas por \textit{mocks} ou \textit{stubs}. Assim, a ênfase desloca-se do \textbf{comportamento interno} para a
+	\textbf{interação entre objetos}, com o objetivo de garantir \textbf{contratos de colaboração} entre componentes do
+	sistema \cite{khorikov_unit_2020}.
+
+	\subsubsection{Objetivo}
+
+	A introdução teórica da subsecção anterior serve de base para a análise dos testes unitários existentes no agregado
+	\textbf{Project}, permitindo compreender quais princípios de teste estão a ser seguidos e identificar a escola de pensamento
+	(\textit{London} ou \textit{Detroit}) que os testes a serem escolhidos mais se aproximam.
+
+	\begin{itemize}
+		\item Identificar os testes unitários existentes para o agregado \textbf{Project} e classificá-los segundo a sua
+		aproximação à escola de London ou à escola de Detroit.
+		\item Selecionar dois testes existentes, um representativo de cada escola, quando possível, e reimplementá-los
+		utilizando a filosofia oposta.
+		\item Analisar as diferenças observadas entre as duas versões, garantindo que os novos testes sejam
+		funcionalmente equivalentes aos originais, permitindo uma comparação direta entre as abordagens.
+	\end{itemize}
+
+	\subsubsection{Análise}
+
+	\begin{itemize}
+		\item \textbf{Teste Unitário de Domínio: \url{DomainEntitiesTest.java}}
+	\end{itemize}
+	Após uma análise cuidada dos testes unitários existentes no agregado \textbf{Project}, verificou-se que, ao nível
+	do domínio, não existem testes que sigam claramente nenhuma das duas escolas de pensamento. O teste
+	\textit{aggregateProjectAndTaskState()}~\ref{lst:domainTestOriginal}, presente na classe \textit{DomainEntitiesTest},
+	é um exemplo disso.
+
+	\begin{lstlisting}[language=Java, caption={Teste \texttt{aggregateProjectAndTaskState()}}, label={lst:domainTestOriginal}]
+@Test
+void aggregateProjectAndTaskState() {
+    assertEquals("FixtureProject", project.getName());
+    assertSame(manager, project.getManager());
+    assertEquals(1, project.getTasks().size());
+    Task storedTask = project.getTasks().iterator().next();
+    storedTask.setStatus(TaskStatus.PENDING);
+    storedTask.setTotalLoggedHours(new BigDecimal("40"));
+    assertEquals(TaskStatus.PENDING, task.getStatus());
+}
+	\end{lstlisting}
+
+	Para além de não possuir um propósito claramente definido, este teste viola o princípio de isolamento defendido por
+	ambas as escolas.
+	A escola de \textbf{London} defende que todas as dependências devem ser isoladas através de \textit{mocks},
+	testando apenas a unidade em teste (\textit{System Under Test}).
+	Por outro lado, a escola de \textbf{Detroit} valoriza a verificação do estado resultante após operações
+	significativas no domínio, o que também não ocorre neste caso, uma vez que o teste se limita a validar o estado
+	inicial dos objetos sem realizar qualquer operação de negócio.
+
+	Desta forma, conclui-se que o teste apresentado não se enquadra em nenhuma das duas abordagens de teste unitário.
+
+	\begin{itemize}
+		\item \textbf{Teste End-To-End para Controller: \texttt{ControllerFlowIT.java}}
+	\end{itemize}
+
+	O teste ao nível do Controller (\texttt{projectControllerManagesProjects()}) não segue claramente nem a Escola de London,
+	nem a Escola de Detroit. Representa um tipo diferente de teste, um teste de integração end-to-end (E2E).
+	A abordagem de London exige o uso de \texttt{mocks} para isolar dependências externas, mas neste teste há interações reais com
+	a API e base de dados. Já a Escola de Detroit foca em verificar o estado após operações reais, mas aqui o teste
+	depende de interações externas, como chamadas HTTP reais, o que impede uma verificação controlada do estado do
+	sistema. Portanto, este teste não se alinha de forma clara com nenhuma das duas abordagens.\\
+
+	\begin{lstlisting}[language=Java, caption={Teste \texttt{projectControllerManagesProjects()}}, label={lst:projectControllerTest}]
+@Test
+void projectControllerManagesProjects() {
+    Map<String, Object> createPayload = new LinkedHashMap<>();
+    String projectName = "proj" + randomToken();
+    createPayload.put("name", projectName);
+    createPayload.put("deadline", LocalDate.now().plusDays(55).toString());
+    createPayload.put("budget", 78000);
+    createPayload.put("hourlyRate", 85);
+    createPayload.put("totalEstimatedHours", 420);
+    createPayload.put("managerUsername", "manager1");
+
+    ResponseEntity<Map> createResponse = restTemplate.postForEntity(
+            "/api/projects",
+            new HttpEntity<>(createPayload, managerHeaders),
+            Map.class
+    );
+
+    assertEquals(HttpStatus.CREATED, createResponse.getStatusCode());
+    String projectId = createResponse.getBody().get("id").toString();
+    assertEquals(projectName, createResponse.getBody().get("name"));
+
+    ResponseEntity<Map> getResponse = restTemplate.exchange(
+            "/api/projects/" + projectId,
+            HttpMethod.GET,
+            new HttpEntity<>(managerHeaders),
+            Map.class
+    );
+
+    assertEquals(HttpStatus.OK, getResponse.getStatusCode());
+    assertEquals(projectName, getResponse.getBody().get("name"));
+}
+	\end{lstlisting}
+
+
+	\begin{itemize}
+		\item \textbf{Teste Unitário de Serviço: \texttt{ProjectServiceImplTest.java}}
+	\end{itemize}
+
+	No que diz respeito aos testes unitários ao nível da implementação do serviço, foi possível identificar que testes, como
+	\texttt{createRejectsPastDeadline()} (Listagem \ref{lst:createRejectsPastDeadlineLondon}) e
+	\texttt{createRejectsEmployeeAsManager()} (Listagem \ref{lst:createRejectsEmployeeAsManagerLondon}), são exemplos claros de
+	testes da escola de London.
+
+	Estes testes apresentam características típicas desta abordagem, como o uso de \textit{mocks} para isolar dependências.
+	Todas as dependências são substituídas por mocks (test doubles) usando frameworks como Mockito. Isto garante
+	isolamento total da unidade sob teste (projectService), enquanto Detroit usaria repositórios reais. É possivel
+	verificar este comportamento nas linhas 3-5 e 13-15 do teste \ref{lst:createRejectsEmployeeAsManagerLondon}.
+
+	Outra característica evidente é a verificação baseada em \textbf{interações} (\textit{Interaction Verification}), ou
+	seja, acorreção do sistema é verificada através da confirmação de que métodos específicos foram (ou não) chamados,
+	não interessando o estado final, mas sim as interações. Em ambos, os testes, quer no primeiro teste mencionado na linha 13,
+	quer no segundo na linha 8, é possível observar este comportamento através de verificações como
+	\url{verify(projectRepository, never()).save(any());}, onde verifica se o método \texttt{save()} do
+	\texttt{projectRepository} nunca foi chamado durante a execução do teste, fazendo menção ao uso de \texttt{never()},
+	uma técnica \textit{mockist} clássica para garantir que efeitos colaterais não ocorram em cenários de erro.
+
+	É importante notar que o primeiro teste \url{createRejectsPastDeadline()} (Listagem \ref{lst:createRejectsPastDeadlineLondon})
+	representa uma implementação incompleta da escola de Londres, uma vez que não configura explicitamente os mocks
+	necessários através de \texttt{when()}, dependendo do comportamento padrão dos mocks não configurados. Isto pode
+	tornar o teste frágil: se o \texttt{projectService} tentar chamar \texttt{userRepository.findByUsername()}, o mock
+	retornará \texttt{Optional.empty()} por padrão, podendo lançar uma exceção diferente da esperada (utilizador não
+	encontrado, em vez de \textit{deadline} inválido). Ainda assim, este teste é classificado como da escola de London
+	devido à presença de \texttt{verify()} na linha 13, característica distintiva desta escola que foca em verificar
+	interações em vez de estado. Esta abordagem contrasta com Detroit, que verificaria o estado final através de consultas
+	reais como \texttt{projectRepository.findAll().isEmpty()}, provando que nada foi persistido através do resultado
+	concreto, não da ausência de chamadas a métodos. Por outro lado, o segundo teste (Listagem \ref{lst:createRejectsEmployeeAsManagerLondon})
+	exemplifica uma implementação mais completa da escola de London, com configuração explícita de mocks e verificação
+	de interações na linha 17. Considerando a ausência de testes com características mais robustas de qualquer escola
+	nas classes de teste existentes, estes exemplos foram classificados como escola de London pela presença de verificação
+	de interações através de
+	\texttt{verify()}.\\
+
+
+	\begin{lstlisting}[language=Java, caption={Teste unitário \texttt{createRejectsPastDeadline()} - Escola de London}, label={lst:createRejectsPastDeadlineLondon}]
+@Test
+void createRejectsPastDeadline() {
+    ProjectRequest request = new ProjectRequest(
+            referenceRequest.getName(),
+            LocalDate.now().minusDays(2),
+            referenceRequest.getBudget(),
+            referenceRequest.getHourlyRate(),
+            referenceRequest.getTotalEstimatedHours(),
+            referenceRequest.getManagerUsername()
+    );
+
+    assertThrows(BusinessException.class, () -> projectService.create(request));
+    verify(projectRepository, never()).save(any());
+}
+	\end{lstlisting}
+
+	\begin{lstlisting}[language=Java, caption={Teste unitário \texttt{createRejectsEmployeeAsManager()} - Escola de London}, label={lst:createRejectsEmployeeAsManagerLondon}]
+@Test
+void createRejectsEmployeeAsManager() {
+    when(projectRepository.existsByName(referenceRequest
+	.getName()))
+	.thenReturn(false);
+    User employee = new User(
+            1L,
+            UUID.randomUUID().toString(),
+            referenceRequest.getManagerUsername(),
+            "secret",
+            UserRole.EMPLOYEE
+    );
+    when(userRepository.findByUsername(referenceRequest
+	.getManagerUsername()))
+    	.thenReturn(Optional.of(employee));
+
+    assertThrows(BusinessException.class, () -> projectService.create(referenceRequest));
+    verify(projectRepository, never()).save(any());
+}
+	\end{lstlisting}
+
+
+	\begin{itemize}
+		\item \textbf{Implementação de teste da escola de Detroit\\
+		\texttt{ProjectServiceImplDetroitTest.java}}
+	\end{itemize}
+
+	Após a identificação dos testes da escola de London (que no caso foram os dois testes da classe de serviço
+	\url{createRejectsPastDeadline()} e \url{createRejectsEmployeeAsManager()}), foi realizada uma reimplementação
+	seguindo os princípios da escola de Detroit.
+
+	A primeira mudança envolve a substituição de \textit{mocks} por colaboradores reais. Na versão London, usavam-se
+	\textit{mocks} como \url{when(projectRepository.existsByName(...)).thenReturn(false)} e
+	\url{when(userRepository.findByUsername(...)).thenReturn(Optional.of(employee))}, enquanto na versão Detroit, os
+	dados são persistidos na base de dados através de \textit{userRepository.save(manager)} e
+	\url{userRepository.save(employee)}.
+
+	A segunda mudança foi a transição de verificação de interações para verificação de estado. A versão da escola London
+	usava \url{verify(projectRepository, never()).save(any())} para garantir que o método não fosse chamado. A versão da
+	escola de Detroit substitui por \url{assertTrue(projectRepository.findAll().isEmpty())}, que consulta o
+	repositório, verificando o estado final após a execução do teste.
+
+	Em relação à preparação de estado, na versão London o objeto \texttt{User} existia apenas em memória, enquanto na
+	versão Detroit, o \texttt{User} é persistido na base de dados.
+
+	Na versão da escola deLondon, o comportamento era feito através de \textit{mocks}, com o teste a definir o que cada
+	\textit{mock} deveria retornar. Na versão da escola de Detroit, o comportamento passa pela colaboração entre os
+	componentes, com o \url{projectService.create()} a consultar o repositóri, tratando a transação conforme o
+	comportamento esperado.
+
+	A versão da escola London é assume que o serviço utiliza \texttt{save()} para persistir, enquanto a versão da escola
+	de Detroit verifica apenas o estado final, sendo mais independente de mudanças internas.\\
+    \\
+
+	\begin{lstlisting}[language=Java, caption={Teste unitário \texttt{createRejectsPastDeadline()} - Reimplementado segundo a escola de Detroit}, label={lst:createRejectsPastDeadlineDetroit}, xleftmargin=1em, xrightmargin=1em]
+@Test
+void createRejectsPastDeadlineDetroit() {
+    User manager = new User(5L, UUID.randomUUID().toString(), "manager2025", "StrongPass123", UserRole.MANAGER);
+
+userRepository.save(manager);
+
+    ProjectRequest request = new ProjectRequest("ProjectClassic", LocalDate.now().minusDays(2),
+            BigDecimal.valueOf(10000), BigDecimal.valueOf(50), BigDecimal.valueOf(100), "manager2025");
+
+    assertThrows(BusinessException.class, () -> projectService.create(request));
+
+    assertTrue(projectRepository.findAll().isEmpty());
+}
+	\end{lstlisting}
+
+	\begin{lstlisting}[language=Java, caption={Teste unitário \texttt{createRejectsEmployeeAsManager()} - Reimplementado segundo a escola de Detroit}, label={lst:createRejectsEmployeeAsManagerDetroit}, xleftmargin=1em, xrightmargin=1em]
+@Test
+void createRejectsEmployeeAsManagerDetroit() {
+    User employee = new User(7L, UUID.randomUUID().toString(), "manager123", "secret", UserRole.EMPLOYEE);
+    userRepository.save(employee);
+
+    ProjectRequest request = new ProjectRequest("ProjectInvalidoManager", LocalDate.now().plusDays(5),
+            BigDecimal.valueOf(8000), BigDecimal.valueOf(40), BigDecimal.valueOf(120), "manager123");
+
+    assertThrows(BusinessException.class, () -> projectService.create(request));
+
+    assertTrue(projectRepository.findAll().isEmpty());
+}
+	\end{lstlisting}
+
+	\section{Resposta às questões}
+
+	Esta secção tinha como objetivo responder à questão proposta inicialmente, nomeadamente:
+
+	\begin{itemize}
+		\item \textbf{Q1:} Em que medida os testes automáticos existentes, combinados com os novos
+		testes manuais, fornecem confiança suficiente na correção funcional da aplicação?
+	\end{itemize}
+
+	Utilizando as métricas analisadas, é possível concluir, de forma curta, que a confiança na correção funcional da
+	aplicação é limitada. Analisando os valores capturados ao longo da análise desta secção, na
+	Tabela~\ref{tbl:valoresMetricas} é possível verificar que apenas a métrica relativa à taxa de sucesso dos testes manuais
+	atingiu o valor esperado. No entanto, as métricas de cobertura de código e \textit{mutation score} ficaram aquém dos
+	dos \textit{thresholds} estabelecidos.
+
+	\begin{table}[ht]
+		\label{tbl:valoresMetricas}
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{|l|c|c|c|}
+				\hline
+				\textbf{Métrica} & \textbf{Esperado} & \textbf{Obtido} & \textbf{Alcançado?} \\ \hline
+				Cobertura de código & $\geq 80\%$ & 75.6\% & Não \\ \hline
+				Mutation Score (Global) & $\geq 80\%$ & 27.63\% & Não \\ \hline
+				Mutation Score (Controller) & $\geq 85\%$ & 33\% & Não \\ \hline
+				Mutation Score (Serviço) & $\geq 90\%$ & 29\% & Não \\ \hline
+				Taxa de sucesso dos testes manuais & 100\% & 100\% & Sim \\ \hline
+			\end{tabular}
+		}
+		\caption{Comparação entre os valores esperados, obtidos e se o objetivo foi alcançado}
+	\end{table}
+
+	A cobertura de código de 75.6\% ficou 4.4 pontos percentuais abaixo do esperado, indicando que uma parte do código
+	não é exercitada pelos testes automáticos, mas seria rapidamente alcançada com pequeno esforço. Mais crítico, seria
+	o \textit{mutation score} global de apenas 27.63\% revela que aproximadamente 72\% das mutações introduzidas no
+	código não são detetadas pelos testes, evidenciando fragilidades severas na validação de comportamentos essenciais
+	do sistema.
+
+	As classes críticas apresentam défices particularmente preocupantes: \textbf{ProjectServiceImpl}
+	(29\% vs. 90\% esperado) e \textbf{ProjectController} (33\% vs. 85\% esperado). Estes valores indicam que a
+	\textit{test suite} atual não valida adequadamente a lógica de negócio e os cálculos financeiros críticos do
+	agregado de Projeto.
+
+	Embora os testes manuais tenham alcançado 100\% de sucesso, demonstrando que os cenários funcionais básicos operam
+	corretamente, esta métrica isolada não compensa as deficiências estruturais reveladas pelas métricas de cobertura e
+	mutação. Testes manuais validam comportamentos esperados em cenários específicos, mas não garantem a ausência de
+	defeitos em casos limite ou alterações futuras no código.
+
+	A combinação dos testes automáticos existentes com os testes manuais realizados \textbf{não fornece confiança suficiente}
+	na correção funcional da aplicação para um contexto de reutilização em ambiente de produção com clientes dos setores
+	financeiro e de telecomunicações. É necessário um reforço significativo da \textit{test suite}, prioritariamente
+	nas classes de serviço e controlo, antes de qualquer iniciativa de evolução ou reutilização deste sistema.
+
+	%% =================================	
+	\chapter{Manutebilidade}
+
+		\quote{`` Software needs to be easy to maintain (easy to make changes for the addition of new features or bug fixes).
+	Changes are desirable locally, not affecting all parts of an application. Maintainability is related to
+	sustainability, as the software will be used and updated for many years to come. In this context, the two words are
+	synonyms.''} \cite{Ciceri2022}
+
+	\section{Vista Geral}
+
+	Esta transcrição descreve a importância da \textbf{manutebilidade} no desenvolvimento de software, destacando a necessidade de
+	facilitar alterações futuras, seja para adicionar novas funcionalidades ou corrigir erros. Descreve também o propósito
+	desta investigação, onde uma equipa prentende verificar se o agregado de Project contido \textit{software} em estudo
+	foi pensado para permitir a sua reutilização e evolução ao longo do tempo, sem comprometer a sua integridade ou
+	funcionalidade.
+
+	Para verificar e medir se o sistema atual contém tais caracteristicas, no final deste capítulo serão respondidas as
+	seguintes questões:
+
+	\begin{itemize}
+		\item \textbf{Q5:} Qual é a quantidade e o tipo de \textit{test smells} existentes no código de testes, e excedem eles
+		o \textit{threshold} definido para uma manutenibilidade aceitável?
+		\item \textbf{Q6:} Quais são os valores medidos para as principais métricas de manutenibilidade e como se
+		comparam com os \textit{thresholds} de referência do setor?
+	\end{itemize}
+
+	\subsubsection{Ferramentas utilizadas}
+
+	Para calcular e analisar valores das métricas a estudar, de forma automática, foi utilizado o \textit{Sonargraph}.\cite{sonargraph2025}
+	O \textit{Sonargraph} é uma ferramenta de \textbf{análise estática de código} que fornece métricas detalhadas sobre
+	a \textbf{qualidade do software}, incluindo \textbf{complexidade}, \textbf{acoplamento}, \textbf{coesão}, entre outras.
+	Auxilia na \textbf{identificação de áreas problemáticas} no código, através de relatórios e
+	\textbf{alertas configuráveis}, que podem ter impacto na \textbf{manutenibilidade} e a \textbf{evolução do sistema}.
+
+	Os relatórios gerados pelo \textit{Sonargraph} podem ser encontrados na pasta "\url{Part1/shared/toolReports/sonargraph-reports}".
+
+	\subsection{Complexidade Ciclomática}
+
+	A \textbf{Complexidade ciclomática}, introduzida por \textbf{Thomas J. McCabe} em 1976, é uma das métricas mais
+	utilizadas na engenharia de software, que procura avaliar a \textbf{complexidade estrutural} de um programa.
+	Esta métrica mede o número de \textbf{caminhos lineares independentes} existentes num bloco de código, como um método ou função,
+	servindo como um indicador direto da \textbf{dificuldade de compreensão, teste e manutenção} desse código.
+
+	O cálculo da complexidade ciclomática é feito através da seguinte fórmula:
+
+	\begin{gather}
+		V(G) = E - N + 2P
+		\label{eq:cyclomatic}
+	\end{gather}
+
+	Legenda:
+	\begin{itemize}
+		\item $E$ - Número de \textit{arestas} (transições entre blocos de controlo no grafo de fluxo de controlo);
+		\item $N$ - Número de \textit{nós} (blocos de código ou instruções);
+		\item $P$ - Número de \textit{componentes fortemente conectados} ou \textit{pontos de entrada e saída} (geralmente $P = 1$ para métodos simples).
+	\end{itemize}
+
+	De forma prática, cada estrutura de controlo de fluxo, como \texttt{if}, \texttt{else if}, \texttt{for},
+	\texttt{while}, \texttt{case}, ou operadores lógicos (\texttt{\&\&}, \texttt{||}), aumenta o valor da complexidade
+	ciclomática em +1.
+
+	Um valor de $CC$ baixo indica código mais simples e fácil de testar, enquanto valores elevados sugerem que o código
+	pode ser \textbf{difícil de compreender ou propenso a erros}, sendo recomendada a sua refatoração.
+
+	\textbf{Métrica em estudo}
+
+	\begin{itemize}
+		\item \textbf{Complexidade ciclomática:} $\leq 10$.
+		Segue as recomendações de McCabe para fluxos de controlo geríveis. \cite{mccabeComplexityMeasure1976}
+	\end{itemize}
+
+	\subsubsection{Cálculos Manuais}
+
+	Como referido na Fórmula \ref{eq:cyclomatic}, a complexidade ciclomática ($V(G)$) é calculada com base no número de
+	arestas ($E$), nós ($N$) e componentes fortemente conectados ($P$) no grafo de fluxo de controlo do código. Portanto,
+	foram selecionados três métodos do agregado \textbf{Project} para idenficar se este métodos possuem um grau aceitável
+	de complexidade estrutural. Os métodos selecionados foram os seguinte:
+
+	\begin{itemize}
+		\item \texttt{create(ProjectRequest request)} - \url{ProjectController.java}
+	\end{itemize}
+
+	\begin{lstlisting}[language=Java, caption={Método de controlador \texttt{create}}, label={lst:project-controller-create}]
+@PostMapping
+@PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
+@Operation(
+    summary = "Create a new project",
+    responses = {
+        @ApiResponse(responseCode = "201", description = "Project created",
+            content = @Content(schema = @Schema(implementation = ProjectResponse.class))),
+        @ApiResponse(responseCode = "400", description = "Validation error", content = @Content),
+        @ApiResponse(responseCode = "401", description = "Unauthorized", content = @Content),
+        @ApiResponse(responseCode = "403", description = "Forbidden", content = @Content)
+    }
+)
+public ResponseEntity<ProjectResponse> create(@Valid @RequestBody ProjectRequest request) {
+    return new ResponseEntity<>(projectService.create(request), HttpStatus.CREATED);
+}
+	\end{lstlisting}
+
+	\noindent\emph{Grafo: nós (N) e arestas (E):}
+	\begin{itemize}
+		\item Nós (N): Início, chamada do serviço \texttt{projectService.create()}, criação da \texttt{ResponseEntity}, retorno. \(\Rightarrow N = 4\).
+		\item Arestas (E): transições diretas entre os blocos (sequência linear). \(\Rightarrow E = 4\).
+		\item Componentes: \(P = 1\).
+	\end{itemize}
+
+	\begin{gather}
+		V(G) = E - N + 2P = 4 - 4 + 2\cdot 1 = 1 \label{eq:controller_create_calc}
+	\end{gather}
+
+	\begin{itemize}
+		\item \texttt{create(ProjectRequest request)} - \url{ProjectServiveImpl.java}
+	\end{itemize}
+
+	\begin{lstlisting}[language=Java, caption={Método de serviço \texttt{create}}, label={lst:create}]
+@Override
+public ProjectResponse create(ProjectRequest request) {
+    validateProjectBusinessRules(request);
+    if (projectRepository.existsByName(request.getName()))
+        throw new BusinessException("Project name already exists");
+    User manager = getManagerByUsername(request.getManagerUsername());
+    Project project = new Project(null, UUID.randomUUID().toString(),
+        request.getName(), request.getDeadline(), request.getBudget(),
+        request.getHourlyRate(), request.getTotalEstimatedHours(),
+        BigDecimal.ZERO, manager);
+    Project saved = projectRepository.save(project);
+    Report report = createOrUpdateReportForProject(saved);
+    return projectMapper.toResponse(saved, report);
+}
+	\end{lstlisting}
+
+	\bigskip
+	\noindent\textbf{1) \texttt{create(ProjectRequest request)} -- \texttt{ProjectServiceImpl}}
+
+	\noindent\emph{Grafo: nós (N) e arestas (E):}
+	\begin{itemize}
+		\item Nós (N): Início, chamada de validação, teste \texttt{existsByName}, ramo `throw`, continuação (getManager/
+		construção do Project/save/create report), retorno. \(\Rightarrow N = 8\).
+		\item Arestas (E): transições entre esses blocos (cada ramo e seguimento). \(\Rightarrow E = 8\).
+		\item Componentes: \(P = 1\).
+	\end{itemize}
+
+	\begin{gather}
+		V(G) = E - N + 2P = 8 - 8 + 2\cdot 1 = 2 \label{eq:create_calc}
+	\end{gather}
+
+	\begin{itemize}
+		\item \texttt{toResponse(Project project, Report report)} - \url{ProjectMapper.java}
+	\end{itemize}
+
+	\begin{lstlisting}[language=Java, caption={Método \textit{mapper} \texttt{toResponse}}, label={lst:toResponse}]
+public ProjectResponse toResponse(Project project, Report report) {
+    if (project == null) return null;
+
+    BigDecimal totalWorked = project.getTotalWorkedHours(), remainingBudget;
+    boolean overBudget;
+
+    if (report != null) {
+        remainingBudget = report.getRemainingBudget();
+        overBudget = report.isOverBudget();
+    } else {
+        BigDecimal hourlyRate = project.getHourlyRate();
+        remainingBudget = project.getBudget().subtract(
+		hourlyRate.multiply(totalWorked));
+        overBudget = remainingBudget.signum() < 0;
+    }
+
+    UserResponse managerResponse = userMapper.toResponse(project.getManager());
+    return new ProjectResponse(project.getPublicId(), project.getName(), project.getDeadline(),
+        project.getBudget(), project.getHourlyRate(), project.getTotalEstimatedHours(),
+        totalWorked, managerResponse, remainingBudget, overBudget);
+}
+	\end{lstlisting}
+
+	\noindent\emph{Grafo: nós (N) e arestas (E):}
+	\begin{itemize}
+		\item Nós (N): Início, teste \texttt{project == null}, retorno precoce, teste \texttt{report != null}, ramo `report` (atribuições), ramo `else` (cálculo de orçamento), montagem do \texttt{ProjectResponse} e retorno. \(\Rightarrow N = 7\).
+		\item Arestas (E): transições entre esses blocos (incluindo a convergência dos ramos). \(\Rightarrow E = 8\).
+		\item Componentes: \(P = 1\).
+	\end{itemize}
+
+	\begin{gather}
+		V(G) = E - N + 2P = 8 - 7 + 2 \cdot 1 = 3
+		\label{eq:toResponse_calc}
+	\end{gather}
+
+
+	\subsubsection{Cálculos Automáticos}
+
+	Como mencionado anteriormente, foi utilizado o \textit{Sonargraph} para calcular automaticamente os valores de
+	complexidade ciclomática dos métodos selecionados. A seguir, são apresentados os resultados obtidos para cada método.
+
+	\begin{itemize}
+		\item */controller/ProjectController.java - método \texttt{create(ProjectRequest)}: complexidade ciclomática obtida = 1.
+	\end{itemize}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{../figs/sonargraph/cyclomaticComplexity/cyclomaticComplexityController_create}
+		\caption{Resultados de Complexidade Ciclomática do método \textit{create} do ProjectController.}
+		\label{fig:cyclomaticComplexityController_create}
+	\end{figure}
+
+	\begin{itemize}
+		\item */service/impl/ProjectServiceImpl.java - método \texttt{create(ProjectRequest)}: complexidade ciclomática obtida = 2.
+	\end{itemize}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{../figs/sonargraph/cyclomaticComplexity/cyclomaticComplexityServiceImpl_create}
+		\caption{Resultados de Complexidade Ciclomática do método \textit{toResponse} do ProjectServiceImpl.}
+		\label{fig:cyclomaticComplexityService_create}
+	\end{figure}
+
+	\begin{itemize}
+		\item */mapper/ProjectMapper.java - método \texttt{toResponse(Project, Report)}: complexidade ciclomática obtida = 3.
+	\end{itemize}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{../figs/sonargraph/cyclomaticComplexity/cyclomaticComplexityMapper_toResponse}
+		\caption{Resultados de Complexidade Ciclomática do método \textit{mapper} do ProjectMapper.}
+		\label{fig:cyclomaticComplexityMapper_toResponse}
+	\end{figure}
+
+
+	\subsubsection{Análise de Resultados}
+
+	Com base na métrica de \textbf{Complexidade Ciclomática}, todos os métodos
+	analisados apresentam \textbf{valores dentro dos limites recomendados} por McCabe (\(V(G) \leq 10\)), indicando que os
+	fluxos de controlo são geríveis. Os resultados obtidos pelo \textit{Sonargraph}, apresentados na
+	Tabela \ref{tab:cyclomatic-comparison}, confirmam a consistência da análise teórica, evidenciando que o código do
+	agregado Project possui uma \textbf{complexidade adequada}, facilitando a sua \textbf{manutenção} e \textbf{evolução}.
+
+	\begin{table}[H]
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{lcc}
+				\toprule
+				\textbf{Método} & \textbf{Cálculo Teórico (McCabe)} & \textbf{Valor Sonargraph} \\
+				\midrule
+				\texttt{create(ProjectRequest)} & 1 & 1 \\
+				\texttt{validateProjectBusinessRules(ProjectRequest)} & 3 & 3 \\
+				\texttt{toResponse(Project, Report)} & 3 & 3 \\
+				\bottomrule
+			\end{tabular}%
+		}
+		\caption{Comparação da Complexidade Ciclomática Teórica (McCabe) e a obtida no Sonargraph}
+		\label{tab:cyclomatic-comparison}
+	\end{table}
+
+	\subsection{Instabilidade}
+
+	\textbf{Instability} é uma métrica de qualidade de software proposta por \textbf{Robert C. Martin}, que mede o grau
+	de dependência de um módulo ou pacote em relação a outros, indicando o quão suscetível ele está a mudanças externas.
+
+	Matematicamente, é definida como:
+
+	\begin{gather}
+		I = \frac{\text{Acoplamentos Eferentes}}{\text{Acoplamentos Aferentes} + \text{Acoplamentos Eferentes}}
+		\label{eq:instability}
+	\end{gather}
+
+	\noindent
+	Legenda:
+	\begin{itemize}
+		\item \textbf{Acoplamentos Eferentes (Ce):} número de dependências que a classe possui para outras classes (ou seja, de quantas depende);
+		\item \textbf{Acoplamentos Aferentes (Ca):} número de classes que dependem da classe em análise;
+		\item \textbf{I:} métrica de instabilidade, variando entre 0 e 1, onde valores próximos de 0 indicam maior estabilidade e valores próximos de 1 indicam maior instabilidade.
+	\end{itemize}
+
+	\textbf{Métrica em estudo}\\
+
+	\begin{itemize}
+		\item \textbf{Instabilidade (I):} $0.3 \leq I \leq 0.7$. Mantém um equilíbrio entre rigidez e volatilidade.
+	\end{itemize}
+
+
+	\subsubsection{Cálculos Manuais}
+
+	Com base na definição apresentada na Equação~\ref{eq:instability}, a instabilidade (\textit{Instability}) da
+	classe \texttt{ProjectMapper} foi calculada considerando:
+
+	\begin{itemize}
+		\item $Ce = 5$ (depende de \url{UserMapper}, \url{Project}, \url{Report}, \url{ProjectResponse} e \url{UserResponse});
+		\item $Ca = 3$ (é utilizada em três classes distintas, nomeadamente \url{ProjectServiceImpl}, \url{TaskMapper} e \url{ReportMapper}.
+		Embora \texttt{ProjectServiceImpl} possua uma referência a esta classe, o \textit{mapper} não é diretamente
+		utilizado nos métodos atualmente implementados, pelo que não é contabilizado como dependência efetiva).).
+	\end{itemize}
+
+	O valor da métrica é obtido pela seguinte expressão:
+
+	\begin{gather}
+		I_{ProjectMapper} = \frac{Ce}{Ca + Ce} = \frac{5}{3 + 5} = \frac{5}{8} = 0.63
+		\label{eq:instability-projectmapper}
+	\end{gather}
+
+
+	Em termos práticos, um módulo com alta \textbf{instabilidade} tende a ser mais frágil a mudanças, pois alterações
+	em dependências externas podem afetá-lo diretamente.
+	Por outro lado, uma \textbf{instabilidade muito baixa} pode indicar um módulo excessivamente rígido, difícil de
+	adaptar ou reutilizar.
+
+	O ideal é encontrar um equilíbrio entre estabilidade e flexibilidade, de acordo com o papel do módulo dentro da
+	arquitetura do sistema.
+
+
+	\subsubsection{Cálculos Automáticos}
+
+	O cálculo automático da métrica de instabilidade foi realizado com recurso à ferramenta \textbf{Sonargraph}, já
+	anteriormente mencionada como suporte para a análise de valores automáticos deta secção.
+	Conforme ilustrado na Figura~\ref{fig:instabilityProjectMapper}, o valor obtido para a classe
+	\textit{ProjectMapper.java} foi de \textbf{0.63}, coincidindo com o cálculo manual previamente apresentado.
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{../figs/sonargraph/instability/instabilityProjectMapper}
+		\caption{Resultados de Instabilidade da classe \textit{ProjectMapper.java}.}
+		\label{fig:instabilityProjectMapper}
+	\end{figure}
+
+	\subsubsection{Análise de Resultados}
+
+	O valor obtido de \textbf{0.63} para a métrica de instabilidade da classe \url{ProjectMapper} enquadra-se dentro
+	do intervalo recomendado (\(0.3 \leq I \leq 0.7\)), o que indica um equilíbrio adequado entre estabilidade e flexibilidade.
+
+	Este resultado demonstra que a classe apresenta um nível de acoplamento moderado com as suas dependências externas,
+	refletindo uma boa capacidade de manutenção e uma exposição controlada a alterações.
+	Em termos práticos, a \texttt{ProjectMapper} mantém uma posição intermédia na arquitetura: não é excessivamente rígida,
+	o que facilitaria adaptações futuras, nem excessivamente volátil, o que poderia comprometer a consistência do sistema
+	em caso de mudanças nos módulos dependentes.
+
+	\subsection{Acoplamento}
+
+	O conceito de \textbf{acoplamento} em sistemas de software refere-se ao grau de dependência entre classes, módulos
+	ou pacotes. Sistemas com alto acoplamento são mais difíceis de manter, testar e evoluir, uma vez que mudanças numa
+	classe tendem a propagar impactos em várias outras. Já um baixo acoplamento facilita modularidade, isolamento e
+	manutenibilidade, permitindo que partes do sistema sejam alteradas sem afetar o restante.
+
+	Nesta seção, será analisada a métrica \textbf{Normalized Class Coupling Density (NCCD)}, que quantifica o acoplamento
+	das classes e módulos em relação ao total de classes do sistema, permitindo identificar componentes de alto risco
+	em termos de manutenção e evolução.
+
+	\textbf{Métrica em estudo}\\
+
+	Para o acoplamento da solução, foi utilizada a métrica \textbf{Densidade Normalizada de Acoplamento de Classes}
+	(\textit{Normalized Class Coupling Density (NCCD)}), que mede o grau de dependência de uma classe ou módulo com
+	outras classes do sistema, normalizado pelo total de classes.
+
+	Matematicamente, é definida como:
+
+	\begin{gather*}
+		\text{NCCD}(C) =
+		\frac{\text{Número de classes com as quais } C \text{ está acoplada diretamente}}
+		{\text{Número total de classes no sistema} - 1}
+	\end{gather*}
+
+	De acordo com Alexander Von Zitzewitz \cite{vonZitzewitz_designing_quality_software}, é recomendado que o valor de
+	NCCD por unidade de compilação (classe ou módulo) \textbf{não ultrapasse 7}, garantindo que o acoplamento se mantém
+	controlado e a modularidade preservada. Valores superiores indicam alto acoplamento, aumento do risco de propagação
+	de mudanças e maior complexidade de manutenção:
+
+	\begin{quote}
+		"\textit{NCCD of compilation units must not be bigger than 7. This rule corresponds with our goal to keep coupling small. If this value grows over the threshold, you should isolate layers and subsystems by only letting them have interfaces as entry points. Breaking cyclic dependencies can also shrink this metric considerably.}"
+	\end{quote}
+
+	Para o projeto em análise, dado o nível de desconhecimento do sistema e a necessidade de garantir boa manutenibilidade, d
+	ecidiu-se adotar este valor de \textit{threshold} de 7 como referência para monitoramento do acoplamento.
+
+	\begin{itemize}
+		\item \textbf{NCCD:} $\leq 7$.
+	\end{itemize}
+
+	\subsubsection{Análise de Resultados}
+
+	A análise da métrica \textbf{NCCD} para a solução em mãos revelou que a mediana das classes analisadas foi de
+	\textbf{1.2}, conforme ilustrado na Figura~\ref{fig:nccdSonargraph}.
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{../figs/sonargraph/nccd/nccdSonargraph}
+		\caption{Valor de NCCD do projeto, obtido através do Sonargraph.}
+		\label{fig:nccdSonargraph}
+	\end{figure}
+
+	Segundo a recomendação da indústria \cite{vonZitzewitz_designing_quality_software}, o \textit{threshold} de NCCD
+	por unidade de compilação não deve ultrapassar \textbf{7}, de forma a manter o acoplamento controlado e a
+	modularidade do sistema.
+
+	O valor obtido, significativamente inferior ao limite recomendado, indica que o projeto apresenta
+	\textbf{baixo acoplamento}, com as classes em geral bem isoladas e com dependências reduzidas, evidenciando
+	evidencia uma arquitetura modular que facilita futuras alterações e extensões do sistema sem comprometer sua
+	estabilidade.
+
+	\subsection{Tamanho e Complexidade}
+
+	O conceito de \textbf{tamanho e complexidade} de um sistema de software está intimamente relacionado à estrutura do
+	código e à dificuldade de entendimento, manutenção e extensão do sistema. O tamanho pode ser medido por várias
+	métricas, como o número de linhas de código ou a quantidade de classes, enquanto a complexidade refere-se ao esforço
+	necessário para compreender e trabalhar com o código. Sistemas com alta complexidade tendem a ser mais difíceis de
+	testar, manter e modificar, o que pode impactar diretamente a produtividade da equipe de desenvolvimento e a qualidade
+	do software a longo prazo.
+
+	Nesta seção, serão analisadas métricas que ajudam a avaliar tanto o tamanho quanto a complexidade do código, com
+	foco na facilidade de compreensão e na eficiência dos testes. Em particular, as seguintes métricas serão abordadas:
+
+	\begin{itemize}
+		\item \textbf{Complexidade Cognitiva}: Uma métrica que avalia o esforço mental necessário para entender a lógica do código, seja de trechos específicos ou de classes inteiras. \cite{campbell2019cognitive}
+		\item \textbf{Tempo de Execução dos Testes}: Mede o tempo necessário para executar testes unitários e de integração, o que pode refletir a complexidade do sistema, especialmente quando há interações complexas entre os módulos.
+	\end{itemize}
+
+	\subsubsection{Complexidade Cognitiva - Complexidade}
+
+	A \textbf{Complexidade Ciclomática}, analisada e proposta por Thomas McCabe, foi a principal métrica para avaliar a
+	complexidade do código, focando no número de caminhos independentes no código. Embora útil para medir testabilidade,
+	não reflete a dificuldade de compreensão de código. Algo que é classificado como uma das prioridade quando se pretende
+	estudar a \textbf{manutenibilidade} de código de um sistema existente, onde a \textbf{complexidade de entendimento}
+	do mesmo pode ser crucial para justificar a sua reutilização ou evolução. Visto que pode ser custoso em termos de
+	tempo e recursos, refatorar o código para melhorar a sua manutenção e possível extensão futura.
+
+	Com isto, pretende-se analisar a \textbf{Complexidade Cognitiva}, uma métrica introduzida por
+	\textit{G. Ann Campbell} da \textbf{SonarSource}, que foca na \textbf{compreensibilidade} do código, medindo o
+	esforço mental necessário para entender a lógica de excertos de código, ou mesmo de classes inteiras. \cite{campbell2019cognitive}
+
+	A \textbf{Complexidade Cognitiva} é calculada com base nos seguintes princípios:
+
+	\begin{itemize}
+		\item \textbf{Ignora estruturas de fácil leitura}: Como \texttt{else if} e \texttt{switch/case}, que organizam o
+		código de forma legível.
+		\item \textbf{Incrementa por quebras no fluxo linear}: Cada estrutura de controlo (\texttt{if}, loops,
+		\texttt{catch}) adiciona +1 à complexidade.
+		\item \textbf{Penaliza o aninhamento}: Cada nível adicional de aninhamento aumenta a dificuldade de compreensão,
+		somando +1 por nível.
+	\end{itemize}
+
+	A fórmula para calcular a Complexidade Cognitiva é o somatório das instruções de controlo e dos níveis de aninhamento,
+	como segue na equação abaixo:
+
+	\begin{gather}
+		CC = \sum_{i=1}^{n} (\text{instruções de controlo}) + \sum_{j=1}^{m} (\text{nível de aninhamento})
+	\end{gather}
+
+	\textbf{Métrica em estudo}\\
+
+	Apesar de não existir um valor de \textit{threshold} universalmente definido para a Complexidade Cognitiva, a autora
+	da métrica, G. Ann Campbell, sugere em um comentário no StackOverflow que \textbf{valores acima de 15} indicam código
+	potencialmente difícil de entender:
+
+	\begin{quote}
+		\("\)What should the limit for an application be? I would say there shouldn't be one. Because the essential
+		complexity for a simple calculator app is far, far lower than for a program on the Space Shuttle. And if you
+		try to make the Space Shuttle program fit inside the calculator threshold, you're absolutely going to break
+		something.\("\)\cite{campbell2017sonarqube}
+	\end{quote}
+
+	Esta citação destaca a necessidade de considerar o contexto e a finalidade da solução ao estabelecer limites para
+	a Complexidade Cognitiva. Para o projeto em mãos, dado o seu nível de desconhecimento e a necessidade de garantir uma
+	boa manutenibilidade, foi decidido adotar um \textit{threshold} mais conservador:
+
+	\begin{itemize}
+		\item \textbf{Complexidade Cognitiva:} $\leq 15$ por função.
+	\end{itemize}
+
+	\subsubsection{Ferramentas utilizadas}
+
+	Para o cálculo da \textbf{Complexidade Cognitiva}, foi utilizada o \textbf{PMD}, uma ferramenta de análise estática
+	de código que identifica potenciais problemas e métricas em projetos Java. O \textbf{PMD} oferece a definição de
+	regras específicas para calcular a \textbf{Complexidade Cognitiva}, permitindo identificar áreas do código que podem
+	ser difíceis de compreender.
+
+	Outra ferramenta que poderia ter sido utilizada é o \textbf{SonarQube} (\textit{desenvolvido pela mesma
+	\textbf{SonarSource}}), que também oferece suporte para análise de \textbf{Complexidade Cognitiva}. No entanto, o
+	\textbf{PMD} foi escolhido devido à sua simplicidade e facilidade de integração com projetos Java. Além disso, como
+	ambas as ferramentas utilizam a mesma definição para o cálculo da \textbf{Complexidade Cognitiva}, os resultados
+	obtidos seriam \textbf{equivalentes}.
+
+	Para configurar o \textbf{PMD} para calcular a \textbf{Complexidade Cognitiva}, foi necessário adicionar a seguinte
+	regra ao arquivo de configuração do \textbf{PMD} (\url{pmd-ruleset.xml}) que pode ser encontrado em
+	"\url{Part1/project/pmd-ruleset.xml}".
+
+	\begin{verbatim}
+<rule ref="category/java/design.xml/CognitiveComplexity">
+    <properties>
+        <property name="reportLevel" value="10" />
+    </properties>
+</rule>
+	\end{verbatim}
+
+	Após configurar as regras necessárias e ter o PMD na pom.xml do projeto, foi possível executar a análise de
+	código com o seguinte comando Maven:
+
+	\begin{verbatim}
+		mvn pmd:pmd
+	\end{verbatim}
+
+	Este comando gera um relatório detalhado (pode ser encontrado em \url{"Part1/documentation/GuilhermeCunha1201506/pmd-reports/pmd/html/pmd.html"}),
+	incluindo a \textbf{Complexidade Cognitiva} de cada classe analisada.
+
+	\subsubsection{Análise de Resultados}
+
+	A análise dos relatórios gerados da \textbf{Complexidade Cognitiva} para o \textit{threshold} definido de 15, não
+	revelou problemas, por isso para capturar a complexidade dos principais métodos do agregado \textbf{Project},
+	aplicou-se no ficheiro de configuração do PMD para a regra de \url{CognitiveComplexity} o valor 1. Assim o PMD
+	reporta a complexidade de todas as funções, permitindo uma análise mais detalhada da complexidade de cada função.
+
+	Com base nos relatórios foi possível capturar valores das complexidades de métodos de classes como
+	\textbf{ProjectServiceImpl}, e \textbf{ProjectMapper}, enquanto as restantes classes do agregado não apresentaram
+	valores de complexidade, indicando que estas são simples e fáceis de compreender.
+
+	Na Figura~\ref{fig:pmdCognitiveComplexityService} podemos observar a complexidade cognitiva da classe
+	\url{ProjectServiceImpl}, onde funções como \url{create(ProjectRequest)}, \url{update(String, ProjectRequest)},
+	\url{getManagerByUsername(String)} e \url{validateProjectBusinessRules(ProjectRequest)}, têm valores entre 1 e 2,
+	onde máximos vão para as duas últimas funções mencionadas.
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{../figs/pmd/pmdCognitiveComplexityService}
+		\caption{Complexidade Cognitiva da classe \texttt{ProjectServiceImpl} obtida através do PMD.}
+		\label{fig:pmdCognitiveComplexityService}
+	\end{figure}
+
+	Cenário semelhante ocorre na Figura~\ref{fig:pmdCognitiveComplexityMapper}, onde a função,
+	\url{toResponse(Project, Report)} da classe \url{ProjectMapper} apresenta valores de complexidade cognitiva baixos,
+	3 no caso.
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{../figs/pmd/pmdCognitiveComplexityMapper}
+		\caption{Complexidade Cognitiva da classe \texttt{ProjectMapper} obtida através do PMD.}
+		\label{fig:pmdCognitiveComplexityMapper}
+	\end{figure}
+
+	Com esta análise é possível concluir que o código do agregado Project apresenta uma \textbf{complexidade de entendimento
+	baixa}, o que é positivo para a sua manutenibilidade, pois facilita a sua testabilidade e compreensão a baixo custo
+	do código por parte de novos desenvolvedores.
+
+	\subsection{Tempo de Execução dos Testes: Unitários e Integração}
+
+	O \textbf{tempo de execução dos testes} é uma métrica essencial no desenvolvimento de software, particularmente em
+	ambientes ágeis, onde ciclos rápidos de feedback são cruciais para garantir a qualidade do código e a entrega
+	contínua, algo que se assume como um \textit{must} nos dias de hoje, para qualquer projeto. A eficiência dos testes
+	pode influenciar diretamente a velocidade de desenvolvimento e a capacidade de identificar problemas, impactando a
+	produtividade de desenvolvimento e o custo do processo de desenvolvimento como um todo.
+
+	A \textbf{execução de testes} pode ser dividida em \textbf{testes unitários} e \textbf{testes de integração}, cada
+	um com suas características específicas e tempos de execução esperados:
+
+	\begin{itemize}
+		\item \textbf{Testes Unitários}: São testes rápidos que validam a lógica de unidades de código isoladas, como funções ou métodos.
+		O objetivo é garantir que cada componente individual funcione corretamente.\cite{pressman2014software}
+		\item \textbf{Testes de Integração}: Validam a interação entre diferentes componentes ou sistemas. Como envolvem
+		múltiplos módulos e, frequentemente, dependem de recursos externos (como bases de dados, servidores ou APIs),
+		os testes de integração tendem a ser mais lentos.\cite{beck2003test}
+	\end{itemize}
+
+	\subsubsection{Ferramentas utilizadas}
+
+	Para a execução dos testes no projeto, foram utilizadas as ferramentas \texttt{Maven Surefire} e \texttt{Maven Failsafe},
+	que são amplamente utilizadas para execução de testes unitários e de integração em projetos Java. O \texttt{Maven Surefire}
+	foi utilizado para os testes unitários, como o \texttt{ProjectServiceImplTest} e o \texttt{DomainEntitiesTest},
+	enquanto o \texttt{Maven Failsafe} foi utilizado para os testes de integração, como o \texttt{ControllerFlowIT}.
+
+	\begin{itemize}
+		\item \textbf{Maven Surefire}: O \texttt{Surefire} é uma ferramenta do Maven projetada especificamente para a
+		execução de testes unitários. Ele permite que os testes sejam executados de forma automatizada durante o ciclo de
+		\textit{build} e fornece relatórios detalhados sobre o sucesso ou falha dos testes. O comando utilizado para correr os
+		testes unitários foram:
+
+		\url{mvn test -Dtest="*.model.DomainEntitiesTest"}
+		\url{mvn test -Dtest="*.service.ProjectServiceImplTest"}
+
+		Este comando executa todos os testes unitários configurados na \textit{pom} do projeto. Os relatórios gerados
+		pelos testes unitários podem ser encontrados na pasta "\url{Part1/documentation/GuilhermeCunha1201506/toolsReports/surefire}".
+
+		\item \textbf{Maven Failsafe}: O \texttt{Failsafe} é outra ferramenta do Maven, focada na execução de testes de
+		integração, onde a principal característica é garantir que os testes de integração sejam executados após o ciclo de
+		build ser concluído com sucesso, evitando que falhas nos testes de integração interfiram no processo de \textit{build}.
+		O comando utilizado para correr os testes de integração foi:
+
+		\url{mvn failsafe:integration-test -Dtest="*.integration.ControllerFlowIT"}\\
+		\url{mvn failsafe:verify}
+
+		Esse comando executa os testes de integração, como o \url{ControllerFlowIT}. Os relatórios gerados pelos
+		testes de integração podem ser encontrados na pasta \("\)\url{Part1/documentation/GuilhermeCunha1201506/toolsReports/failsafe}\("\).
+
+	\end{itemize}
+
+	\subsubsection{Análise de Resultados}
+	Durante a execução dos testes, foram considerados apenas os testes relevantes, ou seja, aqueles que se aplicam
+	diretamente aos componentes e funcionalidades do agregado Project. Resultando nos seguintes tempos de execução:
+
+	\begin{table}[H]
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{|l|c|c|}
+				\hline
+				\textbf{Classe de Teste} & \textbf{Testes Corridos} & \textbf{Tempo de Execução (s)} \\
+				\hline
+				*.service.ProjectServiceImplTest & 2 & 2.224 \\
+				*.model.DomainEntitiesTest & 1 & 0.091 \\
+				*.integration.ControllerFlowIT & 1 & 10.84 \\
+				\hline
+			\end{tabular}
+		}
+		\caption{Tempo de execução e número de testes corridos.}
+		\label{tab:test-duration}
+	\end{table}
+
+	Os tempos de execução dos testes do agregado Project estão dentro dos padrões recomendados, considerando sua a
+	simplicidade e a ausência de dependências externas complexas. Os testes unitários foram rápidos, com tempos bem
+	abaixo dos 5 minutos, enquanto os testes de integração, embora mais demorados, também apresentaram tempos
+	bastante satisfatórios, tendo em conta o \textit{threshold} dos 15 minutos, maioritariamente devido à falta de
+	integrações externas e possivelmente complexas.
+	Estes resultados são adequados para o tamanho do sistema e garantem ciclos rápidos de feedback.
+	Contudo, à medida que o sistema evolui e integra novos recursos, é importante continuar a monitorar estes tempos,
+	para identificar possíveis estratégias de otimização, garantindo a eficiência contínua do processo de desenvolvimento
+	e de implantação.
+
+	\section{\textit{Test Smells}}
+
+	\textit{Test smells} são padrões ou práticas no código de testes que indicam problemas potenciais de manutenção. Assim como
+	\textit{code smells} em código apontam para possíveis falhas de design ou implementação, os \textit{test smells}
+	revelam testes que podem ser frágeis, difíceis de entender ou propensos a falhar de forma inesperada. Por isso o
+	objetivo desta secção passa por identificar e analisar \textit{test smells} no código do agregado Project.\cite{testsmells_org}
+
+	Alguns exemplos comuns incluem:
+
+	\textit{\textbf{Eager Test:}} Teste que verifica várias funcionalidades ao mesmo tempo, tornando difícil identificar a
+	causa de uma falha.
+
+	\textit{\textbf{Magic Number:}} Números ``mágicos'' ou valores literais usados diretamente no teste, sem explicação ou
+	constante, dificultando a manutenção.
+
+	\textbf{Sensitive Equality:} Comparações muito específicas que podem fazer o teste falhar por pequenas mudanças
+	irrelevantes.
+
+	\textit{\textbf{Verbose Test:}} Testes excessivamente longos ou detalhados, que prejudicam a legibilidade.
+
+	\textit{\textbf{Unknown Test / Lazy Test:}} Testes que não fazem \textit{asserts} significativas ou que dependem de
+	configuração externa para funcionar, tornando-os pouco confiáveis.
+
+	\textbf{Nota}: \textbf{test smells} não significam que o teste está errado, mas indicam possíveis pontos de
+	melhoria para aumentar a clareza, robustez e manutebilidade dos testes.
+
+	\textbf{Métrica em estudo}\\
+
+	\begin{itemize}
+		\item \textbf{Total de test smells:} $\leq 10$ per KLOC. Limite aceitável dada a pequena dimensão do projeto e a sua
+	quantidade de testes atual.
+	\end{itemize}
+
+	\subsection{Ferramenta utilizada}
+
+	Para a deteção de \textit{test smells} no projeto, foram estudadas duas ferramentas: \textbf{JNose} \cite{jnose_github} e
+	\textbf{CheckStyle + Arieslinter} \cite{arieslinter_github, checkstyle}. Ambas são capazes de identificar
+	\textit{test smells} em projetos Java, embora apresentem abordagens e funcionalidades distintas.
+
+	A ferramenta \textbf{JNose} \cite{jnose_github} demonstrou ser uma solução com bastante potencial, apresentando uma
+	\textit{interface} de utilizador intuitiva, que permite selecionar os tipos de \textit{test smells} a identificar,
+	bem como introduzir ficheiros ou repositórios para análise, proporcionando uma experiência de utilização mais clara
+	e acessível. No entanto, após um período de testes e uma comparação direta dos resultados com a outra ferramenta,
+	verificou-se que o \textbf{JNose} \cite{jnose_github} não detetava uma parte significativa dos \textit{test smells}
+	identificados manualmente (ver Tabela~\ref{tab:comparacao-checkstyle-jnose}).
+
+	Por outro lado, o \textbf{CheckStyle + Arieslinter}, embora não disponha de uma \textit{interface} tão amigável,
+	foi capaz de identificar um número substancialmente maior de \textit{test smells},apresentando resultados mais
+	consistentes com as análises manuais efetuadas.
+
+	Deste modo, a ferramenta selecionada para a análise foi o \textbf{CheckStyle + Arieslinter}, por oferecer
+	resultados mais precisos e abrangentes, ainda que exija a configuração das regras (disponível em
+	\url{"C:\Users\Guilherme Cunha\IdeaProjects\QSOFT20252026_202\Part1\documentation\GuilhermeCunha1201506\checkstyle\checkstyle.xml"}).
+
+	Ambos os relatórios gerados pelas ferramentas encontram-se disponíveis na pasta
+	\url{Part1/documentation/GuilhermeCunha1201506/toolsReports/checkstyle} e
+	\url{Part1/documentation/GuilhermeCunha1201506/toolsReports/jnose}, respetivamente.
+
+	\begin{table}[H]
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{|l|c|c|}
+				\hline
+				\textbf{Classe de Teste} & \textbf{Checkstyle (nº de smells)} & \textbf{JNose (nº de smells)} \\ \hline
+				ProjectServiceImplTest & 7 & 1 \\ \hline
+				DomainEntitiesTest & 5 & 1 \\ \hline
+				ControllerFlowIT & 29 & 0 \\ \hline
+				\textbf{Total Geral} & \textbf{41} & \textbf{2} \\ \hline
+			\end{tabular}
+		}
+		\caption{Comparação entre os resultados de \textit{test smells} obtidos com Checkstyle e JNose.}
+		\label{tab:comparacao-checkstyle-jnose}
+	\end{table}
+
+	As regras utilizadas no ficheiro de configuração do \textbf{CheckStyle}, com ajuda da biblioteca do \textbf{Arieslinter},
+	estão organizadas em categorias de severidade, conforme apresentado na Tabela~\ref{tab:regras-checkstyle-arieslinter}.
+
+	\begin{table}[h]
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabularx}{\textwidth}{|l|X|}
+				\hline
+				\textbf{Categoria} & \textbf{Regras} \\ \hline
+				\textbf{Críticos (error)} & EagerTestCheck, LazyTestCheck, ConditionalTestLogicCheck \\ \hline
+				\textbf{Moderados (warning)} & SleepyTestCheck, UnkwonFixtureCheck, ExceptionHandlingCheck, DefaultTestCheck \\ \hline
+				\textbf{Leves / Informativos (info)} & IgnoredTestCheck, MagicNumberCheck, RedundantPrintCheck, SensitiveEqualityCheck, VerboseTestCheck \\ \hline
+				\textbf{Métrica auxiliar (info)} & MethodCount \\ \hline
+			\end{tabularx}
+		}
+		\caption{Categorias de regras definidas no CheckStyle + Arieslinter}
+		\label{tab:regras-checkstyle-arieslinter}
+	\end{table}
+
+	\subsection{Análise de Resultados}
+
+	A análise dos resultados obtidos através da ferramenta \textbf{CheckStyle + Arieslinter} permitiu avaliar a presença e o impacto dos \textit{test smells} no agregado \textbf{Project}.
+	Com base nos relatórios gerados e na categorização por severidade, foi possível identificar um total de \textbf{15 ocorrências de \textit{test smells}} distribuídas por três classes de teste, conforme apresentado na Tabela~\ref{tab:smells-por-classe1}.
+
+	\subsubsection*{Severidade dos \textit{smells}}
+
+	A análise por severidade evidencia que:
+	\begin{itemize}
+		\item Foram detetadas \textbf{3 ocorrências de alta severidade}, associadas a \textit{Eager Tests} e \textit{Unknown Fixtures}, que comprometem diretamente a fiabilidade e rastreabilidade dos testes;
+		\item \textbf{2 ocorrências de severidade média}, relacionadas com dependências externas e configurações implícitas, que dificultam a reprodutibilidade dos testes;
+		\item \textbf{10 ocorrências de severidade baixa}, maioritariamente correspondentes a \textit{Magic Numbers} e \textit{Sensitive Equality}, que afetam sobretudo a clareza e a facilidade de manutenção.
+	\end{itemize}
+
+	\subsubsection{Análise por classe}
+
+	\textbf{ProjectServiceImplTest} apresentou um conjunto de \textit{smells} mais críticos, nomeadamente
+	\textit{Eager Tests} e \textit{Unknown Fixtures}. Estes casos sugerem que alguns métodos de teste estão a validar
+	múltiplas funcionalidades de forma simultânea ou dependem de configurações não explícitas.
+
+	Na classe \textbf{ControllerFlowIT}, o método\texttt{projectControllerManagesProjects()} é o único diretamente
+	relevante para o agregado \textbf{Project}. Os \textit{smells} identificados (\textit{Magic Numbers} e
+	\textit{Sensitive Equality}) afetam principalmente a legibilidade e podem gerar falhas desnecessárias em pequenas
+	alterações de código.
+
+	Por sua vez, a classe \textbf{DomainEntitiesTest} registou apenas um \textit{Eager Test}, associado ao método
+	\texttt{aggregateProjectAndTaskState()}, o único teste diretamente relacionado com o agregado \textbf{Project}.
+
+	\begin{table}[H]
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{|l|p{6.5cm}|c|c|c|c|c|}
+				\hline
+				\textbf{Classe de Teste} & \textbf{\textit{Smells} Detectados (ocorrências)} & \textbf{Alta} & \textbf{Média} & \textbf{Baixa} & \textbf{Total} & \textbf{Nº Linhas} \\ \hline
+				ProjectServiceImplTest & Eager Test (2), Unknown Fixture (2), Magic Number (1), Sensitive Equality (1) & 2 & 2 & 2 & 6 & 97 \\ \hline
+				DomainEntitiesTest & Eager Test (1) & 1 & 0 & 0 & 1 & 20 \\ \hline
+				ControllerFlowIT & Magic Number (4), Sensitive Equality (2) & 0 & 0 & 6 & 6 & 43 \\ \hline
+				\textbf{Total Geral} & --- & \textbf{3} & \textbf{2} & \textbf{10} & \textbf{15} & \textbf{136} \\ \hline
+			\end{tabular}
+		}
+		\caption{Quantidade e tipos de \textit{test smells}, classe de teste e linhas de código (via JNose).}
+		\label{tab:smells-por-classe1}
+	\end{table}
+
+	\subsubsection*{Cálculo da métrica por KLOC}
+
+	Para avaliar a métrica definida, foi calculada a quantidade de \textit{test smells} por KLOC
+	(\textit{thousand lines of code}) considerando apenas os testes diretamente relacionados com o agregado \textbf{Project}.
+	O número de linhas de cada classe de teste foi obtido através da ferramenta \textbf{JNose}, conforme indicado na
+	Tabela~\ref{tab:smells-por-classe1}.
+
+	A métrica foi calculada segundo a seguinte expressão:
+
+	\begin{gather*}
+		TestSmells\_KLOC = \frac{\text{nº de test smells identificados}}{\text{nº total de linhas de código}} \times 1000 \\[4pt]
+		TestSmells\_KLOC = \frac{15}{160} \times 1000 = 93{,}75
+	\end{gather*}
+
+	O resultado obtido é de aproximadamente \textbf{93,8 test smells por KLOC}, valor que excede o limite definido de
+	\textbf{$\leq 10$ \textit{smells}/KLOC}.
+
+	\section{Resposta às questões}
+
+	Com base nas investigações realizadas e nos resultados obtidos a partir das métricas de manutenibilidade, foi
+	possível avaliar detalhadamente a qualidade estrutural do código e o nível de maturidade dos testes implementados
+	no sistema.
+
+	\textbf{Q5: Qual é a quantidade e o tipo de \textit{test smells} existentes no código de testes, e excedem eles o
+	\textit{threshold} definido para uma manutenibilidade aceitável?}
+
+	A análise dos \textit{test smells} revelou a presença de um total de \textbf{15 ocorrências}, distribuídas por três
+	classes de teste distintas, onde apenas métodos e classes relevante ao gregado Project forma avaliadas. Os tipos
+	identificados foram classificados segundo a sua severidade:
+
+	\begin{itemize}
+		\item \texttt{ProjectServiceImplTest}: 6 \textit{smells} (2 \textit{Eager Test}, 2 \textit{Unknown Fixture}, 1 \textit{Magic Number}, 1 \textit{Sensitive Equality});
+		\item \texttt{DomainEntitiesTest}: 1 \textit{smell} (1 \textit{Eager Test});
+		\item \texttt{ControllerFlowIT}: 8 \textit{smells} (4 \textit{Magic Number}, 4 \textit{Sensitive Equality}).
+	\end{itemize}
+
+	Ao comparar com o \textit{threshold} definido (≤ 10 \textit{test smells} por KLOC), obteve-se um valor de
+	\textbf{93,75 \textit{test smells}/KLOC}, o que representa um excedente de aproximadamente \textbf{840\%} face ao
+	limite aceitável. Este resultado indica um nível elevado de degradação na qualidade dos testes, refletindo potenciais
+	dificuldades de manutenção e fiabilidade nos resultados.
+
+	\textbf{Q6: Quais são os valores medidos para as principais métricas de manutenibilidade e como se comparam com os
+	\textit{thresholds} de referência do setor?}
+
+	Os resultados obtidos para as métricas de manutenibilidade foram globalmente positivos, indicando uma boa qualidade
+	estrutural do código.
+
+	\begin{table}[H]
+		\centering
+		\resizebox{\textwidth}{!}{%
+			\begin{tabular}{|l|c|c|c|}
+				\hline
+				\textbf{Métrica} & \textbf{Threshold} & \textbf{Valor Obtido} & \textbf{Estado} \\ \hline
+				\textbf{Test Smells} & $\leq 10$ por KLOC & 93.75 & Excede o limite \\ \hline
+				\textbf{Complexidade Ciclomática (V(G))} & $\leq 10$ & 1–3 & Dentro do limite \\ \hline
+				\textbf{Instabilidade (I)} & $0.3 \leq I \leq 0.7$ & 0.63 & Dentro do limite \\ \hline
+				\textbf{Complexidade Cognitiva} & $\leq 15$ & 1–3 & Dentro do limite \\ \hline
+				\textbf{Tempo de Execução — Testes Unitários} & $< 5$ min & 2.315 s & Dentro do limite \\ \hline
+				\textbf{Tempo de Execução — Testes de Integração} & $< 15$ min & 10.84 s & Dentro do limite \\ \hline
+				\textbf{NCCD} & $\leq 7$ & 1.2 & Dentro do limite \\ \hline
+			\end{tabular}%
+		}
+		\caption{Resumo dos resultados das métricas de manutenibilidade.}
+		\label{tab:summary-metrics}
+	\end{table}
+
+	Em síntese, o sistema demonstra uma \textbf{boa manutenibilidade estrutural}, sustentada por baixos níveis de
+	complexidade e acoplamento equilibrado. A análise da métrica \textbf{NCCD} revela uma mediana de \textbf{1.2}, bem
+	abaixo do \textit{threshold} recomendado de 7, indicando que o projeto apresenta \textbf{baixo acoplamento} e boa
+	modularidade.
+
+	Contudo, a análise revela \textbf{deficiências significativas na qualidade dos testes}, devido à elevada densidade
+	de \textit{test smells}.
+
+	De forma geral, o agregado \textit{Project} apresenta um bom nível de manutenibilidade, com acoplamento controlado,
+	mas requer uma intervenção direcionada na camada de testes para alcançar padrões de qualidade alinhados com as boas
+	práticas da engenharia de software.
+
+
+	%% =================================		
+	\chapter{Performance}
+
+	\begin{quote}
+		``Performance testing is not just about finding out if your system can handle the load, it's about understanding
+		how it behaves under stress, what happens when it fails, and ensuring that the user experience remains intact
+		in any condition.''\cite{nygard_performance_testing}
+	\end{quote}
+
+	\section{Visão geral}
+
+	Como mencionado na citação acima, embora a funcionalidade suportada por um sistema de software seja aparentemente importante,
+	não deve ser a única preocupação. Diferentes interesses individuais e sociais (por exemplo, interesses de stakeholders) podem
+	sofrer impactos significativos e custos elevados se o sistema não cumprir os requisitos de qualidade de serviço de
+	aspetos não funcionais, como performance.
+
+	A \textbf{performance} é um indicador de quão bem um sistema de software ou componente atende aos seus requisitos de
+	temporalidade. Portanto, para garantir que a solução em mãos atende aos requisitos de mínimos performance, é crucial
+	realizar uma série de testes específicos. \cite{gan2006software}
+
+	\begin{itemize}
+		\item \textbf{Testes de Carga (Load Tests):} Avaliam como o sistema se comporta sob a carga normal esperada de
+		utilizadores concorrentes. Serão simulados múltiplos acessos simultâneos às operações HTTP do agregado
+		\textit{Project}, incluindo GET (consulta de projetos pelo seu identificador) e POST (criação de novos projetos),
+		para medir tempos de resposta, \textit{throughput} e utilização de recursos.
+
+		\item \textbf{Testes de Stress (Stress Tests):} Determinam a capacidade máxima do sistema antes de ocorrer
+		degradação de desempenho ou falhas. Serão aplicadas cargas progressivamente maiores às operações GET e POST do
+		agregado \textit{Project}, permitindo identificar limites críticos e potenciais pontos de falha.
+
+		\item \textbf{Testes de Resistência (Soak Tests):} Avaliam se o sistema mantém desempenho consistente durante
+		períodos prolongados de carga normal. Serão executados testes de longa duração, simulando o uso contínuo das
+		GET e POST, monitorizando tempos de resposta e consumo de recursos para detectar problemas de degradação gradual,
+		\textit{leaks} de memória ou saturação de recursos.
+	\end{itemize}
+
+	Este capítulo tem como objetivo analisar as características de performance do agregado Project, com finalidade de
+	responder às seguintes questões:
+
+	\begin{itemize}
+		\item \textbf{Q7:} Como se comporta o sistema sob uma carga típica de utilizadores?
+		\item \textbf{Q8:} Qual é a carga máxima que o sistema consegue suportar antes de ocorrer degradação de desempenho?
+		\item \textbf{Q9:} O sistema mantém um desempenho consistente durante períodos prolongados sob carga normal?
+	\end{itemize}\\
+	
+	\textbf{Contexto Fictício}
+
+	Para definir cenários realistas de utilização do agregado \textit{Project} na aplicação WorkTrack360, considerou-se
+	o seguinte contexto:
+
+	A \textbf{NovaConsult Global} pretende validar o desempenho do sistema \textbf{WorkTrack360} no que diz respeito ao
+	agregado de \textbf{projetos}, garantindo que o sistema seja capaz de suportar \textbf{100 utilizadores simultâneos}
+	a consultar informações sobre projetos e permitir a criação de \textbf{20 projetos} por
+	\textbf{10 utilizadores concorrentes}. Para que esta validação seja considerada bem-sucedida, o sistema deve atingir
+	estes valores de escalabilidade, assegurando que as operações realizadas não resultem em degradação significativa no
+	\textbf{tempo de resposta} ou na \textbf{integridade dos dados}, mesmo com \textbf{200 utilizadores simultâneos} e
+	até \textbf{400 requisições} em cenários de carga elevada.
+
+	\subsection{Ferramentas utilizadas}
+
+	\textbf{Docker}: O \textbf{Docker} é uma plataforma que permite criar, testar e implantar
+	aplicação em ambientes isolados chamados \textit{containers} ("contentor"). Cada container contém tudo o que é necessário para rodar
+	uma aplicação, incluindo código e dependências. O Docker foi utilizado para isolar variáveis de máquina durante
+	os testes, garantindo que os testes de desempenho fossem realizados em um ambiente controlado e consistente. Para
+	isso, foi criado um \texttt{Dockerfile} e executados os seguintes comandos:
+
+
+\	url{docker build -t project-management-system .}
+	\url{docker run -d -p 8080:8080 --name project-management-system project-management-system}
+
+	O primeiro comando cria uma imagem Docker da aplicação, e o segundo comando executa o container da aplicação,
+	mapeando a porta 8080 da aplicação para a máquina host.
+
+	\textbf{JMeter}: O \textbf{Apache JMeter} é uma ferramenta de código aberto para realizar testes de carga e
+	desempenho em aplicações web. Ele permite simular múltiplos users acessando a aplicação simultaneamente, ajudando
+	a medir a capacidade do sistema de suportar alta carga e a identificar possíveis gargalos. O JMeter suporta vários
+	protocolos, como HTTP, FTP e JDBC, e permite gerar relatórios detalhados sobre o desempenho da aplicação.
+
+	\textbf{K6}: O \textbf{k6} é uma ferramenta de código aberto para testes de carga e performance, que utiliza
+	scripts em JavaScript para definir os testes. O k6 é projetado para ser leve e eficiente. Ele permite simular
+	cenários de alto tráfego e oferece métricas em tempo real durante a execução dos testes.
+
+	\begin{table}[!ht]
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{|l|l|}
+				\hline
+				\textbf{Termo} & \textbf{Descrição} \\ \hline
+				\textbf{Samples (Amostras)} & O número de requisições. \\ \hline
+				\textbf{Average (Média) (ms)} & O tempo médio de resposta. \\ \hline
+				\textbf{Min (Mínimo) (ms)} & O menor tempo de resposta. \\ \hline
+				\textbf{Max (Máximo) (ms)} & O maior tempo de resposta. \\ \hline
+				\textbf{Latency (ms)} & Tempo de resposta, entre pedido e resposta. \\ \hline
+				\textbf{Error (Erro) \%} & A percentagem de requisições falhadas. \\ \hline
+				\textbf{Throughput (Taxa de Transferência) req/s} & Número de requisições processadas por segundo. \\ \hline
+				\textbf{P95 (Percentil 95) (ms)} & O tempo que é mais rápido que 95\% das requisições. \\ \hline
+				\textbf{P99 (Percentil 99) (ms)} & O tempo que é mais rápido que 99\% das requisições. \\ \hline
+			\end{tabular}
+		}
+		\caption{Legenda para análise dos Resultados}
+		\label{tab:legenda-resultados}
+	\end{table}
+
+	\section{Testes de Carga (\textit{Load Testing})}
+
+	\textbf{GET - /api/projects}
+
+	\textbf{Objetivo}
+
+	\begin{itemize}
+    	\item Validar que o sistema suporta 100 utilizadores concorrentes consultando projetos.
+	\end{itemize}
+
+	\textbf{Configuração}
+
+	\begin{itemize}
+		\item \textbf{Número de threads:} 40 threads
+		\item \textbf{Ramp-up period:} 10 segundos
+		\item \textbf{Total de requisições:} 80 requisições
+		\item \textbf{Tipo de operação:} Leitura (GET)
+	\end{itemize}
+
+	\textbf{Métricas em estudo}
+
+	\begin{itemize}
+		\item \textbf{Tempo médio de resposta:} $\leq$ 500ms
+		\item \textbf{P95:} $\leq$ 600ms
+		\item \textbf{P99:} $\leq$ 800ms
+		\item \textbf{Taxa de erro:} < 1\%
+	\end{itemize}
+
+	\textbf{POST - /api/projects}
+
+	\textbf{Objetivo}
+
+	\begin{itemize}
+    	\item Validar a criação de projetos com múltiplos utilizadores concorrentes.
+	\end{itemize}
+
+	\textbf{Configuração}
+
+	\begin{itemize}
+		\item \textbf{Número de threads:} 20 threads
+		\item \textbf{Ramp-up period:} 10 segundos
+		\item \textbf{Total de requisições:} 40 requisições
+		\item \textbf{Tipo de operação:} Escrita (POST)
+	\end{itemize}
+
+	\textbf{Métricas em estudo}
+
+	\begin{itemize}
+		\item \textbf{Tempo médio de resposta:} ≤ 300ms
+		\item \textbf{P95 (tempo de resposta para 95\% das requisições):} ≤ 500ms
+		\item \textbf{P99 (tempo de resposta para 99\% das requisições):} ≤ 700ms
+		\item \textbf{Taxa de erro:} < 1\%
+	\end{itemize}
+
+	\subsection{Resultados}
+
+	\subsection{JMeter}
+
+	\begin{table}[H]
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{|l|c|c|c|c|c|c|c|}
+				\hline
+				\textbf{Pedido} & \textbf{\# Samples} & \textbf{Average} & \textbf{95\% Line} & \textbf{99\% Line} & \textbf{Error \%} & \textbf{Throughput} \\
+				\hline
+				GET - GetAllProjects & 80 & 12 & 18 & 31 & 0.000\% & 8.18582 \\
+				\hline
+				POST - CreateNewProject & 40 & 13 & 41 & 41 & 0.000\% & 4.18366 \\
+				\hline
+			\end{tabular}
+		}
+		\caption{Teste de Carga - Métricas de performance para \textit{endpoints} GET e POST, usando JMeter}
+		\label{tab:table-load-jmeter}
+	\end{table}
+
+	\subsection{K6}
+
+	\begin{table}[H]
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{|l|c|c|c|c|c|c|}
+				\hline
+				\textbf{Pedido} & \textbf{\# Samples} & \textbf{Average} & \textbf{95\% Line} & \textbf{99\% Line} & \textbf{Error \%} & \textbf{Throughput} \\
+				\hline
+				GET - GetAllProjects & 81 & 169.19 ms & 298.99 ms & 300.95 ms & 0.00\% & 28.29 \\
+				\hline
+				POST - CreateNewProject & 40 & 117.68 ms & 203.95 ms & 205.48 ms & 0.00\% & 14.03 \\
+				\hline
+			\end{tabular}
+		}
+		\caption{Teste de Carga - Métricas de performance para \textit{endpoints} GET e POST, usando k6}
+		\label{tab:test-load-k6}
+	\end{table}
+
+
+	\subsection{Análise de Resultados}
+
+	\begin{itemize}
+		\item \textbf{GET - /api/projects (JMeter):} O tempo médio de resposta foi de \textbf{12 ms}, muito abaixo do
+		limite de 500 ms, com 95\% das requisições atendidas em \textbf{18 ms} e 99\% em \textbf{31 ms}. Isso indica que
+		o sistema consegue suportar uma carga de users típicos sem degradação de desempenho, respondendo de forma
+		eficiente e consistente.
+
+		\item \textbf{POST - /api/projects (JMeter):} O tempo médio foi de \textbf{13 ms}, com 95\% das requisições em
+		\textbf{41 ms} e 99\% também em \textbf{41 ms}, refletindo uma boa estabilidade e capacidade de criar novos
+		projetos sem impactar o desempenho geral. A taxa de erro foi \textbf{0\%}, o que reforça a consistência do
+		sistema sob carga.
+
+	\end{itemize}
+
+	\begin{itemize}
+		\item \textbf{GET - /api/projects (k6):} O tempo médio foi de \textbf{169.19 ms}, dentro do limite de 500 ms,
+		com 95\% das requisições em \textbf{298.99 ms} e 99\% em \textbf{300.95 ms}. Esses tempos demonstram que o
+		sistema consegue lidar com múltiplos utilizadores de forma eficiente, mantendo a performance sob uma carga realista.
+
+		\item \textbf{POST - /api/projects (k6):} O tempo médio foi de \textbf{117.68 ms}, com 95\% das requisições em
+		\textbf{203.95 ms} e 99\% em \textbf{205.48 ms}, ambos dentro do limite de 400 ms. A estabilidade e a
+		consistência observadas indicam que o sistema suporta bem múltiplos utilizadores simultâneos ao criar novos projetos.
+	\end{itemize}
+
+	Ambas as ferramentas, JMeter e k6, mostram desempenho estável sob carga típica de utilizadores, com tempos de
+	resposta dentro dos limites estipulados para 95\% e 99\% das requisições. No entanto, o JMeter obteve tempos de
+	resposta mais rápidos em comparação com o k6, mas ambos os testes indicam que o sistema suporta bem a carga típica
+	e mantém uma performance consistente durante os períodos de teste. A taxa de erro foi de \textbf{0\%} em ambas as
+	ferramentas, o que significa que o sistema não apresentou falhas durante os testes, validando sua robustez sob carga.
+
+	\section{Testes de Stress (\textit{Stress Testing})}
+
+	\textbf{GET - /api/projects}
+
+	\begin{itemize}
+		\item Identificar o limite máximo do sistema além do requisito de 100 utilizadores.
+	\end{itemize}
+
+	\textbf{Configuração}
+
+	\begin{itemize}
+		\item \textbf{Número de threads:} 200 threads
+		\item \textbf{Ramp-up period:} 30 segundos (incremento de 30 utilizadores por segundo)
+		\item \textbf{Ramp-down period:} 30 segundos (desaceleração gradual do número de threads)
+		\item \textbf{Duração:} 3 minutos
+		\item \textbf{Tipo de operação:} Leitura (GET)
+	\end{itemize}
+
+	\textbf{Configuração Académica}
+
+	\textbf{Nota:} A \("\)configuração académica\("\) foi aplicada para tentar alcançar o limite de capacidade do sistema,
+	simulando uma carga muito maior (10.000 threads) do que a carga de 200 threads utilizada nas configurações padrão.
+	Esta configuração foi necessária porque, com cargas mais baixas, o sistema não apresentou falhas nem saturação, o
+	que não permitiu identificar o ponto de quebra ou o limite máximo de capacidade do sistema. Portanto, a configuração
+	académica foi essencial para simular um cenário de alta carga e descobrir até onde o sistema consegue ir antes de
+	sofrer degradação de desempenho ou falhas.
+
+	\begin{itemize}
+		\item \textbf{Número de threads:} 10000 threads
+		\item \textbf{Ramp-up period:} 10 segundos (incremento de 30 utilizadores por segundo)
+		\item \textbf{Ramp-down period:} 30 segundos (desaceleração gradual do número de threads)
+		\item \textbf{Duração:} 20 segundos
+		\item \textbf{Tipo de operação:} Leitura (GET)
+	\end{itemize}
+
+	\textbf{Métricas em estudo}
+
+	\begin{itemize}
+		\item \textbf{Tempo médio de resposta:} $\leq$ 300ms
+		\item \textbf{P95} (tempo de resposta para 95\% das requisições): $\leq$ 500ms
+		\item \textbf{P99} (tempo de resposta para 99\% das requisições): $\leq$ 700ms
+		\item \textbf{Taxa de erro:} < 5\%
+	\end{itemize}
+
+	\textbf{POST - /api/projects}
+
+	\begin{itemize}
+		\item Validar a integridade dos dados sob carga extrema de criações simultâneas.
+	\end{itemize}
+
+	\textbf{Configuração}
+
+	\begin{itemize}
+		\item \textbf{Número de threads:} 100 threads
+		\item \textbf{Ramp-up period:} 30 segundos (incremento de 20 utilizadores por segundo)
+		\item \textbf{Ramp-down period:} 30 segundos (desaceleração gradual do número de threads)
+		\item \textbf{Duração:} 3 minutos
+		\item \textbf{Tipo de operação:} Escrita (POST)
+	\end{itemize}
+
+	\textbf{Métricas em estudo}
+
+	\begin{itemize}
+		\item \textbf{Tempo médio de resposta:} $\leq$ 300ms
+		\item \textbf{P95} (tempo de resposta para 95\% das requisições): $\leq$ 500ms
+		\item \textbf{P99} (tempo de resposta para 99\% das requisições): $\leq$ 700ms
+		\item \textbf{Taxa de erro:} < 5\%
+		\item Ponto de degradação: Latência aumenta ≥ 200\% comparado com a baseline. Identifica quando começa a perder performance.
+	\end{itemize}
+
+	\subsection{JMeter}
+
+	\begin{table}[h!]
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{|l|c|c|c|c|c|}
+				\hline
+				\textbf{Pedido} & \textbf{\# Samples} & \textbf{95\% Line (ms)} & \textbf{99\% Line (ms)} & \textbf{Error \%} & \textbf{Throughput} \\
+				\hline
+				GET - GetAllProjects & 538,382 & 775 & 775 & 0.000\% & 1793.29 \\
+				\hline
+				POST - CreateNewProject & 416,108 & 140 & 203 & 0.020\% & 1386.40 \\
+				\hline
+			\end{tabular}
+		}
+		\caption{Teste de \textit{Stress} - Métricas de performance para \textit{endpoints} GET e POST, usando JMeter}
+		\label{tab:table-stress-jmeter}
+	\end{table}
+
+	\textbf{Contexto Académico}
+
+	\begin{table}[h!]
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{|l|c|c|c|c|c|}
+				\hline
+				\textbf{Pedido} & \textbf{\# Samples} & \textbf{95\% Line} & \textbf{99\% Line} & \textbf{Error \%} & \textbf{Throughput} \\
+				\hline
+				POST - CreateNewProject & 35776 & 21163 & 36760 & 58.100\% & 640.63 \\
+				\hline
+			\end{tabular}
+		}
+		\caption{Teste de \textit{Stress} (académico) - Métricas de performance para \textit{endpoint} POST, usando JMeter}
+		\label{tab:stress-test-academico-jmeter}
+	\end{table}
+
+
+	\subsection{K6}
+
+	\begin{table}[h!]
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{|l|c|c|c|c|c|}
+				\hline
+				\textbf{Pedido} & \textbf{\# Samples} & \textbf{95\% Line (ms)} & \textbf{99\% Line (ms)} & \textbf{Error \%} & \textbf{Throughput} \\
+				\hline
+				GET - GetAllProjects & 41298 & 26.99 & 93.06 & 0.00\% & 171.54 \\
+				\hline
+				POST - CreateNewProject & 20708 & 45.42 & 67.40 & 0.00\% & 86.14 \\
+				\hline
+			\end{tabular}
+		}
+		\caption{Teste de \textit{Stress} - Métricas de performance para \textit{endpoints} GET e POST, usando k6}
+		\label{tab:k6-stress}
+	\end{table}
+
+	\textbf{Contexto Académico}
+
+	\begin{table}[h!]
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{|l|c|c|c|c|c|c|}
+				\hline
+				\textbf{Pedido} & \textbf{\# Samples} & \textbf{95\% Line (ms)} & \textbf{99\% Line (ms)} & \textbf{Error \%} & \textbf{Throughput} & \textbf{FailChecks (resp. < 500ms)} \\
+				\hline
+				POST - CreateNewProject & 136256 & 3754.89 & 36477.04 & 0.00\% & 1494.57 & 116664 \\
+				\hline
+			\end{tabular}
+		}
+		\caption{Teste de \textit{Stress} (académico) - Métricas de performance para \textit{endpoints} POST, usando k6}
+		\label{tab:k6-stress-get-academico}
+	\end{table}
+
+
+
+	\subsection{Análise de Resultados}
+
+	\begin{itemize}
+		\item \textbf{JMeter - /api/projects:}
+		O \textbf{GET} apresentou um tempo médio de resposta de \textbf{775 ms}, significativamente acima do limite
+		esperado de \textbf{300 ms}, indicando que o sistema teve dificuldades em atender à carga de requisições simultâneas,
+		apesar de ter uma taxa de erro \textbf{0.000\%} dentro do limite aceitável (< 5\%).
+		Para o \textbf{POST}, o tempo médio de resposta foi \textbf{140 ms}, o que está dentro do esperado. O tempo de
+		resposta para 95\% das requisições foi \textbf{203 ms} e para 99\% \textbf{775 ms}, o que também está aceitável
+		considerando o limite de \textbf{500 ms} para o P95. A taxa de erro de \textbf{0.020\%} também ficou bem abaixo do
+		limite de \textbf{5\%}. No entanto, a alta variação observada nos tempos de resposta (com um P99 de 775 ms) sugere
+		que a otimização do sistema poderia reduzir essa oscilação de desempenho.
+
+		\item \textbf{K6 - /api/projects:}
+		O \textbf{GET} apresentou um tempo médio de \textbf{26.99 ms}, muito abaixo do limite de \textbf{300 ms}, com
+		o P95 e P99 também bem dentro dos limites esperados (\textbf{93.06 ms} e \textbf{775 ms}, respectivamente). A
+		taxa de erro foi \textbf{0.00\%}, mostrando um desempenho muito bom sob carga. No entanto, o \textit{throughput} foi de
+		\textbf{171.54}, consideravelmente menor que o do JMeter, o que sugere uma carga menor ou menos threads configurados no K6.
+		O \textbf{POST} teve um tempo médio de resposta de \textbf{45.42 ms}, também bem abaixo do limite de
+		\textbf{300 ms}, e com P95 de \textbf{67.40 ms}, bem dentro do limite esperado. O P99 foi de \textbf{45.42 ms},
+		indicando que o sistema foi muito estável nesse teste, com uma taxa de erro \textbf{0.00\%} e
+		\textit{throughput} de\textbf{86.14}, o que mostra que o sistema consegue processar um número razoável de requisições sem falhas.
+
+		\item \textbf{JMeter - Configuração Académica:}
+		A configuração académica no JMeter teve um desempenho baixo, mas esperado, devido a carga excessiva imposta. O
+		\textbf{POST} teve um tempo médio de \textbf{21163 ms}, com 95\% das requisições atendidas em
+		\textbf{21163 ms} e 99\% em \textbf{36760 ms}, muito acima dos limites de \textbf{500 ms} e \textbf{700 ms}. A
+		taxa de erro foi de \textbf{58.100\%}, o que indica uma falha crítica do sistema sob essa carga elevada,
+		causada pela sobrecarga de threads. O \textit{throughput} foi de \textbf{640.63} requisições por segundo, abaixo
+		do thhreshold definido.
+
+		\textbf{Ponto de degradação:}
+		Os gráficos de desempenho, ilustrados nas Figura~\ref{fig:response_time_variation} e
+		\ref{fig:degradation_percent_graph}, mostram a degradação progressiva do sistema à medida que a carga aumenta.
+
+		No gráfico de \textbf{Variação do Tempo de Resposta ao Longo do Tempo} (Figura: \ref{fig:response_time_variation}),
+		observa-se que a variação percentual do tempo de resposta começa próxima de \textbf{0\%}, mas rapidamente se afasta para
+		valores negativos à medida que o tempo avança. Esse comportamento indica que o tempo de resposta se tornou p
+		rogressivamente mais alto, ultrapassando os valores normais esperados. O ponto mais crítico ocorre próximo ao i
+		ntervalo de tempo \textbf{2025-11-07T14:11:17.944Z}, onde a variação atinge um pico negativo superior a
+		\textbf{-80\%}, mostrando que o sistema sofreu uma queda acentuada no desempenho. Esse pico reflete o momento
+		de maior degradação, quando os tempos de resposta se distanciaram drasticamente dos valores esperados.
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=1\textwidth]{../figs/k6/response_time_variation}
+			\caption{Variação de tempo de resposta sobre \textit{stress}.}
+			\label{fig:response_time_variation}
+		\end{figure}
+
+		No gráfico de \textbf{Degradação ao Longo do Tempo} (Figura: \ref{fig:degradation_percent_graph}), a degradação começa com um
+		valor negativo, mas rapidamente atinge um pico significativo, ultrapassando \textbf{500\%} por volta de
+		\url{2025-11-07T14:11:07.943Z}. Esse pico de degradação é um reflexo direto do aumento da carga no sistema,
+		que começa a manifestar-se no aumento das falhas e da lentidão nas requisições. A linha do threshold de
+		\textbf{200\%}, indicada pela linha azul pontilhada, é ultrapassada logo no início da carga elevada, o que
+		sugere que o sistema foi incapaz de sustentar o desempenho exigido. A degradação diminui gradualmente após o pico,
+		mas ainda permanece em níveis significativamente elevados, evidenciando a persistência dos problemas mesmo após a redução da carga.
+	\end{itemize}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{../figs/k6/degradation_percent_graph}
+		\caption{Degradação do tempo de resposta sobre \textit{stress}.}
+		\label{fig:degradation_percent_graph}
+	\end{figure}
+
+	\begin{itemize}
+		Esses gráficos mostram claramente que, quando a carga foi aumentada além de um ponto crítico, o sistema não
+		conseguiu manter o desempenho esperado, com variações no tempo de resposta e degradação de desempenho que
+		ultrapassaram os limites aceitáveis. Isso confirma os resultados obtidos, onde a taxa de erro elevada e o
+		\textit{throughput} abaixo do esperado indicam uma falha crítica do sistema sob \textit{stress}.
+	\end{itemize}
+
+	\section{Testes de Resistência (\textit{Soak Testing})}
+
+
+	\textbf{GET - /api/projects}
+
+	\begin{itemize}
+		\item Verificar a estabilidade de performance com 100 utilizadores durante um período prolongado.
+	\end{itemize}
+
+	\textbf{Configuração}
+
+	\begin{itemize}
+		\item \textbf{Número de threads:} 40 threads
+		\item \textbf{Ramp-up period:} 20 segundos
+		\item \textbf{Duração máxima:} 5 minutos
+		\item \textbf{Delay entre requisições:} 1 segundo (1000 ms) por thread
+		\item \textbf{Tipo de operação:} Leitura (GET)
+	\end{itemize}
+
+	\textbf{Métricas em estudo}
+
+	\begin{itemize}
+		\item \textbf{Variação no tempo de resposta:} $\leq$ 10\% ao longo do tempo
+		\item \textbf{Taxa de erro:} < 1\% (estável ao longo do tempo)
+	\end{itemize}
+
+	\textbf{POST - /api/projects}
+
+	\begin{itemize}
+		\item Validar que criações esporádicas ao longo do tempo não causam degradação de performance.
+	\end{itemize}
+
+	\begin{itemize}
+		\item \textbf{Número de threads:} 20 threads
+		\item \textbf{Ramp-up period:} 20 segundos
+		\item \textbf{Duração máxima:} 5 minutos
+		\item \textbf{Tipo de operação:} Escrita (POST)
+		\item \textbf{Delay entre requisições:} 1 segundo (1000 ms) por thread
+	\end{itemize}
+
+	\textbf{Métricas em estudo}
+
+	\begin{itemize}
+		\item \textbf{Variação no tempo de resposta:} $\leq$ 10\% ao longo do tempo
+		\item \textbf{Taxa de erro:} 0\%
+	\end{itemize}
+
+
+	\subsection{JMeter}
+
+	\begin{table}[h!]
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{|l|c|c|c|c|c|}
+				\hline
+				\textbf{Pedido} & \textbf{\# Samples} & \textbf{95\% Line (ms)} & \textbf{99\% Line (ms)} & \textbf{Error \%} & \textbf{Throughput} \\
+				\hline
+				GET - GetAllProjects & 615,516 & 105 & 156 & 0.000\% & 2,051.75 \\
+				\hline
+				POST - CreateNewProject & 409,509 & 533 & 533 & 0.210\% & 1,364.64 \\
+				\hline
+			\end{tabular}
+		}
+		\caption{Teste de Resistência - Métricas de performance para \textit{endpoints} GET e POST, usando JMeter}
+		\label{tab:table-soak-jmeter}
+	\end{table}
+
+
+	\subsection{K6}
+
+	\begin{table}[h!]
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{|l|c|c|c|c|c|}
+				\hline
+				\textbf{Pedido} & \textbf{\# Samples} & \textbf{95\% Line (ms)} & \textbf{99\% Line (ms)} & \textbf{Error \%} & \textbf{Throughput} \\
+				\hline
+				GET - GetAllProjects & 28918 & 8.40 & 74.92 & 0.000\% & 1793.29 \\
+				\hline
+				POST - CreateNewProject & 11556 & 7.60 & 100.68 & 0.000\% & 17664.70 \\
+				\hline
+			\end{tabular}
+		}
+		\caption{Teste de Resistência - Métricas de performance para \textit{endpoints} GET e POST, usando k6}
+		\label{tab:table-soak-k6}
+	\end{table}
+
+	\subsection{Análise de Resultados}
+
+	\begin{itemize}
+		\item \textbf{JMeter - /api/projects (GET):}
+		O \textbf{GET} no JMeter mostrou um desempenho satisfatório para o \textit{soak test}, com um tempo médio de
+		resposta de \textbf{105 ms}, significativamente abaixo do limite esperado de \textbf{300 ms}. O tempo de resposta
+		para 95\% das requisições (P95) foi \textbf{156 ms} e para 99\% (P99) foi \textbf{156 ms}, ambos dentro dos limites
+		definidos de \textbf{500 ms} para P95 e \textbf{700 ms} para P99. A taxa de erro foi de \textbf{0.00\%}, dentro do
+		limite aceitável de \textbf{< 5\%}. Esses resultados indicam que o sistema manteve uma boa estabilidade e desempenho
+		sob carga prolongada, atendendo aos requisitos principais do \textit{soak test}, como latência constante e baixa
+		taxa de falhas.
+
+		No entanto, para o \textbf{POST}, o desempenho foi abaixo do esperado. O tempo médio de resposta foi \textbf{533 ms},
+		que está acima do limite de \textbf{300 ms} para o tempo médio. Embora ainda razoável para operações de escrita, o
+		tempo de resposta para 95\% das requisições (P95) também foi \textbf{533 ms}, o que ultrapassou o limite de \textbf{500 ms}
+		para o P95. A taxa de erro de \textbf{0.210\%} ainda ficou dentro do limite de \textbf{5\%}, e o \textit{throughput} de
+		\textbf{1,364.64} requisições por segundo indica que o sistema foi capaz de processar um número significativo de
+		requisições, apesar de um aumento na latência sob carga.
+
+		\item \textbf{K6 - /api/projects (GET):}
+		O \textbf{GET} no K6 apresentou um desempenho excelente durante o \textit{soak test}, com um tempo médio de resposta
+		de \textbf{8.40 ms}, muito abaixo do limite de \textbf{300 ms}. O P95 foi \textbf{74.92 ms} e o P99 foi \textbf{74.92 ms},
+		ambos bem dentro dos limites de \textbf{500 ms} e \textbf{700 ms} para P95 e P99, respectivamente. A taxa de erro foi
+		\textbf{0.00\%}, claramente dentro do limite de \textbf{< 5\%}. Esse comportamento indica que o sistema foi altamente
+		eficiente e estável durante o teste, atendendo a todos os critérios de latência e erro do \textit{soak test},
+		com uma ótima resistência a longos períodos de carga contínua.
+
+		O \textbf{POST} também demonstrou um bom desempenho, com um tempo médio de resposta de \textbf{7.60 ms}, bem abaixo
+		do limite de \textbf{300 ms}. O tempo de resposta para 95\% das requisições foi de \textbf{100.68 ms} (P95) e para 99\%
+		foi de \textbf{100.68 ms} (P99), todos dentro do limite de \textbf{500 ms} para P95 e \textbf{700 ms} para P99. A taxa
+		de erro foi de \textbf{0.00\%}, com um \textit{throughput} de \textbf{17,664.70}, indicando que o sistema manteve uma excelente
+		performance mesmo com uma carga elevada. Esses resultados confirmam que o sistema é capaz de lidar com o volume de
+		requisições esperadas durante um \textit{soak test} sem apresentar falhas.
+
+	\end{itemize}
+
+
+	\section{Resposta às questões}
+
+	\begin{itemize}
+		\item \textbf{Q7: Como se comporta o sistema sob uma carga típica de utilizadores?}
+
+		O sistema apresenta um desempenho eficiente e consistente sob carga típica de utilizadores, com tempos de resposta
+		bem abaixo dos limites estipulados, tanto nos testes com JMeter quanto com k6. A taxa de erro foi de \textbf{0\%} em
+		ambos os casos, indicando estabilidade e robustez nas requisições típicas.
+
+		\item \textbf{Q8: Qual é a carga máxima que o sistema consegue suportar antes de ocorrer degradação de desempenho?}
+		A carga máxima que o sistema consegue suportar foi determinada a partir de um teste de \textit{stress} com as seguintes configurações:
+		\begin{itemize}
+			\item \textbf{Número de threads:} 10000 threads
+			\item \textbf{Ramp-up period:} 10 segundos (incremento de 30 utilizadores por segundo)
+			\item \textbf{Ramp-down period:} 30 segundos (desaceleração gradual do número de threads)
+			\item \textbf{Duração:} 20 segundos
+			\item \textbf{Tipo de operação:} Leitura (GET)
+		\end{itemize}
+
+		Esse teste levou à degradação do desempenho do sistema. Durante o teste, os tempos de resposta aumentaram
+		significativamente à medida que o número de requisições simultâneas aumentava. A degradação ficou evidente quando o
+		tempo médio de resposta para o \textbf{POST} foi de \textbf{21163 ms}, com 95\% das requisições atendidas em
+		\textbf{21163 ms} e 99\% em \textbf{36760 ms}, valores bem acima dos limites aceitáveis de \textbf{500 ms} e
+		\textbf{700 ms}, respectivamente. A taxa de erro também aumentou para \textbf{58.100\%}, indicando falhas críticas
+		no sistema sob essa carga elevada. Isso sugere que o sistema não consegue manter a performance adequada quando o
+		número de threads e a carga simultânea ultrapassam a capacidade de processamento, com uma sobrecarga de threads
+		resultando na degradação do desempenho.
+
+		\item \textbf{Q9: O sistema mantém um desempenho consistente durante períodos prolongados sob carga normal?}
+		Durante o soak test, o sistema manteve um desempenho consistente e estável, com tempos de resposta dentro dos
+		\item limites e sem falhas. Tanto o JMeter quanto o k6 mostraram baixa latência e taxa de erro de \textbf{0\%},
+		\item evidenciando a capacidade do sistema de lidar com carga prolongada sem comprometer o desempenho.
+	\end{itemize}
+
+	%% =================================
+	\chapter{Segurança}
+
+	\begin{quote}
+		"Security engineering is about building systems to remain dependable in the face of malice, error, or mischance."
+		\hfill -- Ross Anderson, \textit{Security Engineering: A Guide to Building Dependable Distributed Systems}, 3rd Edition \cite{anderson2020security}
+	\end{quote}
+
+	\section{Vista geral}
+
+	A \textbf{segurança} em sistemas de \textit{software} refere-se à prática de proteger as informações, recursos e operações
+	de uma aplicação contra acessos não autorizados, uso indevido, falhas e vulnerabilidades. Ela abrange a proteção de
+	\textit{dados sensíveis}, a garantia de \textbf{confidencialidade}, \textbf{integridade} e \textbf{disponibilidade},
+	além de assegurar que as interações do sistema sejam realizadas de maneira segura, sem expor a aplicação a riscos de
+	ataques como \textit{injeção de código}, \textit{vazamento de dados} e outros tipos de exploração de falhas.
+
+	Assim, neste capítulo consta uma análise sobre duas questões cruciais de segurança que se pode fazer a um sistema
+	desconhecido, de modo a avaliar a sua aptidão para ser reutilizado em contextos futuros:
+
+	\begin{itemize}
+		\item \textbf{Q3:} Qual é o número e a gravidade das vulnerabilidades conhecidas nas dependências do projeto, e qual o esforço estimado para corrigir as de severidade crítica e alta?
+		\item \textbf{Q4:} Que percentagem dos endpoints públicos da API aplica validação de entrada, e quantas fraquezas críticas foram identificadas?
+	\end{itemize}
+
+	\textbf{Métricas em estudo}
+
+	\textit{Segurança das Dependências:}
+	\begin{itemize}
+		\item \textbf{Vulnerabilidades críticas:} 0 permitidas. Qualquer vulnerabilidade crítica deve ser corrigida antes da reutilização.
+		\item \textbf{Vulnerabilidades altas:} $\leq 2$; \textbf{médias:} $\leq 5$. Exposição aceitável segundo o OWASP Dependency-Check.
+	\end{itemize}
+
+	\textit{Validação de Entradas:}
+	\begin{itemize}
+		\item \textbf{Taxa de aplicação da validação:} $\geq 95\%$. Quase todos os endpoints devem validar entradas.
+		\item \textbf{Fraquezas críticas de validação:} 0 críticas, $\leq 2$ altas. Evita riscos de injeção ou corrupção de dados.
+	\end{itemize}
+
+	\section{Ferramentas utilizadas}
+
+	Para a \textbf{análise de segurança das dependências} do projeto, utilizou-se a ferramenta \textit{OWASP Dependency-Check}. Esta
+	ferramenta é amplamente reconhecida na indústria de \textit{software} por sua capacidade de identificar vulnerabilidades conhecidas em
+	dependências de bibliotecas e \textit{frameworks} utilizados em projetos de software.
+
+	Por outro lado, o \textit{Semgrep} foi utilizado para validação de entradas (\textbf{Entries Validation}), ajudando
+	a detectar padrões de código inseguros e vulnerabilidades relacionadas à manipulação inadequada de dados nas entradas
+	do sistema.
+
+
+	\section{Vulnerabilidades em dependências}
+
+	Uma vulnerabilidade em dependência pode ter quatro níveis de gravidade: \textbf{Crítica}, \textbf{Alta}, \textbf{Média} e \textbf{Baixa}.
+	Cada nível indica o tempo/esforço necessário para resolver a vulnerabilidade, sendo o esforço exigido para corrigi-la
+	diretamente proporcional ao nível de gravidade. Com isso em mente, o tempo estimado para resolver cada vulnerabilidade
+	definido pelas equipas é o seguinte:
+
+	\begin{itemize}
+		\item \textbf{Baixa Gravidade:} Vulnerabilidades menores que exigem alterações simples de configuração ou atualizações de documentação.
+		\item \textbf{Média Gravidade:} Vulnerabilidades moderadas que exigem alterações no código ou atualizações de dependências.
+		\item \textbf{Alta Gravidade:} Vulnerabilidades significativas que exigem alterações substanciais no código ou atualizações de dependências.
+		\item \textbf{Gravidade Crítica:} Vulnerabilidades críticas que exigem alterações extensivas no código ou atualizações de dependências.
+	\end{itemize}
+
+	Como mencionado foi utilizado o \textit{OWASP Dependency-Check} para analisar as dependências do projeto. A análise revelou a
+	presença de duas vulnerabilidades conhecidas, uma delas classificada com gravidade \textbf{Crítica} e outra com gravidade
+	\textbf{Média}. A seguir estão os detalhes das vulnerabilidades identificadas (relatório disponível em
+	\url{Part1/documentation/shared/toolsReports/owaspDependencyCheck/dependency-check-report.html}):
+
+	\begin{table}[h!]
+		\centering
+		\resizebox{\textwidth}{!}{%
+			\begin{tabular}{|l|l|l|l|}
+				\hline
+				\textbf{Arquivo}                        & \textbf{Fornecedor}                  & \textbf{Severidade} & \textbf{Nº de Vulnerabilidades} \\ \hline
+				\textbf{tomcat-embed-core-10.1.20.jar}   & Apache Tomcat                       & Crítica             & 15 (5 serão estudadas)       \\ \hline
+				\textbf{commons-lang3-3.13.0.jar}       & Apache Software Foundation          & Média               & 1                                 \\ \hline
+			\end{tabular}%
+		}
+		\caption{Vulnerabilidades conhecidas, com recurso ao \textit{OWASP Dependency-Check}.}
+		\label{tab:tabelaDependenciasVulneraveis}
+	\end{table}
+
+	\textbf{Apache Tomcat} - \textit{tomcat-embed-core-10.1.20.jar}
+
+	\textbf{Apache Tomcat}, como qualquer \textit{software} de código aberto amplamente utilizado, está sujeito a diversas vulnerabilidades
+	que podem comprometer a segurança de aplicações e sistemas. As vulnerabilidades mencionadas pelo OWASP, envolvem
+	problemas críticos relacionados a condições de corrida, equivalência de caminhos, validação inadequada de entradas,
+	execução de código malicioso, entre outros. Essas falhas podem resultar em execução remota de código (RCE), vazamento
+	de informações, negação de serviço (DoS) e desconfiguração de regras de segurança.
+
+	\begin{itemize}
+		\item \textbf{CVE-2024-56337:} Score - Crítica (9.8) - Time-of-check Time-of-use (TOCTOU) de Condição de Corrida no Apache Tomcat. \cite{cve2024_56337}
+		\item \textbf{CVE-2025-24813:} Score - Crítica (9.8) - Vulnerabilidade de equivalência de caminho no Apache Tomcat. \cite{cve2025_24813}
+		\item \textbf{CVE-2025-31651:} Score - Crítica (9.8) - Vulnerabilidade de neutralização inadequada de sequências de escape, meta ou controle no Apache Tomcat. \cite{cve2025_31651}
+		\item \textbf{CVE-2025-49124:} Score - Alta (8.4) - Vulnerabilidade do caminho de busca não confiável no instalador do Apache Tomcat para Windows. \cite{cve2025_49124}
+		\item \textbf{CVE-2025-31650:} Score - Alta (7.5) - Vulnerabilidade de validação inadequada de entrada no Apache Tomcat, resultando em vazamento de memória e negação de serviço. \cite{cve2025_31650}
+	\end{itemize}
+
+	\textbf{Sugestão de correção}
+
+	De acordo com as vulnerabilidades identificadas e as recomendações da OWASP, é crucial utilizar uma versão do Tomcat
+	que tenha corrigido essas falhas de segurança. A versão \texttt{Apache Tomcat 11.0.10}
+	(\ref{fig:mavenTomcatDependency} \ref{tomcat_embed_core_11_0_10}) é a recomendada para corrigir essas
+	vulnerabilidades, conforme o repositório Maven oficial e versões mencionadas no OWASP.
+
+	\begin{itemize}
+		\item \texttt{Apache Tomcat Embed Core 11.0.10} disponível em Maven Repository \cite{tomcat_embed_core_11_0_10}.
+	\end{itemize}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{../figs/mavenTomcatDependency}
+		\caption{Dependência Tomcat Embed Core versão 11.0.10. Fonte: Maven Repository.}
+		\label{fig:mavenTomcatDependency}
+	\end{figure}
+
+	O tempo estimado para a refatoração do \textbf{Apache Tomcat} é de \textbf{4 a 6 horas}, visto que a tarefa envolve
+	principalmente a \textbf{atualização da versão da dependência} e a realização de \textbf{testes básicos} para
+	garantir que a aplicação funciona corretamente com a nova versão do Tomcat. Caso ocorram problemas ou mudanças no
+	comportamento da API, o tempo necessário para a refatoração pode aumentar.
+
+
+	\textbf{Apache Software Foundation} - \textit{commons-lang3-3.13.0.jar}
+
+	\textbf{Apache Commons Lang}, como uma biblioteca amplamente utilizada, pode ser suscetível a vulnerabilidades que afetam o
+	comportamento de aplicações. A vulnerabilidade mencionada abaixo, relacionada à recursão incontrolada nos métodos da
+	classe \texttt{ClassUtils.getClass(...)}, pode causar uma \texttt{StackOverflowError} em entradas muito longas. Como
+	o \texttt{StackOverflowError} não é normalmente tratado por aplicações ou bibliotecas, isso pode resultar na falha
+	do sistema ou na parada da aplicação.
+
+	\begin{itemize}
+		\item \textbf{CVE-2025-48924:} Score - Média (5.3) - Vulnerabilidade de deserialização insegura em Apache Commons Lang. \cite{nvd2025_48924}
+	\end{itemize}
+
+	\textbf{Sugestão de correção}
+
+	De acordo com as recomendações de segurança, é importante utilizar a versão \texttt{Apache Commons Lang 3.18.0} que
+	resolve essa vulnerabilidade de recursão incontrolada (ver Figura \ref{fig:mavenCommonLangDependency}). A atualização
+	para esta versão deve ser realizada para mitigar o risco de falhas no sistema e melhorar a estabilidade da aplicação.
+
+	\begin{itemize}
+		\item \texttt{Apache Commons Lang 3.18.0} disponível no Maven Repository \cite{commons_lang3_3_18_0}.
+	\end{itemize}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{../figs/mavenCommonLangDependency}
+		\caption{Dependência Apache Commons Lang versão 3.18.0. Fonte: Maven Repository.}
+		\label{fig:mavenCommonLangDependency}
+	\end{figure}
+
+	O tempo estimado para a refatoração do \textbf{Apache Commons Lang} é de \textbf{3 a 5 horas}. O raciocínio por trás
+	dessa estimativa é que a \textbf{atualização da dependência de commons-lang3} e a implementação de
+	\textbf{novos testes unitários} para garantir que a vulnerabilidade de recursão incontrolada foi corrigida pode
+	demorar um pouco mais de tempo. Isso se deve ao fato de que pode haver
+	\textbf{verificações adicionais de comportamentos de deserialização} e de \textbf{manipulação de entradas} que
+	precisam ser ajustadas.
+
+	\section{Validação de Dados de Entrada}
+
+	Para analisar a validação das entradas nos endpoints relacionados ao registro de trabalho, foi utilizada a
+	ferramenta \textit{Semgrep} para escanear o código de produção em busca de possíveis falhas de validação. Para isso,
+	foi criada uma regra personalizada de validação, com o objetivo de identificar endpoints que não validam adequadamente
+	os dados recebidos no corpo da requisição. As regras de validação foram definidas no arquivo
+	\url{Part1/documentation/shared/toolsReports/semgrep/semgrep.sarif}. A regra verifica a presença da anotação
+	\url{@Valid} nos parâmetros dos métodos dos controladores que recebem o corpo da requisição, bem como nas classes
+	\url{DTO} utilizadas nesse corpo, e também verifica as anotações de validação nos campos, como \url{@NotNull},
+	\url{@Size}, \url{@Pattern}, entre outras.
+
+	Após a execução do escaneamento com o \textit{Semgrep}, foi constatado que todos os endpoints relacionados ao
+	registro de trabalho possuem a validação de entrada corretamente implementada, resultando em uma taxa de 100\% de
+	aplicação de validação nas entradas.
+
+	\section{Resposta às questões}
+
+	\textbf{Q3: Qual é o número e a gravidade das vulnerabilidades conhecidas nas dependências do projeto, e qual o
+	esforço estimado para corrigir as de severidade crítica e alta?}
+
+	Durante a análise de segurança das dependências do projeto, foram identificadas duas vulnerabilidades conhecidas:
+
+	\begin{itemize}
+		\item \textbf{Vulnerabilidade Crítica:} 15 vulnerabilidades identificadas no arquivo \textit{tomcat-embed-core-10.1.20.jar} (Apache Tomcat). Das 15 vulnerabilidades, 5 são consideradas críticas e necessitam de atenção imediata.
+		\item \textbf{Vulnerabilidade Média:} 1 vulnerabilidade identificada no arquivo \textit{commons-lang3-3.13.0.jar} (Apache Commons Lang), classificada como de gravidade média.
+	\end{itemize}
+
+	Para corrigir as vulnerabilidades críticas, o esforço estimado é de \textbf{4 a 6 horas}, considerando a atualização
+	da versão da dependência do Apache Tomcat para a versão \texttt{Apache Tomcat Embed Core 11.0.10}. Esse esforço inclui
+	a atualização da dependência e a realização de testes básicos para garantir que a aplicação funcione corretamente com
+	a nova versão.
+
+	Para a vulnerabilidade média relacionada ao Apache Commons Lang, o tempo estimado para correção é de
+	\textbf{3 a 5 horas}, devido à necessidade de atualizar a versão da dependência para \texttt{Apache Commons Lang 3.18.0}
+	e implementar novos testes unitários para garantir que a vulnerabilidade de recursão incontrolada foi corrigida.
+
+	\textbf{Q4: Que percentagem dos endpoints públicos da API aplica validação de entrada, e quantas fraquezas críticas foram identificadas?}
+
+	A análise dos endpoints públicos da API, realizada utilizando a ferramenta \textit{Semgrep}, revelou que todos os
+	endpoints relacionados ao registro de trabalho possuem validação de entrada corretamente implementada. Isso resultou
+	em uma taxa de \textbf{100\%} de aplicação de validação de entrada.
+
+	Além disso, durante a análise, não foram identificadas fraquezas críticas de validação de entrada. Todos os endpoints
+	passaram nos critérios de validação definidos pela regra personalizada, que verifica a presença da anotação
+	\texttt{@Valid} nos parâmetros dos métodos dos controladores e a presença de anotações de validação nos campos, como
+	\texttt{@NotNull}, \texttt{@Size}, \texttt{@Pattern}, entre outras.
+
+	Portanto, a taxa de aplicação de validação de entrada é de \textbf{100\%}, e não foram encontradas fraquezas
+	críticas de validação.
+
+	%% =================================
+	\chapter{Conformidade Arquitetural}
+
+	\begin{quote}
+		``The architecture of an application is not a set of decisions that are made once and then never reconsidered.
+		Instead, it’s a set of decisions that are continually revisited, refined, and, when necessary, re-architected.''~\cite{fowler2002patterns}
+	\end{quote}
+
+	\section{Vista Geral}
+
+	A citação acima do livro \textit{Patterns of Enterprise Application Architecture} de \textbf{Martin Fowler} destaca a
+	importância da \textbf{arquitetura de software} como um conjunto dinâmico de decisões que devem ser constantemente
+	avaliadas e ajustadas ao longo do ciclo de vida do desenvolvimento. Esta visão enfatiza que a arquitetura não é
+	estática, mas sim um \textbf{elemento vivo} que evolui com as necessidades do sistema.
+
+	No contexto do projeto em questão, a principal preocupação é garantir que o sistema permaneça em \textbf{conformidade}
+	com as \textbf{regras arquiteturais} definidas, de modo a facilitar sua \textbf{reutilização} no futuro. Para
+	garantir isto podem-se recorrer às \textit{fitness functions}.
+
+	As \textit{fitness functions} são ferramentas utilizadas para \textbf{avaliar a conformidade} de um sistema em
+	relação às decisões arquiteturais definidas ao longo do seu desenvolvimento. Elas ajudam a garantir que a
+	arquitetura do software continue alinhada com os princípios e requisitos estabelecidos, permitindo que qualquer
+	\textbf{desvio ou violação de regras}seja identificado automaticamente.
+
+	No contexto do projeto em questão, a principal preocupação é garantir que o sistema permaneça em conformidade com as
+	regras arquiteturais definidas, de modo a contribuir para uma \textbf{avaliação de possível reutilização}. Por isso,
+	é passível responder à seguinte questão:
+
+	\begin{itemize}
+		\item \textbf{Q2:} Quantas violações das regras arquiteturais identificadas (ex.: acessos indevidos entre camadas,
+		dependências cíclicas) são detetadas pelas funções de verificação (fitness functions)?
+	\end{itemize}
+
+	Para contribuir para a resposta global a esta questão, foram desenvolvidas duas \textit{fitness functions} que se
+	concentram em:
+
+	\begin{itemize}
+		\item \textbf{Dependência de pacotes (Package dependency):} Verificar se os pacotes do sistema estão a seguir a
+		estrutura modular correta, sem dependências indesejadas.
+		\item \textbf{Dependência de classes (Class dependency):} Garantir que cada camada dependa apenas dos
+		componentes permitidos pela arquitetura, evitando acoplamento inadequado entre camadas.
+
+	\end{itemize}
+
+	\textbf{Métricas em estudo:}
+
+	\begin{itemize}
+		\item \textbf{Violações de regras arquiteturais:} 0 críticas, $\leq 3$ menores.
+		Violações críticas comprometem a integridade da arquitetura.
+		\item \textbf{Dependências cíclicas:} Nenhuma permitida.
+		Garante isolamento entre módulos.
+		\item \textbf{Dependências entre camadas:} $\leq 1$ por módulo.
+		Minimiza o acoplamento entre camadas.
+		\item \textbf{Percentagem de conformidade:} $\geq 95\%$.
+		Representa uma integridade arquitetural satisfatória.
+	\end{itemize}
+
+	\subsection{Ferramenta utilizada}
+
+	Para garantir a conformidade arquitetural do sistema com as regras e princípios definidos, utilizou-se o
+	\textit{ArchUnit}. O qual é uma biblioteca Java que permite a verificação das dependências entre
+	componentes de \textit{software}, como pacotes e classes de maneira programática. Permite também que regras arquiteturais sejam
+	definidas como testes automatizados, permitindo que a arquitetura do sistema seja validada continuamente. \cite{archunit}
+
+	\section{Primeira função de Fitness}
+
+	Este código define uma regra de arquitetura usando o \textit{framework} \textbf{ArchUnit}. A função tem como objetivo garantir
+	que as classes localizadas no pacote \texttt{controller} dependam \textbf{apenas} de pacotes específicos e
+	aprovados, como \texttt{service}, \texttt{controller}, \texttt{dto}, ou pacotes padrão como \url{java..} e
+	\url{org.springframework..}. Caso a dependência de outros pacotes seja encontrada, a regra falhará.
+
+	\begin{lstlisting}[breaklines=true]
+@ArchTest
+public static final ArchRule CONTROLLER_SHOULD_DEPEND_ONLY_ON_SERVICE = ArchRuleDefinition.classes()
+                .that().resideInAPackage("..controller..")
+                .should().onlyDependOnClassesThat()
+                .resideInAnyPackage(
+                                "java..",
+                                "javax..",
+                                "jakarta..",
+                                "org.springframework..",
+                                "..service..",
+                                "..controller..",
+                                "..swagger..",
+                                "..dto..")
+                .because("Controllers should depend only on services, models, and standard libraries.");
+	\end{lstlisting}
+
+	\textbf{Explicação da Função}
+
+	A função \texttt{CONTROLLER\_SHOULD\_DEPEND\_ONLY\_ON\_SERVICE} verifica que todas as classes do pacote
+	\texttt{controller} (e seus subpacotes) dependam apenas de classes localizadas nos pacotes listados. Isso ajuda a
+	manter a separação de responsabilidades entre diferentes camadas da aplicação, impedindo que os controllers
+	dependam de pacotes ou classes não relacionadas ao seu propósito, como repositórios ou lógica de persistência.
+
+	\subsection{Exemplo de Código que Passa na Regra}
+
+	Para que a regra passe, um \texttt{controller} deve depender apenas de pacotes permitidos. Aqui está um exemplo de código que passa na regra:
+
+	\begin{lstlisting}[breaklines=true]
+package com.example.controller;
+
+import com.example.service.ProjectService;
+import com.example.dto.ProjectDto;
+
+public class ProjectController {
+    private final ProjectService projectService;
+    private final ProjectDto projectDto;
+
+    public ProjectController(ProjectService projectService, ProjectDto projectDto) {
+        this.projectService = projectService;
+        this.projectDto = projectDto;
+    }
+}
+	\end{lstlisting}
+
+	Neste exemplo, o \texttt{ProjectController} depende apenas de pacotes válidos, como \texttt{service} e \texttt{dto}, e portanto a regra será atendida.
+
+	\subsection{Exemplo de Código que Falha na Regra}
+
+	Se a classe controller depender de pacotes não permitidos, a regra falhará. Aqui está um exemplo de código que faria a regra falhar:
+
+	\begin{lstlisting}[breaklines=true]
+package com.example.controller;
+
+import com.example.service.ProjectService;
+import com.example.repository.ProjectRepository;  // Dependência não permitida
+
+public class ProjectController {
+    private final ProjectService projectService;
+    private final ProjectRepository projectRepository;  // Dependência não permitida
+
+    public ProjectController(ProjectService projectService, ProjectRepository projectRepository) {
+        this.projectService = projectService;
+        this.projectRepository = projectRepository;
+    }
+}
+	\end{lstlisting}
+
+	Neste caso, a classe \texttt{ProjectController} depende de \texttt{ProjectRepository}, o que não é permitido pela
+	regra, já que \texttt{repository} não faz parte dos pacotes permitidos. Portanto, a regra falharia, como pode ser
+	consultado no trecho de erro abaixo \ref{fig:fitnessFunctionError}:
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{../figs/fitnessFunctionError}
+		\caption{Violação de dependência de classe identificada pelo ArchUnit.}
+		\label{fig:fitnessFunctionError}
+	\end{figure}
+
+	A função pode ser visualizadas diretamente no repositório do projeto, pelo seguinte link:
+
+	\begin{itemize}
+		\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/8fe4e65c584844d86b1799df03f5ce6ad2c43da3/Part1/project/src/test/java/com/example/projectmanagement/ArchitecturalTests.java#L154}{\texttt{ArchitecturalTests.java (linha 154)}}
+	\end{itemize}
+
+
+	\section{Segunda função de Fitness}
+
+	A função \texttt{PROJECT\_CLASSES\_SHOULD\_ONLY\_DEPEND\_ON\_PROJECT\_CLASSES} verifica que todas as classes cujo
+	nome termina com "Project" dependam apenas de classes localizadas nos pacotes permitidos, que incluem bibliotecas
+	padrão e classes do pacote \texttt{..model..}. Essa regra assegura que as classes do tipo "Project" dependam apenas
+	de outras classes do tipo "Project" ou de pacotes essenciais para a aplicação, como o pacote de modelos, impedindo
+	dependências indesejadas com outros pacotes como repositórios ou camadas de persistência.
+
+	\subsection{Exemplo de código que passa na regra}
+
+	Para que a regra passe, uma classe do tipo \texttt{Project} deve depender apenas de pacotes permitidos. Aqui está
+	um exemplo de código que passa na regra:
+
+	\begin{lstlisting}[breaklines=true]
+package com.example.projectmanagement;
+
+import com.example.projectmanagement.model.ProjectModel;
+
+@Entity
+@Table(name = "projects")
+public class Project {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "public_id", nullable = false, unique = true, updatable = false)
+    private String publicId;
+
+    @Column(nullable = false, unique = true, length = 120)
+    private String name;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "manager_id")
+    private User manager;
+
+    // Outros campos e métodos
+
+    public Project(Long id, String publicId, String name, User manager) {
+        this.id = id;
+        this.publicId = publicId;
+        this.name = name;
+        this.manager = manager;
+    }
+}
+	\end{lstlisting}
+
+	Neste exemplo, a classe \texttt{Project} depende apenas de classes do pacote \texttt{model} (como \texttt{User}),
+	que é um pacote permitido pela regra. Portanto, a regra será atendida.
+
+	\subsection{Exemplo de código que falha na regra}
+
+	Se a classe \texttt{Project} depender de pacotes não permitidos, a regra falhará. Aqui está um exemplo de código que
+	faria a regra falhar:
+
+	\begin{lstlisting}[breaklines=true]
+package com.example.projectmanagement;
+
+import com.example.projectmanagement.model.ProjectModel;
+import com.example.projectmanagement.repository.ProjectRepository;  // Dependência não permitida
+
+@Entity
+@Table(name = "projects")
+public class Project {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "public_id", nullable = false, unique = true, updatable = false)
+    private String publicId;
+
+    @Column(nullable = false, unique = true, length = 120)
+    private String name;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "manager_id")
+    private User manager;
+
+    private final ProjectRepository projectRepository;  // Dependência não permitida
+
+    // Outros campos e métodos
+
+    public Project(Long id, String publicId, String name, User manager, ProjectRepository projectRepository) {
+        this.id = id;
+        this.publicId = publicId;
+        this.name = name;
+        this.manager = manager;
+        this.projectRepository = projectRepository;  // Falha a regra
+    }
+}
+	\end{lstlisting}
+
+	Neste caso, a classe \texttt{Project} depende de \texttt{ProjectRepository}, o que não é permitido pela regra,
+	já que \texttt{repository} não faz parte dos pacotes permitidos. Portanto, a regra falharia, como pode ser
+	consultado no trecho de erro abaixo \ref{fig:fitnessFunctionError2}:
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{../figs/fitnessFunctionError2}
+		\caption{Violação de dependência de classe identificada pelo ArchUnit.}
+		\label{fig:fitnessFunctionError2}
+	\end{figure}
+
+	A função pode ser visualizada diretamente no repositório do projeto, pelo seguinte link:
+
+	\begin{itemize}
+		\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/8fe4e65c584844d86b1799df03f5ce6ad2c43da3/Part1/project/src/test/java/com/example/projectmanagement/ArchitecturalTests.java#L183}{\texttt{ArchitecturalTests.java (linha 183)}}
+	\end{itemize}
+
+	\textbf{Análise}
+
+	Nenhuma violação das regras arquiteturais foi identificada pelas funções de verificação (fitness functions)
+	mencionadas. Ambas as funções, \url{CONTROLLER\_SHOULD\_DEPEND\_ONLY\_ON\_SERVICE} e
+	\url{PROJECT\_CLASSES\_SHOULD\_ONLY\_DEPEND\_ON\_PROJECT\_CLASSES}, garantem que as dependências entre os pacotes
+	estão dentro dos limites definidos, sem indicar violações de dependências indevidas ou de arquiteturas inválidas.
+
+	Além disso, as métricas de qualidade arquitetural foram validadas da seguinte maneira:
+
+	\textbf{Métricas em estudo}
+	\begin{itemize}
+		\item \textbf{Violações de regras arquiteturais:} 0 críticas, $\leq 3$ menores. Isso significa que não houve violações críticas que comprometessem a integridade da arquitetura.
+		\item \textbf{Dependências cíclicas:} Nenhuma foi permitida, assegurando o isolamento adequado entre os módulos.
+		\item \textbf{Dependências entre camadas:} Houve no máximo 1 dependência entre camadas por módulo, o que minimiza o acoplamento entre as camadas.
+		\item \textbf{Percentagem de conformidade:} A conformidade atingiu valores superiores a 95\%, garantindo que a arquitetura esteja em boa integridade.
+	\end{itemize}
+
+	Portanto, os resultados mostram que o sistema está de acordo com os padrões arquiteturais definidos, sem problemas
+	de dependências cíclicas ou violações críticas de arquitetura.
+
+	%% =================================
+	\chapter{Outros assuntos}
+
+	Como grupo, concordámos nas seguintes convenções a serem seguidas durante a análise do projeto:
+	\begin{itemize}
+		\item \textbf{Convenção de commits:} Todas as mensagens de commit devem seguir a
+		especificação do Conventional Commits mencionada no Relatório Global.
+		Eis um exemplo de uma mensagem de commit válida: \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/commit/e4d0cd418f01bdab4f40fad164294107b3e9b9c9}{Tipo de commit válido}
+		\item \textbf{Relatórios globais:} Todos os relatórios gerados pelas ferramentas utilizadas que são comuns a todos
+		os elementos do grupo devem ser colocados em \url{Part1/documentation/shared/toolsReports}, disponível em
+		\url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/tree/main/Part1/documentation/shared/toolsReports}.
+		\item \textbf{Scripts comuns:} Todos os scripts criados para analisar dados das ferramentas que são comuns a todos
+		os elementos do grupo devem ser colocados em \url{Part1/documentation/shared/scripts}, disponível em
+		\url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/tree/main/Part1/documentation/shared/scripts}.
+		\item \textbf{Dados brutos dos testes de desempenho:} Os dados brutos gerados pelos testes de desempenho que sejam
+		superiores a 100MB não devem ser comitados no repositório devido a limitações de tamanho, mas estão disponíveis
+		mediante solicitação.
+	\end{itemize}
+
+	%% =================================
+	\chapter{Conclusão}\label{conclusions}
+
+	Com base nas métricas e análises realizadas, as conclusões que se seguem destacam os principais pontos críticos e as
+	áreas de melhoria para garantir a viabilidade do sistema para reutilização.
+
+	As conclusões seguintes detalham os resultados específicos em cinco áreas chave: \textbf{correção funcional},
+	\textbf{manutenibilidade}, \textbf{desempenho}, \textbf{segurança} e \textbf{conformidade arquitetural}. Cada uma
+	dessas áreas foi analisada em profundidade, levando em consideração as métricas obtidas e os testes executados.
+	Serão também são apresentadas as recomendações necessárias para melhorar o sistema e garantir que ele
+	seja adequado para reutilização, principalmente nos cenários de produção definido no contecto fictício.
+
+	\textbf{Correção Funcional (Functional Correctness)}
+
+	A análise de correção funcional revelou que, embora os testes manuais tenham alcançado 100\% de sucesso, as métricas
+	de cobertura de código e mutação ficaram aquém dos valores esperados. O \textit{mutation score} global de 27.63\%
+	indica que uma grande parte das mutações não é detectada pelos testes, sugerindo que o sistema pode não estar
+	validando adequadamente a lógica de negócios crítica. Isso representa um risco para a reutilização do sistema sem
+	melhorias significativas na cobertura e validação.
+
+	\textbf{Manutenibilidade (Maintainability)}
+
+	A análise de manutenibilidade revelou que o sistema possui uma boa estrutura, com baixo acoplamento e alta
+	modularidade (métrica NCCD de 1.2, bem abaixo do \textit{threshold} de 7). No entanto, a qualidade dos testes é
+	insuficiente, com uma alta densidade de \textit{test smells}. Para garantir a manutenibilidade a longo prazo, é
+	necessário realizar ajustes na camada de testes para alinhar os padrões com as melhores práticas da engenharia
+	de software.
+
+	\textbf{Desempenho (Performance)}
+
+	O desempenho do sistema foi eficiente sob carga típica de users, com tempos de resposta dentro dos limites
+	aceitáveis. No entanto, sob carga elevada, o sistema apresentou uma degradação significativa, com um aumento nos
+	tempos de resposta e taxa de erro, o que compromete a capacidade de escalar sob alta carga. Embora o desempenho
+	seja adequado para cargas médias, caso o sistema venha a se expandir para suportar grandes acessos simultâneos, é
+	necessário revisar e aprimorar a escalabilidade para garantir a estabilidade e eficiência sob cenários de carga
+	extrema.
+
+	\textbf{Segurança (Security)}
+
+	A análise de segurança revelou que o sistema implementa boas práticas de validação de entrada nos endpoints públicos
+	da API, com 100\% de conformidade na validação dos dados recebidos. A validação de entrada foi aplicada corretamente
+	em todos os pontos de acesso.
+
+	Apesar disso, a análise de vulnerabilidades nas dependências do projeto identificou algumas falhas críticas e médias.
+	Foram detectadas 15 vulnerabilidades críticas no arquivo \textit{tomcat-embed-core-10.1.20.jar} (Apache Tomcat),
+	que exigem correção urgente. A vulnerabilidade média foi identificada no \textit{commons-lang3-3.13.0.jar}
+	(Apache Commons Lang), necessitando de atualização para a versão mais recente para garantir a segurança.
+
+	Portanto, embora o sistema tenha uma boa base de segurança, especialmente na validação de entrada, é imprescindível
+	realizar atualizações nas dependências para corrigir as vulnerabilidades críticas e médias antes de sua reutilização
+	em ambientes de produção sensíveis.
+
+
+	\textbf{Conformidade Arquitetural (Architectural Compliance)}
+
+	A análise de conformidade arquitetural indicou que o sistema segue bem os princípios arquiteturais definidos, sem
+	violação de dependências ou padrões de arquitetura. A conformidade geral é superior a 95\%, o que sugere que a
+	arquitetura está bem estruturada e é uma base sólida para evolução.
+
+	\textbf{Recomendação}
+
+	Com base nas evidências coletadas, não é recomendado reutilizar o sistema sem melhorias substanciais, especialmente
+	na camada de testes. As principais razões incluem:
+
+	\begin{itemize}
+		\item \textbf{Cobertura e Validação Insuficientes:} O sistema falha em detectar uma grande parte das mutações,
+		o que indica que a \textit{test suite} não é robusta o suficiente para garantir a fiabilidade, especialmente
+		\item em cenários críticos (como os cálculos financeiros no \textbf{ProjectServiceImpl}).
+		\textbf{Desempenho Sob Carga Elevada:} Embora o sistema tenha um bom desempenho sob carga normal, ele não
+		suporta bem cenários de alta carga, o que é um risco significativo em um ambiente de produção com muitos users simultâneos.
+		\textbf{Necessidade de Melhoria nos Testes:} A qualidade dos testes precisa ser reforçada, com ênfase em
+		coberturas de código e \textit{mutation score} para garantir que os comportamentos essenciais sejam validados adequadamente.
+	\end{itemize}
+
+	Portanto, a reutilização do código pode ser considerada viável após uma melhoria significativo nos testes
+	automatizados e no desempenho sob alta carga.\\
+
+	\textbf{Reflexão sobre o Processo}
+
+
+	O processo de análise revelou áreas críticas que precisam de atenção antes que o sistema possa ser considerado
+	confiável para reutilização. Um desafio significativo foi a combinação de métricas de cobertura de código e mutação,
+	que evidenciaram falhas nos testes. Além disso, a análise de desempenho revelou limitações sob carga elevada, o que
+	pode ter impactado negativamente a confiança na viabilidade do sistema para produção. As melhorias nos testes e no
+	desempenho são fundamentais para garantir a reutilização com confiança.
+
+	
+	\bibliographystyle{ACM-Reference-Format}
+	\renewcommand\bibname{References}
+	\bibliography{ref}
+	\label{references}
+	\addcontentsline{toc}{chapter}{References}
+	
+\end{document}

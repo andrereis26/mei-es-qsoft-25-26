@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Modify foreign key constraint to add ON DELETE CASCADE for ReportComment -> Report relationship.
+        This ensures that when a Report is deleted, all associated ReportComments are automatically deleted.
+    -->
+    <changeSet id="20251120234200-1" author="jhipster">
+        <!-- Drop the existing foreign key constraint -->
+        <dropForeignKeyConstraint baseTableName="report_comment"
+                                  constraintName="fk_report_comment__report_id"/>
+
+        <!-- Re-create the foreign key constraint with ON DELETE CASCADE -->
+        <addForeignKeyConstraint baseColumnNames="report_id"
+                                 baseTableName="report_comment"
+                                 constraintName="fk_report_comment__report_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="report"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+</databaseChangeLog>
+

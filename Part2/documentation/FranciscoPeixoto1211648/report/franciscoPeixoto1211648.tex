@@ -1,0 +1,756 @@
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8 Unicode 
+\documentclass[a4paper,11pt,openright,BCOR=15mm]{scrbook}
+
+\usepackage[onehalfspacing]{setspace}    %   
+\usepackage[utf8]{inputenc}
+\usepackage[portuges,english]{babel}     
+\usepackage[square,numbers]{natbib}
+\usepackage{graphicx}               
+\usepackage[pdftex]{hyperref}
+\usepackage[T1]{fontenc}          
+\usepackage{pdfpages}         
+\usepackage{lettrine}    
+\usepackage{booktabs}  
+\usepackage{scrhack}   
+\usepackage{scrlayer-scrpage}
+\usepackage{ulem} % for underline
+\usepackage{xcolor}
+\usepackage{float} % for figure placement
+\definecolor{cinza1}{RGB}{200,200,200}
+\definecolor{cinza2}{RGB}{70,70,70}
+\usepackage{vhistory}	%% para versoes....
+\newcommand\ChapterFont{}      % usar o tipo de letra normal
+\newcommand\SectionFont{}
+\pagestyle{scrheadings}
+\ifoot[]{\raisebox{-32pt}{\includegraphics[width=0.15\textwidth]{../../shared/logos/logoisep}}}
+\ofoot[]{\raisebox{-22pt}{\includegraphics[width=0.10\textwidth]{../../shared/logos/logo_DEI_big_transparente}}}
+\cfoot[\pagemark]{\pagemark}
+\automark[section]{chapter}
+\usepackage{blindtext}   % \texto para demos 
+\usepackage{listings}   %  para listagens com diferentes tipos de letra
+\usepackage{fancyvrb}  %  para listagens de codigo 
+
+% Define JavaScript language for listings
+\lstdefinelanguage{JavaScript}{
+  keywords={break, case, catch, continue, debugger, default, delete, 
+  do, else, finally, for, function, if, in, instanceof, new, return, 
+  switch, this, throw, try, typeof, var, void, while, with, let, const},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywords={class, export, boolean, throw, implements, import, this},
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{gray}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[mono=false]{libertine}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\selectlanguage{english}
+\frontmatter
+
+\titlehead{\includegraphics[scale=0.2]{../../shared/figs/logoisep}
+	\hfill \includegraphics[scale=0.115]{../../shared/logos/logo_DEI_big_transparente}
+}
+
+\title{Project (First Part) \\ \underline{Indivual report}
+}
+\subtitle{QSOFT}
+
+\author{Master in Informatics Engineering - 2025/2026}
+
+
+\publishers
+{
+	Francisco Peixoto 1211648\\    \texttt{Version \vhCurrentVersion, \vhCurrentDate}\\
+}
+
+
+
+
+\date{Porto, \today}
+
+
+\maketitle
+
+
+% Start of the revision history table
+\begin{versionhistory}
+	\vhEntry{1}{2025-11-10}{Peixoto1211648}{Versão inicial}
+	\vhEntry{2}{2025-11-14}{Peixoto1211648}{Organização do relatório e introdução}
+	\vhEntry{3}{2025-11-26}{Peixoto1211648}{Acessibilidade}
+	\vhEntry{4}{2025-11-27}{Peixoto1211648}{Declaração de Acessibilidade Task}
+	\vhEntry{5}{2025-11-27}{Peixoto1211648}{Análise do desempenho com Lighthouse}
+	\vhEntry{6}{2025-11-29}{Peixoto1211648}{Conclusão Desempenho}
+	\vhEntry{7}{2025-12-01}{Peixoto1211648}{Segurança}
+	\vhEntry{8}{2025-12-01}{Peixoto1211648}{Outros Assuntos}
+	\vhEntry{9}{2025-12-01}{Peixoto1211648}{Conclusões}
+
+
+	\vhEntry{10}{2025-12-02}{Peixoto1211648}{Referências}
+
+
+\end{versionhistory}
+
+\cleardoublepage
+
+
+\tableofcontents
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+
+\chapter*{Statement of Integrity}
+\addcontentsline{toc}{chapter}{Statement of Integrity}
+I hereby declare that I have conducted this academic work with integrity.\newline
+
+I have not plagiarised or applied any form of undue use of information or falsification of results along the process leading to its elaboration.\newline
+
+Therefore, the work presented in this document is original and authored by me, having not previously been used for any other purpose that is not explicitly recognised. The document states how AI tools were used and for what purpose.\newline
+
+I further declare that I have fully acknowledged the Code of Ethical Conduct of P.PORTO.\newline
+
+ISEP, Porto, December 5, 2025
+
+
+% \listoftables 
+
+\mainmatter
+
+%% =================================
+
+
+%% =================================
+\chapter{Introduction}
+
+No campo da engenharia de software, a reutilização e capacidade de adaptação das bases de código são cruciais para manter a eficiência e reduzir os custos de desenvolvimento.
+
+A nossa equipa T2, foi encarregue de avaliar o projeto P2, explorando a possibilidade de o reutilizar para uma nova iniciativa.
+Este P2 consiste numa aplicação inicial monolitica em Spring e ReactJS gerado pela ferramenta JHipster, que incui tanto o backend como o frontend.
+
+Este relatório individual irá detalhar os métodos analíticos utilizados para avaliar a aplicação JHipster, com um foco específico no agregado Task.
+Foram identificados aspetos-chave da análise para orientar o processo de tomada de decisão e avaliar o potencial de reutilização do projeto. Estes incluem:
+
+\begin{itemize}
+    \item \textbf{Acessibilidade}: Avaliar o quão bem a aplicação acomoda utilizadores com incapacidades, garantindo que cumpre os padrões de inclusão.
+    \item \textbf{Compatibilidade Visual}: Garantir que o design da aplicação é consistente e funcional em diferentes dispositivos, tamanhos de ecrã e resoluções.
+    \item \textbf{Desempenho}: Analisar a capacidade de resposta e eficiência da aplicação, especialmente sob cargas elevadas de utilizadores, para determinar se cumpre os padrões necessários.
+    \item \textbf{Segurança}: Identificar potenciais riscos de segurança dentro da aplicação que possam comprometer a integridade dos dados ou a privacidade dos utilizadores.
+\end{itemize}
+
+
+
+
+%% =================================
+\chapter{Acessibilidade}
+
+\section{Introdução}
+
+O objetivo principal desta secção é determinar se as funcionalidades de listagem do agregado Task da aplicação cumprem as Web Content Accessibility Guidelines (WCAG) 2.2,
+garantindo a sua acessibilidade a utilizadores com deficiência. Para avaliar isto, foram abordadas as seguintes questões:
+
+\begin{itemize}
+	\item \textbf{A1:} A página atribuída cumpre a conformidade WCAG 2.2 (A/AA)?
+	\item \textbf{A2:} Foram implementadas melhorias WAI-ARIA e como foram validadas?
+	\item \textbf{A3:} Existe uma declaração de acessibilidade específica do domínio e está completa?
+\end{itemize}
+
+\textbf{Métricas:}
+\begin{itemize}
+	\item \textbf{Violações de WCAG por Nível (A/AA/AAA)}: 0 A, $\leq 5$ AA
+	\item \textbf{Melhorias ARIA}: Sortable Table Column Accessibility.
+	\item \textbf{Declaração de Acessibilidade}: Disponível em \url{host/task/accessibility/}
+\end{itemize}
+
+
+\section{Violações de WCAG}
+Usando a extensão para o OperaGX \textbf{Axe DevTools}, foi criado o relatório \url{localhost_8080-task-list.json}.
+Após a sua criação, foi utilizado o script \url{project/axe-report.js} para gerar um resumo em HTML das violações encontradas.
+Correndo o comando \texttt{node axe-report.js} o ficheiro output html \url{documentation/FranciscoPeixoto1211648/toolsReports/axe/axe-summary-task.html} é gerado.
+
+Com base nos resultados da ferramenta \textbf{axe DevTools}, foi identificada uma (1) violação no total, apresentanda na seguinte tabela:
+\begin{table}[H]
+	\centering
+	\footnotesize
+	\begin{tabular}{p{1.3cm} p{2.8cm} p{0.9cm} p{1.5cm} p{1.3cm} p{2cm} p{3.5cm}}
+		\toprule
+		\textbf{Regra}  & \textbf{Descrição}                                                                                           & \textbf{Impacto} & \textbf{Ocorrências} & \textbf{Nível WCAG} & \textbf{Seletores}         & \textbf{Resumo}                                                                                                                                                                                                    \\
+		\midrule
+		color-contrast & Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds & serious         & 1               & WCAG 2.1 Level AA   & \texttt{a[href=""] > span} & Fix any of the following: Element has insufficient color contrast of 3.12 (foreground color: \#fefefe, background color: \#b58585, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1 \\
+		\bottomrule
+	\end{tabular}
+	\caption{WCAG 2.1 Nível AA Violação do Contraste de Cores}
+	\label{tab:wcag-contrast}
+\end{table}
+
+
+
+\section{Melhorias ARIA}
+
+Esta secção documenta as melhorias ARIA implementadas na página de listagem de Tasks (\url{Part2/project/src/main/webapp/app/entities/task/task.tsx})
+para melhorar a acessibilidade para utilizadores com deficiências. Isto permite o acesso e interação independente com a funcionalidade de
+listagem, de modo a cumprir os padrões WCAG 2.1 Nível AA. Para tal, foi utilizado a ferramenta Github Copilot para sugerir alterações de código
+e boas práticas na implementação de atributos ARIA.
+
+O Copilot identificou principalmente problemas de acessibilidade relacionados à falta de semântica e de nomes acessíveis.
+Os cabeçalhos de tabela eram clicáveis mas não eram verdadeiros controlos acionáveis;
+Não havia indicação do estado de ordenação;
+Os ícones eram anunciados pelos leitores de ecrã;
+Vários botões (ver, editar, eliminar, criar, atualizar) não tinham nomes acessíveis, sendo identificados apenas como “button”;
+A tabela não tinha um nome claro para tecnologias assistivas;
+O estado “No tasks found” não era mostrado ao utilizador.
+
+As alterações adicionadas (ARIA labels, aria-sort, botões semânticos dentro dos <th>, aria-hidden nos ícones, caption invisível,
+role="status", etc.) corrigiram essas falhas e tornaram a página utilizável por leitores de ecrã e navegação por teclado.
+As melhorias ARIA implementadas são detalhadas abaixo:
+
+\begin{itemize}
+	\item \textbf{Cabeçalhos:} Os manipuladores de clique nos \texttt{<th>} foram substituídos por elementos \texttt{<button>}
+	acessíveis dentro de cada \texttt{<th>} e foi adicionado \texttt{scope="col"}.
+	\item \textbf{Ordenação:} Foi adicionado o atributo \textit{aria-sort} em cada cabeçalho ordenável, além de um texto visualmente
+	oculto que anuncia o estado atual da ordenação.
+	\item \textbf{Ícones:} As utilizações decorativas de \textit{FontAwesomeIcon} foram marcadas com \textit{aria-hidden} para evitar
+	anúncios duplicados pelos leitores de ecrã.
+	\item \textbf{Botões/Links:} Foi adicionado \textit{aria-label} aos botões de ação e aos controlos de refresh/criação para fornecer
+	nomes acessíveis explícitos.	
+	\item \textbf{Rotulagem da tabela:} Foi adicionado \textit{aria-labelledby="task-heading"} à \texttt{<Table>} e uma \texttt{<caption>}
+	visualmente oculta para que as tecnologias assistivas tenham um nome claro para a tabela.
+	\item \textbf{Estado vazio:} Foi adicionada uma \texttt{<div>} com \textit{role="status"} e \textit{aria-live="polite"} em torno do
+	alerta "No Tasks found" para que leitores de ecrã o anunciem como informação de estado dinâmica.
+\end{itemize}
+
+\subsection{Validações}
+Para validar as melhorias Aria realizadas, foi utilizado o Lighthouse \cite{IntroductionLighthouse} para fazer a análise de \textit{"Accessibility"} de modo a confirmar 
+que a pontuação de acessibilidade aumentou.
+Com base nos relatórios disponíveis na pasta \url{Part2/documentation/FranciscoPeixoto1211648/toolsReports/lighthouse-accessibility}, a pontuação de
+acessibilidade aumentou de 86 (\url{localhost_8080-task-Accessability-before-aria.html}) para 96 (\url{localhost_8080-task-Accessability-after-aria.html})
+em descktop após a implementação das melhorias ARIA, comprovando assim que as alterações realizadas tiveram resultados positivos na acessibilidade da página de listagem de Tasks.
+
+
+\section{Declaração de Acessibilidade - Página Task}
+Uma Declaração de Acessibilidade para a página Task da aplicação foi criada e está disponível em \url{host/task/accessibility/},
+bem como em \url{Part2/project/src/main/webapp/app/entities/task/task-accessicibility.tsx}.
+Esta declaração foi concebida para informar os utilizadores sobre o nível de conformidade da página com as normas de acessibilidade,
+bem como para fornecer detalhes sobre quaisquer limitações conhecidas e meios de contacto para suporte adicional.
+Segue o Decreto-Lei n.º 83/2018 de 19 de outubro de 2018, que transpõe a Diretiva (UE) 2016/2102 do
+Parlamento Europeu e do Conselho relativa à acessibilidade dos sites web e das aplicações mobile.
+\cite{Accessibility}
+
+\section{Conclusão}
+Como pode ser visto nos pontos anteriores, a página Task da aplicação foi avaliada quanto à sua conformidade com as WCAG 2.2,
+e foram também implementadas melhorias ARIA e criada uma declaração de acessibilidade específica do domínio.
+
+Como tal, as questões iniciais foram respondidas da seguinte forma:
+
+\begin{itemize}
+	\item \textbf{A1:} A página atribuída cumpre a conformidade WCAG 2.2 (A/AA)?
+	- Sim, uma vez que apenas uma violação de nível AA foi identificada, tendo sido definido um limite de 0 para nível A e até 5 para nível AA.
+	\item \textbf{A2:} Foram implementadas melhorias WAI-ARIA e como foram validadas?
+	- Sim, foram implementadas melhorias WAI-ARIA para as colunas ordenáveis da tabela, validadas com Lighthouse Accesability Tests.
+	\item \textbf{A3:} Existe uma declaração de acessibilidade específica do domínio e está completa?
+	- Sim, uma Declaração de Acessibilidade foi criada e está disponível em \url{host/task/accessibility/}.
+\end{itemize}
+
+
+
+%% =================================	
+\chapter{Compatibilidade Visual}
+
+\section{Introdução}
+
+A análise de compatibilidade visual foi realizada utilizando a ferramenta BackstopJS \cite{BackstopJS}, que permite comparar capturas
+de ecrã da aplicação em diferentes navegadores e dispositivos.
+Como tal, o comportamento da aplicação foi analisado em dois browsers diferentes (chromium e firefox), em dois dispositivos diferentes (desktop e mobile),
+e, neste relatório, serão analisadas as páginas das funcionalidades de listagem de Tasks e Projects.
+O objetivo desta análise é garantir que a aplicação mantém uma aparência e funcionalidade consistentes em diferentes ambientes.
+As seguintes questões orientaram a análise:
+
+\begin{itemize}
+	\item \textbf{B1:} As páginas são renderizadas de forma consistente em diferentes navegadores/dispositivos?
+	\item \textbf{B2:} Que regressões visuais ou problemas de overflow/recorte foram observados?
+	\item \textbf{B3:} As discrepâncias são reproduzíveis e explicáveis?
+\end{itemize}
+
+
+Correndo o comando \texttt{npx backstop reference}, foram geradas as imagens de referência para os dois browsers (chromium e firefox) e dispositivos (desktop e mobile).
+Estes ficheiros de referencia encontram-se em:
+\begin{itemize}
+	\item \url{documentation/FranciscoPeixoto1211648/toolsReports/backstop_data/firefox/bitmaps_reference}
+	\item \url{documentation/FranciscoPeixoto1211648/toolsReports/backstop_data/chromium/bitmaps_reference}
+\end{itemize}
+
+Posteriormente, utilizando o comando \texttt{npx backstop test}, foram capturadas novas imagens para comparação com as referências.
+Os relatórios de teste gerados podem ser encontrados nos seguintes caminhos:
+\begin{itemize}
+	\item \url{documentation/FranciscoPeixoto1211648/toolsReports/backstop_data/firefox/html_report/index.html}
+	\item \url{documentation/FranciscoPeixoto1211648/toolsReports/backstop_data/chromium/html_report/index.html}
+	\item \url{documentation/FranciscoPeixoto1211648/toolsReports/backstop_data/firefox/bitmaps_test/20251128-104912/report.json}
+	\item \url{documentation/FranciscoPeixoto1211648/toolsReports/backstop_data/chromium/bitmaps_test/20251128-104535/report.json}
+\end{itemize}
+
+
+\section{Diferenças Identificadas}
+
+Os testes realizados com BackstopJS permitem identificar diferenças tais como:
+\begin{itemize}
+	\item Inconsistências de renderização entre navegadores.
+	\item Problemas de responsividade.
+	\item Regressões visuais.
+	\item Overflow e clipping .
+	\item Diferenças de cor, contraste e sombras.
+	\item Alterações em ícones, imagens ou gráficos.
+\end{itemize}
+
+Após a execução dos testes de BackstopJS, foram analisados os relatórios \textit{index.html} gerados para os dois browsers (chromium e firefox).
+Em ambos os casos, não foram identificadas quaisquer diferenças visuais entre as imagens de referência e as imagens de teste.
+Tanto as imagens referentes a Tasks como as referentes a Projects apresentaram uma correspondência perfeita,
+indicando que a aplicação é renderizada de forma consistente em diferentes navegadores e dispositivos.
+As imagens analisadas para as páginas das funcionalidades de listagem de Tasks e Projects foram as seguintes:
+
+\begin{itemize}
+	\item \textbf{Chromium:} \url{jhipster-visual-tests_Entities_-_Task_Page_0_document_0_desktop.png}
+	\item \textbf{Chromium:} \url{jhipster-visual-tests_Entities_-_Task_Page_0_document_1_mobile.png}
+	\item \textbf{Chromium:} \url{jhipster-visual-tests_Entities_-_Project_0_document_0_desktop.png}
+	\item \textbf{Chromium:} \url{jhipster-visual-tests_Entities_-_Project_0_document_1_mobile.png}
+	\item ********************************************
+	\item \textbf{Firefox:} \url{jhipster-visual-tests_Entities_-_Task_Page_0_document_0_desktop.png}
+	\item \textbf{Firefox:} \url{jhipster-visual-tests_Entities_-_Task_Page_0_document_1_mobile.png}
+	\item \textbf{Firefox:} \url{jhipster-visual-tests_Entities_-_Project_0_document_0_desktop.png}
+	\item \textbf{Firefox:} \url{jhipster-visual-tests_Entities_-_Project_0_document_1_mobile.png}
+\end{itemize}
+
+
+
+
+\section{Conclusão}
+
+Neste caso, os relatórios do BackstopJS indicaram que não foram encontradas diferenças visuais relevantes entre os browsers e
+dispositivos testados, o que demonstra boa compatibilidade visual da aplicação.
+Assim, as questões iniciais foram respondidas da seguinte forma:
+\begin{itemize}
+	\item \textbf{B1:} As páginas são renderizadas de forma consistente em diferentes navegadores/dispositivos?
+	- Sim, não foram encontradas diferenças visuais entre os browsers e dispositivos testados.
+	\item \textbf{B2:} Que regressões visuais ou problemas de overflow/recorte foram observados?
+	- Não foram observadas quaisquer diferenças visuais entre as imagens de referência e as imagens de teste.
+	\item \textbf{B3:} As discrepâncias são reproduzíveis e explicáveis?
+	- Não foram encontradas discrepâncias, no entanto é possível reproduzir o sucesso da renderização das páginas.
+\end{itemize}
+
+
+%% =================================		
+\chapter{Desempenho}
+
+\section{Introdução}
+Para a análise de desempenho, foi selecionada a \textbf{Página de Listagem de Tasks}, focando-se na experiência do utilizador e
+orientando-se pelo modelo RAIL (Response, Animation, Idle, and Load), que está intrinsecamente refletido nos Core Web Vitals \cite{CoreWebVitals}.
+Os testes de desempenho foram realizados utilizando o Lighthouse \cite{IntroductionLighthouse}.
+
+\begin{itemize}
+	\item \textbf{C1:} Quais são os Core Web Vitals para a página atribuída?
+	\item \textbf{C2:} A página cumpre as expectativas do modelo RAIL?
+	\item \textbf{C3:} Quais são os principais bottlenecks de desempenho?
+\end{itemize}
+
+As métricas definidas estão apresentadas na tabela abaixo:
+\subsection*{Métricas}
+\begin{table}[H]
+	\centering
+	\footnotesize
+	\begin{tabularx}{\textwidth}{p{2cm}p{3.5cm}p{6cm}}
+		\hline
+		\textbf{Métrica}	& \textbf{Descrição}              & \textbf{Threshold}                                                                			\\
+		\hline
+		LCP                 & Largest Contentful Paint         & \textbf{Good:} $\leq$2500 ms, \textbf{Moderate:} 2500-4000 ms, \textbf{Poor:} $>$4000 ms  	\\
+		\hline
+		INP                 & Interaction to Next Paint        & \textbf{Good:} $\leq$200 ms, \textbf{Moderate:} 200-500 ms, \textbf{Poor:} $>$500 ms       \\
+		\hline
+		CLS                 & Cumulative Layout Shift          & \textbf{Good:} $\leq$0.10, \textbf{Moderate:} 0.10-0.25, \textbf{Poor:} $>$0.25            \\
+		\hline
+		TBT                 & Total Blocking Time              & \textbf{Good:} $\leq$150 ms, \textbf{Moderate:} 150-350 ms, \textbf{Poor:} $>$350 ms 		\\
+		\hline
+	\end{tabularx}
+	\caption{Métricas de desempenho web, limites dos Core Web Vitals}
+	\label{tab:performanceMetrics}
+\end{table}
+
+
+\section{Ambiente Laboratorial}
+Como a aplicação não está implementada em produção, não existem dados reais disponíveis. Assim, todas as medições de
+desempenho foram realizadas utilizando dados laboratoriais num ambiente controlado.
+Foram definidas as seguintes condições para garantir que os resultados são reprodutíveis:
+
+\subsection{Hardware}
+Os testes foram realizados num laptop com as seguintes especificações:
+\begin{itemize}
+	\item \textbf{CPU:} Intel Ultra Core 9 (16 cores)
+	\item \textbf{RAM:} 32 GB
+	\item \textbf{SO:} Windows 11
+\end{itemize}
+
+\subsection{Network and CPU Throttling}
+A aplicação foi acedida via localhost:8080 e os testes foram realizados simulando condições de Desktop:
+\begin{itemize}
+    \item \textbf{Método de Throttling:} Simulated (não DevTools real)
+    \item \textbf{Network Throttling:} RTT 40ms, Throughput 10,240 Kbps (equivalente a rede rápida de desktop)
+    \item \textbf{CPU Throttling:} Nenhum (1x slowdown multiplier)
+    \item \textbf{Screen Emulation:} Desktop
+\end{itemize}
+
+\subsection{Browser}
+As métricas de desempenho foram obtidas utilizando o navegador OperaGX 142.0.0.0, integrado com o Lighthouse 12.8.1,
+utilizando o método de throttling \textit{simulated} em modo Desktop.
+
+\subsection{Procedimento de Teste}
+Para a geração das métricas de desempenho, foram realizados dois testes, uma vez que, na versão 12.8.1 do Lighthouse,
+ao gerar um relatório de Navigation, não é possível obter a métrica INP.
+Assim, o procedimento de teste foi dividido em duas partes: um relatório de Navigation para obter LCP, CLS e TBT,
+e um relatório de Timespan para obter INP.
+
+\subsubsection{Procedimento para o Relatório de Navigation}
+\begin{enumerate}
+	\item Abrir a página Task.
+	\item Sem interação do utilizador além do carregamento inicial da página.
+	\item Executar a auditoria de desempenho por Navigation do Lighthouse.
+	\item Recolher e interpretar as métricas resultantes.
+\end{enumerate}
+
+\subsubsection{Procedimento para o Relatório de Timespan}
+\begin{enumerate}
+	\item Iniciar a auditoria de desempenho por Timespan do Lighthouse.
+	\item Abrir a página Task.
+	\item Interação do utilizador com a feature "View".
+	\item Interação do utilizador com a feature "Back".
+	\item Terminar a auditoria de desempenho por Timespan do Lighthouse.
+	\item Recolher e interpretar as métricas resultantes.
+\end{enumerate}
+
+
+\section{Core Web Vitals}
+Os resultados de CWV obtidos para a página Task, e correspondente classificação de acordo com as métricas anteriormente definidas, são as seguintes:
+
+\begin{itemize}
+    \item \textbf{LCP (Largest Contentful Paint):} 5700ms --- Threshold Poor ($>$4000 ms)
+    \item \textbf{INP (Interaction to Next Paint):} 60 ms --- Threshold Good ($<$200ms)
+    \item \textbf{CLS (Cumulative Layout Shift):} 0.101 --- Threshold Moderate (0.10-0.25)
+    \item \textbf{TBT (Total Blocking Time):} 190ms --- Threshold Moderate (150-350 ms)
+\end{itemize}
+
+Os dados acima apresentados podem ser encontrados nos relatórios Lighthouse gerados, disponíveis em:
+\url{documentation/FranciscoPeixoto1211648/toolsReports/lighthouse/localhost_8080-task.html}
+\url{documentation/FranciscoPeixoto1211648/toolsReports/lighthouse/localhost_8080-task-inp.html}
+
+
+\section{Conclusão}
+Com base nos dados abordados nesta secção, as questões iniciais foram respondidas da seguinte forma:
+
+\begin{itemize}
+	\item \textbf{C1:} Quais são os Core Web Vitals para a página atribuída?
+	- LCP: 5700ms (Poor), INP: 60ms (Good), CLS: 0.101 (Moderate), TBT: 190ms (Moderate)
+	\item \textbf{C2:} A página cumpre as expectativas do modelo RAIL?
+	- Parcialmente, com boa interatividade mas desempenho de carregamento fraco.
+	\item \textbf{C3:} Quais são os principais bottlenecks de desempenho?
+	- O principal bottleneck é o LCP, indicando carregamento lento do conteúdo principal.
+\end{itemize}
+
+A página apresenta problemas críticos de desempenho no carregamento (Load), apesar de demonstrar boa
+capacidade de resposta após o carregamento inicial. 
+A falha em atingir bons valores de LCP mesmo em condições de teste ideais sugere que, 
+em condições reais (rede mais lenta, dispositivos menos potentes), o desempenho poderá ser consideravelmente pior, 
+comprometendo seriamente a experiência do utilizador e potencialmente afetando a viabilidade de reutilização do projeto.
+
+%% =================================
+\chapter{Segurança}
+
+\section{Introdução}
+Este capítulo foca-se na avaliação da postura de segurança do projeto, examinando vulnerabilidades através de scanning 
+autenticada, analisando dependências com ferramentas como OSV e npm audit, e avaliando a Bill of Materials (SBOM) para
+identificar componentes desatualizados ou de alto risco.
+
+\begin{itemize}
+	\item \textbf{D1:} Quais vulnerabilidades são encontradas através do scanning autenticado?
+	\item \textbf{D2:} Quais dependências são sinalizadas pelo OSV + npm audit?
+	\item \textbf{D3:} Existem componentes do SBOM obsoletos ou de alto risco?
+\end{itemize}
+
+\textbf{Métricas:}
+\begin{itemize}
+	\item \textbf{Vulnerabilidades por Severidade}: 0 Críticas, 1 Alta
+	\item \textbf{Mapeamento de Risco OWASP}: N/D
+	\item \textbf{Componentes Obsoletos no SBOM}: 0 risco crítico
+	\item \textbf{Vulnerabilidades com correção disponível}: Nível Alto/Crítico requerem remediação
+\end{itemize}
+
+\section{OWASP Top Ten Vulnerabilities: A09:2025 Logging \& Alerting Failures}
+
+Esta secção analisa as vulnerabilidades relacionadas com o risco \textbf{A09:2025 - Logging and Alerting Failures} do OWASP Top Ten Vulnerabilities,
+identificado através da análise utilizando a ferramenta OWASP ZAP 2.16.1 \cite{ZAP}.
+O scanning autenticado realizada com OWASP ZAP 2.16.1 na página Task identificou \textbf{14 violações de controlo de acesso}
+(12 falhas de autenticação + 2 falhas de autorização) que, quando combinadas com a ausência de logging e alerting adequados, constituem uma vulnerabilidade 
+crítica mapeada para \textbf{A09:2025 - Logging and Alerting Failures}.
+
+Estas falhas correspondem a dois Common Weakness Enumerations (CWEs):
+\textbf{CWE-778: Insufficient Logging} \cite{CWE778} e \textbf{CWE-223: Omission of Security-relevant Information} \cite{CWE223}.
+
+A análise foi realizada utilizando OWASP ZAP 2.16.1 na página Task \url{http://localhost:8080/task}, com três contextos de utilizador:
+\textbf{admin} (ROLE\_ADMIN), \textbf{user} (ROLE\_USER), e \textbf{unauthenticated}.
+O ZAP Access Control Testing foi configurado para detetar violações de controlo de acesso, comparando o comportamento real com regras de autorização esperadas.
+
+Os relatórios completos podem ser encontrados em \url{documentation/FranciscoPeixoto1211648/toolsReports/owasp-zap/ZAP-Report-.html} e
+\url{documentation/FranciscoPeixoto1211648/toolsReports/owasp-zap/results.csv}.
+
+
+\subsection{CWE-778: Insufficient Logging}
+CWE-778 descreve uma fraqueza onde a aplicação não regista eventos de segurança suficientes para permitir deteção de ataques,
+investigação forense e auditoria de conformidade \cite{CWE778}. No contexto da aplicação, esta fraqueza manifesta-se através
+da ausência de logging adequado para tentativas de acesso não autorizado detetadas pelo scanning ZAP.
+
+O scanning autenticado identificou \textbf{12 casos} onde utilizadores não autenticados 
+conseguiram aceder a recursos protegidos sem que estas tentativas fossem registadas em logs de segurança.
+
+Exemplos de endpoints acedidos sem autenticação:
+\begin{verbatim}
+GET http://localhost:8080/api/account
+GET http://localhost:8080/api/tasks?page=0&size=20&sort=id,asc
+GET http://localhost:8080/task?page=1&sort=id,asc
+GET http://localhost:8080/management/info
+\end{verbatim}
+
+O scanning reportou: \textit{"Accessed as an unauthenticated user. Request detected as authorized: true. The defined access rule for resource is that access should be: Denied."}
+
+Apesar de serem acedidos sem credenciais de autenticação, os recursos retornaram HTTP 200 OK, e nenhum evento de segurança foi registado nos logs da aplicação para permitir 
+auditoria posterior ou deteção de padrões de ataque.
+
+De acordo com CWE-778, esta fraqueza pode levar a: https://cwe.mitre.org/data/definitions/778.html
+\begin{itemize}
+	\item \textbf{Deteção Tardia de Brechas de Segurança}: Sem logs de tentativas de acesso 
+	      não autorizado, ataques podem prosseguir sem deteção por dias, semanas ou meses, 
+	      permitindo aos atacantes estabelecer persistência e exfiltrar dados sensíveis
+	\item \textbf{Impossibilidade de Investigação Forense}: Após uma brecha de segurança, 
+	      é impossível reconstruir a sequência de eventos (quem acedeu a quê, quando, de onde), 
+	      comprometendo análises de causa-raiz e impedindo medidas corretivas adequadas
+	\item \textbf{Violação de Requisitos de Conformidade}: Regulamentos como GDPR (Art. 32), 
+	      PCI-DSS (Requisito 10), ISO 27001 e SOC 2 exigem logging completo de eventos de segurança. 
+	      A ausência pode resultar em multas substanciais, perda de certificações e sanções legais
+	\item \textbf{Escalação de Privilégios Não Detetada}: Atacantes podem explorar estes 
+	      endpoints para mapear a estrutura da aplicação, enumerar utilizadores e escalar 
+	      privilégios sem deixar qualquer rastro auditável
+\end{itemize}
+
+\subsubsection{Mitigation Analysis}
+A aplicação utiliza Logback como framework de logging, configurado em \texttt{logback-spring.xml}.
+No entanto, a configuração atual apenas regista eventos de aplicação (INFO, WARN, ERROR) sem qualquer tratamento específico para eventos de segurança.
+
+A mitigação recomendada implementa um \texttt{SecurityAuditLogger} que capture todos os eventos de acesso:
+
+\begin{lstlisting}[language=Java, caption={Log adequado de eventos de segurança}]      
+        if (!authorized) {
+            securityLog.warn(
+                "UNAUTHORIZED_ACCESS | User: {} | IP: {} | " +
+                "Endpoint: {} | Method: {} | Timestamp: {}",
+                username, ip, endpoint, 
+                request.getMethod(), Instant.now()
+            );
+            
+            alertingService.triggerAlert(
+                AlertType.UNAUTHORIZED_ACCESS, 
+                username, ip, endpoint
+            );
+        }
+\end{lstlisting}
+
+
+\subsubsection{CWE-223 - Omission of Security-relevant Information (Insufficient Authorization)}
+
+CWE-223 refere-se à omissão de informação crítica de segurança nos logs, impedindo administradores de identificarem e responderem a incidentes \cite{CWE223}.
+No contexto da aplicação, é visível através da ausência de auditoria de violações de controlo de acesso baseado em funções.
+
+\subsubsection{Vulnerability Instance}
+O scanning ZAP detetou \textbf{2 violações de autorização} onde o utilizador com privilégios limitados (\texttt{user} com ROLE\_USER)
+acedeu a recursos administrativos restritos a ROLE\_ADMIN:
+
+\begin{verbatim}
+GET http://localhost:8080/i18n/en.json
+GET http://localhost:8080/management/info
+\end{verbatim}
+
+O scanning reportou: \textit{"Accessed as user: user. Request detected as authorized: true. The defined access rule for resource is that access should be: Denied."}
+
+O utilizador \texttt{user} recebeu HTTP 200 OK ao aceder a \texttt{/management/info}, que deveria estar restrito exclusivamente a utilizadores com ROLE\_ADMIN.
+Esta violação de autorização não foi registada em qualquer log, não mostrando qualquer informação de segurança essencial sobre:
+\begin{itemize}
+	\item Identidade do utilizador que violou a política de acesso
+	\item Recurso específico acedido indevidamente
+	\item Timestamp da violação
+	\item Dados potencialmente expostos
+\end{itemize}
+
+De acordo com CWE-223, a omissão de informação de segurança pode levar a: https://cwe.mitre.org/data/definitions/223.html
+\begin{itemize}
+	\item \textbf{Escalação de Privilégios Silenciosa}: Utilizadores comuns podem aceder a 
+	      funcionalidades administrativas sem que o sistema registe estas violações, permitindo 
+	      ataques persistentes e escalação gradual de privilégios sem deteção
+	\item \textbf{Exposição de Informação Sensível Não Auditada}: O endpoint \texttt{/management/info} 
+	      expõe detalhes de configuração do sistema, versões de bibliotecas, propriedades da JVM 
+	      e estrutura interna da aplicação, cuja divulgação não autorizada passa despercebida
+	\item \textbf{Ausência Total de Alertas em Tempo Real}: Administradores não são notificados 
+	      de tentativas de acesso não autorizado a recursos administrativos, permitindo que 
+	      atacantes explorem vulnerabilidades iterativamente sem risco de deteção imediata
+	\item \textbf{Comprometimento da Cadeia de Auditoria}: Sem registo de quem acedeu a recursos 
+	      administrativos e quando, é impossível realizar auditorias de conformidade, análises 
+	      de segurança pós-incidente ou demonstrar compliance com requisitos regulatórios
+\end{itemize}
+
+\subsubsection{Mitigation Analysis}
+A omissão de informação de segurança resulta da ausência de um handler dedicado para violações de autorização.
+A configuração Spring Security atual não implementa logs para \texttt{AccessDeniedException} ou verificações de autorização falhadas.
+
+A mitigação recomendada envolve implementar um \texttt{CustomAccessDeniedHandler} que capture e registe todas as violações de autorização:
+
+\begin{lstlisting}[language=Java, caption={Handler para auditoria de violações de autorização}]
+        if (!authorized) {
+            securityLog.error(
+                "UNAUTHORIZED_ACCESS | User: {} | IP: {} | " +
+                "Endpoint: {} | Method: {} | Timestamp: {}",
+                username, ip, endpoint, 
+                request.getMethod(), Instant.now()
+            );
+
+        	alertingService.sendAlert(new SecurityAlert(
+            	AlertType.AUTHORIZATION_FAILURE,
+            	username, endpoint, ip, LocalDateTime.now()
+        	));
+        
+        	response.sendError("Access Denied");
+		}
+\end{lstlisting}
+
+
+\section{Problemas na Cadeia de Distribuição}
+
+Para completar a avaliação de segurança da aplicação analisada, foi utilizada a ferramenta Retire.js \cite{RetireJS}para produzir uma CycloneDX
+Bill of Materials (SBOM) \cite{CycloneDX} e analisar as dependências quanto à existência de componentes desatualizados ou de alto risco.
+O SBOM gerado encontra-se disponível em \url{documentation/FranciscoPeixoto1211648/toolsReports/sbom-retire/retire-report.cdx.json}.
+
+O SBOM da aplicação foi gerado utilizando Retire.js, através do comando:
+\begin{verbatim}
+retire --outputformat cyclonedx --exitwith 0 --outputpath retire-report.cdx.json
+\end{verbatim}
+
+Para esta análise, foi selecionado o componente \textbf{react@16.14.0} \cite{ReactChangelog} para avaliação detalhada.
+\textbf{Package URL (purl):} \texttt{pkg:npm/react@16.14.0}
+\textbf{Versão Identificada no SBOM:} 16.14.0
+\textbf{Data de Lançamento:} React 16.14.0 foi lançado em 14 de outubro de 2020
+\textbf{Status de Manutenção:} \textbf{OUTDATED - Sem Suporte LTS}
+\textbf{Licença:} MIT
+
+Embora React 16.14.0 não tenha CVEs críticos conhecidos no momento, a ausência de suporte significa que novas vulnerabilidades
+descobertas não serão corrigidas, e que incompatibilidades com bibliotecas modernas podem criar vetores de ataque.
+A análise de dependências indentificou que o pacote "npm ls react@16.14.0" requer React 16.14.0.
+
+É portanto recomendado que a aplicação migre para React 18.2.0 (versão atualmente suportada e mantida na data de 01/12/2025), 
+antes de considerar a reutilização do projeto em produção.
+
+
+\section{Vulnerabilidades de Dependências (OSV-Scanner + npm audit)}
+
+O OSV Scanner (Open Source Vulnerabilities) \cite{OSV} e a ferramenta npm audit \cite{NpmAuditDoc} foram
+utilizados para analisar as dependências do projeto quanto a vulnerabilidades conhecidas.
+Os relatórios resultantes podem ser encontrados em \url{documentation/FranciscoPeixoto1211648/toolsReports/osv-scanner/osv-report.json}
+e \url{documentation/FranciscoPeixoto1211648/toolsReports/npm-audit/npm-audit-report.json}.
+
+Os camandos utilizados para gerar os relatórios foram:
+\begin{verbatim}
+osv-scanner --lockfile=package-lock.json --format=json > osv-report.json
+npm audit --json > npm-audit-report.json
+\end{verbatim}
+
+
+Para esta análise, foi selecionado \textbf{loader-utils} \cite{LoaderUtils} com severidade CRITICAL.
+\textbf{Nome:} loader-utils
+\textbf{Versão Instalada Vulnerável:} 0.2.17
+\textbf{Versão Corrigida:} 1.4.1
+\textbf{Identificadores:} GHSA-76p3-8jx3-jpfq, CVE-2022-37603, CWE-1321
+\textbf{Severidade:} \textbf{CRITICAL}
+\textbf{Impacto de Exploits:} A vulnerabilidade permite que os atacantes executem "prototype pollution" através da manipulação de nomes de ficheiros processados pela função
+"parseQuery" do loader-utils. Quando a aplicação processa ficheiros com nomes especialmente elaborados, o atacante pode injetar propriedades
+arbitrárias nos protótipos de objetos JavaScript, levando à execução remota de código (RCE).
+\textbf{Correção:} Atualização para a versão 1.4.1 ou superior, onde o prototype pollution foi mitigado através da validação rigorosa de nomes de propriedades na função parseQuery.
+
+
+\section{Conclusão}
+
+A avaliação de segurança do projeto revelou vulnerabilidades críticas que comprometem significativamente a sua 
+adequação para reutilização imediata em ambientes de produção. As três dimensões de análise (scanning autenticado, 
+análise de dependências e auditoria SBOM) convergiram para identificar riscos substanciais de segurança.
+
+\begin{itemize}
+	\item \textbf{D1: Quais vulnerabilidades são encontradas através do scanning autenticado?}
+	O scanning autenticado com OWASP ZAP 2.16.1 identificou Identificadas 14 violações de controlo de acesso (A09:2025),
+	incluindo falhas de autenticação e autorização, agravadas pela ausência de logs.
+	
+	\item \textbf{D2: Quais dependências são sinalizadas pelo OSV + npm audit?}
+	A análise com OSV-Scanner e npm audit identificou \textbf{loader-utils@0.2.17} com vulnerabilidade de prototype
+	pollution (CVE-2022-37603) permitindo RCE.
+	
+	\item \textbf{D3: Existem componentes do SBOM obsoletos ou de alto risco?}
+	A análise SBOM com Retire.js identificou \textbf{react@16.14.0} como componente obsoleto de alto risco.
+\end{itemize}
+
+
+%% =================================
+\chapter{Outros Assuntos}
+Como grupo, foram acordadas as seguintes convenções a serem seguidas durante a análise do projeto:
+\begin{itemize}
+	\item \textbf{Convenção de commits:} Todas as mensagens de commit devem seguir a especificação
+		  Conventional Commits mencionada no Relatório Global.
+		  Eis um exemplo de mensagem de commit válida: \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/commit/e0b55976cebc1f9173d8d980395a409e1fca6349}
+	\item \textbf{Relatórios globais:} Todos os relatórios gerados pelas ferramentas utilizadas, que sejam comuns a todos
+		  os elementos do grupo, devem ser colocados em \texttt{Part2/documentation/shared/toolsReports}, disponível em
+		  \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/tree/main/Part2/documentation/shared/toolsReports}.
+\end{itemize}
+
+%% =================================
+\chapter{Conclusões}
+Este capítulo sintetiza as principais conclusões obtidas nos capítulos e secções anteriores, com base nas evidências recolhidas através das ferramentas
+e procedimentos descritos.
+
+	\textbf{Acessibilidade:} A página \textit{Task} demonstra boa conformidade com as WCAG 2.2 (níveis A/AA), tendo sido detetada apenas
+	uma violação de contraste de nível AA, dentro dos limiares definidos (0 para A e $\leq 5$ para AA). Implementaram-se melhorias
+	WAI-ARIA (cabeçalhos acionáveis, \texttt{aria-sort}, nomes acessíveis, rotulagem clara da tabela e ocultação de ícones decorativos),
+	validadas com Axe DevTools, e foi publicada uma Declaração de Acessibilidade em \url{host/task/accessibility/}.
+
+	\textbf{Compatibilidade Visual:} Os testes de regressão visual com BackstopJS, em Chromium e Firefox, em formatos desktop e mobile,
+	não evidenciaram quaisquer diferenças entre as capturas de ecrã de referência e de teste nas páginas de \textit{Tasks} e \textit{Projects}.
+	Layout, tipografia e ícones mantiveram-se consistentes, sem \textit{overflow} ou \textit{clipping}, o que indica boa compatibilidade
+	cross-browser e responsividade estável.
+
+	\textbf{Desempenho:} Os Core Web Vitals revelam interatividade robusta mas carregamento abaixo do aceitável.
+	O principal bottleneck é o LCP, sugerindo conteúdo principal tardio.
+	De acordo com o modelo RAIL, a experiência cumpre em \textit{Interaction} após o arranque, mas falha no \textit{Load}.
+
+	\textbf{Segurança:} O scanning autenticado com OWASP ZAP identificou 14 violações de controlo de acesso e ausência de registo/alerta,
+	enquadradas no OWASP A09:2025 (CWE-778 e CWE-223). Na Cadeia de Distribuição, o SBOM apontou \texttt{react@16.14.0} desatualizado
+	e o OSV/npm audit sinalizaram \texttt{loader-utils@0.2.17} com vulnerabilidade crítica (\textit{prototype pollution}).
+	Assim, foi concluído que são necessárias remediações estruturais (\textit{SecurityAuditLogger} e \textit{handlers}) e atualização
+	de dependências antes de qualquer reutilização.
+
+
+	\textbf{Recomendação:} A reutilização do frontend é viável apenas após a mitigação das falhas de segurança identificadas
+	e atualização de dependências críticas; e após a priorização de otimizações de LCP para cumprir \textit{Load} no modelo RAIL, mantendo as melhorias
+	de acessibilidade e a disciplina de testes visuais.
+
+
+\bibliographystyle{ACM-Reference-Format}
+\renewcommand\bibname{References}
+\bibliography{ref}
+\label{references}
+\addcontentsline{toc}{chapter}{References}
+
+\end{document}

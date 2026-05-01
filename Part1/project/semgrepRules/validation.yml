@@ -1,0 +1,135 @@
+rules:
+  - id: controller-method-missing-validation
+    message: "Controller method parameter missing validation annotation (@Valid, @NotNull, etc.)"
+    severity: WARNING
+    languages: [java]
+    paths:
+      include:
+        - /src/main/java/com/example/projectmanagement/controller/**/*.java
+    patterns:
+      # Look only inside @RestController classes
+      - pattern-inside: |
+          @RestController
+          class $CLASS { ... }
+
+      # Match methods with at least one parameter
+      - pattern: |
+          public $RET $FUNC($TYPE $PARAM, ... ) { ... }
+
+      # Exclude methods whose parameters are already validated
+      - pattern-not: |
+          public $RET $FUNC(@Valid $TYPE $PARAM, ... ) { ... }
+      - pattern-not: |
+          public $RET $FUNC(@NotNull $TYPE $PARAM, ... ) { ... }
+
+      # Exclude methods whose parameters are typical Spring MVC bindings
+      - pattern-not: |
+          public $RET $FUNC(@PathVariable $TYPE $PARAM, ... ) { ... }
+      - pattern-not: |
+          public $RET $FUNC(@PathVariable("...") $TYPE $PARAM, ... ) { ... }
+      - pattern-not: |
+          public $RET $FUNC(@RequestParam $TYPE $PARAM, ... ) { ... }
+      - pattern-not: |
+          public $RET $FUNC(@RequestParam("...") $TYPE $PARAM, ... ) { ... }
+      - pattern-not: |
+          public $RET $FUNC(@RequestHeader $TYPE $PARAM, ... ) { ... }
+      - pattern-not: |
+          public $RET $FUNC(@RequestHeader("...") $TYPE $PARAM, ... ) { ... }
+      - pattern-not: |
+          public $RET $FUNC(@RequestBody @Valid $TYPE $PARAM, ... ) { ... }
+      - pattern-not: |
+          public $RET $FUNC(@RequestBody $TYPE $PARAM, ... ) { ... }
+
+      # Exclude parameters that have OpenAPI @Parameter annotations (common in controllers)
+      - pattern-not: |
+          public $RET $FUNC(@Parameter(...) @PathVariable $TYPE $PARAM, ... ) { ... }
+      - pattern-not: |
+          public $RET $FUNC(@Parameter(...) @RequestParam $TYPE $PARAM, ... ) { ... }
+      - pattern-not: |
+          public $RET $FUNC(@Parameter(...) @RequestHeader $TYPE $PARAM, ... ) { ... }
+    metadata:
+      category: validation
+      subcategory: controller
+
+  # Rule 2: DTO fields in com.example.projectmanagement.dto.request must have validation
+  - id: dto-field-missing-validation
+    message: "DTO field in com.example.projectmanagement.dto.request is missing validation annotation (@NotNull, @NotBlank, @Size, @Pattern, @Positive, etc.)"
+    severity: WARNING
+    languages: [ java ]
+    paths:
+      include:
+        - /src/main/java/com/example/projectmanagement/dto/request/**/*.java
+    patterns:
+      # Match fields
+      - pattern: |
+          class $CLASS {
+            ...
+            $TYPE $FIELD;
+            ...
+          }
+      # Exclude fields with validation annotations
+      - pattern-not: |
+          class $CLASS {
+            ...
+            @NotNull $TYPE $FIELD;
+            ...
+          }
+      - pattern-not: |
+          class $CLASS {
+            ...
+            @NotBlank $TYPE $FIELD;
+            ...
+          }
+      - pattern-not: |
+          class $CLASS {
+            ...
+            @Size $TYPE $FIELD;
+            ...
+          }
+      - pattern-not: |
+          class $CLASS {
+            ...
+            @Pattern $TYPE $FIELD;
+            ...
+          }
+      - pattern-not: |
+          class $CLASS {
+            ...
+            @Positive $TYPE $FIELD;
+            ...
+          }
+
+      # Exclude if @Schema appears before a validation annotation
+      - pattern-not: |
+          class $CLASS {
+            ...
+            @Schema(...) @NotNull $TYPE $FIELD;
+            ...
+          }
+      - pattern-not: |
+          class $CLASS {
+            ...
+            @Schema(...) @NotBlank $TYPE $FIELD;
+            ...
+          }
+      - pattern-not: |
+          class $CLASS {
+            ...
+            @Schema(...) @Size(...) $TYPE $FIELD;
+            ...
+          }
+      - pattern-not: |
+          class $CLASS {
+            ...
+            @Schema(...) @Pattern(...) $TYPE $FIELD;
+            ...
+          }
+      - pattern-not: |
+          class $CLASS {
+            ...
+            @Schema(...) @Positive $TYPE $FIELD;
+            ...
+          }
+    metadata:
+      category: validation
+      subcategory: dto

@@ -1,0 +1,806 @@
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8 Unicode 
+\documentclass[a4paper,11pt,openright,BCOR=15mm]{scrbook}
+
+\usepackage[onehalfspacing]{setspace}    %   
+\usepackage[utf8]{inputenc}
+\usepackage[portuges,english]{babel}     
+\usepackage[square,numbers]{natbib}
+\usepackage{graphicx}               
+\usepackage[pdftex]{hyperref}
+\usepackage[T1]{fontenc}          
+\usepackage{pdfpages}         
+\usepackage{lettrine}    
+\usepackage{booktabs}  
+\usepackage{scrhack}   
+\usepackage{scrlayer-scrpage}
+\usepackage{ulem} % for underline
+\usepackage{xcolor}
+\usepackage{float} % for figure placement
+\definecolor{cinza1}{RGB}{200,200,200}
+\definecolor{cinza2}{RGB}{70,70,70}
+\usepackage{vhistory}	%% para versoes....
+\newcommand\ChapterFont{}      % usar o tipo de letra normal
+\newcommand\SectionFont{}
+\pagestyle{scrheadings}
+\ifoot[]{\raisebox{-32pt}{\includegraphics[width=0.15\textwidth]{../../shared/logos/logoisep}}}
+\ofoot[]{\raisebox{-22pt}{\includegraphics[width=0.10\textwidth]{../../shared/logos/logo_DEI_big_transparente}}}
+\cfoot[\pagemark]{\pagemark}
+\automark[section]{chapter}
+\usepackage{blindtext}   % \texto para demos 
+\usepackage{listings}   %  para listagens com diferentes tipos de letra
+\usepackage{fancyvrb}  %  para listagens de codigo 
+
+% Define JavaScript language for listings
+\lstdefinelanguage{JavaScript}{
+  keywords={break, case, catch, continue, debugger, default, delete, 
+  do, else, finally, for, function, if, in, instanceof, new, return, 
+  switch, this, throw, try, typeof, var, void, while, with, let, const},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywords={class, export, boolean, throw, implements, import, this},
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{gray}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[mono=false]{libertine}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\selectlanguage{english}
+\frontmatter
+
+\titlehead{\includegraphics[scale=0.2]{../../shared/figs/logoisep}
+	\hfill \includegraphics[scale=0.115]{../../shared/logos/logo_DEI_big_transparente}
+}
+
+\title{Project (First Part) \\ \underline{Indivual report}
+}
+\subtitle{QSOFT}
+
+\author{Master in Informatics Engineering - 2025/2026}
+
+
+\publishers
+{
+	André Reis 1191256\\    \texttt{Version \vhCurrentVersion, \vhCurrentDate}\\
+}
+
+
+
+
+\date{Porto, \today}
+
+
+\maketitle
+
+
+% Start of the revision history table
+\begin{versionhistory}
+	\vhEntry{1}{2025-11-19}{Reis1191256}{Initial version}
+	\vhEntry{2}{2025-11-26}{Reis1191256}{Structured each chapter}
+	\vhEntry{3}{2025-11-26}{Reis1191256}{Completed ARIA Enhancement section}
+	\vhEntry{4}{2025-11-28}{Reis1191256}{Finished Accessibility chapter}
+	\vhEntry{5}{2025-11-28}{Reis1191256}{Finished Visual Compatibility chapter}
+	\vhEntry{6}{2025-11-29}{Reis1191256}{Finished Performance chapter}
+	\vhEntry{7}{2025-11-30}{Reis1191256}{Added and finished Security chapter}
+	\vhEntry{8}{2025-11-30}{Reis1191256}{Added Conclusions chapter}
+
+
+\end{versionhistory}
+
+\cleardoublepage
+
+
+
+
+
+\tableofcontents
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+
+% List of Tables
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+
+% List of Listings for code examples
+\addcontentsline{toc}{chapter}{List of Listings}
+\lstlistoflistings
+
+\chapter*{Statement of Integrity}
+\addcontentsline{toc}{chapter}{Statement of Integrity}
+I hereby declare that I have conducted this academic work with integrity.\newline
+
+I have not plagiarised or applied any form of undue use of information or falsification of results along the process leading to its elaboration.\newline
+
+Therefore, the work presented in this document is original and authored by me, having not previously been used for any other purpose that is not explicitly recognised. The document states how AI tools were used and for what purpose.\newline
+
+I further declare that I have fully acknowledged the Code of Ethical Conduct of P.PORTO.\newline
+
+ISEP, Porto, November 7, 2025
+
+
+% \listoftables 
+
+\mainmatter
+
+%% =================================
+
+
+%% =================================
+\chapter{Introduction}
+\paragraph{}
+This report presents an individual analysis of the P2 project, a JHipster-generated 
+monolithic web application, conducted as part of the evaluation process for potential 
+reuse in the broader P project. The software engineering company is considering whether 
+P2 can serve as a foundation for P, which will require significant customization and 
+expansion to meet a wider set of business requirements.
+
+The evaluation is guided by the Goal--Question--Metric (GQM) approach, focusing on 
+key software quality attributes: functional correctness, maintainability, performance, 
+security, and architectural compliance. The analysis is performed from the perspective 
+of the T2 team, which has received a specific set of important features (SF) for the 
+P project. These features inform the selection of metrics and the scope of the assessment.
+
+The main objectives of this report are:
+\begin{itemize}
+	\item To assess the suitability of P2 for reuse in the P project, considering its 
+	current architecture and quality attributes.
+	\item To identify and document architectural decisions and their impact on future 
+	customization.
+	\item To define and justify metrics for each quality attribute, using appropriate 
+	tools for measurement and validation.
+	\item To summarize findings and provide recommendations regarding the reuse and 
+	adaptation of P2.
+\end{itemize}
+
+This report provides recommendations on whether the project should be reused based
+on the findings from the analysis of these quality attributes.
+%% =================================
+\chapter{Accessibility}
+
+% --- Overview ---
+\section{Overview}
+\paragraph{}
+For this analysis, the \textbf{Work Log Edit Page} (\texttt{work-log-update.tsx}) was selected
+as the target for accessibility evaluation and improvement.
+\paragraph{}
+
+\textbf{Goal:} Ensure the application achieves strong accessibility compliance (WCAG 2.2), with ARIA improvements and per-domain accessibility statements.\\
+\textbf{Questions:}
+\begin{itemize}
+	\item \textbf{A1:} Does the assigned page meet WCAG 2.2 conformance (A/AA)?
+	\item \textbf{A2:} Were any WAI-ARIA improvements implemented, and how were they validated?
+	\item \textbf{A3:} Is a domain-specific accessibility statement present and complete?
+\end{itemize}
+\textbf{Metrics:}
+\begin{itemize}
+	\item \textbf{WCAG Violations Count by Level (A/AA/AAA)}: 0 A, $\leq 5$ AA
+	\item \textbf{ARIA Enhancement}: Implemented and validated
+	\item \textbf{Accessibility Statement}: Available at \url{host/work-log/accessibility/}
+\end{itemize}
+
+% --- Content ---
+\section{WCAG Violations}
+\paragraph{}
+For the Work Log \textbf{edit page}, an accessibility audit was conducted using Axe DevTools.
+As seen in Table \ref{tab:wcag-contrast}, the audit revealed 1 WCAG 2.1 Level AA violation related to the contrast between foreground and
+background colors meeting WCAG 2 AA minimum contrast ratio thresholds.
+It is below the acceptable threshold of 5 violations.
+
+\begin{table}[H]
+	\centering
+	\footnotesize
+	\begin{tabular}{p{1.8cm} p{2.8cm} p{0.9cm} p{1cm} p{1.3cm} p{2cm} p{3.5cm}}
+		\toprule
+		\textbf{Rule}  & \textbf{Description}                                                                                           & \textbf{Impact} & \textbf{Occur.} & \textbf{WCAG Level} & \textbf{Selectors}         & \textbf{Summary}                                                                                                                                                                                                    \\
+		\midrule
+		color-contrast & Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds & serious         & 1               & WCAG 2.1 Level AA   & \texttt{a[href=""] > span} & Fix any of the following: Element has insufficient color contrast of 3.12 (foreground color: \#fefefe, background color: \#b58585, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1 \\
+		\bottomrule
+	\end{tabular}
+	\caption{WCAG 2.1 Level AA Color Contrast Violation Summary}
+	\label{tab:wcag-contrast}
+\end{table}
+
+\section{ARIA Enhancement}
+\paragraph{}
+This section documents a targeted ARIA enhancement implemented on the Work Log Update
+page (\texttt{\href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/cc159030fa50d9d66d1d6b1d23d8ba4eb79edc2d/Part2/project/src/main/webapp/app/entities/work-log/work-log-update.tsx}{work-log-update.tsx}}) to improve accessibility for users with disabilities,
+specifically by adding semantic meaning to the form's main heading and ensuring keyboard
+and screen reader compatibility for form controls.
+
+For this, the Github Copilot was used to suggest code snippets and improvements based
+on the existing code of the Work Log Update page.
+
+\subsection*{Situation: Semantic Heading for Form Region}
+\paragraph{}
+The Work Log Update page contains a form for creating or editing a work log entry. Previously, the main heading and form region were not explicitly identified for assistive technologies, making navigation and context less clear for screen reader users.
+
+\textbf{Enhancement:}
+\begin{itemize}
+	\item The main heading (\texttt{<h2>}) for the form is now wrapped in a region landmark using \texttt{role="form"} and \texttt{aria-labelledby} attributes.
+	\item The \texttt{<h2>} element is given a unique \texttt{id} (e.g., \texttt{id="work-log-form-title"}) and referenced by \texttt{aria-labelledby} on the form region.
+	\item This provides a programmatic label for the form region, allowing screen readers to announce the form's purpose and context when users navigate to it.
+\end{itemize}
+
+\subsection*{Code Example}
+
+\begin{figure}[H]
+	\centering
+	\scriptsize
+	\begin{lstlisting}[language=JavaScript, caption={ARIA Enhancement on Work Log Update Form}, label={code:aria-work-log-form}]
+<Col md="8">
+  <div role="form" aria-labelledby="work-log-form-title">
+    <h2 id="work-log-form-title">
+      <Translate contentKey="projectManagementApp.workLog.home.createOrEditLabel">
+        Create or edit a WorkLog
+      </Translate>
+    </h2>
+    ...existing form fields...
+  </div>
+</Col>
+\end{lstlisting}
+\end{figure}
+
+\subsection*{ARIA Attributes Explained}
+\begin{description}
+	\item[role="form"] Identifies the region as a form, improving navigation for screen reader users. \\
+		\textbf{WCAG:}
+		\href{https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html}{1.3.1 Info and Relationships},
+		\href{https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html}{4.1.2 Name, Role, Value}
+
+	\item[aria-labelledby] Associates the form region with the main heading, so screen readers announce the form's purpose. \\
+		\textbf{WCAG:}
+		\href{https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html}{1.3.1 Info and Relationships},
+		\href{https://www.w3.org/WAI/WCAG21/Understanding/headings-and-labels.html}{2.4.6 Headings and Labels},
+		\href{https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html}{4.1.2 Name, Role, Value}
+
+	\item[id] Provides a unique identifier for the heading, referenced by \texttt{aria-labelledby}. \\
+		\textbf{WCAG:}
+		\href{https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html}{1.3.1 Info and Relationships},
+		\href{https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html}{4.1.2 Name, Role, Value}
+\end{description}
+
+\subsection*{User Impact Analysis}
+\begin{itemize}
+	\item \textbf{Screen Reader Users:} When navigating to the form, the screen reader announces the form region and its label, e.g., "Form, Create or edit a WorkLog".
+	\item \textbf{Keyboard-Only Users:} No change in tab order or keyboard interaction; all controls remain accessible.
+	\item \textbf{Cognitive Disability Users:} Clear context for the form region reduces confusion.
+	\item \textbf{Low Vision Users:} No visual change, but improved context for those using screen readers.
+\end{itemize}
+
+\subsection*{Validation}
+\paragraph{}
+To validate the improvements, Lighthouse \cite{IntroductionLighthouse} was used to confirm the accessibility score improved.
+Based on the reports at \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/cc159030fa50d9d66d1d6b1d23d8ba4eb79edc2d/Part2/documentation/AndreReis1191256/toolsReports/light-house-aria}{toolsReports/light-house-aria/} folder, the accessibility score increased
+from 91 to 92 for mobile after implementing the ARIA enhancements but there was no change for desktop.
+The browser extension WAVE \cite{WAVEWebAccessibility} was also used to
+verify that the implemented ARIA attributes were correctly recognized
+by assistive technologies.
+
+\section{Accessibility Statement}
+\paragraph{}
+An accessibility statement for the Work Log application has been created and is available at
+\url{{host}/work-log/accessibility/} (\texttt{\href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/cc159030fa50d9d66d1d6b1d23d8ba4eb79edc2d/Part2/project/src/main/webapp/app/entities/work-log/work-log-accessibility.tsx}{work-log-accessibility.tsx}}). This statement follow the Decree-Law No. 83/2018
+of 19 October 2018, which transposes Directive (EU) 2016/2102 of the European Parliament
+and of the Council on the accessibility of websites and mobile applications. \cite{Accessibility}
+
+% --- Conclusion ---
+\section{Conclusion}
+\paragraph{}
+The accessibility audit of the Work Log edit page confirmed compliance with WCAG 2.1 Level AA
+standards, with only 1 serious color contrast violation identified and addressed.
+
+\paragraph{}
+\textbf{GQM Answers:}
+\begin{itemize}
+	\item \textbf{A1:} The assigned page meets WCAG 2.2 conformance at Level AA, with only one minor
+	      violation (color contrast) found and remediated.
+	\item \textbf{A2:} WAI-ARIA improvements were implemented for the Work Log Update form,
+	      enhancing screen reader accessibility by adding semantic roles and labels. Validation
+	      through Lighthouse confirmed a very small improved accessibility score.
+	\item \textbf{A3:} A domain-specific accessibility statement is present and complete, published at \url{{host}/work-log/accessibility/}.
+\end{itemize}
+
+%% =================================	
+\chapter{Visual Compatibility}
+
+% --- Overview ---
+\section{Overview}
+\paragraph{}
+The visual compatibility analysis focused on ensuring consistent rendering of
+the \textbf{edit} pages of \textbf{Work Log} and \textbf{Project Management} across different
+browsers (Chromium and Firefox), and devices (desktop and mobile). The tool
+BackstopJS \cite{GarrisBackstopJSCatch} was used to perform automated visual regression testing.
+All the reference images and reports are available at
+\texttt{\href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data}{documentation/shared/toolsReports/backstop\_data/}} folder.
+
+\paragraph{}
+\textbf{Goal:} Verify that the UI renders consistently across required browsers/devices.\\
+\textbf{Questions:}
+\begin{itemize}
+	\item \textbf{B1:} Do the pages render consistently across browsers/devices?
+	\item \textbf{B2:} What visual regressions or overflow/clipping issues are observed?
+	\item \textbf{B3:} Are discrepancies reproducible and explainable?
+\end{itemize}
+\textbf{Metrics:}
+\begin{itemize}
+	\item \textbf{Pixel Difference}: $\leq 0.5\%$
+	\item \textbf{CSS/Layout Regressions}: 0 critical
+	\item \textbf{Browser/Device Coverage}: Matches test matrix
+	\item \textbf{Overflow/Clipping Issues}: 0 critical
+\end{itemize}
+
+% --- Content ---
+\section{Differences Identified}
+\paragraph{}
+BackstopJS allows to identify visual differences such as inconsistent rendering between browsers and devices,
+responsible for layout shifts, misalignments, content clipping, visual regressions, differences in colors,
+contrasts and shadows and differences in icons, images or fonts. \cite{GarrisBackstopJSCatch}
+
+Running the commands to generate the references and test the visual compatibility
+of the \textbf{Work Log Edit Page} and \textbf{Project Management Edit Page} across Chromium and Firefox browsers,
+on both desktop and mobile devices, no significant visual differences were identified.
+All the tests passed successfully with pixel differences below the defined threshold of 0.5\%.
+
+The following images were analysed for both Chronium and Firefox browsers, on desktop and mobile devices:
+\begin{itemize}
+	\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/chromium/bitmaps_reference/jhipster-visual-tests_Entities_-_Work_Log_-_Edit_0_document_0_desktop.png}{Work Log Edit Page - Desktop Chromium}
+	\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/firefox/bitmaps_test/20251128-104912/jhipster-visual-tests_Entities_-_Work_Log_-_Edit_0_document_0_desktop.png}{Work Log Edit Page - Desktop Firefox}
+	\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/chromium/bitmaps_reference/jhipster-visual-tests_Entities_-_Work_Log_-_Edit_0_document_1_mobile.png}{Work Log Edit Page - Mobile Chromium}
+	\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/firefox/bitmaps_test/20251128-104912/jhipster-visual-tests_Entities_-_Work_Log_-_Edit_0_document_1_mobile.png}{Work Log Edit Page - Mobile Firefox}
+	\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/chromium/bitmaps_reference/jhipster-visual-tests_Entities_-_Project_-_Edit_0_document_0_desktop.png}{Project Management Edit Page - Desktop Chromium}
+	\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/firefox/bitmaps_test/20251128-104912/jhipster-visual-tests_Entities_-_Project_-_Edit_0_document_0_desktop.png}{Project Management Edit Page - Desktop Firefox}
+	\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/chromium/bitmaps_reference/jhipster-visual-tests_Entities_-_Project_-_Edit_0_document_1_mobile.png}{Project Management Edit Page - Mobile Chromium}
+	\item \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/e38a2aeb8d98cf61e4085b5c84aa8a52e3516b92/Part2/documentation/shared/toolsReports/backstop_data/firefox/bitmaps_test/20251128-104912/jhipster-visual-tests_Entities_-_Project_-_Edit_0_document_1_mobile.png}{Project Management Edit Page - Mobile Firefox}
+\end{itemize}
+
+% --- Conclusion ---
+\section{Conclusion}
+\paragraph{}
+The visual compatibility analysis using BackstopJS confirmed that the Work Log Edit Page
+and Project Management Edit Page render consistently across Chromium and Firefox browsers,
+on both desktop and mobile devices. No significant visual differences or regressions were identified,
+with all tests passing successfully within the defined pixel difference threshold of 0.5\%.
+
+\paragraph{}
+\textbf{GQM Answers:}
+\begin{itemize}
+	\item \textbf{B1:} The edit pages for Work Log and Project Management render consistently across Chromium and Firefox browsers, on both desktop and mobile devices.
+	\item \textbf{B2:} No critical visual regressions, overflow, or clipping issues were observed; pixel differences remained below the 0.5\% threshold.
+	\item \textbf{B3:} No reproducible or unexplained discrepancies were found; all minor differences were within acceptable limits and explainable by browser rendering nuances.
+\end{itemize}
+
+%% =================================		
+\chapter{Performance}
+
+% --- Overview ---
+\section{Overview}
+\paragraph{}
+For the performance analysis, the \textbf{Work Log Create Page} was selected
+as the target for evaluating focusing on user experience and guided by Response, Animation,
+Idle, and Load (RAIL) model \cite{IntroducingRAILUserCentric0000,MeasurePerformanceRAIL},
+which is inherently reflected in the Core Web Vitals. \cite{WebVitals}
+The performance tests were conducted using Lighthouse \cite{IntroductionLighthouse}.
+
+\paragraph{}
+\textbf{Goal:} Evaluate user-perceived performance using RAIL and lab-measured Core Web Vitals.\\
+\textbf{Questions:}
+\begin{itemize}
+	\item \textbf{C1:} What are the Core Web Vitals for the assigned page?
+	\item \textbf{C2:} Does the page meet RAIL model expectations?
+	\item \textbf{C3:} What are the primary performance bottlenecks?
+\end{itemize}
+\textbf{Metrics:}
+\begin{itemize}
+	\item \textbf{LCP}: Good $\leq 2500$ ms, Poor $> 4000$ ms
+	\item \textbf{INP}: Good $\leq 200$ ms, Poor $> 500$ ms
+	\item \textbf{CLS}: Good $\leq 0.10$, Poor $> 0.25$
+	\item \textbf{TBT}: Good $0$--$150$ ms, Moderate $150$--$350$ ms, Poor $> 350$ ms
+\end{itemize}
+
+% --- Content ---
+\section{Results Observed}
+\subsection*{Lab Environment}
+\paragraph{}
+As the application is not deployed and real production data is unavailable, all performance
+measurements were conducted using laboratory data in a controlled environment.
+The following conditions were defined to ensure the results are reproducible:
+
+\begin{itemize}
+	\item \textbf{Device:} Tests were performed on a laptop running Debian GNU/Linux 12 (bookworm),
+	      equipped with an Intel Core i5-13420H CPU, 32GB RAM, and SSD storage.
+	\item \textbf{Network and CPU Throttling:} The application was accessed via localhost (127.0.0.1)
+	      with no external network latency. For simulation, Chrome DevTools was used to throttle
+	      network to "Fast 3G" and "No throttling" network profiles, for CPU throttling "4x slowdown"
+	      and "No throttling" were used mixed with the network profiles. No caching was applied as well.
+	\item \textbf{Browser:} Brave (v1.84.141, Chromium v142.0.7444.176) was used for all Lighthouse and Core Web
+	      Vitals measurements.
+	\item \textbf{Data:} Laboratory data was seeded using the application's test fixtures,
+	      ensuring consistent and representative sample records for the Work Log Edit Page.
+	\item \textbf{User Interactions:} The following sequence was performed for each test run:
+	      \begin{enumerate}
+		      \item Load the Work Log Create Page.
+		      \item Fill in form fields with sample data.
+		      \item Navigate between form sections using keyboard and mouse.
+	      \end{enumerate}
+\end{itemize}
+
+\subsection*{Results}
+\paragraph{}
+As seen in Table \ref{tab:performance-metrics}, the performance metrics for the Work Log Create Page,
+under normal conditions (no throttling), the LCP of 5.7 seconds means the main content of the page
+is slow to appear for users, resulting in a delayed visual load. The INP of 48 ms indicates
+that user interactions (such as typing or clicking) are processed almost instantly, providing a
+responsive experience. The CLS of 0.066 shows that the page layout remains stable
+as it loads, with minimal unexpected shifts. The TBT of 120 ms means the browser
+is rarely blocked by long tasks, so users can interact with the page smoothly during load.
+
+Under throttled conditions (Fast 3G + 4x CPU slowdown), the LCP of 138.19 seconds indicates
+a very slow load time, which would frustrate users waiting for content to appear. The INP of 83 ms
+still reflects good responsiveness despite the throttling. The CLS of 0.13 indicates moderate layout shifts,
+which could be distracting but not severely disruptive.
+The TBT is not provided for this condition, but it is expected to be higher due to the throttling.
+
+\begin{table}[H]
+	\centering
+	\footnotesize
+	\begin{tabular}{p{2.5cm} p{2.5cm} p{2cm} p{2.5cm}}
+		\toprule
+		\textbf{Throttle}         & \textbf{Metric} & \textbf{Value} & \textbf{Threshold}      \\
+		\midrule
+		No throttling             & LCP             & 5.7 s          & Poor $>$ 4 s            \\
+		No throttling             & INP             & 48 ms          & Good $\leq$ 200 ms      \\
+		No throttling             & CLS             & 0.066 ms       & Good $\leq$ 0.10        \\
+		No throttling             & TBT             & 120 ms         & Good $0$--$150$ ms      \\
+		Fast 3G + 4x CPU slowdown & LCP             & 138.19 s       & Poor $>$ 4 s            \\
+		Fast 3G + 4x CPU slowdown & INP             & 83 ms          & Good $\leq$ 200 ms      \\
+		Fast 3G + 4x CPU slowdown & CLS             & 0.13           & Moderate $0.10$--$0.25$ \\
+		\bottomrule
+	\end{tabular}
+	\caption{Performance Metrics for Work Log Create Page under Different Throttling Conditions}
+	\label{tab:performance-metrics}
+\end{table}
+
+The data analysed is available at \texttt{\href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/main/Part2/documentation/AndreReis1191256/toolsReports/devTools}{/toolsReport/devTools/}}
+
+% --- Conclusion ---
+\section{Conclusion}
+\paragraph{}
+The performance analysis of the Work Log Create Page revealed significant challenges with
+loading times, particularly under throttled network and CPU conditions. The LCP metric indicates
+that the page takes a long time to load its main content, which could lead to user frustration.
+However, the INP and CLS metrics suggest that once the page is loaded, it remains responsive
+and stable, providing a good user experience during interactions.
+
+\paragraph{}
+\textbf{GQM Answers:}
+\begin{itemize}
+	\item \textbf{C1:} The Core Web Vitals for the Work Log Create Page are: LCP
+	      (5.7s no throttling, 138.19s throttled), INP (48ms no throttling, 83ms throttled),
+	      CLS (0.066 no throttling, 0.13 throttled), TBT (120ms no throttling). LCP is poor, INP
+	      and CLS are good, TBT is good.
+	\item \textbf{C2:} The page does not fully meet RAIL model expectations due to slow
+	      load times (LCP), but interaction and layout stability (INP, CLS) are satisfactory.
+	\item \textbf{C3:} The primary performance bottleneck is slow loading of main content
+	      (high LCP), likely caused by large resources or inefficient rendering. INP, CLS, and TBT
+	      do not indicate major issues.
+\end{itemize}
+
+%% =================================
+\chapter{Security}
+
+% --- Overview ---
+\section{Overview}
+\paragraph{}
+This chapter focuses on evaluating the security posture of the
+project by examining vulnerabilities through authenticated scanning, analyzing dependencies
+with tools like OSV and npm audit, and assessing the Software Bill of Materials (SBOM) for
+deprecated or high-risk components.
+
+\paragraph{}
+\textbf{Goal:} Identify OWASP Top Ten issues and ensure supply-chain and dependency security using SBOM and vulnerability scanning.\\
+\textbf{Questions:}
+\begin{itemize}
+	\item \textbf{D1:} What vulnerabilities are found via authenticated scanning?
+	\item \textbf{D2:} Which dependencies are flagged by OSV + npm audit?
+	\item \textbf{D3:} Are any SBOM components deprecated or high-risk?
+\end{itemize}
+\textbf{Metrics:}
+\begin{itemize}
+	\item \textbf{Vulnerabilities by Severity}: 0 Critical, 1 High
+	\item \textbf{OWASP Risk Mapping}: N/A
+	\item \textbf{Deprecated SBOM Components}: 0 critical-risk
+	\item \textbf{Vulnerabilities with fixes available}: All High/Critical require remediation
+\end{itemize}
+
+% --- Content ---
+\section{OWASP Top Ten Vulnerabilities: A01:2025 - Broken Access Control}
+\paragraph{}
+The OWASP ZAP (Zed Attack Proxy) scan \cite{ZAPHomepage}, identified 2
+high-severity vulnerabilities related to \textbf{Broken Access Control}. These findings correspond to two Common Weakness
+Enumerations (CWEs): \textbf{CWE-287: Improper Authentication} and \textbf{CWE-205: Observable Behavioral Discrepancy}.
+\cite{CWECWE287Impropera,CWECWE205Observable}
+
+The generate results and reports are available at \texttt{\href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/a2817ebb631e3a8b3a108526d655f8bfe286cdda/Part2/documentation/AndreReis1191256/toolsReports/owasp-zap/ZAP-Report-.html}{/toolsReports/owasp-zap/ZAP-Report-.html}} and
+\texttt{\href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/a2817ebb631e3a8b3a108526d655f8bfe286cdda/Part2/documentation/AndreReis1191256/toolsReports/owasp-zap/results.html}{/toolsReports/owasp-zap/results.html}}.
+
+\subsection{CWE-287: Improper Authentication}
+
+\subsubsection{Description}
+\paragraph{}
+CWE-287 describes a weakness where the product does not prove or insufficiently proves
+that a claim of identity is correct. In the context of this application, the vulnerability
+was identified when accessing administrative functionality without proper authentication.
+\cite{CWECWE287Impropera}
+
+\subsubsection{Vulnerability Instance}
+\paragraph{}
+The ZAP scan detected unauthorized access to:
+\begin{verbatim}
+GET http://localhost:8080/admin/user-management?page=1&sort=id,asc
+\end{verbatim}
+
+The scan reported: \textit{"Accessed as an unauthenticated user. Request detected as
+	authorized: true. The defined access rule for resource is that access should be: Denied."}
+
+Despite being accessed without authentication credentials, the request returned HTTP 200 OK
+with the full admin user management page, exposing sensitive administrative
+functionality.
+
+\subsubsection{Consequences}
+\paragraph{}
+According to CWE-287 \cite{CWECWE287Impropera}, this weakness can lead to:
+\begin{itemize}
+	\item \textbf{Read Application Data:} Unauthorized actors can access sensitive information
+	      such as user lists, email addresses, and account details
+	\item \textbf{Gain Privileges or Assume Identity:} Attackers may escalate privileges to
+	      administrator level without proper authentication
+	\item \textbf{Execute Unauthorized Code or Commands:} With admin access, attackers could
+	      potentially modify system configurations, create/delete users, or execute administrative functions
+\end{itemize}
+
+In the context of the application under analysis, an attacker could view all user
+accounts and their roles and extract sensitive information about system users
+
+\subsubsection{Mitigation Analysis}
+\paragraph{}
+The application implements Spring Security with the following mitigations in\\
+\texttt{SecurityConfiguration.java}:
+
+\begin{lstlisting}[language=Java, caption={Security Configuration for Admin Routes}, label={code:security-config}]
+.requestMatchers(mvc.pattern("/api/admin/**"))
+    .hasAuthority(AuthoritiesConstants.ADMIN)
+.requestMatchers(mvc.pattern("/api/**")).authenticated()
+\end{lstlisting}
+
+However, the ZAP scan identified that the frontend admin route
+\texttt{/admin/user-management} is served through the SpaWebFilter as a static resource,
+bypassing the Spring Security checks configured for \texttt{/api/admin/**} endpoints.
+
+\paragraph{}
+The security configuration shows:
+\begin{lstlisting}[language=Java]
+.requestMatchers(mvc.pattern("/app/**")).permitAll()
+.requestMatchers(mvc.pattern("/content/**")).permitAll()
+\end{lstlisting}
+
+This configuration allows unrestricted access to frontend routes, including admin pages.
+While the \texttt{/api/admin/**} endpoints are properly protected, the frontend admin UI
+is accessible without authentication, creating a security gap.
+
+\paragraph{}
+\textbf{Manual Verification:} Testing shows that accessing
+\texttt{http://localhost:8080/admin/user-management} without authentication displays
+the authentication page. If logging in as a regular user, the admin page is still accessible
+but it will display a message indicating that the user does not have permission to access the page.
+
+\subsection{CWE-205: Observable Behavioral Discrepancy}
+
+\subsubsection{Description}
+\paragraph{}
+CWE-205 describes a weakness where the product's behaviors indicate important differences
+that may be observed by unauthorized actors, revealing internal state, decision processes,
+or differences from other products with equivalent functionality. This can be exploited to
+form side channels for information gathering. \cite{CWECWE205Observable}
+
+\subsubsection{Vulnerability Instance}
+\paragraph{}
+The ZAP scan detected authorization discrepancies when accessing:
+\begin{verbatim}
+GET http://localhost:8080/admin/content/css/loading.css
+\end{verbatim}
+
+The scan reported: \textit{"Accessed as user: admin. Request detected as authorized: false.
+	The defined access rule for resource is that access should be: Allowed."}
+
+Despite being accessed with admin credentials, the resource returned HTTP 401 Unauthorized,
+contradicting the expected behavior for an authenticated administrator.
+
+\subsubsection{Consequences}
+\paragraph{}
+According to CWE-205 \cite{CWECWE205Observable}, this behavioral discrepancy can lead to:
+\begin{itemize}
+	\item \textbf{Read Application Data:} Attackers can infer information about the system's
+	      internal state and authorization logic
+	\item \textbf{Bypass Protection Mechanism:} Observable differences in responses can help
+	      attackers map which resources exist, their protection levels, and potential weaknesses
+\end{itemize}
+
+In the context of the Project Management application, an attacker could:
+\begin{enumerate}
+	\item Enumerate protected resources by observing different HTTP response codes
+	\item Identify inconsistencies in access control implementation
+	\item Map the application's directory structure and resource locations
+	\item Use timing attacks to distinguish between different authorization failure scenarios
+	\item Exploit the behavioral differences to fingerprint the application
+\end{enumerate}
+
+The discrepancy between frontend route accessibility and backend API protection creates
+an observable pattern that attackers can exploit to understand the application's security
+architecture.
+
+\subsubsection{Mitigation Analysis}
+\paragraph{}
+The behavioral discrepancy stems from inconsistent handling of static resources under
+\texttt{/admin/content/}. The security configuration permits all content:
+
+\begin{lstlisting}[language=Java, caption={Content Resource Configuration}, label={code:content-config}]
+.requestMatchers(mvc.pattern("/content/**")).permitAll()
+\end{lstlisting}
+
+This creates a conflict where:
+\begin{itemize}
+	\item Admin pages under \texttt{/admin/} are accessible without authentication
+	\item Static resources under \texttt{/admin/content/} return 401 when accessed directly
+	\item API endpoints under \texttt{/api/admin/} correctly require ADMIN authority
+\end{itemize}
+
+\paragraph{}
+\textbf{Manual Verification Using OWASP ZAP:} To verify this vulnerability, the following
+steps were performed:
+\begin{enumerate}
+	\item Performed authenticated scan as admin user
+	\item Performed unauthenticated scan with no credentials
+	\item Compared response codes and content for various admin routes
+	\item Observed the 200 OK response for \texttt{/admin/user-management} without authentication
+	      but it instantly redirected to login page.
+	\item Observed the 401 Unauthorized for \texttt{/admin/content/css/loading.css} with
+	      authentication
+\end{enumerate}
+
+The inconsistent behavior confirms the CWE-205 vulnerability, where different resources
+under the \texttt{/admin/} path exhibit contradictory authorization patterns. Result logs of the manual validation available
+at \href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/a2817ebb631e3a8b3a108526d655f8bfe286cdda/Part2/documentation/AndreReis1191256/toolsReports/owasp-zap/cwe205_manual_validation_adminUser.csv}{\texttt{\detokenize{/toolsReports/owasp-zap/cwe205_manual_validation_adminUser.csv}}} and
+\href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/a2817ebb631e3a8b3a108526d655f8bfe286cdda/Part2/documentation/AndreReis1191256/toolsReports/owasp-zap/cwe205_manual_validation_noUser.csv}{\texttt{\detokenize{/toolsReports/owasp-zap/cwe205_manual_validation_noUser.csv}}}.
+
+\section{Supply Chain Problems}
+\paragraph{}
+To complete the security assessment of the application under analysis, Retire.js
+\cite{RetireJSHomepage} was used to produce a CycloneDX Software Bill of Materials (SBOM) \cite{CycloneDXHomepage}
+and analyze the dependencies for deprecated or high-risk components. The generated SBOM is available at
+\texttt{\href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/20ca04c279601d6541422e742820b8f370481855/Part2/documentation/AndreReis1191256/toolsReports/sbom-retire/retire-report.cdx.json}{/toolsReports/sbom-retire/retire-report.cdx.json}}.
+
+The component that was chosen to be analyzed was \textbf{lodash}, a popular JavaScript utility library.
+\cite{LoadshNPM} The version used in the project is \textbf{4.17.21}, which is the latest version
+available at the time of writing. \\ \\
+\textbf{Component name:} lodash\\
+\textbf{Version:} 4.17.21\\
+\textbf{Package URL (purl):} pkg:npm/lodash@4.17.21\\
+\textbf{License:} MIT\\
+
+As of November 30, 2025, lodash 4.17.21 is the latest version available on \href{https://www.npmjs.com/package/lodash}{npmjs.com}.
+There are no newer releases or major updates, and the package is not marked as deprecated.
+The npm registry page for lodash confirms that 4.17.21 is current and actively maintained.
+
+\section{Vulnerability Scanners}
+\paragraph{}
+The OSV Scanner (Open Source Vulnerabilities) \cite{OSVHomepage} and npm audit tool
+\cite{NpmAuditDocumentation} were considered for analyzing the project's dependencies
+for known vulnerabilities.
+
+The dependency chosen to be analyzed was again \textbf{glob} \cite{GlobNPM}, a popular
+JavaScript library for file pattern matching. The version used in the project is
+\textbf{11.0.2}, which is not the latest version available (\textbf{13.0.0}) at the time of writing.
+
+\subsection*{Analysis}
+
+\textbf{Dependency:} \texttt{glob}\\
+\textbf{Reported by:} npm audit, OSV-Scanner\\
+\textbf{Identifiers:} GHSA-5j98-mcp5-4vw2, CVE-2025-64756\\
+\textbf{Affected Versions:} >= 11.0.0, < 11.1.0 (>= 10.2.0, < 10.5.0 for older major)\\
+\textbf{Fixed Version:} 11.1.0 (and 10.5.0 for older major)\\
+\textbf{Exploit Impact:} The vulnerability affects the glob CLI's \texttt{-c/--cmd} option,
+enabling command injection when processing files with malicious names. If a filename contains
+shell metacharacters (e.g., \texttt{\$\(\) ; |}), the CLI executes arbitrary commands with
+the privileges of the user or CI account. This can lead to full compromise of developer
+workstations, CI/CD pipelines, or automated systems that use glob CLI on untrusted content.
+The core library API is not affected; only the CLI is vulnerable. \cite{CVE202564756,GHSAA5j98mcp54vw2}
+
+\textbf{Cross-tool Confirmation:} Both npm audit and OSV-Scanner independently flagged
+this vulnerability, corroborating the risk and confirming the existence of a fix.
+This demonstrates the value of using multiple scanners for comprehensive coverage.
+
+\textbf{Fix:} Upgrade to \texttt{glob@11.1.0} or higher and while that's not done,
+avoid using the CLI on untrusted file paths.
+
+Both reports are available at \texttt{\href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/main/Part2/documentation/AndreReis1191256/toolsReports/osv-scanner/osv-report.json}{/toolsReports/osv-scanner/osv-report.json}} and
+\texttt{\href{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/blob/main/Part2/documentation/AndreReis1191256/toolsReports/npm-audit/npm-audit-report.json}{/toolsReports/npm-audit/npm-audit-report.json}}.
+
+% --- Conclusion ---
+\section{Conclusion}
+\paragraph{}
+The security analysis identified two high-severity vulnerabilities related to
+Broken Access Control (CWE-287 and CWE-205), confirmed through authenticated
+scanning with OWASP ZAP. The supply chain review found no critical issues with
+the lodash dependency, but flagged a command injection risk in the glob package,
+which requires an upgrade.
+
+\paragraph{}
+\textbf{GQM Answers:}
+\begin{itemize}
+	\item \textbf{D1:} Authenticated scanning revealed two high-severity vulnerabilities: improper authentication on \texttt{/admin/user-management} (CWE-287) and observable behavioral discrepancy on \texttt{/admin/content/} (CWE-205), both mapping to OWASP Top Ten A01 Broken Access Control.
+	\item \textbf{D2:} OSV and npm audit flagged the glob dependency for command injection risk; remediation is required by upgrading to version 11.1.0 or higher.
+	\item \textbf{D3:} SBOM analysis confirmed lodash is up-to-date and not deprecated.
+\end{itemize}
+
+%% =================================
+\chapter{Other issues}
+As a group we agreed on the following conventions to be followed during the analyse of the project:
+\begin{itemize}
+	\item \textbf{Commit convention:} All commit messages should follow the
+	      Conventional Commits specification mentioned in the Global Report.
+	      Here's an example of a valid commit message: \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/commit/f26e5ba0d70c615fc733f1e63772ca26dd5ca47d}
+	\item \textbf{Global reports:} All the reports generated by the used tools that are common to all
+	      the elements of the group, should be placed in the \texttt{Part2/documentation/shared/toolsReports} available at \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/tree/main/Part2/documentation/shared/toolsReports}.
+\end{itemize}
+
+
+%% =================================
+\chapter{Conclusions}
+\paragraph{}
+This document presented a comprehensive analysis of the 
+JHipster-generated application, focusing on accessibility, 
+visual compatibility, performance, and security. 
+
+Accessibility evaluation of the Work Log Edit Page confirmed strong WCAG 2.1 Level AA 
+compliance, with a minor color contrast issue remediated. ARIA enhancements 
+improved screen reader navigation, and a domain-specific accessibility statement 
+was published, ensuring legal compliance.
+
+Visual regression testing with BackstopJS showed consistent rendering of key pages 
+across Chromium and Firefox, on desktop and mobile, with no significant differences. 
+This confirms a robust and maintainable UI.
+
+Performance analysis found good interaction and layout stability (INP, CLS, TBT), 
+but poor Largest Contentful Paint (LCP), especially under throttling, indicating slow 
+initial load, thus, optimizing the LCP is recommended.
+
+Security assessment revealed two high-severity Broken Access Control vulnerabilities 
+(CWE-287, CWE-205) due to inconsistent frontend route protection. Supply chain review 
+found no issues with lodash, but flagged a command injection risk in the glob dependency, 
+requiring an upgrade of its version.
+
+Overall, the project is strong in accessibility and visual compatibility, with 
+maintainable UI and legal compliance. Performance and security need targeted 
+improvements, but the application is suitable for a good starting point for future
+costumization.
+
+
+
+
+
+\bibliographystyle{ACM-Reference-Format}
+\renewcommand\bibname{References}
+\bibliography{ref}
+\label{references}
+\addcontentsline{toc}{chapter}{References}
+
+\end{document}

@@ -1,0 +1,2058 @@
+{
+	"info": {
+		"_postman_id": "4cc786c0-0293-42af-9781-0742ee4ea8cb",
+		"name": "WorkLog Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "30974898"
+	},
+	"item": [
+		{
+			"name": "LoginAdmin",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// parse the response body as JSON\r",
+							"var response = pm.response.json();\r",
+							"\r",
+							"// store the accessToken in an environment variable\r",
+							"pm.environment.set(\"accessToken\", response.accessToken);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n \"username\": \"{{adminUser}}\",\r\n \"password\": \"{{adminPassword}}\"   \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}auth/login",
+					"host": [
+						"{{baseUrl}}auth"
+					],
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Task - 201",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"",
+							"",
+							"// Parse response JSON",
+							"let jsonData;",
+							"try {",
+							"    jsonData = pm.response.json();",
+							"} catch (e) {",
+							"    jsonData = {};",
+							"}",
+							"// if code 200",
+							"if (pm.response.code === 201) {",
+							"    pm.collectionVariables.set(\"newTaskId\", jsonData.id);",
+							"    pm.collectionVariables.set(\"taskTitle\", jsonData.title);",
+							"",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"{{$randomLoremWord}}{{$randomLoremWord}}\",\n  \"projectName\": \"{{projectName}}\",\n  \"estimatedHours\": {{randomHoursWorked}},\n  \"assignedEmployeeUsername\": \"employee1\",\n  \"status\": \"IN_PROGRESS\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}tasks",
+					"host": [
+						"{{baseUrl}}tasks"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "NewWorkLog 201",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Status code is 201 (Work log created)",
+							"pm.test(\"Status code is 201 - Work log created\", function () {",
+							"    pm.expect(pm.response.code).to.eql(201);",
+							"});",
+							"",
+							"// 2. The response has a Content-Type header",
+							"pm.test(\"Content-Type header is present\", function () {",
+							"    pm.response.to.have.header(\"Content-Type\");",
+							"});",
+							"",
+							"// 3. The response body is valid JSON",
+							"let jsonData;",
+							"pm.test(\"Response body is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        jsonData = pm.response.json();",
+							"    }).to.not.throw();",
+							"});",
+							"",
+							"// 4. The response contains an 'id' field (string, not empty)",
+							"pm.test(\"Response contains 'id' field (string, not empty)\", function () {",
+							"    pm.expect(jsonData).to.have.property('id');",
+							"    pm.expect(jsonData.id).to.be.a('string').and.not.empty;",
+							"});",
+							"",
+							"// 5. The response contains the expected structure",
+							"pm.test(\"Response contains expected structure\", function () {",
+							"    pm.expect(jsonData).to.have.property('task');",
+							"    pm.expect(jsonData).to.have.property('employee');",
+							"    pm.expect(jsonData).to.have.property('date');",
+							"    pm.expect(jsonData).to.have.property('hoursWorked');",
+							"});",
+							"",
+							"// 6. Nested fields validation",
+							"pm.test(\"Nested fields are present and valid\", function () {",
+							"    pm.expect(jsonData.task).to.have.property('id').that.is.a('string').and.not.empty;",
+							"    pm.expect(jsonData.task).to.have.property('title').that.is.a('string').and.not.empty;",
+							"    pm.expect(jsonData.task).to.have.property('project');",
+							"    pm.expect(jsonData.task.project).to.have.property('id').that.is.a('string').and.not.empty;",
+							"    pm.expect(jsonData.task.project).to.have.property('name').that.is.a('string').and.not.empty;",
+							"    pm.expect(jsonData.task.project).to.have.property('manager');",
+							"    pm.expect(jsonData.task.project.manager).to.have.property('id').that.is.a('string').and.not.empty;",
+							"    pm.expect(jsonData.employee).to.have.property('id').that.is.a('string').and.not.empty;",
+							"});",
+							"",
+							"// 7. 'hoursWorked' is a positive number",
+							"pm.test(\"'hoursWorked' is a positive number\", function () {",
+							"    pm.expect(jsonData.hoursWorked).to.be.a('number');",
+							"    pm.expect(jsonData.hoursWorked).to.be.above(0);",
+							"});",
+							"",
+							"// 8. Store the new work log id in a collection variable and environment variable",
+							"if (jsonData && jsonData.id) {",
+							"    console.log(jsonData.id)",
+							"    pm.collectionVariables.set(\"newWorkLogId\", jsonData.id);",
+							"}",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"taskTitle\": \"{{taskTitle}}\",\n  \"projectName\": \"{{projectName}}\",\n  \"employeeUsername\": \"employee1\",\n  \"date\": \"2025-10-03\",\n  \"hoursWorked\": {{randomHoursWorked}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs",
+					"host": [
+						"{{baseUrl}}work-logs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "NewWorkLog 400 blank field",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test that status code is 400 for invalid input",
+							"pm.test(\"Status code is 400 for invalid input\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// Test that response is valid JSON",
+							"let jsonData;",
+							"pm.test(\"Response is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        jsonData = pm.response.json();",
+							"    }).not.to.throw();",
+							"});",
+							"",
+							"// Test error structure",
+							"pm.test(\"Response has error structure\", function () {",
+							"    pm.expect(jsonData).to.have.property(\"error\");",
+							"    pm.expect(jsonData).to.have.property(\"errors\");",
+							"    pm.expect(jsonData).to.have.property(\"timestamp\");",
+							"    pm.expect(jsonData).to.have.property(\"status\");",
+							"    pm.expect(jsonData.status).to.eql(400);",
+							"});",
+							"",
+							"// Test specific validation error for taskTitle (multiple possible messages)",
+							"pm.test(\"Validation error for taskTitle is present and correct\", function () {",
+							"    pm.expect(jsonData.errors).to.have.property(\"taskTitle\");",
+							"    const possibleMessages = [",
+							"        \"Task title must be alphanumeric\",",
+							"        \"size must be between 3 and 120\",",
+							"        \"must not be blank\"",
+							"    ];",
+							"    const actualMsg = jsonData.errors.taskTitle;",
+							"    pm.expect(possibleMessages.some(msg => actualMsg.includes(msg)), `Actual message: ${actualMsg}`).to.be.true;",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"taskTitle\": \"\",\n  \"projectName\": \"{{projectName}}\",\n  \"employeeUsername\": \"employee1\",\n  \"date\": \"2025-10-03\",\n  \"hoursWorked\": {{randomHoursWorked}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs",
+					"host": [
+						"{{baseUrl}}work-logs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "NewWorkLog 400 missing field",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test that status code is 400 for invalid input",
+							"pm.test(\"Status code is 400 for invalid input\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// Test that response is valid JSON",
+							"let jsonData;",
+							"pm.test(\"Response is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        jsonData = pm.response.json();",
+							"    }).not.to.throw();",
+							"});",
+							"",
+							"// Test error structure",
+							"pm.test(\"Response has error structure\", function () {",
+							"    pm.expect(jsonData).to.have.property(\"error\");",
+							"    pm.expect(jsonData).to.have.property(\"errors\");",
+							"    pm.expect(jsonData).to.have.property(\"timestamp\");",
+							"    pm.expect(jsonData).to.have.property(\"status\");",
+							"    pm.expect(jsonData.status).to.eql(400);",
+							"});",
+							"",
+							"// Test specific validation error for date field",
+							"pm.test(\"Validation error for date is present and correct\", function () {",
+							"    pm.expect(jsonData.errors).to.have.property(\"date\");",
+							"    const possibleMessages = [",
+							"        \"must not be null\",",
+							"        \"must not be blank\",",
+							"        \"must be a valid date\"",
+							"    ];",
+							"    const actualMsg = jsonData.errors.date;",
+							"    pm.expect(possibleMessages.some(msg => actualMsg.includes(msg)), `Actual message: ${actualMsg}`).to.be.true;",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"taskTitle\": \"{{taskTitle}}\",\n    \"projectName\": \"{{projectName}}\",\n    \"employeeUsername\": \"employee1\",\n    \"hoursWorked\": {{randomHoursWorked}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs",
+					"host": [
+						"{{baseUrl}}work-logs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "NewWorkLog 400 invalid proj. name",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test that Content-Type header is present",
+							"pm.test(\"Content-Type is present\", function () {",
+							"    pm.response.to.have.header(\"Content-Type\");",
+							"});",
+							"",
+							"// Test that status code is 400 - Bad Request",
+							"pm.test(\"Status code is 400 - Bad Request\", function () {",
+							"    pm.expect(pm.response.code).to.eql(400);",
+							"});",
+							"",
+							"// Test that response is valid JSON",
+							"let response;",
+							"pm.test(\"Response is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        response = pm.response.json();",
+							"    }).not.to.throw();",
+							"});",
+							"",
+							"// Test error structure",
+							"pm.test(\"Response has error structure\", function () {",
+							"    pm.expect(response).to.have.property(\"error\");",
+							"    pm.expect(response).to.have.property(\"errors\");",
+							"    pm.expect(response).to.have.property(\"timestamp\");",
+							"    pm.expect(response).to.have.property(\"status\");",
+							"    pm.expect(response.status).to.eql(400);",
+							"});",
+							"",
+							"// Test specific validation error for projectName",
+							"pm.test(\"Validation error for projectName is present and correct\", function () {",
+							"    pm.expect(response.errors).to.have.property(\"projectName\");",
+							"    pm.expect(response.errors.projectName).to.eql(\"Project name must be alphanumeric\");",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"taskTitle\": \"{{taskTitle}}\",\n  \"projectName\": \"Alpha Project!\",\n  \"employeeUsername\": \"employee1\",\n  \"date\": \"2025-10-03\",\n  \"hoursWorked\": {{randomHoursWorked}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs",
+					"host": [
+						"{{baseUrl}}work-logs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "NewWorkLog 400 negative hours",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test: Check if the response status code is 400 - Bad Request.",
+							"pm.test(\"Status code is 400 - Bad Request\", function () {",
+							"    pm.expect(pm.response.code).to.eql(400);",
+							"});",
+							"",
+							"// Test: Check if the content-type is present",
+							"pm.test(\"Content-Type is present\", function () {",
+							"    pm.response.to.have.header(\"Content-Type\");",
+							"});",
+							"",
+							"// Test: Check if the response is valid JSON",
+							"let response;",
+							"pm.test(\"Response is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        response = pm.response.json();",
+							"    }).not.to.throw();",
+							"});",
+							"",
+							"if (pm.response.code === 400) {",
+							"    // Test: Check if the response contains the 'errors' object",
+							"    pm.test(\"Response errors contains 'hoursWorked' error [must be greater than 0]\", function () {",
+							"        pm.expect(response).to.have.property('errors');",
+							"        pm.expect(response.errors).to.have.property('hoursWorked');",
+							"        pm.expect(response.errors.hoursWorked).to.be.a('string').and.eql(\"must be greater than 0\");",
+							"    });",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"taskTitle\": \"{{taskTitle}}\",\n  \"projectName\": \"{{projectName}}\",\n  \"employeeUsername\": \"employee1\",\n  \"date\": \"2025-10-03\",\n  \"hoursWorked\": -2.0\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs",
+					"host": [
+						"{{baseUrl}}work-logs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "NewWorkLog 404 non existent project",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test: Check if the response status code is 404 - Not Found",
+							"pm.test(\"Status code is 404 - Not Found\", function () {",
+							"    pm.expect(pm.response.code).to.eql(404);",
+							"});",
+							"",
+							"// Test: Check if the Content-Type header is present",
+							"pm.test(\"Content-Type is present\", function () {",
+							"    pm.response.to.have.header(\"Content-Type\");",
+							"});",
+							"",
+							"// Test: Check if the response is valid JSON",
+							"let response;",
+							"pm.test(\"Response is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        response = pm.response.json();",
+							"    }).not.to.throw();",
+							"});",
+							"",
+							"// Test: Check error structure for 404",
+							"pm.test(\"404 response has error structure\", function () {",
+							"    pm.expect(response).to.have.property(\"error\");",
+							"    pm.expect(response).to.have.property(\"message\");",
+							"    pm.expect(response).to.have.property(\"timestamp\");",
+							"    pm.expect(response).to.have.property(\"status\");",
+							"    pm.expect(response.status).to.eql(404);",
+							"    pm.expect(response.message).to.match(/project.*not found/i);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"taskTitle\": \"{{taskTitle}}\",\n  \"projectName\": \"NonExistentProject\",\n  \"employeeUsername\": \"employee1\",\n  \"date\": \"2025-10-03\",\n  \"hoursWorked\": {{randomHoursWorked}}\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs",
+					"host": [
+						"{{baseUrl}}work-logs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAll",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test: Status code is 200",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.expect(pm.response.code).to.eql(200);",
+							"});",
+							"",
+							"// Test: Content-Type header is present and is application/json",
+							"pm.test(\"Content-Type is application/json\", function () {",
+							"    pm.response.to.have.header(\"Content-Type\");",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+							"});",
+							"",
+							"// Test: Response body is a non-empty array",
+							"pm.test(\"Response body is a non-empty array\", function () {",
+							"    var json = pm.response.json();",
+							"    pm.expect(json).to.be.an(\"array\");",
+							"    pm.expect(json.length).to.be.above(0);",
+							"});",
+							"",
+							"// Test: Each item in the array has required properties and correct types",
+							"pm.test(\"Each work log has required properties and correct types\", function () {",
+							"    var json = pm.response.json();",
+							"    json.forEach(function(item) {",
+							"        pm.expect(item).to.have.property(\"id\").that.is.a(\"string\");",
+							"        pm.expect(item).to.have.property(\"task\").that.is.an(\"object\");",
+							"        pm.expect(item).to.have.property(\"employee\").that.is.an(\"object\");",
+							"        pm.expect(item).to.have.property(\"date\").that.is.a(\"string\");",
+							"        pm.expect(item).to.have.property(\"hoursWorked\").that.is.a(\"number\");",
+							"    });",
+							"});",
+							"",
+							"// Test: Logical validation - hoursWorked should be greater than 0",
+							"pm.test(\"hoursWorked is greater than 0 for all work logs\", function () {",
+							"    var json = pm.response.json();",
+							"    json.forEach(function(item) {",
+							"        pm.expect(item.hoursWorked).to.be.above(0);",
+							"    });",
+							"});",
+							"",
+							"// Test: Each task object has expected properties",
+							"pm.test(\"Each task object has expected properties\", function () {",
+							"    var json = pm.response.json();",
+							"    json.forEach(function(item) {",
+							"        var task = item.task;",
+							"        pm.expect(task).to.have.property(\"id\").that.is.a(\"string\");",
+							"        pm.expect(task).to.have.property(\"title\").that.is.a(\"string\");",
+							"        pm.expect(task).to.have.property(\"estimatedHours\").that.is.a(\"number\");",
+							"        pm.expect(task).to.have.property(\"status\").that.is.a(\"string\");",
+							"        pm.expect(task).to.have.property(\"totalLoggedHours\").that.is.a(\"number\");",
+							"        pm.expect(task).to.have.property(\"project\").that.is.an(\"object\");",
+							"        pm.expect(task).to.have.property(\"assignedEmployee\").that.is.an(\"object\");",
+							"    });",
+							"});",
+							"",
+							"// Test: Each employee object has expected properties",
+							"pm.test(\"Each employee object has expected properties\", function () {",
+							"    var json = pm.response.json();",
+							"    json.forEach(function(item) {",
+							"        var employee = item.employee;",
+							"        pm.expect(employee).to.have.property(\"id\").that.is.a(\"string\");",
+							"        pm.expect(employee).to.have.property(\"username\").that.is.a(\"string\");",
+							"        pm.expect(employee).to.have.property(\"role\").that.is.a(\"string\");",
+							"    });",
+							"});",
+							"",
+							"// Test: Each project object inside task has expected properties",
+							"pm.test(\"Each project object inside task has expected properties\", function () {",
+							"    var json = pm.response.json();",
+							"    json.forEach(function(item) {",
+							"        var project = item.task.project;",
+							"        pm.expect(project).to.have.property(\"id\").that.is.a(\"string\");",
+							"        pm.expect(project).to.have.property(\"name\").that.is.a(\"string\");",
+							"        pm.expect(project).to.have.property(\"deadline\").that.is.a(\"string\");",
+							"        pm.expect(project).to.have.property(\"budget\").that.is.a(\"number\");",
+							"        pm.expect(project).to.have.property(\"hourlyRate\").that.is.a(\"number\");",
+							"        pm.expect(project).to.have.property(\"totalEstimatedHours\").that.is.a(\"number\");",
+							"        pm.expect(project).to.have.property(\"totalWorkedHours\").that.is.a(\"number\");",
+							"        pm.expect(project).to.have.property(\"manager\").that.is.an(\"object\");",
+							"        pm.expect(project).to.have.property(\"remainingBudget\").that.is.a(\"number\");",
+							"        pm.expect(project).to.have.property(\"overBudget\").that.is.a(\"boolean\");",
+							"    });",
+							"});",
+							"",
+							"// Test: Each manager object inside project has expected properties",
+							"pm.test(\"Each manager object inside project has expected properties\", function () {",
+							"    var json = pm.response.json();",
+							"    json.forEach(function(item) {",
+							"        var manager = item.task.project.manager;",
+							"        pm.expect(manager).to.have.property(\"id\").that.is.a(\"string\");",
+							"        pm.expect(manager).to.have.property(\"username\").that.is.a(\"string\");",
+							"        pm.expect(manager).to.have.property(\"role\").that.is.a(\"string\");",
+							"    });",
+							"});",
+							"",
+							"// Test: Each assignedEmployee object inside task has expected properties",
+							"pm.test(\"Each assignedEmployee object inside task has expected properties\", function () {",
+							"    var json = pm.response.json();",
+							"    json.forEach(function(item) {",
+							"        var assignedEmployee = item.task.assignedEmployee;",
+							"        pm.expect(assignedEmployee).to.have.property(\"id\").that.is.a(\"string\");",
+							"        pm.expect(assignedEmployee).to.have.property(\"username\").that.is.a(\"string\");",
+							"        pm.expect(assignedEmployee).to.have.property(\"role\").that.is.a(\"string\");",
+							"    });",
+							"});",
+							"",
+							"// Test: Dates are valid ISO strings",
+							"pm.test(\"date and deadline fields are valid ISO date strings\", function () {",
+							"    var json = pm.response.json();",
+							"    function isISODate(str) {",
+							"        return /^\\d{4}-\\d{2}-\\d{2}/.test(str);",
+							"    }",
+							"    json.forEach(function(item) {",
+							"        pm.expect(isISODate(item.date)).to.be.true;",
+							"        pm.expect(isISODate(item.task.project.deadline)).to.be.true;",
+							"    });",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs",
+					"host": [
+						"{{baseUrl}}work-logs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetById 200",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test that status code is 200",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"// Parse response JSON",
+							"let jsonData;",
+							"try {",
+							"    jsonData = pm.response.json();",
+							"} catch (e) {",
+							"    jsonData = null;",
+							"}",
+							"",
+							"pm.test(\"Response body is valid JSON\", function () {",
+							"    pm.expect(jsonData).to.be.an(\"object\");",
+							"});",
+							"",
+							"// Top-level fields",
+							"pm.test(\"Response has required top-level fields\", function () {",
+							"    pm.expect(jsonData).to.have.property(\"id\");",
+							"    pm.expect(jsonData).to.have.property(\"task\");",
+							"    pm.expect(jsonData).to.have.property(\"employee\");",
+							"    pm.expect(jsonData).to.have.property(\"date\");",
+							"    pm.expect(jsonData).to.have.property(\"hoursWorked\");",
+							"});",
+							"",
+							"// Nested fields: task",
+							"pm.test(\"Task object has required fields\", function () {",
+							"    pm.expect(jsonData.task).to.be.an(\"object\");",
+							"    pm.expect(jsonData.task).to.have.property(\"id\");",
+							"    pm.expect(jsonData.task).to.have.property(\"title\");",
+							"    pm.expect(jsonData.task).to.have.property(\"project\");",
+							"});",
+							"",
+							"// Nested fields: task.project",
+							"pm.test(\"Task.project object has required fields\", function () {",
+							"    pm.expect(jsonData.task.project).to.be.an(\"object\");",
+							"    pm.expect(jsonData.task.project).to.have.property(\"id\");",
+							"    pm.expect(jsonData.task.project).to.have.property(\"name\");",
+							"    pm.expect(jsonData.task.project).to.have.property(\"manager\");",
+							"});",
+							"",
+							"// Nested fields: task.project.manager",
+							"pm.test(\"Task.project.manager object has required fields\", function () {",
+							"    pm.expect(jsonData.task.project.manager).to.be.an(\"object\");",
+							"    pm.expect(jsonData.task.project.manager).to.have.property(\"id\");",
+							"});",
+							"",
+							"// Nested fields: employee",
+							"pm.test(\"Employee object has required fields\", function () {",
+							"    pm.expect(jsonData.employee).to.be.an(\"object\");",
+							"    pm.expect(jsonData.employee).to.have.property(\"id\");",
+							"});",
+							"",
+							"// Validate hoursWorked is a positive number",
+							"pm.test(\"hoursWorked is a positive number\", function () {",
+							"    pm.expect(jsonData.hoursWorked).to.be.a(\"number\");",
+							"    pm.expect(jsonData.hoursWorked).to.be.above(0);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs/{{newWorkLogId}}",
+					"host": [
+						"{{baseUrl}}work-logs"
+					],
+					"path": [
+						"{{newWorkLogId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetById 404",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test that status code is 404",
+							"pm.test(\"Status code is 404\", function () {",
+							"    pm.response.to.have.status(404);",
+							"});",
+							"",
+							"// Test that response body is valid JSON",
+							"pm.test(\"Response body is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        JSON.parse(pm.response.text());",
+							"    }).not.to.throw();",
+							"});",
+							"",
+							"// Parse response JSON",
+							"let jsonData;",
+							"try {",
+							"    jsonData = pm.response.json();",
+							"} catch (e) {",
+							"    jsonData = {};",
+							"}",
+							"",
+							"// Test that response contains required error fields",
+							"pm.test(\"Response contains required error fields\", function () {",
+							"    pm.expect(jsonData).to.have.property(\"error\");",
+							"    pm.expect(jsonData).to.have.property(\"message\");",
+							"    pm.expect(jsonData).to.have.property(\"timestamp\");",
+							"    pm.expect(jsonData).to.have.property(\"status\");",
+							"});",
+							"",
+							"// Test that 'error' field equals 'Not Found'",
+							"pm.test(\"'error' field equals 'Not Found'\", function () {",
+							"    pm.expect(jsonData.error).to.eql(\"Not Found\");",
+							"});",
+							"",
+							"// Test that 'message' field contains 'Work log not found'",
+							"pm.test(\"'message' field contains 'Work log not found'\", function () {",
+							"    pm.expect(jsonData.message).to.include(\"Work log not found\");",
+							"});",
+							"",
+							"// Test that 'status' field is 404",
+							"pm.test(\"'status' field is 404\", function () {",
+							"    pm.expect(jsonData.status).to.eql(404);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs/a1",
+					"host": [
+						"{{baseUrl}}work-logs"
+					],
+					"path": [
+						"a1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetByTaskId 200 by task id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test that status code is 200",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"// Test that response is valid JSON",
+							"let jsonData;",
+							"pm.test(\"Response is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        jsonData = pm.response.json();",
+							"    }).not.to.throw();",
+							"});",
+							"",
+							"// Test that response is an array",
+							"pm.test(\"Response is an array\", function () {",
+							"    pm.expect(Array.isArray(jsonData)).to.be.true;",
+							"});",
+							"",
+							"// Test each item in the array for required fields and nested fields",
+							"pm.test(\"Each work log item has required fields and valid nested structure\", function () {",
+							"    jsonData.forEach(function(item, idx) {",
+							"        pm.expect(item).to.have.property(\"id\");",
+							"        pm.expect(item).to.have.property(\"task\");",
+							"        pm.expect(item).to.have.property(\"employee\");",
+							"        pm.expect(item).to.have.property(\"date\");",
+							"        pm.expect(item).to.have.property(\"hoursWorked\");",
+							"        ",
+							"        // Validate nested task fields",
+							"        pm.expect(item.task).to.have.property(\"id\");",
+							"        pm.expect(item.task).to.have.property(\"title\");",
+							"        pm.expect(item.task).to.have.property(\"project\");",
+							"        pm.expect(item.task.project).to.have.property(\"id\");",
+							"        pm.expect(item.task.project).to.have.property(\"name\");",
+							"        pm.expect(item.task.project).to.have.property(\"manager\");",
+							"        pm.expect(item.task.project.manager).to.have.property(\"id\");",
+							"        ",
+							"        // Validate nested employee fields",
+							"        pm.expect(item.employee).to.have.property(\"id\");",
+							"        ",
+							"        // Validate hoursWorked is a positive number",
+							"        pm.expect(item.hoursWorked, `hoursWorked at index ${idx} should be a positive number`).to.be.a(\"number\");",
+							"        pm.expect(item.hoursWorked, `hoursWorked at index ${idx} should be > 0`).to.be.above(0);",
+							"    });",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}work-logs/task/{{newTaskId}}",
+					"host": [
+						"{{baseUrl}}work-logs"
+					],
+					"path": [
+						"task",
+						"{{newTaskId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetByTaskId 200 by task name and proj. name",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test that status code is 200",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"// Test that response is valid JSON",
+							"let jsonData;",
+							"pm.test(\"Response is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        jsonData = pm.response.json();",
+							"    }).not.to.throw();",
+							"});",
+							"",
+							"// Test that response is an array",
+							"pm.test(\"Response is an array\", function () {",
+							"    pm.expect(Array.isArray(jsonData)).to.be.true;",
+							"});",
+							"",
+							"// Test each item in the array for required fields and nested fields",
+							"pm.test(\"Each work log item has required fields and valid nested structure\", function () {",
+							"    jsonData.forEach(function(item, idx) {",
+							"        pm.expect(item).to.have.property(\"id\");",
+							"        pm.expect(item).to.have.property(\"task\");",
+							"        pm.expect(item).to.have.property(\"employee\");",
+							"        pm.expect(item).to.have.property(\"date\");",
+							"        pm.expect(item).to.have.property(\"hoursWorked\");",
+							"        ",
+							"        // Validate nested task fields",
+							"        pm.expect(item.task).to.have.property(\"id\");",
+							"        pm.expect(item.task).to.have.property(\"title\");",
+							"        pm.expect(item.task).to.have.property(\"project\");",
+							"        pm.expect(item.task.project).to.have.property(\"id\");",
+							"        pm.expect(item.task.project).to.have.property(\"name\");",
+							"        pm.expect(item.task.project).to.have.property(\"manager\");",
+							"        pm.expect(item.task.project.manager).to.have.property(\"id\");",
+							"        ",
+							"        // Validate nested employee fields",
+							"        pm.expect(item.employee).to.have.property(\"id\");",
+							"        ",
+							"        // Validate hoursWorked is a positive number",
+							"        pm.expect(item.hoursWorked, `hoursWorked at index ${idx} should be a positive number`).to.be.a(\"number\");",
+							"        pm.expect(item.hoursWorked, `hoursWorked at index ${idx} should be > 0`).to.be.above(0);",
+							"    });",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}work-logs/task/{{taskTitle}}?projectName={{projectName}}",
+					"host": [
+						"{{baseUrl}}work-logs"
+					],
+					"path": [
+						"task",
+						"{{taskTitle}}"
+					],
+					"query": [
+						{
+							"key": "projectName",
+							"value": "{{projectName}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetByTaskId 400 missing proj. name",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test that status code is 400",
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// Test that response body is valid JSON",
+							"let jsonData;",
+							"pm.test(\"Response body is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        jsonData = pm.response.json();",
+							"    }).to.not.throw();",
+							"});",
+							"",
+							"// Test that required error fields are present",
+							"pm.test(\"Response contains required error fields\", function () {",
+							"    pm.expect(jsonData).to.have.property(\"error\");",
+							"    pm.expect(jsonData).to.have.property(\"message\");",
+							"    pm.expect(jsonData).to.have.property(\"timestamp\");",
+							"    pm.expect(jsonData).to.have.property(\"status\");",
+							"});",
+							"",
+							"// Test that 'error' field equals 'Bad Request'",
+							"pm.test(\"'error' field equals 'Bad Request'\", function () {",
+							"    pm.expect(jsonData.error).to.eql(\"Bad Request\");",
+							"});",
+							"",
+							"// Test that 'message' field contains 'Project name is required'",
+							"pm.test(\"'message' field contains 'Project name is required'\", function () {",
+							"    pm.expect(jsonData.message).to.include(\"Project name is required\");",
+							"});",
+							"",
+							"// Test that 'status' field is 400",
+							"pm.test(\"'status' field is 400\", function () {",
+							"    pm.expect(jsonData.status).to.eql(400);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}work-logs/task/{{taskTitle}}",
+					"host": [
+						"{{baseUrl}}work-logs"
+					],
+					"path": [
+						"task",
+						"{{taskTitle}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetByTaskId 404",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test that the response status code is 404",
+							"pm.test(\"Status code is 404\", function () {",
+							"    pm.response.to.have.status(404);",
+							"});",
+							"",
+							"// Test that the response body is valid JSON",
+							"pm.test(\"Response body is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        pm.response.json();",
+							"    }).to.not.throw();",
+							"});",
+							"",
+							"// Parse the response JSON for further tests",
+							"let jsonData = {};",
+							"try {",
+							"    jsonData = pm.response.json();",
+							"} catch (e) {",
+							"    // If parsing fails, skip further tests",
+							"    jsonData = null;",
+							"}",
+							"",
+							"// Test that the response contains the expected error fields",
+							"pm.test(\"Response contains expected error fields\", function () {",
+							"    pm.expect(jsonData).to.be.an(\"object\");",
+							"    pm.expect(jsonData).to.have.property(\"error\");",
+							"    pm.expect(jsonData).to.have.property(\"message\");",
+							"    pm.expect(jsonData).to.have.property(\"timestamp\");",
+							"    pm.expect(jsonData).to.have.property(\"status\");",
+							"});",
+							"",
+							"// Test that the 'error' field equals 'Not Found'",
+							"pm.test(\"'error' field equals 'Not Found'\", function () {",
+							"    pm.expect(jsonData.error).to.eql(\"Not Found\");",
+							"});",
+							"",
+							"// Test that the 'message' field contains 'Work log not found' (case-insensitive)",
+							"pm.test(\"'message' field contains 'Work log not found'\", function () {",
+							"    pm.expect(jsonData.message).to.match(/work log not found/i);",
+							"});",
+							"",
+							"// Test that the 'status' field is 404",
+							"pm.test(\"'status' field is 404\", function () {",
+							"    pm.expect(jsonData.status).to.eql(404);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}work-logs/task5fffa5a8-0866-4701-b82d-98dcf95639aa",
+					"host": [
+						"{{baseUrl}}work-logs"
+					],
+					"path": [
+						"task5fffa5a8-0866-4701-b82d-98dcf95639aa"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UpdateWorkLog 200",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test: Check if the response status code is 200 - OK",
+							"pm.test(\"Status code is 200 - OK\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"// Test: Check if the Content-Type header is present",
+							"pm.test(\"Content-Type is present\", function () {",
+							"    pm.response.to.have.header(\"Content-Type\");",
+							"});",
+							"",
+							"// Test: Check if the response is valid JSON",
+							"let response;",
+							"pm.test(\"Response is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        response = pm.response.json();",
+							"    }).not.to.throw();",
+							"});",
+							"",
+							"// Test: Check for required top-level fields",
+							"pm.test(\"Response has required top-level fields\", function () {",
+							"    pm.expect(response).to.have.property(\"id\");",
+							"    pm.expect(response).to.have.property(\"task\");",
+							"    pm.expect(response).to.have.property(\"employee\");",
+							"    pm.expect(response).to.have.property(\"date\");",
+							"    pm.expect(response).to.have.property(\"hoursWorked\");",
+							"});",
+							"",
+							"// Test: Check nested fields in 'task'",
+							"pm.test(\"Task object has required nested fields\", function () {",
+							"    pm.expect(response.task).to.have.property(\"id\");",
+							"    pm.expect(response.task).to.have.property(\"title\");",
+							"    pm.expect(response.task).to.have.property(\"estimatedHours\");",
+							"    pm.expect(response.task).to.have.property(\"status\");",
+							"    pm.expect(response.task).to.have.property(\"totalLoggedHours\");",
+							"    pm.expect(response.task).to.have.property(\"project\");",
+							"    pm.expect(response.task.project).to.have.property(\"id\");",
+							"    pm.expect(response.task.project).to.have.property(\"name\");",
+							"    pm.expect(response.task.project).to.have.property(\"deadline\");",
+							"    pm.expect(response.task.project).to.have.property(\"budget\");",
+							"    pm.expect(response.task.project).to.have.property(\"hourlyRate\");",
+							"    pm.expect(response.task.project).to.have.property(\"totalEstimatedHours\");",
+							"    pm.expect(response.task.project).to.have.property(\"totalWorkedHours\");",
+							"    pm.expect(response.task.project).to.have.property(\"manager\");",
+							"    pm.expect(response.task.project.manager).to.have.property(\"id\");",
+							"    pm.expect(response.task.project.manager).to.have.property(\"username\");",
+							"    pm.expect(response.task.project.manager).to.have.property(\"role\");",
+							"    pm.expect(response.task.project).to.have.property(\"remainingBudget\");",
+							"    pm.expect(response.task.project).to.have.property(\"overBudget\");",
+							"    pm.expect(response.task).to.have.property(\"assignedEmployee\");",
+							"    pm.expect(response.task.assignedEmployee).to.have.property(\"id\");",
+							"    pm.expect(response.task.assignedEmployee).to.have.property(\"username\");",
+							"    pm.expect(response.task.assignedEmployee).to.have.property(\"role\");",
+							"});",
+							"",
+							"// Test: Check nested fields in 'employee'",
+							"pm.test(\"Employee object has required nested fields\", function () {",
+							"    pm.expect(response.employee).to.have.property(\"id\");",
+							"    pm.expect(response.employee).to.have.property(\"username\");",
+							"    pm.expect(response.employee).to.have.property(\"role\");",
+							"});",
+							"",
+							"// Test: Check that hoursWorked is a positive number",
+							"pm.test(\"hoursWorked is a positive number\", function () {",
+							"    pm.expect(response.hoursWorked).to.be.a(\"number\");",
+							"    pm.expect(response.hoursWorked).to.be.above(0);",
+							"});",
+							"",
+							"// Test: Validate that date and hoursWorked were updated to new values",
+							"pm.test(\"date and hoursWorked were updated to new values\", function () {",
+							"    const expectedDate = \"2025-10-04\";",
+							"    const expectedHours = 10;",
+							"    pm.expect(response.date, `Expected date to be ${expectedDate}, got ${response.date}`).to.eql(expectedDate);",
+							"    pm.expect(response.hoursWorked, `Expected hoursWorked to be ${expectedHours}, got ${response.hoursWorked}`).to.eql(expectedHours);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"taskTitle\": \"{{taskTitle}}\",\n  \"projectName\": \"{{projectName}}\",\n  \"employeeUsername\": \"employee1\",\n  \"date\": \"2025-10-04\",\n  \"hoursWorked\": 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs/{{newWorkLogId}}",
+					"host": [
+						"{{baseUrl}}work-logs"
+					],
+					"path": [
+						"{{newWorkLogId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UpdateWorkLog 400 blank field",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test: Check if the response status code is 400 - Bad Request",
+							"pm.test(\"Status code is 400 - Bad Request\", function () {",
+							"    pm.expect(pm.response.code).to.eql(400);",
+							"});",
+							"",
+							"// Test: Check if the Content-Type header is present",
+							"pm.test(\"Content-Type is present\", function () {",
+							"    pm.response.to.have.header(\"Content-Type\");",
+							"});",
+							"",
+							"// Test: Check if the response is valid JSON",
+							"let response;",
+							"pm.test(\"Response is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        response = pm.response.json();",
+							"    }).not.to.throw();",
+							"});",
+							"",
+							"// Test: Check error structure for 400",
+							"pm.test(\"400 response has error structure\", function () {",
+							"    pm.expect(response).to.have.property(\"error\");",
+							"    pm.expect(response).to.have.property(\"errors\");",
+							"    pm.expect(response).to.have.property(\"timestamp\");",
+							"    pm.expect(response).to.have.property(\"status\");",
+							"    pm.expect(response.status).to.eql(400);",
+							"});",
+							"",
+							"// Test: Check specific validation error for taskTitle",
+							"pm.test(\"Validation error for taskTitle is present and correct\", function () {",
+							"    pm.expect(response.errors).to.have.property(\"taskTitle\");",
+							"    const possibleMessages = [",
+							"        \"Task title must be alphanumeric\",",
+							"        \"size must be between 3 and 120\",",
+							"        \"must not be blank\"",
+							"    ];",
+							"    const actualMsg = response.errors.taskTitle;",
+							"    pm.expect(possibleMessages.some(msg => actualMsg.includes(msg)), `Actual message: ${actualMsg}`).to.be.true;",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"taskTitle\": \"\",\n  \"projectName\": \"{{projectName}}\",\n  \"employeeUsername\": \"employee1\",\n  \"date\": \"2025-10-03\",\n  \"hoursWorked\": 6.0\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs/{{newWorkLogId}}",
+					"host": [
+						"{{baseUrl}}work-logs"
+					],
+					"path": [
+						"{{newWorkLogId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UpdateWorkLog 400 missing field",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test: Check if the response status code is 400 - Bad Request",
+							"pm.test(\"Status code is 400 - Bad Request\", function () {",
+							"    pm.expect(pm.response.code).to.eql(400);",
+							"});",
+							"",
+							"// Test: Check if the Content-Type header is present",
+							"pm.test(\"Content-Type is present\", function () {",
+							"    pm.response.to.have.header(\"Content-Type\");",
+							"});",
+							"",
+							"// Test: Check if the response is valid JSON",
+							"let response;",
+							"pm.test(\"Response is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        response = pm.response.json();",
+							"    }).not.to.throw();",
+							"});",
+							"",
+							"// Test: Check error structure for 400",
+							"pm.test(\"400 response has error structure\", function () {",
+							"    pm.expect(response).to.have.property(\"error\");",
+							"    pm.expect(response).to.have.property(\"errors\");",
+							"    pm.expect(response).to.have.property(\"timestamp\");",
+							"    pm.expect(response).to.have.property(\"status\");",
+							"    pm.expect(response.status).to.eql(400);",
+							"});",
+							"",
+							"// Test: Check specific validation error for date",
+							"pm.test(\"Validation error for date is present and correct\", function () {",
+							"    pm.expect(response.errors).to.have.property(\"date\");",
+							"    pm.expect(response.errors.date).to.be.eql(\"must not be null\");",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"taskTitle\": \"{{taskTitle}}\",\n    \"projectName\": \"{{projectName}}\",\n    \"employeeUsername\": \"employee1\",\n    \"hoursWorked\": 6.0\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs/{{newWorkLogId}}",
+					"host": [
+						"{{baseUrl}}work-logs"
+					],
+					"path": [
+						"{{newWorkLogId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UpdateWorkLog 400 invalid proj. name",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test: Check if the response status code is 400 - Bad Request",
+							"pm.test(\"Status code is 400 - Bad Request\", function () {",
+							"    pm.expect(pm.response.code).to.eql(400);",
+							"});",
+							"",
+							"// Test: Check if the Content-Type header is present",
+							"pm.test(\"Content-Type is present\", function () {",
+							"    pm.response.to.have.header(\"Content-Type\");",
+							"});",
+							"",
+							"// Test: Check if the response is valid JSON",
+							"let response;",
+							"pm.test(\"Response is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        response = pm.response.json();",
+							"    }).not.to.throw();",
+							"});",
+							"",
+							"// Test: Check error structure for 400",
+							"pm.test(\"400 response has error structure\", function () {",
+							"    pm.expect(response).to.have.property(\"error\");",
+							"    pm.expect(response).to.have.property(\"errors\");",
+							"    pm.expect(response).to.have.property(\"timestamp\");",
+							"    pm.expect(response).to.have.property(\"status\");",
+							"    pm.expect(response.status).to.eql(400);",
+							"});",
+							"",
+							"// Test: Check specific validation error for projectName",
+							"pm.test(\"Validation error for projectName is present and correct\", function () {",
+							"    pm.expect(response.errors).to.have.property(\"projectName\");",
+							"    pm.expect(response.errors.projectName).to.eql(\"Project name must be alphanumeric\");",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"taskTitle\": \"{{taskTitle}}\",\n  \"projectName\": \"Alpha Project!\",\n  \"employeeUsername\": \"employee1\",\n  \"date\": \"2025-10-03\",\n  \"hoursWorked\": 6.0\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs/{{newWorkLogId}}",
+					"host": [
+						"{{baseUrl}}work-logs"
+					],
+					"path": [
+						"{{newWorkLogId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UpdateWorkLog 400 negative hours",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test: Check if the response status code is 400 - Bad Request",
+							"pm.test(\"Status code is 400 - Bad Request\", function () {",
+							"    pm.expect(pm.response.code).to.eql(400);",
+							"});",
+							"",
+							"// Test: Check if the Content-Type header is present",
+							"pm.test(\"Content-Type is present\", function () {",
+							"    pm.response.to.have.header(\"Content-Type\");",
+							"});",
+							"",
+							"// Test: Check if the response is valid JSON",
+							"let response;",
+							"pm.test(\"Response is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        response = pm.response.json();",
+							"    }).not.to.throw();",
+							"});",
+							"",
+							"// Test: Check error structure for 400",
+							"pm.test(\"400 response has error structure\", function () {",
+							"    pm.expect(response).to.have.property(\"error\");",
+							"    pm.expect(response).to.have.property(\"errors\");",
+							"    pm.expect(response).to.have.property(\"timestamp\");",
+							"    pm.expect(response).to.have.property(\"status\");",
+							"    pm.expect(response.status).to.eql(400);",
+							"});",
+							"",
+							"// Test: Check specific validation error for hoursWorked",
+							"pm.test(\"Validation error for hoursWorked is present and correct\", function () {",
+							"    pm.expect(response.errors).to.have.property(\"hoursWorked\");",
+							"    pm.expect(response.errors.hoursWorked).to.eql(\"must be greater than 0\");",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"taskTitle\": \"{{taskTitle}}\",\n  \"projectName\": \"{{projectName}}\",\n  \"employeeUsername\": \"employee1\",\n  \"date\": \"2025-10-03\",\n  \"hoursWorked\": -2.0\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs/{{newWorkLogId}}",
+					"host": [
+						"{{baseUrl}}work-logs"
+					],
+					"path": [
+						"{{newWorkLogId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UpdateWorkLog 404",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test: Check if the response status code is 404 - Not Found",
+							"pm.test(\"Status code is 404 - Not Found\", function () {",
+							"    pm.expect(pm.response.code).to.eql(404);",
+							"});",
+							"",
+							"// Test: Check if the Content-Type header is present",
+							"pm.test(\"Content-Type is present\", function () {",
+							"    pm.response.to.have.header(\"Content-Type\");",
+							"});",
+							"",
+							"// Test: Check if the response is valid JSON",
+							"let response;",
+							"pm.test(\"Response is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        response = pm.response.json();",
+							"    }).not.to.throw();",
+							"});",
+							"",
+							"// Test: Check error structure for 404",
+							"pm.test(\"404 response has error structure\", function () {",
+							"    pm.expect(response).to.have.property(\"error\");",
+							"    pm.expect(response).to.have.property(\"message\");",
+							"    pm.expect(response).to.have.property(\"timestamp\");",
+							"    pm.expect(response).to.have.property(\"status\");",
+							"    pm.expect(response.status).to.eql(404);",
+							"    pm.expect(response.message).to.match(/work log.*not found/i);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"taskTitle\": \"{{taskTitle}}\",\n  \"projectName\": \"{{projectName}}\",\n  \"employeeUsername\": \"employee1\",\n  \"date\": \"2025-10-03\",\n  \"hoursWorked\": 6.0\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs/f59875bc-1700-4a1e-bfff-5246c9a20aaaa",
+					"host": [
+						"{{baseUrl}}work-logs"
+					],
+					"path": [
+						"f59875bc-1700-4a1e-bfff-5246c9a20aaaa"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request 204",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test that status code is 200 or 204 for successful DELETE",
+							"pm.test(\"Status code is 200 or 204\", function () {",
+							"    pm.expect([200, 204]).to.include(pm.response.code);",
+							"});",
+							"",
+							"// Test that response body is empty for 204",
+							"if (pm.response.code === 204) {",
+							"    pm.test(\"Response body is empty for 204\", function () {",
+							"        pm.expect(pm.response.text()).to.be.oneOf([\"\", null]);",
+							"    });",
+							"}",
+							"",
+							"// Test that response is valid JSON for 200",
+							"if (pm.response.code === 200) {",
+							"    pm.test(\"Response is valid JSON for 200\", function () {",
+							"        pm.expect(function () {",
+							"            pm.response.json();",
+							"        }).not.to.throw();",
+							"    });",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"taskTitle\": \"{{taskTitle}}\",\n  \"projectName\": \"AlphaProject\",\n  \"employeeUsername\": \"employee1\",\n  \"date\": \"2025-10-03\",\n  \"hoursWorked\": {{randomHoursWorked}}\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs/{{newWorkLogId}}",
+					"host": [
+						"{{baseUrl}}work-logs"
+					],
+					"path": [
+						"{{newWorkLogId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "LoginEmployee1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// parse the response body as JSON\r",
+							"var response = pm.response.json();\r",
+							"\r",
+							"// store the accessToken in an environment variable\r",
+							"pm.environment.set(\"employeeAccessToken\", response.accessToken);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n \"username\": \"{{employee1User}}\",\r\n \"password\": \"{{employee1Password}}\"   \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}auth/login",
+					"host": [
+						"{{baseUrl}}auth"
+					],
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request 403 - Employee1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Assert expected status code",
+							"pm.test(\"Status code is 403 (forbidden)\", function () {",
+							"        pm.expect(pm.response.code).to.eql(403);",
+							"});",
+							"",
+							"// 2. The response body is valid JSON",
+							"let jsonData;",
+							"pm.test(\"Response body is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        jsonData = pm.response.json();",
+							"    }).to.not.throw();",
+							"});",
+							"",
+							"// 3. If 403, validate error response schema (error:string, message:string, timestamp:string, status:number)",
+							"if (pm.response.code === 403) {",
+							"    pm.test(\"403 Forbidden response has correct error schema\", function () {",
+							"        pm.expect(jsonData).to.have.property(\"error\").that.is.a(\"string\");",
+							"        pm.expect(jsonData).to.have.property(\"message\").that.is.a(\"string\");",
+							"        pm.expect(jsonData).to.have.property(\"timestamp\").that.is.a(\"string\");",
+							"        pm.expect(jsonData).to.have.property(\"status\").that.is.a(\"number\");",
+							"    });",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{employeeAccessToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"taskTitle\": \"{{taskTitle}}\",\n  \"projectName\": \"AlphaProject\",\n  \"employeeUsername\": \"employee1\",\n  \"date\": \"2025-10-03\",\n  \"hoursWorked\": {{randomHoursWorked}}\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs/{{newWorkLogId}}",
+					"host": [
+						"{{baseUrl}}work-logs"
+					],
+					"path": [
+						"{{newWorkLogId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request 404",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test that status code is 200 or 204 for successful DELETE, or 404 for not found",
+							"pm.test(\"Status code is 200, 204, or 404\", function () {",
+							"    pm.expect([200, 204, 404]).to.include(pm.response.code);",
+							"});",
+							"",
+							"// Test that response body is empty for 204",
+							"if (pm.response.code === 204) {",
+							"    pm.test(\"Response body is empty for 204\", function () {",
+							"        pm.expect(pm.response.text()).to.be.oneOf([\"\", null]);",
+							"    });",
+							"}",
+							"",
+							"// Test that response is valid JSON for 200 or 404",
+							"if (pm.response.code === 200 || pm.response.code === 404) {",
+							"    pm.test(\"Response is valid JSON for 200 or 404\", function () {",
+							"        pm.expect(function () {",
+							"            pm.response.json();",
+							"        }).not.to.throw();",
+							"    });",
+							"}",
+							"",
+							"// Test error structure for 404",
+							"if (pm.response.code === 404) {",
+							"    pm.test(\"404 response has error structure\", function () {",
+							"        var json = pm.response.json();",
+							"        pm.expect(json).to.have.property(\"error\");",
+							"        pm.expect(json).to.have.property(\"message\");",
+							"        pm.expect(json).to.have.property(\"timestamp\");",
+							"        pm.expect(json).to.have.property(\"status\");",
+							"        pm.expect(json.status).to.eql(404);",
+							"    });",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"taskTitle\": \"{{taskTitle}}\",\n  \"projectName\": \"AlphaProject\",\n  \"employeeUsername\": \"employee1\",\n  \"date\": \"2025-10-03\",\n  \"hoursWorked\": {{randomHoursWorked}}\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}work-logs/8f47e266-cdf6-49f4-bb38-a9c21d9846mm",
+					"host": [
+						"{{baseUrl}}work-logs"
+					],
+					"path": [
+						"8f47e266-cdf6-49f4-bb38-a9c21d9846mm"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{accessToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					"// useful vars",
+					"let projName = pm.collectionVariables.get(\"projectName\");",
+					"let taskTitle = pm.collectionVariables.get(\"taskTitle\");",
+					"",
+					"// Check if project name is null or undefined and set it to a default value",
+					"if(projName === null || projName === undefined || projName === \"\") {",
+					"    pm.collectionVariables.set(\"projectName\", \"AlphaProject\");",
+					"}",
+					"",
+					"// Check if task title is null or undefined and set it to a default value",
+					"if(taskTitle === null || taskTitle === undefined || taskTitle === \"\") {",
+					"    pm.collectionVariables.set(\"taskTitle\", \"DesignPhase\");",
+					"}",
+					"",
+					"",
+					"// util",
+					"let randomInt = Math.floor(Math.random() * 8) + 1;",
+					"pm.collectionVariables.set(\"randomHoursWorked\", randomInt);"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "randomHoursWorked",
+			"value": "6"
+		},
+		{
+			"key": "taskTitle",
+			"value": "Sleekbypassing"
+		},
+		{
+			"key": "projectName",
+			"value": "AlphaProject"
+		},
+		{
+			"key": "newProjectId",
+			"value": ""
+		},
+		{
+			"key": "newTaskId",
+			"value": ""
+		},
+		{
+			"key": "newWorkLogId",
+			"value": ""
+		},
+		{
+			"key": "userId",
+			"value": ""
+		}
+	]
+}

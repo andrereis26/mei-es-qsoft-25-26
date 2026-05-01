@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaskMapper.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.mapper</a> &gt; <span class="el_source">TaskMapper.java</span></div><h1>TaskMapper.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.mapper;
+
+import com.example.projectmanagement.dto.response.ProjectResponse;
+import com.example.projectmanagement.dto.response.TaskResponse;
+import com.example.projectmanagement.dto.response.UserResponse;
+import com.example.projectmanagement.model.Task;
+import org.springframework.stereotype.Component;
+
+@Component
+public class TaskMapper {
+
+    private final ProjectMapper projectMapper;
+    private final UserMapper userMapper;
+
+<span class="fc" id="L15">    public TaskMapper(ProjectMapper projectMapper, UserMapper userMapper) {</span>
+<span class="fc" id="L16">        this.projectMapper = projectMapper;</span>
+<span class="fc" id="L17">        this.userMapper = userMapper;</span>
+<span class="fc" id="L18">    }</span>
+
+    public TaskResponse toResponse(Task task) {
+<span class="pc bpc" id="L21" title="1 of 2 branches missed.">        if (task == null) {</span>
+<span class="nc" id="L22">            return null;</span>
+        }
+<span class="fc" id="L24">        ProjectResponse projectResponse = projectMapper.toResponse(task.getProject(), null);</span>
+<span class="fc" id="L25">        UserResponse employeeResponse = userMapper.toResponse(task.getAssignedEmployee());</span>
+<span class="fc" id="L26">        return new TaskResponse(</span>
+<span class="fc" id="L27">                task.getPublicId(),</span>
+<span class="fc" id="L28">                task.getTitle(),</span>
+<span class="fc" id="L29">                task.getEstimatedHours(),</span>
+<span class="fc" id="L30">                task.getStatus(),</span>
+<span class="fc" id="L31">                task.getTotalLoggedHours(),</span>
+                projectResponse,
+                employeeResponse
+        );
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

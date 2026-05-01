@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Modify foreign key constraint to add ON DELETE CASCADE for WorkLog -> Task relationship.
+        This ensures that when a Task is deleted, all associated WorkLogs are automatically deleted.
+    -->
+    <changeSet id="20251120234100-1" author="jhipster">
+        <!-- Drop the existing foreign key constraint -->
+        <dropForeignKeyConstraint baseTableName="work_log"
+                                  constraintName="fk_work_log__task_id"/>
+
+        <!-- Re-create the foreign key constraint with ON DELETE CASCADE -->
+        <addForeignKeyConstraint baseColumnNames="task_id"
+                                 baseTableName="work_log"
+                                 constraintName="fk_work_log__task_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="task"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+</databaseChangeLog>
+

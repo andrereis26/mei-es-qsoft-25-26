@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Task.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.model</a> &gt; <span class="el_source">Task.java</span></div><h1>Task.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.model;
+
+import com.example.projectmanagement.model.enums.TaskStatus;
+import jakarta.persistence.*;
+
+import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.Set;
+
+@Entity
+@Table(name = &quot;tasks&quot;)
+public class Task {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = &quot;public_id&quot;, nullable = false, unique = true, updatable = false)
+    private String publicId;
+
+    @Column(nullable = false, length = 120)
+    private String title;
+
+    @Column(name = &quot;estimated_hours&quot;, nullable = false, precision = 10, scale = 2)
+    private BigDecimal estimatedHours;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private TaskStatus status;
+
+    @Column(name = &quot;total_logged_hours&quot;, nullable = false, precision = 10, scale = 2)
+    private BigDecimal totalLoggedHours;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;project_id&quot;)
+    private Project project;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;assigned_employee_id&quot;)
+    private User assignedEmployee;
+
+<span class="fc" id="L42">    @OneToMany(mappedBy = &quot;task&quot;, cascade = CascadeType.ALL, orphanRemoval = true)</span>
+    private Set&lt;WorkLog&gt; workLogs = new HashSet&lt;&gt;();
+
+<span class="fc" id="L45">    protected Task() {</span>
+<span class="fc" id="L46">    }</span>
+
+    public Task(Long id,
+                String publicId,
+                String title,
+                BigDecimal estimatedHours,
+                TaskStatus status,
+                BigDecimal totalLoggedHours,
+                Project project,
+<span class="fc" id="L55">                User assignedEmployee) {</span>
+<span class="fc" id="L56">        this.id = id;</span>
+<span class="fc" id="L57">        this.publicId = publicId;</span>
+<span class="fc" id="L58">        this.title = title;</span>
+<span class="fc" id="L59">        this.estimatedHours = estimatedHours;</span>
+<span class="fc" id="L60">        this.status = status;</span>
+<span class="fc" id="L61">        this.totalLoggedHours = totalLoggedHours;</span>
+<span class="fc" id="L62">        this.project = project;</span>
+<span class="fc" id="L63">        this.assignedEmployee = assignedEmployee;</span>
+<span class="fc" id="L64">    }</span>
+
+    public Long getId() {
+<span class="nc" id="L67">        return id;</span>
+    }
+
+    public void setId(Long id) {
+<span class="nc" id="L71">        this.id = id;</span>
+<span class="nc" id="L72">    }</span>
+
+    public String getPublicId() {
+<span class="fc" id="L75">        return publicId;</span>
+    }
+
+    public void setPublicId(String publicId) {
+<span class="nc" id="L79">        this.publicId = publicId;</span>
+<span class="nc" id="L80">    }</span>
+
+    public String getTitle() {
+<span class="fc" id="L83">        return title;</span>
+    }
+
+    public void setTitle(String title) {
+<span class="fc" id="L87">        this.title = title;</span>
+<span class="fc" id="L88">    }</span>
+
+    public BigDecimal getEstimatedHours() {
+<span class="fc" id="L91">        return estimatedHours;</span>
+    }
+
+    public void setEstimatedHours(BigDecimal estimatedHours) {
+<span class="fc" id="L95">        this.estimatedHours = estimatedHours;</span>
+<span class="fc" id="L96">    }</span>
+
+    public TaskStatus getStatus() {
+<span class="fc" id="L99">        return status;</span>
+    }
+
+    public void setStatus(TaskStatus status) {
+<span class="fc" id="L103">        this.status = status;</span>
+<span class="fc" id="L104">    }</span>
+
+    public BigDecimal getTotalLoggedHours() {
+<span class="fc" id="L107">        return totalLoggedHours;</span>
+    }
+
+    public void setTotalLoggedHours(BigDecimal totalLoggedHours) {
+<span class="fc" id="L111">        this.totalLoggedHours = totalLoggedHours;</span>
+<span class="fc" id="L112">    }</span>
+
+    public Project getProject() {
+<span class="fc" id="L115">        return project;</span>
+    }
+
+    public void setProject(Project project) {
+<span class="fc" id="L119">        this.project = project;</span>
+<span class="fc" id="L120">    }</span>
+
+    public User getAssignedEmployee() {
+<span class="fc" id="L123">        return assignedEmployee;</span>
+    }
+
+    public void setAssignedEmployee(User assignedEmployee) {
+<span class="fc" id="L127">        this.assignedEmployee = assignedEmployee;</span>
+<span class="fc" id="L128">    }</span>
+
+    public Set&lt;WorkLog&gt; getWorkLogs() {
+<span class="nc" id="L131">        return workLogs;</span>
+    }
+
+    public void setWorkLogs(Set&lt;WorkLog&gt; workLogs) {
+<span class="nc" id="L135">        this.workLogs = workLogs;</span>
+<span class="nc" id="L136">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProjectResponse.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.dto.response</a> &gt; <span class="el_source">ProjectResponse.java</span></div><h1>ProjectResponse.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.dto.response;
+
+import com.example.projectmanagement.dto.response.UserResponse;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+@Schema(description = &quot;Project representation returned by the API&quot;)
+public class ProjectResponse {
+
+    @Schema(description = &quot;Public identifier of the project&quot;, example = &quot;PRJ-6c2d1f93&quot;)
+    private String id;
+
+    @Schema(description = &quot;Project name&quot;, example = &quot;AlphaProject&quot;)
+    private String name;
+
+    @Schema(description = &quot;Deadline for the project&quot;, example = &quot;2026-01-15&quot;)
+    private LocalDate deadline;
+
+    @Schema(description = &quot;Total allocated budget&quot;, example = &quot;75000.00&quot;)
+    private BigDecimal budget;
+
+    @Schema(description = &quot;Hourly rate used for cost calculations&quot;, example = &quot;80.00&quot;)
+    private BigDecimal hourlyRate;
+
+    @Schema(description = &quot;Estimated hours to complete the project&quot;, example = &quot;500.0&quot;)
+    private BigDecimal totalEstimatedHours;
+
+    @Schema(description = &quot;Hours logged across all tasks&quot;, example = &quot;120.0&quot;)
+    private BigDecimal totalWorkedHours;
+
+    @Schema(description = &quot;Manager responsible for the project&quot;)
+    private UserResponse manager;
+
+    @Schema(description = &quot;Remaining budget based on work logs&quot;, example = &quot;64200.00&quot;)
+    private BigDecimal remainingBudget;
+
+    @Schema(description = &quot;Indicates whether the project exceeded its allocated budget&quot;, example = &quot;false&quot;)
+    private boolean overBudget;
+
+<span class="nc" id="L42">    public ProjectResponse() {</span>
+<span class="nc" id="L43">    }</span>
+
+    public ProjectResponse(String id,
+                           String name,
+                           LocalDate deadline,
+                           BigDecimal budget,
+                           BigDecimal hourlyRate,
+                           BigDecimal totalEstimatedHours,
+                           BigDecimal totalWorkedHours,
+                           UserResponse manager,
+                           BigDecimal remainingBudget,
+<span class="fc" id="L54">                           boolean overBudget) {</span>
+<span class="fc" id="L55">        this.id = id;</span>
+<span class="fc" id="L56">        this.name = name;</span>
+<span class="fc" id="L57">        this.deadline = deadline;</span>
+<span class="fc" id="L58">        this.budget = budget;</span>
+<span class="fc" id="L59">        this.hourlyRate = hourlyRate;</span>
+<span class="fc" id="L60">        this.totalEstimatedHours = totalEstimatedHours;</span>
+<span class="fc" id="L61">        this.totalWorkedHours = totalWorkedHours;</span>
+<span class="fc" id="L62">        this.manager = manager;</span>
+<span class="fc" id="L63">        this.remainingBudget = remainingBudget;</span>
+<span class="fc" id="L64">        this.overBudget = overBudget;</span>
+<span class="fc" id="L65">    }</span>
+
+    public String getId() {
+<span class="fc" id="L68">        return id;</span>
+    }
+
+    public void setId(String id) {
+<span class="nc" id="L72">        this.id = id;</span>
+<span class="nc" id="L73">    }</span>
+
+    public String getName() {
+<span class="fc" id="L76">        return name;</span>
+    }
+
+    public void setName(String name) {
+<span class="nc" id="L80">        this.name = name;</span>
+<span class="nc" id="L81">    }</span>
+
+    public LocalDate getDeadline() {
+<span class="nc" id="L84">        return deadline;</span>
+    }
+
+    public void setDeadline(LocalDate deadline) {
+<span class="nc" id="L88">        this.deadline = deadline;</span>
+<span class="nc" id="L89">    }</span>
+
+    public BigDecimal getBudget() {
+<span class="nc" id="L92">        return budget;</span>
+    }
+
+    public void setBudget(BigDecimal budget) {
+<span class="nc" id="L96">        this.budget = budget;</span>
+<span class="nc" id="L97">    }</span>
+
+    public BigDecimal getHourlyRate() {
+<span class="nc" id="L100">        return hourlyRate;</span>
+    }
+
+    public void setHourlyRate(BigDecimal hourlyRate) {
+<span class="nc" id="L104">        this.hourlyRate = hourlyRate;</span>
+<span class="nc" id="L105">    }</span>
+
+    public BigDecimal getTotalEstimatedHours() {
+<span class="nc" id="L108">        return totalEstimatedHours;</span>
+    }
+
+    public void setTotalEstimatedHours(BigDecimal totalEstimatedHours) {
+<span class="nc" id="L112">        this.totalEstimatedHours = totalEstimatedHours;</span>
+<span class="nc" id="L113">    }</span>
+
+    public BigDecimal getTotalWorkedHours() {
+<span class="nc" id="L116">        return totalWorkedHours;</span>
+    }
+
+    public void setTotalWorkedHours(BigDecimal totalWorkedHours) {
+<span class="nc" id="L120">        this.totalWorkedHours = totalWorkedHours;</span>
+<span class="nc" id="L121">    }</span>
+
+    public UserResponse getManager() {
+<span class="nc" id="L124">        return manager;</span>
+    }
+
+    public void setManager(UserResponse manager) {
+<span class="nc" id="L128">        this.manager = manager;</span>
+<span class="nc" id="L129">    }</span>
+
+    public BigDecimal getRemainingBudget() {
+<span class="nc" id="L132">        return remainingBudget;</span>
+    }
+
+    public void setRemainingBudget(BigDecimal remainingBudget) {
+<span class="nc" id="L136">        this.remainingBudget = remainingBudget;</span>
+<span class="nc" id="L137">    }</span>
+
+    public boolean isOverBudget() {
+<span class="nc" id="L140">        return overBudget;</span>
+    }
+
+    public void setOverBudget(boolean overBudget) {
+<span class="nc" id="L144">        this.overBudget = overBudget;</span>
+<span class="nc" id="L145">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

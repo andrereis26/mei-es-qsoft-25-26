@@ -1,0 +1,2 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1762538633784,578,HTTP Login Request,200,,setUp Thread Group [Login] 1-1,text,true,,625,247,1,1,http://localhost:8080/api/auth/login,574,0,30

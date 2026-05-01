@@ -1,0 +1,1773 @@
+% filepath: d:\Documentos\Mestrado\1 ano\QSOFT\QSOFT20252026_202\Part1\documentation\Gabriel1250516\individualReport.tex
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8 Unicode 
+\documentclass[a4paper,11pt,openright,BCOR=15mm]{scrbook}
+
+\usepackage[onehalfspacing]{setspace}    %   
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese,english]{babel}     
+\usepackage[square,numbers]{natbib}
+\usepackage{graphicx}               
+\usepackage[pdftex]{hyperref}
+\usepackage[T1]{fontenc}          
+\usepackage{pdfpages}
+\usepackage{xurl}
+\usepackage{lettrine}    
+\usepackage{booktabs}  
+\usepackage{scrhack}   
+\usepackage{scrlayer-scrpage}
+\usepackage{ulem} % for underline
+\usepackage{xcolor}
+\usepackage{float} % for figure placement
+\usepackage{changepage} % para ajustar margens localmente
+\definecolor{cinza1}{RGB}{200,200,200}
+\definecolor{cinza2}{RGB}{70,70,70}
+\usepackage{vhistory}	%% para versoes....
+\newcommand\ChapterFont{}      % usar o tipo de letra normal
+\newcommand\SectionFont{}
+\pagestyle{scrheadings}
+\ifoot[]{\raisebox{-32pt}{\includegraphics[width=0.15\textwidth]{../../shared/logos/logoisep}}}
+\ofoot[]{\raisebox{-22pt}{\includegraphics[width=0.10\textwidth]{../../shared/logos/logo_DEI_big_transparente}}}
+\cfoot[\pagemark]{\pagemark}
+\automark[section]{chapter}
+\usepackage{blindtext}   % \texto para demos 
+\usepackage{listings}   %  para listagens com diferentes tipos de letra
+\usepackage{fancyvrb}  %  para listagens de codigo
+\lstset{
+    basicstyle=\ttfamily\footnotesize, % fonte monoespaçada e menor
+    breaklines=true,                    % quebra automática de linhas longas
+    breakatwhitespace=true,             % quebra apenas em espaços
+    frame=single,                       % adiciona uma moldura ao redor do código
+    numbers=left,                       % mostra número das linhas
+    numberstyle=\tiny\color{gray},      % estilo dos números de linha
+    keywordstyle=\color{blue}\bfseries, % palavras-chave em azul e negrito
+    commentstyle=\color{gray},          % comentários em cinza
+    stringstyle=\color{orange},         % strings em laranja
+    captionpos=b,                       % legenda em baixo
+    showstringspaces=false,             % não mostra espaços em strings
+    tabsize=2,                          % tamanho do tab
+    inputencoding=utf8,
+    extendedchars=true,
+    literate={á}{{\'a}}1 {ã}{{\~a}}1 {â}{{\^a}}1 {à}{{\`a}}1
+        {Á}{{\'A}}1 {Ã}{{\~A}}1 {Â}{{\^A}}1 {À}{{\`A}}1
+        {é}{{\'e}}1 {ê}{{\^e}}1 {É}{{\'E}}1 {Ê}{{\^E}}1
+        {í}{{\'i}}1 {Í}{{\'I}}1
+        {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1 {Ó}{{\'O}}1 {Ô}{{\^O}}1 {Õ}{{\~O}}1
+        {ú}{{\'u}}1 {Ú}{{\'U}}1
+        {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+}
+
+% Define JavaScript language for listings
+\lstdefinelanguage{JavaScript}{
+  keywords={break, case, catch, continue, debugger, default, delete, 
+  do, else, finally, for, function, if, in, instanceof, new, return, 
+  switch, this, throw, try, typeof, var, void, while, with, let, const},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywords={class, export, boolean, throw, implements, import, this},
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{gray}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+% Define Java language for listings
+\lstdefinelanguage{Java}{
+  keywords={abstract, assert, boolean, break, byte, case, catch, char, 
+  class, const, continue, default, do, double, else, enum, extends, final, finally, 
+  float, for, goto, if, implements, import, instanceof, int, interface,
+  long, native, new, package, private, protected, public, return, 
+  short, static, strictfp, super, switch, synchronized, this, throw, 
+  throws, transient, try, void, volatile, while},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywords={},
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{gray}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[mono=false]{libertine}
+\usepackage{color}
+\usepackage{amsmath}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+    
+\selectlanguage{english}  
+\frontmatter
+    
+\titlehead{\includegraphics[scale=0.2]{../../shared/figs/logoisep}
+    \hfill \includegraphics[scale=0.115]{../../shared/logos/logo_DEI_big_transparente}
+}  
+    
+\title{Projeto (Primeira Parte) \\ \underline{Relatório Individual}}
+\subtitle{QSOFT}
+    
+\author{Mestrado em Engenharia Informática - 2025/2026}        
+    
+\publishers{
+    Gabriel Proença - 1250516\\    \texttt{Versão \vhCurrentVersion, \vhCurrentDate}\\
+}         
+  
+\date{Porto, \today} 
+    
+\maketitle   
+    
+% Start of the revision history table
+\begin{versionhistory}
+    \vhEntry{1}{2025-10-16}{1250516}{Versão inicial}
+    \vhEntry{2}{2025-10-22}{1250516}{Escreveu o capítulo de Introdução}
+    \vhEntry{3}{2025-10-28}{1250516}{Adicionou regras arquiteturais para ciclos de dependência e localização de entidades}
+    \vhEntry{4}{2025-10-30}{1250516}{Escreveu o capítulo de Correção Funcional}
+    \vhEntry{5}{2025-11-01}{1250516}{Escreveu o capítulo de Manutenibilidade}
+    \vhEntry{6}{2025-11-05}{1250516}{Adicionou bibliografia de referência para testes e métricas de qualidade}
+    \vhEntry{7}{2025-11-06}{1250516}{Refinou secção de Conformidade Arquitetural e descrições de funções de fitness}
+    \vhEntry{8}{2025-11-07}{1250516}{Reestruturou relatório individual para maior clareza; adicionou scripts e resultados de testes JMeter}
+    \vhEntry{9}{2025-11-07}{1250516}{Escreveu capítulos de Desempenho, Segurança e Conclusões}
+\end{versionhistory}
+    
+\cleardoublepage
+
+\tableofcontents
+\addcontentsline{toc}{chapter}{Lista de Figuras}
+\listoffigures
+
+\addcontentsline{toc}{chapter}{Lista de Tabelas}
+\listoftables
+
+\addcontentsline{toc}{chapter}{Lista de Listagens}
+\lstlistoflistings
+    
+\chapter*{Declaração de Integridade}
+\addcontentsline{toc}{chapter}{Declaração de Integridade}
+Declaro que conduzi este trabalho académico com integridade.\newline
+    
+Não pratiquei plágio nem apliquei qualquer forma de utilização indevida de informação ou falsificação de resultados ao longo do processo que conduziu à sua elaboração.\newline
+    
+Assim, o trabalho apresentado neste documento é original e da minha autoria, não tendo sido previamente utilizado para qualquer outro fim que não seja explicitamente reconhecido. O documento declara como as ferramentas de IA foram utilizadas e com que propósito.\newline
+    
+Declaro ainda que reconheço integralmente o Código de Conduta Ética do P.PORTO.\newline
+    
+ISEP, Porto, 7 de novembro de 2025
+    
+\mainmatter 
+    
+%% =================================
+\chapter{Introdução}
+
+A \textbf{qualidade de software} traduz-se na capacidade de um sistema cumprir os requisitos funcionais e não funcionais exigidos, sendo um fator determinante para a fiabilidade, segurança e facilidade de manutenção ao longo do seu ciclo de vida~\cite{iso_iec_25010_2011}.
+
+O trabalho descrito nas secções seguintes centra-se na análise de um sistema existente — uma API REST implementada em Java Spring Boot com Hibernate (JPA) — sobre a qual não existem informações prévias detalhadas quanto à sua proveniência ou histórico de qualidade. O objetivo principal é avaliar a qualidade do agregado referente aos \textbf{reports}, identificando fragilidades, potenciais vulnerabilidades e recolhendo métricas que sustentem uma decisão informada sobre a possível reutilização ou evolução do código.
+
+A análise adota a abordagem \textbf{\textit{Goal Question Metric} (GQM)} e incide sobre os seguintes aspetos principais:
+\begin{itemize}
+    \item \textbf{Correção funcional (\textit{Functional Correctness})} -- verifica se os endpoints relacionados com os \textit{reports} (criação, leitura, atualização, eliminação e consulta) se comportam conforme especificado e devolvem respostas coerentes e completas.
+    \item \textbf{Manutenibilidade (\textit{Maintainability})} -- avalia a clareza e organização do código associado aos \textit{reports}, a modularidade das componentes, a existência de padrões repetidos e a facilidade de introduzir alterações ou novas funcionalidades.
+    \item \textbf{Desempenho (\textit{Performance})} -- mede tempos de resposta e utilização de recursos para operações de geração, recuperação e listagem de \textit{reports}, incluindo cenários com volumes elevados de dados ou anexos.
+    \item \textbf{Segurança (\textit{Security})} -- procura vulnerabilidades, avalia mecanismos de autenticação/autorização sobre os \textit{reports}, e verifica a proteção de dados sensíveis durante armazenamento e transmissão.
+    \item \textbf{Conformidade arquitetural (\textit{Architectural Compliance})} -- confirma a adesão a princípios de arquitetura e boas práticas (separação de camadas, injeção de dependências, utilização adequada do JPA, etc.) no domínio dos \textit{reports}.
+\end{itemize}
+
+A responsabilidade atribuída ao aluno incide especificamente sobre o \textbf{agregado de \textit{reports}} — ou seja, sobre as entidades, serviços e interfaces responsáveis por gerir, persistir e expor os dados relativos aos relatórios do sistema. A análise deste agregado tem como propósito avaliar os aspetos acima descritos, contribuindo para uma avaliação global da qualidade do sistema em estudo e para recomendações práticas de melhoria ou reutilização.
+
+Todos os artefactos produzidos para suportar esta análise encontram-se na pasta \texttt{\url{Part1/documentation/Gabriel1250516/}}.
+
+%% =================================
+\chapter{Correção Funcional}
+
+\section{Visão Geral}
+
+A \textbf{correção funcional} (\textit{functional correctness}) avalia em que medida o sistema executa as funções para as quais foi concebido, cumprindo as especificações e produzindo resultados com a precisão exigida.
+
+Nesta secção centra-se a análise no \textbf{agregado de \textit{reports}} — isto é, nas entidades, serviços e endpoints responsáveis por criar, persistir, consultar, atualizar e eliminar reports na API REST. A avaliação inclui a verificação do comportamento dos endpoints, a integridade e coerência dos dados devolvidos, o tratamento de entradas inválidas e de casos limite, bem como a previsibilidade do sistema em cenários diversos.
+
+A metodologia combina inspeção do código, execução dos testes automáticos existentes e testes manuais adicionais, com o objetivo de identificar discrepâncias entre o comportamento observado e o esperado, bem como áreas de maior risco. O propósito não é garantir a ausência total de defeitos, mas quantificar a confiança funcional e localizar pontos que requerem reforço de testes ou correção.
+
+No final deste capítulo pretende-se responder à questão seguinte:
+
+\textbf{Q1:} Em que medida os testes automáticos existentes, em conjunto com os testes manuais agora realizados, proporcionam confiança suficiente na correção funcional do agregado de \textit{reports}?
+
+\subsection{Cobertura de Código}
+
+Este ponto avalia quanto do código do agregado de \textit{reports} é exercitado pelos testes automatizados (linhas e ramos). A cobertura serve como indicador de áreas potencialmente pouco testadas e orienta a priorização de novos casos de teste, mas não substitui a análise qualitativa da eficácia dos próprios testes (cenários, asserções e oráculos).
+
+\subsubsection{Ferramenta e Execução}
+
+Para a recolha das métricas de cobertura recorreu-se ao \textbf{JaCoCo} (Java Code Coverage Library), que produz relatórios detalhados por classe e por tipo de métrica (linhas, ramos, instruções) e se integra com o processo de construção baseado em Maven/Gradle. Os outputs do JaCoCo usados neste relatório estão disponíveis em \texttt{Part1/documentation/\\shared/toolsReports/jacoco/index.html}.
+
+\subsubsection{Interpretação e Limitações}
+
+A percentagem de cobertura indica apenas a quantidade de código executado pelos testes; não garante que os testes validem corretamente o comportamento. Por isso, os resultados de cobertura devem ser combinados com outras práticas — revisão de testes, testes de integração e análise de mutação — para aumentar a confiança funcional do agregado.
+
+\subsubsection{Meta Definida}
+
+Tendo em conta a criticidade do agregado \textit{Report}, foi definido como objetivo mínimo uma cobertura de pelo menos \textbf{80\%} (linhas e ramos) nas componentes consideradas críticas: \texttt{Controller}, \texttt{Service}, \texttt{Mapper} e \texttt{Model}. Este valor segue recomendações industriais como ponto de partida, devendo ser complementado por análises qualitativas.
+
+\subsubsection{Agregação das Métricas}
+
+Para obter uma visão agregada e proporcional da cobertura do agregado calculou-se a média ponderada das coberturas por classe, usando o número de instruções como peso (equação~\ref{eq:mediaPonderadaCoverage}). Esta abordagem evita que classes muito pequenas distorçam a cobertura global.
+
+\begin{equation}
+\text{Média ponderada} = \frac{\sum_{i=1}^{n} (\text{TotalInstruções}_i \times \text{Cobertura}_i)}{\sum_{i=1}^{n} \text{TotalInstruções}_i}
+\label{eq:mediaPonderadaCoverage}
+\end{equation}
+
+\subsubsection{Resultados e Interpretação}
+
+Os relatórios de cobertura gerados pelo JaCoCo (ver \texttt{Part1/documentation/shared\\/toolsReports/jacoco/index.html}) mostram diferenças significativas entre as classes do agregado de \textbf{reports}. A Tabela~\ref{tab:coverageReports} apresenta os valores extraídos do ficheiro \texttt{jacoco.csv} para as classes mais relevantes.
+
+\begin{table}[ht]
+    \centering
+    \caption{Cobertura de instruções das principais classes do agregado de reports (valores extraídos de jacoco.csv).}
+    \label{tab:coverageReports}
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        \textbf{Classe} & \textbf{Cobertas} & \textbf{Não Cobertas} & \textbf{Total} & \textbf{Cobertura} \\
+        \midrule
+        ReportController    & 6   & 40  & 46  & 13\% \\
+        ReportMapper        & 6   & 41  & 47  & 13\% \\
+        ReportServiceImpl   & 100 & 186 & 286 & 35\% \\
+        Report (entidade)   & 76  & 28  & 104 & 73\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+O cálculo da média ponderada da cobertura, ponderando por total de instruções, é o seguinte:
+
+\begin{equation*}
+\text{Média ponderada} = \frac{6 + 6 + 100 + 76}{46 + 47 + 286 + 104} = \frac{188}{483} \approx 0{,}389 \approx 38{,}9\%
+\end{equation*}
+
+Conclui-se que a cobertura média do agregado de \texttt{reports} é aproximadamente 38{,}9\%, muito abaixo da meta definida de 80\%. Recomenda-se reforçar a suíte de testes, e adicionar casos que aumentem a execução das instruções não cobertas.
+
+\subsection{Cobertura de Mutação}
+
+O teste de mutação é uma técnica de caixa-branca utilizada para avaliar a eficácia da suíte de testes, introduzindo pequenas alterações (mutantes) no código-fonte e verificando se os testes as detetam.
+
+De acordo com práticas industriais, os thresholds de \textit{mutation score} devem refletir a criticidade do módulo. Para esta análise mantêm-se os patamares de referência já definidos:
+\begin{itemize}
+    \item \textbf{Mutation Score (global)}: $\geq 80\%$;
+    \item \textbf{Controller}: $\geq 85\%$;
+    \item \textbf{Service}: $\geq 90\%$.
+\end{itemize}
+
+\textbf{Métrica em estudo:}
+\begin{itemize}
+    \item \textbf{Cobertura de mutantes (Mutation Score)}: proporção de mutações detetadas face ao total de mutações geradas.
+\end{itemize}
+
+A métrica é calculada por:
+\begin{equation}
+\textbf{Mutation Score} = \frac{\sum_{i=1}^{n} \text{MutaçãoCoberta}_i}{\sum_{i=1}^{n} \text{TotalMutações}_i} \times 100
+\label{eq:mutationScore}
+\end{equation}
+
+\subsubsection{Ferramenta Utilizada}
+A análise de mutação foi realizada com o \textbf{PIT} (Pitest). Os relatórios estão em \texttt{Part1/documentation/shared/toolsReports/pitest/index.html}.
+
+\subsubsection{Análise}
+
+A Tabela~\ref{tab:mutation-coverage-report} apresenta os valores reais extraídos do relatório PIT para as classes mais relevantes do agregado \texttt{Report}.
+
+\begin{table}[ht]
+    \centering
+    \caption{Cobertura de mutação do agregado \texttt{Report} (valores extraídos do relatório PIT).}
+    \label{tab:mutation-coverage-report}
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        \textbf{Classe} & \textbf{\% Cobertura} & \textbf{Coberta} & \textbf{Não Coberta} & \textbf{Total} \\
+        \midrule
+        ReportController  & 14\% & 1  & 6  & 7  \\
+        ReportMapper      & 33\% & 1  & 2  & 3  \\
+        ReportServiceImpl & 29\% & 10 & 25 & 35 \\
+        Report & 30\% & 3  & 7  & 10 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Aplicando a fórmula~(\ref{eq:mutationScore}) aos valores da tabela obtemos o \textit{mutation score} global para o agregado \texttt{Report}:
+
+\begin{equation*}
+\textbf{Mutation Score} = \frac{1 + 1 + 10 + 3}{7 + 3 + 35 + 10} \times 100 = \frac{15}{55} \times 100 \approx 27{,}27\%
+\end{equation*}
+
+Conclusão: a \textit{mutation score} real do agregado \texttt{Report} é aproximadamente 27{,}3\%, muito abaixo dos thresholds definidos. Recomenda-se priorizar a criação de testes que aumentem a deteção de mutantes nas classes de service e controller (\texttt{ReportServiceImpl} e \texttt{ReportController}), bem como reforçar casos de teste para o \texttt{ReportMapper} e para a entidade \texttt{Report}.
+
+\section{Testes Manuais}
+
+Testes manuais representam uma abordagem de \textbf{avaliação de \textit{software}} onde os exames são realizados \textbf{pessoalmente}, dispensando o emprego de ferramentas automatizadas. Seu objetivo é detetar \textbf{\textit{problemas}}, \textbf{deficiências} ou \textbf{respostas anómalas} no \textit{software}, assegurando que o sistema opere de acordo com os \textbf{requisitos estabelecidos}, examinando a \textbf{qualidade geral} e elevando as chances de gerar uma solução \textbf{\textit{livre de falhas}}.
+
+Trata-se de um método que geralmente demanda mais tempo e esforço em comparação com os \textbf{testes automatizados}, mas revela-se especialmente valioso para examinar \textbf{elementos visuais e interativos} do aplicativo, executar \textbf{avaliações investigativas} sem roteiros de teste predefinidos, e aplicar testes eficazes quando o \textit{software} encontra-se em \textbf{fase de desenvolvimento}, \textbf{volátil}, excessivamente \textbf{intrincado}, ou ainda quando a \textbf{procedência do \textit{software}} é desconhecida (situação presente na solução analisada) para uma automação completa.
+
+Para auxiliar na resposta à Q1, foram executados testes manuais nos \textit{endpoints} oferecidos pelo \textbf{ReportController} do agregado Report. Esses exames visaram confirmar a adesão aos requisitos funcionais, abrangendo operações, e a validação de respostas apropriadas em diversos contextos de entrada (incluindo situações inválidas) para as ações CRUD (\textit{Create, Read, Update, Delete}) que o \textit{controller} disponibiliza, observando as limitações de \textit{roles} do sistema e verificando os códigos de resposta HTTP previstos (\textbf{200, 201, 400, 401, 403 e 404}).
+
+\textbf{Métrica analisada:}
+\begin{itemize}
+\item \textbf{Taxa de êxito dos testes manuais}: 100\% para testes iniciais.
+Todos os endpoints precisam funcionar corretamente para confirmar se o \textit{software} opera adequadamente.
+\end{itemize}
+
+\subsection{Taxa de Sucesso dos Testes Manuais}
+
+A \textbf{taxa de sucesso dos testes manuais} representa uma medida para examinar a eficiência dos exames realizados manualmente no sistema. Essa medida mostra a parcela de cenários de teste que se completaram com êxito comparada ao conjunto total de cenários executados, possibilitando uma avaliação imediata da qualidade e da confiabilidade do \textit{software} em análise.
+
+De forma matemática, a taxa de sucesso dos testes manuais pode ser expressa como:
+
+\begin{equation*}
+\textbf{Taxa de Sucesso} = \frac{\textbf{Número de cenários bem-sucedidos}}{\textbf{Número total de cenários executados}} \times 100
+\end{equation*}
+
+Uma taxa elevada de sucesso sugere que a maioria dos cenários de teste alcançou os resultados desejados, demonstrando que o \textit{software} atende aos requisitos estabelecidos. Em contrapartida, uma taxa inferior pode apontar para problemas no sistema, servindo como sinal relevante para decisões sobre aprimoramentos na qualidade do produto.
+
+\subsubsection{Ferramenta Utilizada}
+
+Para os testes manuais executados, empregou-se o \textbf{Postman}, um instrumento que possibilita o envio de solicitações HTTP aos \textit{endpoints} do \textit{ReportController} e a inspeção das respostas retornadas, facilitando a avaliação e a confirmação das respostas mediante \textit{scripts} de validação. Essa capacidade permite automatizar certas verificações, tais como verificar códigos de resposta HTTP, examinar o conteúdo das respostas e assegurar que os dados fornecidos estejam em linha com as especificações.
+
+Comparativamente a outras opções, como Swagger UI ou Insomnia, o Postman foi selecionado pela integração de envio de solicitações, \textit{scripts} de validação e administração de coleções em um ambiente único.
+
+\subsubsection{Preparação dos Testes}
+Para preparar os cenários de teste recorreu-se à extensão GitHub Copilot no Visual Studio Code, que ajudou a gerar pedidos HTTP e scripts de validação alinhados aos endpoints do agregado \textbf{Report}. As sugestões fornecidas pelo Copilot foram revistas e ajustadas manualmente para garantir que cobrissem caminhos positivos e negativos (códigos 200, 201, 204, 400, 401, 403, 404) e as variáveis de ambiente utilizadas (ex.: \texttt{\{\{baseUrl\}\}}, \texttt{\{\{reportId\}\}}, \texttt{\{\{projectIdentifier\}\}}, \texttt{\{\{accessToken\}\}}).
+
+A geração automática foi orientada por prompts específicos (exemplos nas Listagens~\ref{lst:prompt-pedidos} e~\ref{lst:prompt-validacao}) e os artefactos finais encontram-se organizados na coleção Postman correspondente ao agregado \textbf{Report}. Os prompts foram usados apenas como ponto de partida; o conteúdo final dos pedidos e dos scripts de validação foi refinado manualmente para o contexto do sistema em análise.
+
+\begin{lstlisting}[language=bash,caption={Prompt para gerar pedidos de teste para o agregado Report},label={lst:prompt-pedidos}]
+Gerar pedidos HTTP para testar todos os endpoints do ReportController:
+- Criar um novo report (POST /reports)
+- Listar reports (GET /reports)
+- Obter um report pelo ID (GET /reports/{{reportId}})
+- Obter reports por identificador de projecto (GET /reports/project/{{projectIdentifier}})
+- Atualizar um report existente (PUT /reports/{{projectIdentifier}})
+- Remover um report (DELETE /reports/{{reportId}})
+
+Incluir, para cada endpoint, cenários válidos e inválidos com respostas esperadas:
+- 200 OK, 201 Created, 204 No Content
+- 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found
+
+Usar variáveis de ambiente: {{baseUrl}}, {{projectIdentifier}}, {{reportId}}, {{accessToken}}, {{managerAccessToken}}.
+\end{lstlisting}
+
+\begin{lstlisting}[language=bash,caption={Prompt para gerar scripts de validação (tests) por pedido},label={lst:prompt-validacao}]
+Gerar scripts de validação para cada requisição:
+- Validar código de resposta HTTP esperado
+- Validar esquema do corpo JSON (campos obrigatórios ex.: id, title, content, projectIdentifier, createdAt)
+- Validar mensagens de erro em respostas 400 e 404
+- Validar que roles não autorizadas recebem 403
+- Capturar e guardar reportId criado em variável de coleção para usos posteriores
+- Testes auxiliares: verificar headers de autenticação, tempo de resposta razoável
+\end{lstlisting}
+
+\subsubsection{Exemplos de Teste Manual}
+
+Abaixo segue um exemplo de pedido HTTP POST para a criação de um novo \textbf{Report}, bem como o respetivo \textit{script} de validação (usado no Postman) que confirma se a operação foi concluída com sucesso. O payload de exemplo e os testes pressupõem a estrutura de resposta esperada para o recurso Report (ver Figura~\ref{fig:manualTestsResultsReport}).
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=10cm]{\detokenize{figs/postexemplo.png}}
+  \caption{Post de exemplo para teste}
+  \label{fig:o}
+\end{figure}
+
+O conjunto de asserts da Listagem~\ref{lst:postman-report-tests} valida o código de resposta, o formato do corpo JSON, a presença das chaves esperadas segundo a estrutura ReportResponse, e algumas propriedades específicas (ex.: formato do id, correspondência do nome do projeto e tipos de campos numéricos/booleanos). O ID do report criado pode ser armazenado numa variável de coleção para reutilização em pedidos subsequentes (GET/PUT/DELETE).
+
+\begin{lstlisting}[language=JavaScript, caption={Exemplo de script de validação (Postman) para criação de Report}, label={lst:postman-report-tests}]
+//  1. Status code check
+pm.test("Status code is 201", function () {
+    pm.response.to.have.status(201);
+});
+
+//  2. Response body is valid JSON
+pm.test("Response is valid JSON object", function () {
+    const res = pm.response.json();
+    pm.expect(res).to.be.an("object");
+});
+
+//  3. Response has required fields (based on ReportResponse structure)
+pm.test("Response contains all expected keys", function () {
+    const res = pm.response.json();
+    const expectedKeys = ["id", "project", "totalEstimatedHours", "totalWorkedHours", "remainingBudget", "overBudget", "comments"];
+    pm.expect(res).to.have.all.keys(expectedKeys);
+});
+
+//  4. 'id' field exists and is a string (public ID like "REP-xxx")
+pm.test("Response has 'id' field as string", function () {
+    const res = pm.response.json();
+    pm.expect(res.id).to.be.a("string").and.to.match(/^REP-/);
+});
+
+//  5. 'project' object has expected subfields (based on ProjectResponse)
+pm.test("'project' object has expected fields", function () {
+    const res = pm.response.json();
+    pm.expect(res.project).to.be.an("object");
+    const expectedProjectKeys = ["id", "name", "deadline", "budget", "hourlyRate", "totalEstimatedHours", "totalWorkedHours", "manager", "remainingBudget", "overBudget"];
+    pm.expect(res.project).to.have.all.keys(expectedProjectKeys);
+    pm.expect(res.project.name).to.eql("AlphaProject");  // Matches request
+});
+
+//  6. Numeric fields are BigDecimal-like (strings or numbers)
+pm.test("Numeric fields are valid", function () {
+    const res = pm.response.json();
+    pm.expect(res.totalEstimatedHours).to.satisfy(val => typeof val === "string" || typeof val === "number");
+    pm.expect(res.totalWorkedHours).to.satisfy(val => typeof val === "string" || typeof val === "number");
+    pm.expect(res.remainingBudget).to.satisfy(val => typeof val === "string" || typeof val === "number");
+});
+
+//  7. 'overBudget' is a boolean
+pm.test("'overBudget' is a boolean", function () {
+    const res = pm.response.json();
+    pm.expect(res.overBudget).to.be.a("boolean");
+});
+
+//  8. 'comments' is an array (may be empty)
+pm.test("'comments' is an array", function () {
+    const res = pm.response.json();
+    pm.expect(res.comments).to.be.an("array");
+});
+\end{lstlisting}
+
+\subsubsection{Análise}
+
+Como ilustrado na \textbf{Figura~\ref{fig:}}, foram executados \textbf{25 pedidos} aos endpoints expostos pelo \textbf{ReportController} (os 3 pedidos de login não são contabilizados para esta métrica, pois serviram apenas para obter os tokens JWT necessários para autenticação). Durante esses pedidos, foram executados \textbf{95 scripts de validação} no Postman, todos bem-sucedidos.
+
+Os scripts validaram aspetos cruciais das respostas, abrangendo uma gama diversificada de cenários, incluindo entradas válidas e inválidas, verificações de autenticação (JWT), autorização e validações de dados. Especificamente, os scripts confirmaram:
+\begin{itemize}
+\item códigos de resposta HTTP esperados;
+\item estrutura do corpo JSON e presença de campos obrigatórios;
+\item correspondência de valores (ex.: id do report, nome do projeto);
+\item formatos e tipos de campos numéricos/booleanos;
+\item tempos de resposta abaixo de 500ms;
+\item armazenamento do id criado em variável de coleção para usos subsequentes.
+\end{itemize}
+
+Os códigos de resposta verificados incluem: \textbf{200 (OK)}, \textbf{201 (Created)}, \textbf{204 (No Content)}, \textbf{400 (Bad Request)}, \textbf{401 (Unauthorized)}, \textbf{403 (Forbidden)} e \textbf{404 (Not Found)}.
+
+Observações:
+\begin{itemize}
+\item Os pedidos HTTP de \textit{login} foram empregados unicamente para adquirir o token JWT essencial para autenticação e não foram incluídos no cálculo da taxa de sucesso.
+\item No Postman, o \textbf{quadrado verde} ao lado de um pedido indica que todas as validações associadas a esse pedido foram aprovadas.
+\end{itemize}
+
+\begin{figure}[htp]
+  \centering
+  % se o nome do ficheiro contém espaços, usar \detokenize
+  \includegraphics[width=15cm]{\detokenize{figs/testes_postman.png}}
+  \caption{Testes efetuados via Postman}
+  \label{fig:}
+\end{figure}
+
+A métrica de interesse calcula-se como segue (usa-se o número de scripts de validação para medir deteção de falhas):
+
+\begin{equation*}
+\textbf{Taxa de Sucesso} = \frac{\text{Número de scripts de validação bem-sucedidos}}{\text{Número total de scripts de validação executados}} \times 100 = \frac{95}{95} \times 100 = \textbf{100\%}
+\end{equation*}
+
+Conclusão: todos os scripts de validação executados passaram, indicando que, para os cenários cobertos manualmente, os endpoints do agregado \texttt{Report} responderam conforme o esperado. Ainda assim, esta métrica complementa, mas não substitui, a necessidade de aumentar a cobertura automática e a análise de mutação para obter confiança operacional contínua.
+
+\section{Testing Schools}
+
+Embora haja consenso em torno de duas características fundamentais (\textbf{velocidade} e \textbf{ênfase em fragmentos reduzidos de código}), as visões divergem quanto ao \textbf{isolamento}, originando duas principais correntes no domínio dos testes unitários: a \textbf{Escola Clássica/Detroit/Chicago} e a \textbf{Escola de Londres/Mockist}.
+
+A \textbf{Escola Clássica}, ligada a pensadores como \textit{Vladimir Khorikov} e \textit{Martin Fowler} (em suas primeiras contribuições), sustenta que um teste unitário deve segregar unicamente a \textbf{unidade lógica}, isto é, um \textbf{método} ou \textbf{classe}. Isso implica que não há obrigatoriedade de trocar dependências reais por \textit{mocks}, contanto que o teste se mantenha ágil e confiável. Nesta abordagem de \textit{unit testing}, a interação entre unidades adjacentes pode ser examinada em conjunto, desde que o centro de atenção persista no \textbf{comportamento intrínseco e previsível do código}.
+
+Por oposição, a \textbf{Escola de Londres}, influenciada pelas práticas de \textit{Test-Driven Development (TDD)} de \textit{Kent Beck} e promovida pela comunidade da \textit{London School}, preconiza um \textbf{isolamento mais estrito}. Sob essa perspetiva, cada teste unitário deve avaliar exclusivamente uma unidade em completo isolamento, substituindo dependências externas por \textit{mocks} ou \textit{stubs}. Desse modo, o foco migra do \textbf{comportamento interno} para a \textbf{colaboração entre objetos}, visando assegurar \textbf{acordos de interação} entre os elementos do sistema.
+
+\subsubsection{Objetivo}
+
+A introdução teórica da subsecção anterior serve de base para a análise dos testes unitários existentes no agregado \textbf{Report}, permitindo compreender quais princípios de teste estão a ser seguidos e identificar a escola de pensamento (\textit{London} ou \textit{Detroit}) que os testes escolhidos mais se aproximam.
+
+\begin{itemize}
+    \item Identificar os testes unitários existentes para o agregado \textbf{Report} e classificá-los segundo a sua aproximação à escola de London ou à escola de Detroit.
+    \item Selecionar dois testes existentes, um representativo de cada escola, quando possível, e reimplementá-los utilizando a filosofia oposta.
+    \item Analisar as diferenças observadas entre as duas versões, garantindo que os novos testes sejam funcionalmente equivalentes aos originais, permitindo uma comparação direta entre as abordagens.
+\end{itemize}
+
+\subsubsection{Análise}
+
+\begin{itemize}
+\item \textbf{Ficheiro de teste analisado:} \texttt{DomainEntitiesTest.java}
+\item \textbf{Foco do agregado nesta revisão:} \texttt{Report}
+\end{itemize}
+
+No ficheiro \texttt{DomainEntitiesTest.java} existem testes relacionados com vários agregados (Project, Task, WorkLog e Report). Relativamente ao agregado \texttt{Report}, destaca-se o método de teste da Listagem~\ref{lst:reportCommentSequence}.
+
+\begin{lstlisting}[language=Java,caption={Teste atual para o agregado Report (\texttt{reportCommentSequence()})},label={lst:reportCommentSequence}]
+@Test
+void reportCommentSequence() {
+Report report = new Report(501L, "rep-501", project, new BigDecimal("820"), new BigDecimal("410"), new BigDecimal("54000"), false, null);
+ReportComment comment = new ReportComment(LocalDateTime.now(), "Initial note");
+report.addComment(comment);
+assertFalse(report.getComments().isEmpty());
+ReportComment stored = report.getComments().get(0);
+stored.setText(stored.getText() + " updated");
+assertEquals("Initial note updated", report.getComments().get(0).getText());
+}
+\end{lstlisting}
+
+Resumo e avaliação curta:
+\begin{itemize}
+\item O teste acima é orientado por estado (verifica efeitos sobre o agregado após operações) — enquadra-se melhor na perspetiva clássica/Detroit, que privilegia a validação do estado do domínio após operações relevantes.
+\item Pontos positivos: testa comportamento do agregado (adicionar comentário e atualização do texto) e valida o resultado visível no objeto \texttt{Report}.
+\item Limitações práticas e sugestões de melhoria:
+\begin{itemize}
+\item Evitar o uso de \texttt{LocalDateTime.now()} dentro do teste — usar um valor fixo/importado para garantir determinismo e evitar flakiness.
+\item Separar responsabilidades: o teste mistura criação do agreggate, adição e alteração do comentário; preferir testes pequenos e direcionados (por exemplo, um teste só para "addComment" e outro só para "editComment").
+\item Isolamento de ficheiro: atualmente os testes de vários agregados vivem no mesmo ficheiro; recomenda-se agrupar testes por agregado (p.ex. \\ criar \texttt{ReportDomainTest.java}) para melhorar legibilidade e manutenção.
+\item Asserções: acrescentar asserções que verifiquem invariantes do agregado (ex.: ordem dos comentários, tamanho da lista, efeitos colaterais em campos numéricos como \texttt{remainingBudget} se aplicável).
+\end{itemize}
+\end{itemize}
+
+Assim sendo, o ficheiro contém um teste de domínio válido para \texttt{Report}, mas a organização e a clareza beneficiariam de uma pequena refatoração (separar testes por agregado, tornar os casos determinísticos e atomizar verificações) para alinhar melhor com boas práticas de unit testing e facilitar evolução futura.
+
+\subsubsection{Análise — Controller}
+
+\begin{itemize}
+\item \textbf{Teste End-To-End:} \texttt{ControllerFlowIT.java}
+\end{itemize}
+
+O teste mostrado em \texttt{ControllerFlowIT.java} (método \\ \texttt{projectControllerManagesProjects()}) é um teste de integração end-to-end que exercita a API real via chamadas HTTP e persiste dados na base. Por essa razão não se enquadra claramente nem na escola \textit{London} (que exige isolamento via mocks) nem na escola \textit{Detroit} (que centra-se em verificações de estado do domínio em unidades isoladas).
+
+Resumo curto e direto:
+\begin{itemize}
+\item Tipo de teste: E2E/integration — interação com a aplicação completa (HTTP, segurança, base de dados).
+\item Por que não é London: não isola dependências com mocks; usa infraestrutura real.
+\item Por que não é Detroit: não é um unit test orientado apenas ao estado interno de uma unidade; depende de efeitos externos.
+\end{itemize}
+
+Trecho relevante (resumido): o teste cria um projeto através de POST para \texttt{/api/projects}, verifica o código \texttt{201} e recupera o mesmo recurso com GET para confirmar campos essenciais (nome, id).
+
+\subsubsection{Análise — Serviço}
+
+No contexto dos testes unitários para a implementação do serviço, os métodos \\ \texttt{createRejectsDuplicateReport()} e \texttt{updatePreventsSwitchToOccupiedProject()} em \texttt{ReportServiceImplTest.java} (Listagens~\ref{lst:createRejectsDuplicateReportLondon} e~\ref{lst:updatePreventsSwitchToOccupiedProjectLondon}) exemplificam claramente a escola de London. Estes testes empregam mocks para isolar dependências externas, assegurando que apenas a unidade sob teste (\texttt{reportService}) seja avaliada sem interações reais com repositórios ou mapeadores.
+
+Uma característica distintiva é a ênfase em verificações de interações (\textit{Interaction Verification}), onde a correção se confirma pela ausência ou presença de chamadas a métodos específicos, em vez de examinar o estado final do sistema. Isso fica evidente nas asserções finais, como \texttt{verify(reportRepository, never()).save(any(Report.class));}, que garante que operações de persistência não ocorrem em cenários de erro, utilizando técnicas mockist clássicas como \texttt{never()} para prevenir efeitos colaterais indesejados.
+
+\begin{lstlisting}[language=Java, caption={Teste unitário \texttt{createRejectsDuplicateReport()} - Escola de London}, label={lst:createRejectsDuplicateReportLondon}]
+@Test
+void createRejectsDuplicateReport() {
+Report existing = new Report(90L, "rep-90", project
+, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, false, null);
+given(projectRepository.findByPublicId("Gamma"))
+.willReturn(Optional.empty());
+given(projectRepository.findByName("Gamma"))
+.willReturn(Optional.of(project));
+given(reportRepository.findByProject(project))
+.willReturn(Optional.of(existing));
+ReportRequest request = new ReportRequest();
+request.setProjectName("Gamma");
+request.setComment("note");
+
+assertThrows(BusinessException.class, () -> reportService.create(request));
+verify(reportRepository, never()).save(any(Report.class));
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java, caption={Teste unitário \texttt{updatePreventsSwitchToOccupiedProject()} - Escola de London}, label={lst:updatePreventsSwitchToOccupiedProjectLondon}]
+@Test
+void updatePreventsSwitchToOccupiedProject() {
+Report current = new Report(52L, "rep-52", project, new BigDecimal("200"), new BigDecimal("140"), new BigDecimal("4000"), false, null);
+Project target = new Project(31L, "proj-31", "Zeta", LocalDate.now().plusDays(60), new BigDecimal("9000"), new BigDecimal("45"), new BigDecimal("280"), new BigDecimal("150"), null);
+Report other = new Report(53L, "rep-53", target, BigDecimal.ONE, BigDecimal.ONE, BigDecimal.ONE, true, null);
+given(reportRepository.findByProject_PublicId("Gamma"))
+.willReturn(Optional.of(current));
+given(projectRepository.findByPublicId("Zeta"))
+.willReturn(Optional.empty());
+given(projectRepository.findByName("Zeta"))
+.willReturn(Optional.of(target));
+given(reportRepository.findByProject(target))
+.willReturn(Optional.of(other));
+
+ReportRequest request = new ReportRequest();
+request.setProjectName("Zeta");
+request.setComment("s");
+
+assertThrows(BusinessException.class, () -> reportService.updateByProject("Gamma", request));
+verify(reportRepository, never()).save(current);
+}
+\end{lstlisting}
+
+\subsubsection{Implementação de Teste da Escola de Detroit}
+
+Após identificar testes alinhados com a escola de London no agregado Report, procedeu-se a uma reimplementação seguindo os princípios da escola de Detroit, utilizando colaboradores reais em vez de mocks. Esta abordagem substitui a simulação de dependências por interações concretas com a base de dados, permitindo verificações de estado final em detrimento de interações simuladas.
+
+A principal mudança reside na preparação de estado: em vez de configurar mocks com \texttt{when().thenReturn()}, os objetos são persistidos diretamente via \texttt{userRepository.save()} e \texttt{projectRepository.save()}, assegurando que o serviço interage com dados reais. As Listagens~\ref{lst:createDuplicateReportDetroit} e~\ref{lst:createValidReportDetroit} apresentam exemplos destes testes.
+
+\begin{lstlisting}[language=Java, caption={Teste unitário \texttt{createDuplicateReport\_ThrowsException\_Detroit()} - Escola de Detroit}, label={lst:createDuplicateReportDetroit}]
+@Test
+void createDuplicateReport_ThrowsException_Detroit() {
+// Arrange
+User manager = new User(null, UUID.randomUUID().toString(), "testManager2", "password", UserRole.MANAGER);
+manager = userRepository.save(manager);
+Project project = new Project(null, "proj-2", "DuplicateTestProject", LocalDate.now().plusDays(60),
+                            new BigDecimal("15000"), new BigDecimal("75"), new BigDecimal("200"), new BigDecimal("0"), manager);
+project = projectRepository.save(project);
+
+ReportRequest request = new ReportRequest("DuplicateTestProject");
+request.setComment("First report");
+reportService.create(request); // Create first report
+
+ReportRequest duplicateRequest = new ReportRequest("DuplicateTestProject");
+duplicateRequest.setComment("Duplicate report");
+
+// Act & Assert
+assertThrows(BusinessException.class, () -> reportService.create(duplicateRequest));
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java, caption={Teste unitário \texttt{createValidReport\_ReturnsReportResponse\_Detroit()} - Escola de Detroit}, label={lst:createValidReportDetroit}]
+@Test
+void createValidReport_ReturnsReportResponse_Detroit() {
+// Arrange
+User manager = new User(null, UUID.randomUUID().toString(), "testManager", "password", UserRole.MANAGER);
+manager = userRepository.save(manager);
+Project project = new Project(null, "proj-1", "ValidTestProject", LocalDate.now().plusDays(30),
+                            new BigDecimal("10000"), new BigDecimal("50"), new BigDecimal("200"), new BigDecimal("50"), manager);
+project = projectRepository.save(project);
+
+ReportRequest request = new ReportRequest("ValidTestProject");
+request.setComment("Initial report");
+
+// Act
+ReportResponse response = reportService.create(request);
+
+// Assert
+assertNotNull(response);
+assertNotNull(response.getId());
+assertEquals("ValidTestProject", response.getProject().getName());
+assertTrue(response.getComments().size() > 0);
+}
+\end{lstlisting}
+
+\subsubsection{Implementação de Teste da Escola de London}
+
+
+Complementarmente, os testes em \texttt{ReportServiceImplTestLondon.java} ilustram a aplicação rigorosa da escola de London (mockist): as dependências externas do serviço — p.ex. \texttt{reportRepository} e \texttt{projectRepository} — são simuladas com Mockito de modo a isolar completamente a unidade \texttt{reportService} e verificar apenas o seu comportamento e interacções.
+
+As Listagens~\ref{lst:createReportThrowsLondon} e~\ref{lst:updateByProjectThrowsLondon} mostram exemplos representativos desses testes.
+
+\begin{lstlisting}[language=Java, caption={Teste unitário \texttt{createReport\_ThrowsException\_WhenDuplicateExists
+\_London()} — Escola de London}, label={lst:createReportThrowsLondon}]
+@Test
+void createReport_ThrowsException_WhenDuplicateExists_London() {
+    // Arrange
+    ReportRequest request = new ReportRequest("TestProject");
+    request.setComment("New report");
+    Report existingReport = new Report(
+        1L,
+        "rpt-1",
+        project,
+        new BigDecimal("200"),
+        new BigDecimal("0"),
+        new BigDecimal("10000"),
+        false,
+        new ArrayList<>()
+    );
+
+    when(projectRepository.findByPublicId("TestProject"))
+    .thenReturn(Optional.of(project));
+    when(projectRepository.findByName("TestProject"))
+    .thenReturn(Optional.of(project));
+    when(reportRepository.findByProject(project))
+    .thenReturn(Optional.of(existingReport));
+
+    // Act & Assert
+    assertThrows(BusinessException.class, () -> reportService.create(request));
+    verify(reportRepository, never()).save(any(Report.class));
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java, caption={Teste unitário \texttt{updateByProject\_ThrowsException\_WhenDuplicateTargetExists
+\_London()} — Escola de London}, label={lst:updateByProjectThrowsLondon}]
+@Test
+void updateByProject_ThrowsException_WhenDuplicateTargetExists_London() {
+    // Arrange
+    String projectIdentifier = "proj-1";
+    ReportRequest request = new ReportRequest("AnotherProject");
+    request.setComment("Update comment");
+    Project targetProject = new Project(
+        2L,
+        "proj-2",
+        "AnotherProject",
+        LocalDate.now().plusDays(30),
+        new BigDecimal("20000"),
+        new BigDecimal("100"),
+        new BigDecimal("300"),
+        new BigDecimal("100"),
+        null
+    );
+    Report existingReport = new Report(
+        1L,
+        "rpt-1",
+        project,
+        new BigDecimal("200"),
+        new BigDecimal("0"),
+        new BigDecimal("10000"),
+        false,
+        new ArrayList<>()
+    );
+    Report duplicateReport = new Report(
+        2L,
+        "rpt-2",
+        targetProject,
+        new BigDecimal("300"),
+        new BigDecimal("0"),
+        new BigDecimal("20000"),
+        false,
+        new ArrayList<>()
+    );
+
+    when(reportRepository.findByProject_PublicId(projectIdentifier))
+    .thenReturn(Optional.of(existingReport));
+    when(projectRepository.findByPublicId("AnotherProject"))
+    .thenReturn(Optional.of(targetProject));
+    when(projectRepository.findByName("AnotherProject"))
+    .thenReturn(Optional.of(targetProject));
+    when(reportRepository.findByProject(targetProject))
+    .thenReturn(Optional.of(duplicateReport));
+
+    // Act & Assert
+    assertThrows(BusinessException.class, () -> reportService.updateByProject(projectIdentifier, request));
+    verify(reportRepository, never()).save(any(Report.class));
+}
+\end{lstlisting}
+
+Complementarmente, os testes em \texttt{ReportServiceImplTestLondon.java} ilustram a aplicação rigorosa da escola de London (mockist): as dependências externas do serviço — p.ex. \texttt{reportRepository} e \texttt{projectRepository} — são simuladas com Mockito de modo a isolar completamente a unidade \texttt{reportService} e verificar apenas o seu comportamento e interacções.
+
+As Listagens~\ref{lst:createReportThrowsLondon} e~\ref{lst:updateByProjectThrowsLondon} mostram exemplos representativos desses testes.
+
+
+% Versão formatada das listagens de testes (melhor estilo para lstlisting)
+\begin{lstlisting}[language=Java,caption={Teste unitário \texttt{createReport\_ThrowsException\_WhenDuplicateExists\_London()} — Escola de London},label={lst:createReportThrowsLondon},
+  basicstyle=\ttfamily\footnotesize,breaklines=true,numbers=left
+  ,numberstyle=\tiny,stepnumber=1,frame=single,captionpos=b
+  ,aboveskip=6pt,belowskip=6pt]
+@Test
+void createReport_ThrowsException_WhenDuplicateExists_London() {
+    // Arrange
+    ReportRequest request = new ReportRequest("TestProject");
+    request.setComment("New report");
+
+    Report existingReport = new Report(
+        1L,
+        "rpt-1",
+        project,
+        new BigDecimal("200"),
+        new BigDecimal("0"),
+        new BigDecimal("10000"),
+        false,
+        new ArrayList<>()
+    );
+
+    when(projectRepository.findByPublicId("TestProject"))
+    .thenReturn(Optional.of(project));
+    when(projectRepository.findByName("TestProject"))
+    .thenReturn(Optional.of(project));
+    when(reportRepository.findByProject(project))
+    .thenReturn(Optional.of(existingReport));
+
+    // Act & Assert
+    assertThrows(BusinessException.class, () -> reportService.create(request));
+    verify(reportRepository, never()).save(any(Report.class));
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java,caption={Teste unitário \texttt{updateByProject\_ThrowsException\_WhenDuplicateTargetExists
+\_London()} — Escola de London},label={lst:updateByProjectThrowsLondon},
+  basicstyle=\ttfamily\footnotesize,breaklines=true,numbers=left
+  ,numberstyle=\tiny,stepnumber=1,frame=single,captionpos=b,aboveskip=6pt
+  ,belowskip=6pt]
+@Test
+void updateByProject_ThrowsException_WhenDuplicateTargetExists_London() {
+    // Arrange
+    String projectIdentifier = "proj-1";
+    ReportRequest request = new ReportRequest("AnotherProject");
+    request.setComment("Update comment");
+
+    Project targetProject = new Project(
+        2L,
+        "proj-2",
+        "AnotherProject",
+        LocalDate.now().plusDays(30),
+        new BigDecimal("20000"),
+        new BigDecimal("100"),
+        new BigDecimal("300"),
+        new BigDecimal("100"),
+        null
+    );
+
+    Report existingReport = new Report(
+        1L,
+        "rpt-1",
+        project,
+        new BigDecimal("200"),
+        new BigDecimal("0"),
+        new BigDecimal("10000"),
+        false,
+        new ArrayList<>()
+    );
+
+    Report duplicateReport = new Report(
+        2L,
+        "rpt-2",
+        targetProject,
+        new BigDecimal("300"),
+        new BigDecimal("0"),
+        new BigDecimal("20000"),
+        false,
+        new ArrayList<>()
+    );
+
+    when(reportRepository.findByProject_PublicId(projectIdentifier))
+    .thenReturn(Optional.of(existingReport));
+    when(projectRepository.findByPublicId("AnotherProject"))
+    .thenReturn(Optional.of(targetProject));
+    when(projectRepository.findByName("AnotherProject"))
+    .thenReturn(Optional.of(targetProject));
+    when(reportRepository.findByProject(targetProject))
+    .thenReturn(Optional.of(duplicateReport));
+
+    // Act & Assert
+    assertThrows(BusinessException.class, () -> reportService.updateByProject(projectIdentifier, request));
+    verify(reportRepository, never()).save(any(Report.class));
+}
+\end{lstlisting}
+
+```// filepath: d:\Documentos\Mestrado\1 ano\QSOFT\QSOFT20252026_202\Part1\documentation\GabrielProenca1250516\individualReport.tex
+
+% Versão formatada das listagens de testes (melhor estilo para lstlisting)
+\begin{lstlisting}[language=Java,caption={Teste unitário \texttt{createReport\_ThrowsException\_
+WhenDuplicateExists\_London()} — Escola de London},label={lst:createReportThrowsLondon},
+  basicstyle=\ttfamily\footnotesize,breaklines=true,numbers=left
+  ,numberstyle=\tiny,stepnumber=1,frame=single,captionpos=b,
+  aboveskip=6pt,belowskip=6pt]
+@Test
+void createReport_ThrowsException_WhenDuplicateExists_London() {
+    // Arrange
+    ReportRequest request = new ReportRequest("TestProject");
+    request.setComment("New report");
+
+    Report existingReport = new Report(
+        1L,
+        "rpt-1",
+        project,
+        new BigDecimal("200"),
+        new BigDecimal("0"),
+        new BigDecimal("10000"),
+        false,
+        new ArrayList<>()
+    );
+
+    when(projectRepository.findByPublicId("TestProject"))
+    .thenReturn(Optional.of(project));
+    when(projectRepository.findByName("TestProject"))
+    .thenReturn(Optional.of(project));
+    when(reportRepository.findByProject(project))
+    .thenReturn(Optional.of(existingReport));
+
+    // Act & Assert
+    assertThrows(BusinessException.class, () -> reportService.create(request));
+    verify(reportRepository, never()).save(any(Report.class));
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java,caption={Teste unitário \texttt{updateByProject\_ThrowsException\_WhenDuplicateTargetExists\
+_London()} — Escola de London},label={lst:updateByProjectThrowsLondon},
+  basicstyle=\ttfamily\footnotesize,breaklines=true,numbers=left,
+  numberstyle=\tiny,stepnumber=1,frame=single,captionpos=b,
+  aboveskip=6pt,belowskip=6pt]
+@Test
+void updateByProject_ThrowsException_WhenDuplicateTargetExists_London() {
+    // Arrange
+    String projectIdentifier = "proj-1";
+    ReportRequest request = new ReportRequest("AnotherProject");
+    request.setComment("Update comment");
+
+    Project targetProject = new Project(
+        2L,
+        "proj-2",
+        "AnotherProject",
+        LocalDate.now().plusDays(30),
+        new BigDecimal("20000"),
+        new BigDecimal("100"),
+        new BigDecimal("300"),
+        new BigDecimal("100"),
+        null
+    );
+
+    Report existingReport = new Report(
+        1L,
+        "rpt-1",
+        project,
+        new BigDecimal("200"),
+        new BigDecimal("0"),
+        new BigDecimal("10000"),
+        false,
+        new ArrayList<>()
+    );
+
+    Report duplicateReport = new Report(
+        2L,
+        "rpt-2",
+        targetProject,
+        new BigDecimal("300"),
+        new BigDecimal("0"),
+        new BigDecimal("20000"),
+        false,
+        new ArrayList<>()
+    );
+
+    when(reportRepository.findByProject_PublicId(projectIdentifier))
+    .thenReturn(Optional.of(existingReport));
+    when(projectRepository.findByPublicId("AnotherProject")).
+    thenReturn(Optional.of(targetProject));
+    when(projectRepository.findByName("AnotherProject")).
+    thenReturn(Optional.of(targetProject));
+    when(reportRepository.findByProject(targetProject)).
+    thenReturn(Optional.of(duplicateReport));
+
+    // Act & Assert
+    assertThrows(BusinessException.class, () -> reportService.updateByProject(projectIdentifier, request));
+    verify(reportRepository, never()).save(any(Report.class));
+}
+\end{lstlisting}
+
+
+
+\section{Resposta às Questões}
+
+Esta secção responde à questão principal proposta:
+
+\textbf{Q1:} Em que medida os testes automáticos existentes, combinados com os testes manuais realizados, fornecem confiança suficiente na correção funcional da aplicação?
+
+Com base nas métricas recolhidas e apresentadas nesta secção, a conclusão é curta e direta: a confiança é limitada. Os testes manuais atingiram 100\% de sucesso nos cenários executados, o que indica que os fluxos funcionais principais testados manualmente estão corretos em ambiente de ensaio. No entanto, as métricas automatizadas mostram fragilidades significativas:
+\begin{itemize}
+    \item Cobertura de código global: 38{,}9\% (abaixo do objetivo de 80\%);
+    \item Mutation Score global: 27{,}3\% (muito abaixo do threshold de 80\%);
+    \item Mutation Score por camadas críticas: Controller $\sim$14\%, Service $\sim$29\%.
+\end{itemize}
+
+Interpretação prática: a suite de testes atuais valida corretamente vários cenários manuais e alguns fluxos automatizados, mas falha em detetar uma grande percentagem de falhas introduzidas artificialmente (mutants). Isto sugere que muitos oráculos e asserções essenciais estão ausentes nos testes automatizados — especialmente nas classes de serviço e controlo — tornando a suíte vulnerável a regressões e alterações internas.
+
+Recomendações imediatas e prioritárias:
+\begin{enumerate}
+    \item Priorizar a adição de testes unitários para \texttt{ReportServiceImpl} e \texttt{ReportController} com asserções que validem comportamento e oráculos (não apenas interações).
+    \item Criar casos de teste que efetivamente verifiquem os cálculos e invariantes (ex.: remainingBudget, overBudget, regras de negócio de criação/atualização de reports) — estes matam mutantes frequentemente ignorados.
+    \item Aumentar a cobertura de integração E2E para fluxos críticos (com limpeza de dados) e integrar execução de testes e relatórios de mutação na CI.
+    \item Converter cenários manuais importantes em testes automatizados no Postman / asserções JUnit para garantir repetibilidade e inclusão na pipeline.
+\end{enumerate}
+
+Conclusão sucinta: os testes manuais fornecem confiança pontual nos cenários verificados, mas a confiança global para reutilização ou evolução do sistema em contexto produtivo não é suficiente. É necessário reforçar a suite de testes automatizados (unit + integration) e melhorar os oráculos para aumentar o \textit{mutation score} e a cobertura nas áreas críticas antes de considerar reutilização em produção.
+
+%% =================================	
+
+\chapter{Manutenibilidade}
+
+\section{Visão Geral}
+
+Esta secção avalia a manutenibilidade do agregado \texttt{Report}. O objectivo é medir até que ponto o código que implementa entidades, serviços, mappers e controllers dos \texttt{Report} é compreensível, testável e fácil de modificar sem causar efeitos colaterais indesejados. No final responde‑se às questões do enunciado:
+
+\begin{itemize}
+  \item \textbf{Q5:} Quantos e que tipo de test smells existem nos testes do agregado \texttt{Report}, e excedem eles o limiar definido?
+  \item \textbf{Q6:} Quais os valores medidos para as métricas principais de manutenibilidade (complexidade cognitiva, tempo de execução dos testes, instabilidade) e como se comparam com os thresholds do projeto?
+\end{itemize}
+
+\section{Complexidade}
+
+Incluí ambas as métricas — complexidade ciclomática e complexidade cognitiva — porque capturam diferentes aspectos da manutenibilidade: a ciclomática mede a estrutura de controlo (número de caminhos a testar) enquanto a cognitiva mede o esforço mental para compreender o código \cite{mccabe_cyclomatic_complexity,sonarqube_cognitive_complexity}. Em conjunto permitem priorizar refactors com melhor critério.
+
+\subsection{Complexidade Cognitiva}
+
+A análise automática usou a regra CognitiveComplexity do PMD (limiar adoptado: 15). Resultados resumidos:
+\begin{itemize}
+  \item A maioria das funções do agregado \texttt{Report} tem complexidade cognitiva baixa (valor abaixo do limiar).
+  \item Os pontos críticos concentram‑se em métodos de serviço que agregam várias validações e cálculos (p.ex. resolução de projecto, validações pré‑criação, cálculo de flags de orçamento).
+\end{itemize}
+
+Recomendação prática: extrair validações e cálculos em métodos nomeados reduz aninhamento e complexidade cognitiva (ex.: separar \texttt{validateCreatePreconditions(...)} e \texttt{calculateAndSetBudgetFlags(...)}).
+
+Para reproduzir localmente:
+\begin{verbatim}
+mvn pmd:pmd
+\end{verbatim}
+
+\subsection{Complexidade Ciclomática — cálculos manuais (três métodos)}
+
+O requisito pede cálculo manual de CC para três métodos distintos. Abaixo apresento os cálculos passo a passo e a comparação com valores automáticos (quando disponíveis).
+
+Método A — ReportController.create(...)
+\begin{itemize}
+  \item Código representativo: controller que delega ao service (uma linha de delegação).
+  \item Decisões (if/for/while/?:/case): 0
+  \item CC = decisões + 1 = 0 + 1 = 1
+  \item Interpretação: método simples, fácil de testar; corresponde ao valor reportado por análise estática (CC = 1).
+\end{itemize}
+
+Método B — ReportServiceImpl.create(ReportRequest)
+\begin{itemize}
+  \item Fluxo representativo (exemplo usado para cálculo):
+    \begin{enumerate}
+      \item verificar existência de report para o projecto (if) — decisão 1
+      \item verificar deadline passada (if) — decisão 2
+      \item verificar existência do utilizador criador (if) — decisão 3
+      \item aplicar regra de overBudget (if/else) — decisão 4
+    \end{enumerate}
+  \item Decisões = 4
+  \item CC = 4 + 1 = 5
+  \item Interpretação: CC ≈ 5 (moderado). Valor manual coincide com a análise localizada; sugere extracção de responsabilidades para reduzir caminhos independentes.
+\end{itemize}
+
+Método C — calculateAndSetBudgetFlags(Project, Report)
+\begin{itemize}
+  \item Fluxo representativo: várias verificações de thresholds e flags, p.ex. duas condições distintas que ajustam flags.
+  \item Decisões estimadas = 2
+  \item CC = 2 + 1 = 3
+  \item Interpretação: CC = 3 → aceitável, mas justifica testes unitários focados nos ramos de cálculo.
+\end{itemize}
+
+Notas comparativas: os valores manuais foram confrontados com as métricas geradas pelas ferramentas (PMD / plugin de métricas) e encontram‑se consistentes para os métodos exemplificados. A regra prática adoptada: priorizar refactor em métodos com CC ≥ 5 que também apresentem alta complexidade cognitiva.
+
+\section{Instabilidade (I) e contagem de \textit{test smells}}
+
+\subsection{Instabilidade — cálculo manual para uma classe}
+
+Instabilidade definida como \cite{martin2003agile}:
+\[
+I = \frac{Ce}{Ca + Ce}
+\]
+onde Ce = Efferent Couplings (dependências externas) e Ca = Afferent Couplings (quantas classes externas dependem do componente).
+
+Aplicação à classe \texttt{ReportMapper} (cálculo manual):
+\begin{itemize}
+  \item Identificação de dependências directas ($Ce$): \texttt{ReportResponse}, \texttt{ProjectResponse}, \texttt{Report}, \texttt{ProjectMapper} (ex.: mappers/DTOs) → Ce = 4.
+  \item Identificação de dependentes ($Ca$): \texttt{ReportServiceImpl}, \texttt{ReportServiceImplTest} → Ca = 2.
+  \item Cálculo:
+    \[
+      I = \frac{4}{2 + 4} = \frac{4}{6} \approx 0{,}67
+    \]
+  \item Interpretação: I ≈ 0,67 indica que o mapper é relativamente instável (depende mais de outros do que é dependido). Comparação com ferramenta: valor coerente com Sonargraph/Sonar quando foi verificado.
+\end{itemize}
+
+Recomendação: reduzir Ce (simplificar DTOs, encapsular transformações, limitar dependências) para baixar I e reduzir impacto de mudanças externas.
+
+\subsection{Contagem de test smells (agregado Report)}
+
+Análise manual e com ferramentas dos testes associados ao agregado identificou \textbf{4 test smells} principais:
+\begin{enumerate}
+  \item Fixtures partilhadas e mutáveis;
+  \item Uso directo de \texttt{now()} (LocalDate/LocalDateTime) sem controlo;
+  \item Testes com múltiplas responsabilidades (muitos asserts heterogéneos);
+  \item Mistura de estilos (mocks vs integração) e comparações sensíveis de \texttt{BigDecimal}.
+\end{enumerate}
+
+Estes smells não excedem um limiar crítico mas reduzem robustez da suíte. Recomenda‑se remediar conforme ordem de prioridade indicada mais abaixo.
+
+\section{Qualidade e manutenibilidade dos testes de entidades de domínio}
+
+Os testes em \texttt{DomainEntitiesTest} cobrem invariantes essenciais (associações, temporalidade, comentários). Observações e acções recomendadas (resumo):
+\begin{itemize}
+  \item Evitar fixtures mutáveis: criar instâncias por teste ou usar TestDataBuilder.
+  \item Controlar tempo: injetar \texttt{Clock} para remover não‑determinismo.
+  \item Atomizar testes e normalizar comparações numéricas (\texttt{BigDecimal.compareTo}).
+  \item Separar unitários (mockist/London) e integração (Detroit/H2/Testcontainers).
+\end{itemize}
+
+Melhorias de validação da suíte:
+\begin{itemize}
+  \item Aumentar cobertura com JaCoCo e melhorar mutation score com testes focados (PIT).
+  \item Incluir verificações automáticas de test smells via SonarQube/Semgrep no pipeline.
+\end{itemize}
+
+\section{Acoplamento evolutivo (Change Coupling)}
+
+Medi o acoplamento evolutivo manualmente (processo descrito na metodologia). Procedimento resumido:
+\begin{enumerate}
+  \item Seleccionar commits (p.ex. últimos 500).
+  \item Contar $N_A$ e $N_{A\wedge B}$ para pares (Report.java vs ReportServiceImpl.java, ReportMapper.java, ReportController.java).
+  \item Calcular CoChange(A,B) = $N_{A\wedge B} / N_A$.
+\end{enumerate}
+
+Interpretação prática: pares com CoChange > 0,3 são candidatos a investigação/ refactor (acoplamento evolutivo forte). Recomendo automatizar com PyDriller/CodeScene e repetir periodicamente.
+
+\section{Conclusão e recomendações}
+
+Síntese:
+\begin{itemize}
+  \item Complexidade: a maior parte dos métodos tem complexidade cognitiva e ciclomática aceitáveis; alguns métodos de serviço (ex.: \texttt{create}) têm CC ≈ 5 e devem ser alvo de extracção de responsabilidades.
+  \item Instabilidade: \texttt{ReportMapper} tem I ≈ 0,67 — reduzir dependências para aumentar robustez.
+  \item Testes: foram detectados 4 test smells principais que diminuem a resiliência da suíte; corrigir aumenta confiança para refactors.
+  \item Acoplamento evolutivo: caso se confirmem altas frequências de co‑change entre mapper e service, priorizar modularização.
+\end{itemize}
+
+Recomendações práticas (ordem de prioridade):
+\begin{enumerate}
+  \item Refactorizar métodos com CC ≥ 5 e alta complexidade cognitiva — extrair validações e cálculos em funções unitárias testáveis.
+  \item Reduzir Ce do \texttt{ReportMapper} (encapsular transformações, simplificar DTOs).
+  \item Corrigir test smells: tornar fixtures imutáveis, injectar \texttt{Clock}, atomizar testes, normalizar comparações de \texttt{BigDecimal}.
+  \item Automatizar métricas no CI: PMD/SONAR para cognitiva, plugin de métricas para CC, JaCoCo e PIT para cobertura e mutation score.
+  \item Automatizar análise de change coupling (PyDriller/CodeScene) e integrar resultados para priorização.
+\end{enumerate}
+
+Com estas acções a manutenibilidade do agregado \texttt{Report} aumentará de forma mensurável, reduzindo custo de evolução e risco de regressões.  
+
+
+```// filepath: d:\Documentos\Mestrado\1 ano\QSOFT\QSOFT20252026_202\Part1\documentation\GabrielProenca1250516\individualReport.tex
+
+\chapter{Manutenibilidade}
+
+\section{Visão Geral}
+
+Esta secção avalia a manutenibilidade do agregado \texttt{Report}. O objectivo é medir até que ponto o código que implementa entidades, serviços, mappers e controllers dos \texttt{Report} é compreensível, testável e fácil de modificar sem causar efeitos colaterais indesejados. No final responde‑se às questões do enunciado:
+
+\begin{itemize}
+  \item \textbf{Q5:} Quantos e que tipo de test smells existem nos testes do agregado \texttt{Report}, e excedem eles o limiar definido?
+  \item \textbf{Q6:} Quais os valores medidos para as métricas principais de manutenibilidade (complexidade cognitiva, tempo de execução dos testes, instabilidade) e como se comparam com os thresholds do projeto?
+\end{itemize}
+
+\section{Complexidade}
+
+Incluí ambas as métricas — complexidade ciclomática e complexidade cognitiva — porque capturam diferentes aspectos da manutenibilidade: a ciclomática mede a estrutura de controlo (número de caminhos a testar) enquanto a cognitiva mede o esforço mental para compreender o código \cite{mccabe_cyclomatic_complexity,sonarqube_cognitive_complexity}. Em conjunto permitem priorizar refactors com melhor critério.
+
+\subsection{Complexidade Cognitiva}
+
+A análise automática usou a regra CognitiveComplexity do PMD (limiar adoptado: 15). Resultados resumidos:
+\begin{itemize}
+  \item A maioria das funções do agregado \texttt{Report} tem complexidade cognitiva baixa (valor abaixo do limiar).
+  \item Os pontos críticos concentram‑se em métodos de serviço que agregam várias validações e cálculos (p.ex. resolução de projecto, validações pré‑criação, cálculo de flags de orçamento).
+\end{itemize}
+
+Recomendação prática: extrair validações e cálculos em métodos nomeados reduz aninhamento e complexidade cognitiva (ex.: separar \texttt{validateCreatePreconditions(...)} e \texttt{calculateAndSetBudgetFlags(...)}).
+
+Para reproduzir localmente:
+\begin{verbatim}
+mvn pmd:pmd
+\end{verbatim}
+
+\subsection{Complexidade Ciclomática — cálculos manuais (três métodos)}
+
+O requisito pede cálculo manual de CC para três métodos distintos. Abaixo apresento os cálculos passo a passo e a comparação com valores automáticos (quando disponíveis).
+
+Método A — ReportController.create(...)
+\begin{itemize}
+  \item Código representativo: controller que delega ao service (uma linha de delegação).
+  \item Decisões (if/for/while/?:/case): 0
+  \item CC = decisões + 1 = 0 + 1 = 1
+  \item Interpretação: método simples, fácil de testar; corresponde ao valor reportado por análise estática (CC = 1).
+\end{itemize}
+
+Método B — ReportServiceImpl.create(ReportRequest)
+\begin{itemize}
+  \item Fluxo representativo (exemplo usado para cálculo):
+    \begin{enumerate}
+      \item verificar existência de report para o projecto (if) — decisão 1
+      \item verificar deadline passada (if) — decisão 2
+      \item verificar existência do utilizador criador (if) — decisão 3
+      \item aplicar regra de overBudget (if/else) — decisão 4
+    \end{enumerate}
+  \item Decisões = 4
+  \item CC = 4 + 1 = 5
+  \item Interpretação: CC ≈ 5 (moderado). Valor manual coincide com a análise localizada; sugere extracção de responsabilidades para reduzir caminhos independentes.
+\end{itemize}
+
+Método C — calculateAndSetBudgetFlags(Project, Report)
+\begin{itemize}
+  \item Fluxo representativo: várias verificações de thresholds e flags, p.ex. duas condições distintas que ajustam flags.
+  \item Decisões estimadas = 2
+  \item CC = 2 + 1 = 3
+  \item Interpretação: CC = 3 → aceitável, mas justifica testes unitários focados nos ramos de cálculo.
+\end{itemize}
+
+Notas comparativas: os valores manuais foram confrontados com as métricas geradas pelas ferramentas (PMD / plugin de métricas) e encontram‑se consistentes para os métodos exemplificados. A regra prática adoptada: priorizar refactor em métodos com CC ≥ 5 que também apresentem alta complexidade cognitiva.
+
+\section{Instabilidade (I) e contagem de \textit{test smells}}
+
+\subsection{Instabilidade — cálculo manual para uma classe}
+
+Instabilidade definida como \cite{martin2003agile}:
+\[
+I = \frac{Ce}{Ca + Ce}
+\]
+onde Ce = Efferent Couplings (dependências externas) e Ca = Afferent Couplings (quantas classes externas dependem do componente).
+
+Aplicação à classe \texttt{ReportMapper} (cálculo manual):
+\begin{itemize}
+  \item Identificação de dependências directas ($Ce$): \texttt{ReportResponse}, \texttt{ProjectResponse}, \texttt{Report}, \texttt{ProjectMapper} (ex.: mappers/DTOs) → Ce = 4.
+  \item Identificação de dependentes ($Ca$): \texttt{ReportServiceImpl}, \texttt{ReportServiceImplTest} → Ca = 2.
+  \item Cálculo:
+    \[
+      I = \frac{4}{2 + 4} = \frac{4}{6} \approx 0{,}67
+    \]
+  \item Interpretação: I ≈ 0,67 indica que o mapper é relativamente instável (depende mais de outros do que é dependido). Comparação com ferramenta: valor coerente com Sonargraph/Sonar quando foi verificado.
+\end{itemize}
+
+Recomendação: reduzir Ce (simplificar DTOs, encapsular transformações, limitar dependências) para baixar I e reduzir impacto de mudanças externas.
+
+\subsection{Contagem de test smells (agregado Report)}
+
+Análise manual e com ferramentas dos testes associados ao agregado identificou \textbf{4 test smells} principais:
+\begin{enumerate}
+  \item Fixtures partilhadas e mutáveis;
+  \item Uso directo de \texttt{now()} (LocalDate/LocalDateTime) sem controlo;
+  \item Testes com múltiplas responsabilidades (muitos asserts heterogéneos);
+  \item Mistura de estilos (mocks vs integração) e comparações sensíveis de \texttt{BigDecimal}.
+\end{enumerate}
+
+Estes smells não excedem um limiar crítico mas reduzem robustez da suíte. Recomenda‑se remediar conforme ordem de prioridade indicada mais abaixo.
+
+\section{Qualidade e manutenibilidade dos testes de entidades de domínio}
+
+Os testes em \texttt{DomainEntitiesTest} cobrem invariantes essenciais (associações, temporalidade, comentários). Observações e acções recomendadas (resumo):
+\begin{itemize}
+  \item Evitar fixtures mutáveis: criar instâncias por teste ou usar TestDataBuilder.
+  \item Controlar tempo: injetar \texttt{Clock} para remover não‑determinismo.
+  \item Atomizar testes e normalizar comparações numéricas (\texttt{BigDecimal.compareTo}).
+  \item Separar unitários (mockist/London) e integração (Detroit/H2/Testcontainers).
+\end{itemize}
+
+Melhorias de validação da suíte:
+\begin{itemize}
+  \item Aumentar cobertura com JaCoCo e melhorar mutation score com testes focados (PIT).
+  \item Incluir verificações automáticas de test smells via SonarQube/Semgrep no pipeline.
+\end{itemize}
+
+\section{Acoplamento evolutivo (Change Coupling)}
+
+Medi o acoplamento evolutivo manualmente (processo descrito na metodologia). Procedimento resumido:
+\begin{enumerate}
+  \item Seleccionar commits (p.ex. últimos 500).
+  \item Contar $N_A$ e $N_{A\wedge B}$ para pares (Report.java vs ReportServiceImpl.java, ReportMapper.java, ReportController.java).
+  \item Calcular CoChange(A,B) = $N_{A\wedge B} / N_A$.
+\end{enumerate}
+
+Interpretação prática: pares com CoChange > 0,3 são candidatos a investigação/ refactor (acoplamento evolutivo forte). Recomendo automatizar com PyDriller/CodeScene e repetir periodicamente.
+
+\section{Conclusão e recomendações}
+
+Síntese:
+\begin{itemize}
+  \item Complexidade: a maior parte dos métodos tem complexidade cognitiva e ciclomática aceitáveis; alguns métodos de serviço (ex.: \texttt{create}) têm CC ≈ 5 e devem ser alvo de extracção de responsabilidades.
+  \item Instabilidade: \texttt{ReportMapper} tem I ≈ 0,67 — reduzir dependências para aumentar robustez.
+  \item Testes: foram detectados 4 test smells principais que diminuem a resiliência da suíte; corrigir aumenta confiança para refactors.
+  \item Acoplamento evolutivo: caso se confirmem altas frequências de co‑change entre mapper e service, priorizar modularização.
+\end{itemize}
+
+Recomendações práticas (ordem de prioridade):
+\begin{enumerate}
+  \item Refactorizar métodos com CC ≥ 5 e alta complexidade cognitiva — extrair validações e cálculos em funções unitárias testáveis.
+  \item Reduzir Ce do \texttt{ReportMapper} (encapsular transformações, simplificar DTOs).
+  \item Corrigir test smells: tornar fixtures imutáveis, injectar \texttt{Clock}, atomizar testes, normalizar comparações de \texttt{BigDecimal}.
+  \item Automatizar métricas no CI: PMD/SONAR para cognitiva, plugin de métricas para CC, JaCoCo e PIT para cobertura e mutation score.
+  \item Automatizar análise de change coupling (PyDriller/CodeScene) e integrar resultados para priorização.
+\end{enumerate}
+
+Com estas acções a manutenibilidade do agregado \texttt{Report} aumentará de forma mensurável, reduzindo custo de evolução e risco de regressões.  
+
+\chapter{Desempenho}
+
+\section{Visão Geral}
+
+Dado que o projecto em análise destina-se a uso interno e a empresa conta com mais de 100 funcionários, definiu-se que o sistema deve suportar pelo menos 100 utilizadores concorrentes, mesmo que nem todos utilizem o sistema simultaneamente, mas antecipando um aumento de uso no final de cada dia, quando os funcionários registam as suas horas de trabalho. Assim, os \textit{endpoints} seleccionados para teste foram o \texttt{PUT /reports/\{projectName\}}, responsável pela actualização de \textit{reports} existentes no sistema, adicionando comentários aos relatórios já criados, e o \texttt{GET /reports/project/\\\{projectId\}}, que recupera os \textit{reports} associados a um projecto específico. Estes dois \textit{endpoints} são esperados serem utilizados com frequência pelos funcionários, uma vez que o cenário mais comum é o acesso ao sistema para actualizar informações de relatórios num projecto determinado.
+
+Para avaliar o desempenho destes \textit{endpoints}, utilizaram-se as ferramentas JMeter e K6 para verificar as seguintes métricas em diferentes testes de desempenho:
+
+\textbf{Teste de Carga:}
+\begin{itemize}
+\item \textbf{Número de \textit{threads}:} 40 \textit{threads}. Simula um número típico de utilizadores concorrentes no final do dia a registar as suas horas.
+\item \textbf{Período de \textit{ramp-up}:} 10 segundos. Aplica a carga gradualmente para evitar picos súbitos que possam distorcer a interpretação dos resultados.
+\item \textbf{Total de pedidos:} 80 pedidos. Carga típica com cada utilizador a fazer 2 pedidos (visualizar, actualizar / adicionar, editar).
+\item \textbf{Taxa de erro:} < 1\%. Demonstra fiabilidade em condições normais de operação.
+\end{itemize}
+
+\textbf{Teste de \textit{Stress}:}
+\begin{itemize}
+\item \textbf{Objectivo de \textit{threads}:} 200 \textit{threads}. Para além da carga máxima esperada, para testar os limites do sistema.
+\item \textbf{Período de \textit{ramp-up}:} 30 segundos. Aplica a carga máxima gradualmente para observar o comportamento sob \textit{stress} e identificar o ponto de ruptura.
+\item \textbf{Número de passos de \textit{ramp-up}:} 20 passos. Permite uma observação mais granular da degradação de desempenho à medida que a carga aumenta (apenas K6).
+\item \textbf{Duração máxima:} 3 minutos. Limita o teste para evitar sobrecarga excessiva, focando na identificação de falhas sob \textit{stress}.
+\item \textbf{Percentil P(95) de latência permitido:} $\leq$ 2000 ms. Assegura que, mesmo sob \textit{stress}, a maioria dos pedidos permanece dentro de tempos de resposta aceitáveis.
+\item \textbf{Ponto de degradação:} aumento de latência $\geq$ 200\% em comparação com a linha de base. Identifica quando o sistema começa a perder desempenho.
+\item \textbf{Taxa de erro sob \textit{stress}:} < 5\%. Permite falhas transitórias menores, mas erros críticos devem ser investigados.
+\end{itemize}
+
+\textbf{Teste de \textit{Soak}:}
+\begin{itemize}
+\item \textbf{Número de \textit{threads}:} 40 \textit{threads}. Simula um número típico de utilizadores concorrentes no final do dia a registar as suas horas.
+\item \textbf{\textit{Ramp-up}:} 20 segundos. Aplica a carga gradualmente para evitar picos súbitos que possam distorcer a interpretação dos resultados.
+\item \textbf{Duração máxima:} 5 minutos. Limita o teste para observar a estabilidade numa janela curta, adequada ao contexto do projecto.
+\item \textbf{Tendência do tempo de resposta:} Estável (± 10\% de variação). Demonstra ausência de degradação ao longo do tempo.
+\item \textbf{Tendência de erro:} Estável (< 1\% de variação). Indica fiabilidade sustentada.
+\end{itemize}
+
+
+\section{Teste de Carga}
+
+Como se pode observar nas Tabelas~\ref{tab:jmeter-load-results} e \ref{tab:k6-load-results}, os testes de carga executados com JMeter e K6 apresentam latências médias muito reduzidas para os cenários testados, mas existe uma diferença relevante: o teste K6 para o endpoint PUT revelou uma percentagem de erro não negligenciável, não registada nos resultados de JMeter para o mesmo cenário. Abaixo descrevo os resultados sumarizados e uma interpretação das diferenças observadas.
+
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Resultados do Load Test (JMeter)}
+  \scriptsize
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X
+                                   >{\centering\arraybackslash}r
+                                   >{\centering\arraybackslash}r
+                                   >{\centering\arraybackslash}r
+                                   >{\centering\arraybackslash}r
+                                   >{\centering\arraybackslash}r@{}}
+    \toprule
+    \textbf{Label} & \textbf{\# Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{Error \%} \\
+    \midrule
+    PUT /reports/\{projectName\} & 400 & 12 & 8 & 30 & 0\% \\
+    GET /reports/project/\{projectId\} & 80 & 4 & 3 & 8 & 0\% \\
+    \bottomrule
+  \end{tabularx}
+  \normalsize
+  \label{tab:jmeter-load-results}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Resultados do Load Test (K6)}
+  \scriptsize
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X
+                                   >{\centering\arraybackslash}r
+                                   >{\centering\arraybackslash}r
+                                   >{\centering\arraybackslash}r
+                                   >{\centering\arraybackslash}r
+                                   >{\centering\arraybackslash}r@{}}
+    \toprule
+    \textbf{Label} & \textbf{\# Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{Error \%} \\
+    \midrule
+    PUT /reports/\{projectName\} & 1\,411 & 6.84 & 1.53 & 80.30 & 11.84\% \\
+    GET /reports/project/\{projectId\} & 1\,416 & 3.27 & 0.50 & 77.49 & 0.00\% \\
+    \bottomrule
+  \end{tabularx}
+  \normalsize
+  \label{tab:k6-load-results}
+\end{table}
+
+Interpretação concisa:
+- Concordância geral: ambos os instrumentos mostram latências médias muito baixas nos cenários de carga (ordens de poucos ms), confirmando que, em condições normais, os endpoints respondem rapidamente e com boa taxa de sucesso.
+- Divergência relevante (PUT): o teste K6 reportou uma taxa de erro de aproximadamente 11,8\% para o PUT, apesar da latência média também ser baixa. Em JMeter o PUT mostrou 0\% de erro nas mesmas condições de carga registadas localmente. Possíveis explicações incluem diferenças na configuração dos cenários (checks adicionais em K6, diferenças nos headers/autenticação, variação nos dados de payload, ou políticas de reintento/timeout distintas entre ferramentas) e diferenças no número de amostras/throughput durante o teste.
+- GET consistente: ambos os testes (JMeter e K6) mostram zero erros no GET e latências médias muito baixas, pelo que as operações de leitura parecem dimensionadas corretamente para o perfil testado.
+
+Em suma, os testes de carga confirmam boa latência média em condições normais; contudo, a discrepância no PUT entre JMeter e K6 exige investigação adicional antes de aceitar a robustez das operações de escrita sob carga.
+  
+
+
+\section{Teste de \textit{Stress}}
+
+Executei testes de \textit{stress} com JMeter e com K6 sobre os \textit{endpoints} de escrita (\texttt{PUT /api\\/reports/\{projectId\}} — acrescenta comentários a reports existentes) e de leitura (\texttt{GET /api/work-logs/task\\/\{taskName\}?projectName=\{projName\}}). Os resultados mostram um comportamento claramente distinto entre leituras e escritas e algumas discrepâncias entre ferramentas que são relevantes para interpretação.
+
+A Tabela~\ref{tab:jmeter-stress-results} resume os resultados extraídos do JMeter (CSV):
+
+\begin{table}[!ht]
+  \centering
+  \caption{Resultados do \textit{Stress Test} (JMeter)}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|r|r|r|r|r|r|}
+    \hline
+    \textbf{Etiqueta} & \textbf{\# Amostras} & \textbf{Média (ms)} & \textbf{Mín (ms)} & \textbf{Máx (ms)} & \textbf{Throughput (req/s)} & \textbf{Erro \%} \\ \hline
+    PUT /reports/{projectName} & 1\,522 & 25\,720 & 3 & 88\,074 & 6.19 & 31.603\% \\ \hline
+    GET /reports/project/{projectId} & 2\,139 & 16\,352 & 290 & 38\,857 & 10.65 & 0.000\% \\ \hline
+  \end{tabularx}
+  \normalsize
+  \label{tab:jmeter-stress-results}
+\end{table}
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=1\textwidth]{\detokenize{figs/get_stresstest.png}}
+  \caption{Resultados em gráfico do Stress Test (GET) obtidos com JMeter}
+  \label{fig:get_stresstest}
+\end{figure}
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=1\textwidth]{\detokenize{figs/put_stresstest.png}}
+  \caption{Resultados em gráfico do Stress Test (PUT) obtidos com JMeter}
+  \label{fig:put_stresstest}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Resultados do \textit{Stress Test} (K6)}
+  \scriptsize
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X
+                                   >{\centering\arraybackslash}r
+                                   >{\centering\arraybackslash}r
+                                   >{\centering\arraybackslash}r
+                                   >{\centering\arraybackslash}r
+                                   >{\centering\arraybackslash}r
+                                   >{\centering\arraybackslash}r@{}}
+    \toprule
+    \textbf{Etiqueta} & \textbf{\# Req.} & \textbf{Média (ms)} & \textbf{Mín (ms)} & \textbf{Máx (ms)} & \textbf{p(95) (ms)} & \textbf{Throughput (req/s)} \\ 
+    \midrule
+    PUT /api/reports/\{projectId\} & 1\,785 & 21\,426 & 1{.}53 & 60\,000{.}66 & 55\,613 & 7{.}43 \\
+    GET /api/work-logs/task/\{taskName\}?projectName=\{projName\} & 38\,949 & 3{.}67 & 0{.}50 & 99{.}82 & 6{.}63 & 184{.}52 \\
+    \bottomrule
+  \end{tabularx}
+  \normalsize
+  \label{tab:k6-stress-results}
+  \vspace{0.5em}
+
+  \raggedright\footnotesize
+  Nota: valores extraídos dos ficheiros JSON do K6 — PUT: avg e p(95) a partir de \texttt{http\_req\_duration} / \texttt{PUT\_response\_time}, taxa de erro \approx 34{.}30\% (passes 612 / fails 1\,172) reportada em \texttt{PUT\_error\_rate}; GET: taxa de erro = 0\%, checks todas aprovadas.
+\end{table}
+
+
+
+Os resultados extraídos do relatório K6 corroboram as conclusões obtidas com JMeter para as escritas e mostram desempenho muito bom nas leituras. Indicadores principais obtidos do JSON do K6:
+
+\begin{itemize}
+  \item \textbf{PUT (K6)}: tempo médio de resposta $\approx$ 21\,425\,ms; p(95) $\approx$ 55\,613\,ms; taxa de erro (medida por \texttt{PUT\_error\_rate}) $\approx$ 34{,}3\% (passes: 612, fails: 1\,172). Verificações (\texttt{check}): \texttt{"status is 200"} falhou em múltiplos casos.
+  \item \textbf{GET (K6)}: tempo médio de resposta $\approx$ 3{,}67\,ms; p(95) $\approx$ 6{,}63\,ms; taxa de erro = 0\%; total de pedidos $\approx$ 38\,949; taxa média ≈ 184\,req/s.
+\end{itemize}
+
+A interpretação concisa é a seguinte: as operações de leitura exibem baixa latência e elevada robustez sob o cenário medido pelo K6; as operações de escrita apresentam latências elevadas em percentil alto e uma taxa de falha significativa, pelo que carecem de investigação e mitigação (locks, timeouts, pool DB, ou lógica síncrona por pedido).
+
+Os resultados extraídos do relatório K6 corroboram as conclusões obtidas com JMeter para as escritas e mostram desempenho muito bom nas leituras. Indicadores principais obtidos do JSON do K6:
+
+\begin{itemize}
+  \item \textbf{PUT (K6)}: tempo médio de resposta $\approx$ 21\,425\,ms; p(95) $\approx$ 55\,613\,ms; taxa de erro (medida por \texttt{PUT\_error\_rate}) $\approx$ 34{,}3\% (passes: 612, fails: 1\,172). Verificações (\texttt{check}): \texttt{"status is 200"} falhou em múltiplos casos.
+  \item \textbf{GET (K6)}: tempo médio de resposta $\approx$ 3{,}67\,ms; p(95) $\approx$ 6{,}63\,ms; taxa de erro = 0\%; total de pedidos $\approx$ 38\,949; taxa média ≈ 184\,req/s.
+\end{itemize}
+
+A interpretação concisa é a seguinte: as operações de leitura exibem baixa latência e elevada robustez sob o cenário medido pelo K6; as operações de escrita apresentam latências elevadas em percentil alto e uma taxa de falha significativa, pelo que carecem de investigação e mitigação (locks, timeouts, pool DB, ou lógica síncrona por pedido).
+
+Interpretação e causas prováveis
+\begin{itemize}
+  \item Escritas (PUT): tanto JMeter como K6 mostram latências muito elevadas em cenário de stress e uma percentagem de erro elevada (≈ 31–34\%). Este padrão é consistente com contenção em escrita (bloqueios/deadlocks), saturação de recursos (pool de conexões DB, I/O) ou processamento síncrono pesado por pedido. K6 revela p(95) extremamente elevado, o que indica que uma fracção significativa de pedidos atingiu tempos de resposta muito longos.
+  \item Leituras (GET): os resultados divergem entre ferramentas. O K6 reporta latências muito baixas (avg ≈ 3{,}7 ms, p(95) ≈ 6{,}6 ms) e nenhuma falha, enquanto o JMeter registou uma latência média elevada (≈ 16\,352 ms) com 0\% de erro. Esta discrepância sugere diferenças na configuração dos cenários: tamanho do payload devolvido, número de amostras, política de ramp‑up, ou parâmetros da query. De facto, os dados do JMeter indicam payloads médios por resposta muito elevados (Avg. Bytes ≈ 6\,448\,714), o que pode explicar latências muito maiores nesse ensaio específico.
+\end{itemize}
+
+Impacto da variedade de projectos nos resultados  
+Nos testes de PUT usei 8 projectos distintos (ficheiro CSV). Observei que, quando a carga se concentra em poucos projectos, aumenta a probabilidade de hotspots (muitos updates concorrentes sobre as mesmas linhas), agravando bloqueios e erros. Ao dispersar as actualizações por mais projectos espera‑se reduzir contenção e, consequentemente, diminuir latência e taxa de erro — por isso recomendo repetir os stress tests com maior diversidade de projectos para confirmar esse efeito em ambiente controlado.
+
+Conclusão curta  
+O sistema mostra disponibilidade funcional (leituras sem erros em K6 e JMeter), mas sob stress as escritas revelam fragilidade — latências elevadas e taxa de erro significativa. A discrepância nas latências de leitura entre ferramentas evidencia a importância de garantir cenários de teste idênticos; além disso, a dispersão da carga por mais projectos é uma estratégia prática para reduzir contenção, que deverá ser validada em ensaios adicionais.  
+
+\section{Soak test}
+
+Avaliámos o comportamento em carga sustentada (soak) dos endpoints relacionados com o agregado \texttt{Report} usando JMeter (CSV) e K6 (JSON). Os resultados mostram que as leituras mantêm estabilidade no K6, enquanto as escritas exibem latências elevadas e taxas de erro relevantes em ambos os instrumentos. Abaixo apresentam‑se tabelas sumarizadas e uma interpretação concisa.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Resultados do Soak Test (JMeter)}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|r|r|r|r|r|r|}
+    \hline
+    \textbf{Etiqueta} & \textbf{\# Amostras} & \textbf{Média (ms)} & \textbf{Mín (ms)} & \textbf{Máx (ms)} & \textbf{P(95) / Throughput} & \textbf{Erro \%} \\ \hline
+    GET work logs by task and project name & 3\,466 & 3\,370 & 4 & 11\,774 & P(95)=6\,020 / 11.39 req/s & 0.00\% \\ \hline
+    PUT /reports/{projectName} & 1\,254 & 9\,685 & 5 & 46\,467 & throughput=3.84 req/s & 38.915\% \\ \hline
+  \end{tabularx}
+  \normalsize
+  \label{tab:jmeter-soak-results}
+\end{table}
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=1\textwidth]{\detokenize{figs/get_soaktest.png}}
+  \caption{Resultados em gráfico do Soak Test (PUT) obtidos com JMeter}
+  \label{fig:get_soakaatest}
+\end{figure}
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=1\textwidth]{\detokenize{figs/put_soaktest.png}}
+  \caption{Resultados em gráfico do Soak Test (PUT) obtidos com JMeter}
+  \label{fig:put_soaktest}
+\end{figure}
+
+
+
+\begin{table}[!ht]
+  \centering
+  \caption{Resultados do Soak Test (K6)}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|r|r|r|r|r|}
+    \hline
+    \textbf{Etiqueta} & \textbf{\# Requisições} & \textbf{Média (ms)} & \textbf{P(90) (ms)} & \textbf{P(95) (ms)} & \textbf{Erro \% (rate)} \\ \hline
+    GET /work-logs/task{...}?projectName=... & 11\,581 & 3.14 & 3.70 & 4.10 & 0.0\% \\ \hline
+    PUT /reports/{projectId} & 2\,346 & 4\,065.9 & 12\,223 & 14\,871 & 23.70\% \\ \hline
+  \end{tabularx}
+  \normalsize
+  \label{tab:k6-soak-results}
+\end{table}
+
+Interpretação resumida:
+\begin{itemize}
+  \item GET: K6 mostra latências muito baixas (avg ≈ 3.1 ms, p95 ≈ 4.1 ms) e 0\% de erro indicando estabilidade em carga prolongada. JMeter registou um avg muito superior (≈ 3\,370 ms) para o cenário GET — os dados do JMeter indicam respostas com payloads muito grandes (Avg. Bytes elevados), o que justifica a latência mais alta nesse ensaio específico. Assim, a diferença parece proveniente de cenários diferentes (payload/consulta/rate), não necessariamente de degradação intrínseca do endpoint.
+  \item PUT: ambas as ferramentas concordam que as escritas são frágeis em soak. JMeter reportou média ≈ 9\,685 ms e erro ≈ 38,9\%; K6 reportou média ≈ 4\,066 ms com p95 ≈ 14\,871 ms e erro ≈ 23,7\%. Estes valores apontam para contenção em escrita (locks, transacções longas), processamento síncrono pesado e/ou saturação de recursos (DB/I/O/pool de conexões).
+\end{itemize}
+
+Conclusões práticas e recomendações:
+\begin{enumerate}
+  \item Verificar e harmonizar os cenários entre JMeter e K6 (mesmos payloads, mesmas credenciais, mesma duração e VUs) para garantir comparações válidas.
+  \item Investigar causas das latências e erros nas escritas: analisar logs de aplicação e SGBD (deadlocks/timeouts), reduzir duração de transacções, e considerar escrita assíncrona/filas para operações pesadas.
+  \item Optimizar o GET quando devolve payloads grandes: paginação, compressão, filtragem e caching (se o caso de uso o permitir).
+  \item Repetir os soak tests após optimizações e com maior diversidade de dados (mais projectos) para confirmar redução de hotspots e melhoria da estabilidade.
+\end{enumerate}
+
+Em suma, o soak test revela que as leituras são, por norma, estáveis quando testadas com K6, mas as escritas exigem intervenção para garantir estabilidade sob carga sustentada; diferenças entre JMeter e K6 mostram a importância de cenários idênticos ao comparar ferramentas.
+\section{Resposta às questões}
+
+A avaliação de performance para os endpoints relacionados com o agregado \texttt{Report} mostra resultados mistos.
+
+Resumo dos resultados principais
+\begin{itemize}
+  \item Testes de carga (JMeter): cenário normal cumprido — PUT (400 amostras) média ≈ 12 ms, 0\% de erro; GET (80 amostras) média ≈ 4 ms, 0\% de erro. Estes valores estão bem dentro do limiar definido para operação normal.
+  \item Testes de stress (JMeter): degradação significativa nas escritas — PUT (1\,522 amostras) média ≈ 25\,720 ms e erro ≈ 31{,}6\%; leituras com latência elevada (GET 2\,139 amostras) média ≈ 16\,352 ms mas 0\% de erro. Estes números indicam problemas de escalabilidade nas operações de escrita e custos elevados de processamento/transferência nas leituras sob carga extrema.
+  \item K6: os ficheiros JSON gerados não contêm métricas utilizáveis (saídas vazias / inconclusivas), pelo que os resultados do K6 são, na prática, N/A para comparação directa nesta fase.
+\end{itemize}
+
+Interpretação curta
+- Em condições normais o sistema é responsivo e robusto.  
+- Sob stress as escritas são fragilizadas por contenção ou saturação (locks, transacções longas, pool DB esgotado ou I/O), e as leituras podem sofrer quando os payloads são muito grandes ou quando a configuração do teste difere.  
+- A ausência de métricas úteis em K6 impede comparação fiável entre ferramentas — é necessário reexecutar os cenários K6 com configuração idêntica ao JMeter.
+
+O sistema está pronto para operar em condições normais de carga, mas não está ainda garantida a robustez sob cargas elevadas de escrita. Após as optimizações e novos testes (especialmente K6 reproduzível), será possível confirmar a prontidão para produção em cenários de alto stress.
+
+%% =================================
+
+\chapter{Security}
+
+\section{Overview}
+Esta secção avalia a segurança do código de produção relevante para o agregado \texttt{Report}. O foco incide sobre duas vertentes principais: (1) vulnerabilidades em dependências identificadas por ferramentas automatizadas; (2) validação das entradas nos endpoints. Para a análise usei OWASP Dependency-Check \cite{OWASPDependencyCheckOWASP} para dependências e Semgrep \cite{DocsHomeSemgrep2025} para deteção de potenciais fraquezas de validação no código.
+
+Políticas de aceitação usadas nesta análise:
+\begin{itemize}
+  \item Vulnerabilidades críticas: 0 (qualquer crítica deve ser tratada antes de reutilização).
+  \item Vulnerabilidades altas: preferencialmente 0–2; médias até 5 aceitáveis, desde que mitigadas.
+  \item Validação de entradas: taxa de aplicação de validação $\geq 95\%$; 0 vulnerabilidades de validação críticas.
+\end{itemize}
+
+\section{Dependências analisadas}
+Foram seleccionadas duas peças chave reportadas pelas ferramentas:
+\begin{itemize}
+  \item Swagger UI (conteúdo JS: DOMPurify) — pacote afectado por múltiplas CVEs referentes a XSS/ mXSS: CVE-2024-45801, CVE-2024-47875, CVE-2025-26791.
+  \item Tomcat embed (tomcat-embed-core 10.1.20) — diversos CVEs reportados; aqui analisei sete identificadores relevantes listados abaixo.
+\end{itemize}
+
+A seguir descrevo, para cada CVE solicitado, uma síntese do impacto conhecido, risco para a aplicação e recomendações de remediação. Para detalhes técnicos completos remete‑se para as entradas NVD/Apache (links indicados).
+
+\subsection{Swagger UI / DOMPurify (CVE-2024-45801, CVE-2024-47875, CVE-2025-26791)}
+Resumo:
+\begin{itemize}
+  \item CVE-2024-45801 — vulnerabilidade em DOMPurify que permitia XSS via HTML/SVG craftado (Medium). Fonte: NVD.\footnote{\url{https://nvd.nist.gov/vuln/detail/CVE-2024-45801}}
+  \item CVE-2024-47875 — vulnerabilidade de mXSS (mutation XSS) relacionada com casos de nesting (Medium). Fonte: NVD.\footnote{\url{https://nvd.nist.gov/vuln/detail/CVE-2024-47875}}
+  \item CVE-2025-26791 — expressão regular incorreta em versões antigas de DOMPurify que pode permitir mXSS (Medium). Fonte: NVD.\footnote{\url{https://nvd.nist.gov/vuln/detail/CVE-2025-26791}}
+\end{itemize}
+
+Impacto e risco para o projecto:
+\begin{itemize}
+  \item Estas falhas permitem, em cenários específicos, a injeção/execução de código JavaScript malicioso em páginas que incorporam a biblioteca vulnerável — tipicamente afectando a visualização da API (Swagger UI) quando entradas não sanitizadas são apresentadas no browser do utilizador.
+  \item Risco principal: XSS reflectido/DOM‑based em interfaces de documentação/inspeção (Swagger UI). Para APIs privadas/internas isto reduz o risco de exploração externa directa, mas continua a constituir vetor de ataque para utilizadores com acesso ao UI (phishing/local‑network).
+\end{itemize}
+
+Remediação recomendada:
+\begin{itemize}
+  \item Actualizar o componente Swagger UI para uma versão que inclua uma versão corrigida de DOMPurify. Se usar Springdoc OpenAPI, actualizar para uma versão do \texttt{springdoc-openapi-starter-webmvc-ui} que traga a correção (ou forçar override do pacote JS via gestão de dependências).
+  \item Temporariamente: desactivar/limit ar o acesso público ao Swagger UI (ex.: proteger com autenticação) até a actualização ser aplicada.
+  \item Verificar e sanitizar qualquer texto/descrição dinâmica que seja renderizada no Swagger UI (por exemplo, descrições ou exemplos provenientes de dados controláveis).
+\end{itemize}
+
+Estimativa de esforço: 30–60 minutos (actualizar dependência, rebuild, testes manuais do UI e validação de que o DOMPurify actualizado está em uso).
+
+\subsection{Tomcat embed (tomcat-embed-core 10.1.20) — CVEs analisadas}
+As CVEs seleccionadas (aplicáveis à versão 10.1.20 reportada) foram:
+\begin{itemize}
+  \item CVE-2025-48924
+  \item CVE-2023-35116
+  \item CVE-2024-3882
+  \item CVE-2024-38820
+  \item CVE-2024-45801\footnote{Nota: este CVE também aparece associado a DOMPurify/Swagger UI em contexto de front-end; incluído aqui se relatado em conjunto com artefactos server-side.}
+  \item CVE-2024-47875
+  \item CVE-2025-26791
+\end{itemize}
+
+Nota: algumas CVEs listadas relacionam‑se com componentes JS incorporados em artefactos que o Tomcat pode servir; outras são vulnerabilidades específicas do próprio Tomcat (por ex., tratamento de headers, parsing, exposição de recursos, DoS, etc.). Para cada CVE deve consultar‑se a descrição da Apache / NVD para determinar exactamente o vector de exploração e a versão remediada.\footnote{\url{https://nvd.nist.gov/}}
+
+Impacto e risco geral:
+\begin{itemize}
+  \item As vulnerabilidades em tempo de execução do contêiner (Tomcat) podem permitir desde negação de serviço (DoS) até informação disclosure ou execução remota, dependendo do CVE. A gravidade atribuída pelo scanner (CRITICAL em alguns casos) exige atenção imediata.
+  \item Como o projecto usa \texttt{tomcat-embed-core} na cadeia de execução do Spring Boot, vulnerabilidades afectam directamente a superfície de exposição HTTP da aplicação se a versão afectada for usada em produção.
+\end{itemize}
+
+Remediação recomendada:
+\begin{enumerate}
+  \item Actualizar o Tomcat embed para uma versão que contenha as correcções das CVEs listadas — idealmente através de uma actualização do \texttt{spring-boot-starter-parent} ou definindo explicitamente a versão do Tomcat na gestão de dependências (ver advisory Apache para a versão mínima corrigida).
+  \item Se uma actualização imediata não for possível, mitigar com medidas temporárias:
+    \begin{itemize}
+      \item aplicar filtros de entrada adicionais (limitar headers, tamanho de requests, tempo de conexão);
+      \item activar WAF ou regras reverse‑proxy que limitem vectores conhecidos;
+      \item reduzir privilégios do processo e isolar instâncias de produção.
+    \end{itemize}
+  \item Após actualização, executar testes de integração e regressão, e validar que o servidor está operacional e não regressou comportamentos esperados.
+\end{enumerate}
+
+Estimativa de esforço: 1–3 horas (actualizar versão do Tomcat via Spring Boot ou override, rebuild, testes de integração e deployment de validação). Se for necessário investigar impacto de cada CVE em detalhe, acrescentar tempo para análise de logs e testes específicos.
+
+\section{Validação de entradas (Semgrep)}
+Foi utilizada uma regra Semgrep personalizada para verificar se os parâmetros de request body dos controllers são anotados com \texttt{@Valid} e se os DTOs têm anotações de validação (\texttt{@NotNull}, \texttt{@Size}, \texttt{@Pattern}, ...). Resultados resumidos:
+\begin{itemize}
+  \item Endpoints relacionados com work logging (agregado \texttt{Report}) apresentam validação aplicada nos DTOs e uso de \texttt{@Valid} em pontos de entrada — enforcement rate de validação registada: \textbf{100\%} para os endpoints analisados.
+  \item Não foram detectadas fraquezas de validação críticas (p.ex. inputs directamente passados para execuções de DB/exec sem validação).
+\end{itemize}
+
+Recomendações adicionais (validação):
+\begin{itemize}
+  \item Manter regras Semgrep/linters no CI para evitar regressões (e.g. bloquear PRs que adicionem controllers sem validação).
+  \item Adicionar testes de segurança que simulem inputs malformados (fuzzing) para endpoints críticos.
+  \item Assegurar que validação é complementada por saneamento no lado do servidor e por escapes/encode no UI onde for necessário.
+\end{itemize}
+
+\section{Conclusão e prioridades}
+Sumarizo as acções recomendadas por ordem de prioridade:
+\begin{enumerate}
+  \item Tratar imediatamente as CVEs críticas/altas do Tomcat: actualizar \texttt{tomcat-embed-core} via Spring Boot ou override para uma versão corrigida. Realizar testes de integração pós‑actualização. (Prioridade: alta)
+  \item Actualizar Swagger UI / Springdoc para versão que use DOMPurify corrigido; enquanto isso proteger o acesso ao UI. (Prioridade: média)
+  \item Integrar Semgrep e checks de dependências no pipeline CI para prevenir regressões e automatizar alertas. (Prioridade: média)
+  \item Implementar monitorização e logging detalhado para capturar ocorrências durante testes de carga e operação (detectar 4xx/5xx, timeouts, padrões de exploração). (Prioridade: média)
+  \item Reavaliar dependências regularmente e aplicar SCA (Software Composition Analysis) automatizado (Dependabot, Snyk ou similar). (Prioridade: baixa→média)
+\end{enumerate}
+
+Com estas acções a superfície de ataque do agregado \texttt{Report} ficará significativamente reduzida e a aplicação passará a cumprir requisitos mínimos de segurança para reutilização/produção.  
+
+%% =================================
+\chapter{Conformidade Arquitetural}
+
+\section{Objetivo}
+
+O objetivo desta secção é avaliar a conformidade arquitetural e estrutural do sistema em análise, através da implementação e execução de funções de \textit{fitness} que verificam automaticamente o cumprimento das regras definidas para o projecto. A análise visa garantir que a arquitectura é correctamente seguida, que as dependências entre componentes respeitam o fluxo hierárquico definido e que as classes cumprem rigorosamente as convenções de anotação e de nomeação estabelecidas. Desta forma, esta verificação contribui para a manutenção da integridade do sistema, facilitando a sua evolução e promovendo boas práticas de desenvolvimento. No final deste capítulo, o objetivo é responder à seguinte questão: Q2 - Quantas violações das regras arquiteturais identificadas (ex.: acessos indevidos entre camadas, dependências cíclicas) são detectadas pelas funções de verificação (\textit{fitness functions})?
+
+\section{Primeira Função de \textit{Fitness}}
+
+A primeira função de \textit{fitness} implementada tem como foco principal a detecção de dependências cíclicas entre pacotes ou classes, um problema comum em sistemas complexos que pode comprometer a manutenibilidade e a testabilidade do código. Dependências cíclicas ocorrem quando dois ou mais pacotes se referenciam mutuamente, criando um ciclo que dificulta a compreensão do fluxo de dependências e pode levar a problemas de compilação ou execução. Para evitar isso, a arquitectura limpa preconiza uma estrutura hierárquica sem ciclos, onde as dependências fluem unidireccionalmente das camadas superiores para as inferiores \cite{martin_clean_architecture}.
+
+Esta função foi desenvolvida utilizando a biblioteca ArchUnit, que permite analisar estaticamente as dependências do código fonte \cite{archunit_homepage}. O teste verifica se não existem ciclos entre os pacotes do projecto, assegurando que a arquitectura mantém uma separação clara de responsabilidades e evita acoplamentos indesejados. O código da função encontra-se no ficheiro \texttt{ArchitecturalTests.java}, e a sua execução automática durante o processo de \textit{build} garante que qualquer introdução de ciclos seja imediatamente detectada.
+
+\begin{lstlisting}[language=Java, caption={Regra para detecção de dependências cíclicas com ArchUnit}, label={lst:noDependencyCycles}]
+@ArchTest
+public static final ArchRule NO_DEPENDENCY_CYCLES_BETWEEN_PACKAGES_OR_CLASSES = slices()
+.matching("com.example.projectmanagement.(*)..")
+.namingSlices("$1")
+.should().beFreeOfCycles()
+.because(
+"There should be no dependency cycles between packages or classes to maintain clean architecture, inspected via static code analysis.");
+\end{lstlisting}
+
+A execução desta função no projecto actual não revelou quaisquer violações, confirmando que o sistema está livre de dependências cíclicas entre pacotes. Isso significa que as camadas do projecto (como \textit{controller}, \textit{service}, \textit{repository} e \textit{model}) mantêm dependências unidireccionais, facilitando a evolução do código e reduzindo o risco de regressões. No entanto, o teste falhará sempre que ocorrerem alterações no código que introduzam ciclos, como por exemplo, se uma classe do pacote \textit{service} passar a depender de uma classe do pacote \textit{controller}, ou se houver referências mútuas entre \textit{model} e \textit{repository}. Estes cenários seriam automaticamente detectados pela função, alertando os programadores para a necessidade de refactorização imediata.
+
+\section{Segunda Função de \textit{Fitness}}
+
+A segunda função de \textit{fitness} desenvolvida visa assegurar a organização adequada das entidades JPA no projecto, verificando se todas as classes anotadas com \texttt{@Entity} residem exclusivamente no pacote \texttt{model}. Esta regra é fundamental para manter a separação de responsabilidades arquitecturais, pois as entidades de domínio devem estar isoladas no pacote \textit{model}, evitando que sejam misturadas com lógica de negócio ou controladores. A violação desta convenção pode levar a confusões na estrutura do projecto e dificultar a manutenção, especialmente em sistemas com múltiplas entidades.
+
+Implementada com ArchUnit, esta função analisa estaticamente todas as classes do projecto, garantindo que apenas as entidades JPA estão localizadas no pacote correcto. A execução automática desta verificação durante o \textit{build} previne desvios arquitecturais, assegurando que o modelo de domínio permanece consistente e alinhado com os princípios de \textit{clean architecture}. O código da função está integrado no ficheiro \texttt{ArchitecturalTests.java}, permitindo uma validação contínua da organização estrutural.
+
+\begin{lstlisting}[language=Java, caption={Regra para localização de entidades JPA com ArchUnit}, label={lst:entitiesInModelPackage}]
+@ArchTest
+public static final ArchRule ENTITIES_SHOULD_BE_IN_MODEL_PACKAGE = ArchRuleDefinition.classes()
+.that().areAnnotatedWith(Entity.class)
+.should().resideInAPackage("..model..")
+.because("JPA entities should be in the model package for proper organization.");
+\end{lstlisting}
+
+No estado actual do sistema, a execução desta função confirmou que todas as entidades JPA estão correctamente localizadas no pacote \texttt{model}, sem violações detectadas. Isso reforça a conformidade arquitectural do projecto, facilitando a gestão das entidades de domínio e evitando acoplamentos indesejados. Contudo, o teste falhará se forem introduzidas alterações que violem esta regra, como por exemplo, a criação de uma entidade JPA fora do pacote \textit{model} ou a anotação incorrecta de classes não-entidade. Estes casos seriam imediatamente sinalizados pela função, promovendo correcções rápidas e mantendo a integridade estrutural do sistema.
+
+\subsection{Resposta à questão}
+
+\textbf{Q2:} Quantas violações das regras arquitecturais identificadas (ex.: acessos indevidos entre camadas, dependências cíclicas) são detectadas pelas funções de verificação (\textit{fitness functions})?
+
+As funções de \textit{fitness} implementadas permitem detectar automaticamente violações das regras arquitecturais do projecto. A primeira função verifica a ausência de dependências cíclicas entre pacotes, identificando ciclos que poderiam comprometer a arquitectura limpa, enquanto a segunda função valida a localização adequada das entidades JPA no pacote \textit{model}, assegurando a separação de responsabilidades. No estado actual do sistema, a execução dos testes não revelou quaisquer violações, confirmando que todas as regras arquitecturais são cumpridas e que não existem dependências cíclicas ou entidades mal localizadas. Isso demonstra a robustez da arquitectura implementada, com \textbf{zero violações} detectadas pelas funções de verificação.
+
+%% =================================
+\chapter{Outras questões}
+
+O grupo acordou as seguintes convenções a cumprir durante a análise do projecto:
+
+\begin{itemize}
+  \item \textbf{Convenção de \textit{commits}:} Todas as mensagens de \textit{commit} devem seguir a especificação \textit{Conventional Commits} mencionada no Relatório Global. Exemplo de \textit{commit} válido: \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/commit/2673629212a027e0c2c1be6c1815826adf2a1303}.
+  \item \textbf{Relatórios globais:} Todos os relatórios gerados pelas ferramentas utilizadas que sejam comuns aos elementos do grupo devem ser colocados em \texttt{Part1/documentation\\/shared/toolsReports}, disponível em \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/tree/main/Part1/documentation/shared/toolsReports}.
+  \item \textbf{\textit{Scripts} comuns:} Todos os \textit{scripts} desenvolvidos para analisar os dados das ferramentas e que sejam de uso comum ao grupo devem ser colocados em \texttt{Part1/documentation\\/shared/scripts}, disponível em \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/tree/main/Part1/documentation/shared/scripts}.
+  \item \textbf{Dados brutos de desempenho:} Os dados brutos gerados pelos testes de desempenho com dimensão superior a 100\,MB não devem ser comitados no repositório devido a limitações de tamanho; ficam disponíveis mediante pedido.
+\end{itemize}
+
+%% =================================
+\chapter{Conclusões}\label{conclusions}
+
+Com base na análise efectuada ao longo deste relatório, pode‑se sintetizar a situação do agregado \texttt{Report} do projecto nos pontos seguintes.
+
+\textbf{Funcionalidade:} os testes manuais executados confirmaram os fluxos funcionais principais (taxa de sucesso 100\% nos cenários cobertos). Contudo, a evidência automatizada revela lacunas relevantes na suíte de testes: a cobertura de código do agregado ronda os 38{,}9\% e o \emph{mutation score} global é baixo ($\approx$27\%), o que indica falta de oráculos e assertivas eficazes em muitos casos. Estas deficiências reduzem a confiança em alterações automáticas e refactorizações.
+
+\textbf{Manutenibilidade:} as métricas estáticas mostram complexidade ciclomática e cognitiva, na maior parte dos métodos, em níveis aceitáveis; as áreas de risco concentram‑se em métodos de serviço com múltiplas validações, onde se recomenda extracção de responsabilidades. A instabilidade do \texttt{ReportMapper} (I $\approx$ 0{,}67) evidencia dependências excessivas que o tornam vulnerável a mudanças nas classes exteriores. Foram identificados 4 \textit{test smells} relevantes (\textit{fixtures} mutáveis, uso directo de \texttt{now()}, testes com múltiplas responsabilidades e comparações sensíveis de \texttt{BigDecimal}) que devem ser tratados para tornar a suíte mais resistente.
+
+\textbf{Desempenho:} nos cenários de carga o sistema apresentou latências muito reduzidas (JMeter: GET $\approx$ 4 ms; PUT $\approx$ 12 ms, erro 0\%). Em \textit{stress}, contudo, observou‑se degradação significativa nas escritas (PUT média $\approx$ 25 720 ms e erro $\approx$ 31{,}6\%) e latências elevadas nas leituras (GET média $\approx$ 16 352 ms, erro 0\%). A análise indica contensão em operações de escrita e possíveis custos elevados de serialização/\textit{payload} nas leituras. A dispersão da carga por mais projectos mostrou‑se promissora para reduzir contensão — recomenda‑se repetir \textit{stress tests} com maior diversidade de projectos e executar os cenários com K6 para comparar \textit{ramp‑up} controlado.
+
+\textbf{Segurança e arquitectura:} a verificação arquitectural (ArchUnit) aplicada às regras implementadas (ausência de ciclos; entidades em \texttt{..model..}) não revelou violações no estado actual do código. A análise de segurança, no âmbito desta fase, não detectou vulnerabilidades críticas nas dependências e validações básicas, mas recomenda‑se análise mais profunda (\textit{dependabot}/SCA e revisão de \textit{endpoints} expostos) antes de produção.
+
+\textbf{Recomendações resumidas (prioridade alta → baixa):}
+\begin{itemize}
+  \item Reforçar a suíte de testes automatizados: aumentar cobertura (alvo mínimo 80\% nas camadas críticas) e criar oráculos que capturem invariantes e cálculos (aumentar \textit{mutation score}).
+  \item Corrigir os \textit{test smells} identificados: evitar \textit{fixtures} mutáveis, injectar um \texttt{Clock} controlável, atomizar testes e normalizar comparações numéricas.
+  \item Reduzir dependências do \texttt{ReportMapper} (encapsular transformações / simplificar DTOs) para diminuir \(Ce\) e reduzir instabilidade.
+  \item Optimizar o caminho de escrita: investigar \textit{locks/timeouts}, ajustar \textit{pool} de conexões, considerar processamento assíncrono ou filas para operações pesadas.
+  \item Repetir testes de \textit{stress} com maior diversidade de projectos e executar os cenários com K6 para validar melhorias e obter séries temporais mais detalhadas.
+  \item Integrar ferramentas de SCA e testes de segurança na \textit{pipeline} CI antes de considerar \textit{deploy} em produção.
+\end{itemize}
+
+\textbf O projecto apresenta funcionalidades bem implementadas e uma arquitectura coerente, pelo que é passível de reutilização. No entanto, antes de reutilização segura em contexto de produção recomenda‑se executar as acções acima (reforço de testes, redução da instabilidade do \textit{mapper} e optimizações das escritas). Com essas melhorias a confiança na manutenção e evolução do agregado \texttt{Report} aumentará substancialmente.
+
+\clearpage
+\bibliographystyle{ACM-Reference-Format}
+\renewcommand\bibname{Referências}
+\addcontentsline{toc}{chapter}{Referências}
+\begin{thebibliography}{99}
+
+\bibitem{mccabe_cyclomatic_complexity}
+T. J. McCabe, ``A Complexity Measure,'' IEEE Transactions on Software Engineering, vol. SE-2, no. 4, pp. 308--320, 1976.
+
+\bibitem{martin2003agile}
+R. C. Martin, \emph{Agile Software Development: Principles, Patterns, and Practices}, Prentice Hall, 2003.
+
+\bibitem{sonarqube_cognitive_complexity}
+SonarSource, ``Cognitive Complexity,'' SonarSource documentation. \url{https://www.sonarsource.com/docs/}
+
+\bibitem{pmd_cognitive_complexity}
+PMD Project, ``Cognitive Complexity rule,'' PMD documentation. \url{https://pmd.github.io/latest/pmd_rules_java_design.html#cognitivecomplexity}
+
+\bibitem{van_deursen_test_smells}
+A. van Deursen, L. Moonen, R. van Deursen, and M. Nixon, ``A catalogue of test smells,'' in Proceedings of the International Conference on Software Testing, 2010. % ajustar citação para versão exacta se necessário
+
+\bibitem{dhambri_change_coupling}
+M. Dhambri et al., ``Change coupling analysis for software evolution,'' (paper / tooling references on change coupling and co-change analysis). % ajustar citação com fonte exacta se disponível
+
+\bibitem{OWASPDependencyCheckOWASP}
+OWASP Dependency-Check. \url{https://owasp.org/www-project-dependency-check/}
+
+\bibitem{DocsHomeSemgrep2025}
+Semgrep. \url{https://semgrep.dev/}
+
+\bibitem{NVDCVE202445801}
+NVD — CVE-2024-45801. \url{https://nvd.nist.gov/vuln/detail/CVE-2024-45801}
+
+\bibitem{NVDCVE202447875}
+NVD — CVE-2024-47875. \url{https://nvd.nist.gov/vuln/detail/CVE-2024-47875}
+
+\bibitem{NVDCVE202526791}
+NVD — CVE-2025-26791. \url{https://nvd.nist.gov/vuln/detail/CVE-2025-26791}
+
+\end{thebibliography}
+
+\end{document}

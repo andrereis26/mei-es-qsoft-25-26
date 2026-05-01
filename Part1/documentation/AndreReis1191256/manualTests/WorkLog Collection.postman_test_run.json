@@ -1,0 +1,1316 @@
+{
+	"id": "310965e3-8dc2-4755-b9a2-555eeb5039ac",
+	"name": "WorkLog Collection",
+	"timestamp": "2025-11-01T23:40:03.656Z",
+	"collection_id": "30974898-4cc786c0-0293-42af-9781-0742ee4ea8cb",
+	"folder_id": 0,
+	"environment_id": "30974898-700a3790-b225-4095-92bc-71600d1ed5fb",
+	"totalPass": 113,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2025-11-01T23:40:02.687Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "90941ecd-1bc2-4b85-9fa3-7f7443e70e18",
+			"name": "LoginAdmin",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 81,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				81
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "10476b4b-2654-41d8-95f0-410e126651e9",
+			"name": "Create Task - 201",
+			"url": "http://localhost:8080/api/tasks",
+			"time": 13,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				13
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "8448e2e5-6d0e-440d-b0a9-4e7da7fc9066",
+			"name": "NewWorkLog 200",
+			"url": "http://localhost:8080/api/work-logs",
+			"time": 18,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Status code is 201 - Work log created": true,
+				"Content-Type header is present": true,
+				"Response body is valid JSON": true,
+				"Response contains 'id' field (string, not empty)": true,
+				"Response contains expected structure": true,
+				"Nested fields are present and valid": true,
+				"'hoursWorked' is a positive number": true
+			},
+			"testPassFailCounts": {
+				"Status code is 201 - Work log created": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type header is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains 'id' field (string, not empty)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains expected structure": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Nested fields are present and valid": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'hoursWorked' is a positive number": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				18
+			],
+			"allTests": [
+				{
+					"Status code is 201 - Work log created": true,
+					"Content-Type header is present": true,
+					"Response body is valid JSON": true,
+					"Response contains 'id' field (string, not empty)": true,
+					"Response contains expected structure": true,
+					"Nested fields are present and valid": true,
+					"'hoursWorked' is a positive number": true
+				}
+			]
+		},
+		{
+			"id": "373f6b46-954c-44af-a823-cb1f49f6322c",
+			"name": "NewWorkLog 400 blank field",
+			"url": "http://localhost:8080/api/work-logs",
+			"time": 5,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400 for invalid input": true,
+				"Response is valid JSON": true,
+				"Response has error structure": true,
+				"Validation error for taskTitle is present and correct": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400 for invalid input": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has error structure": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Validation error for taskTitle is present and correct": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status code is 400 for invalid input": true,
+					"Response is valid JSON": true,
+					"Response has error structure": true,
+					"Validation error for taskTitle is present and correct": true
+				}
+			]
+		},
+		{
+			"id": "7e2b3a96-c2c0-4cdf-a049-1575c3b36a41",
+			"name": "NewWorkLog 400 missing field",
+			"url": "http://localhost:8080/api/work-logs",
+			"time": 5,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400 for invalid input": true,
+				"Response is valid JSON": true,
+				"Response has error structure": true,
+				"Validation error for date is present and correct": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400 for invalid input": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has error structure": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Validation error for date is present and correct": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status code is 400 for invalid input": true,
+					"Response is valid JSON": true,
+					"Response has error structure": true,
+					"Validation error for date is present and correct": true
+				}
+			]
+		},
+		{
+			"id": "31007c4d-f6cc-4b37-8174-0d359e8c86c3",
+			"name": "NewWorkLog 400 invalid proj. name",
+			"url": "http://localhost:8080/api/work-logs",
+			"time": 6,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Content-Type is present": true,
+				"Status code is 400 - Bad Request": true,
+				"Response is valid JSON": true,
+				"Response has error structure": true,
+				"Validation error for projectName is present and correct": true
+			},
+			"testPassFailCounts": {
+				"Content-Type is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Status code is 400 - Bad Request": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has error structure": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Validation error for projectName is present and correct": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Content-Type is present": true,
+					"Status code is 400 - Bad Request": true,
+					"Response is valid JSON": true,
+					"Response has error structure": true,
+					"Validation error for projectName is present and correct": true
+				}
+			]
+		},
+		{
+			"id": "7c340e71-aca1-47ef-8656-d4a15143090b",
+			"name": "NewWorkLog 400 negative hours",
+			"url": "http://localhost:8080/api/work-logs",
+			"time": 7,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400 - Bad Request": true,
+				"Content-Type is present": true,
+				"Response is valid JSON": true,
+				"Response errors contains 'hoursWorked' error [must be greater than 0]": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400 - Bad Request": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response errors contains 'hoursWorked' error [must be greater than 0]": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status code is 400 - Bad Request": true,
+					"Content-Type is present": true,
+					"Response is valid JSON": true,
+					"Response errors contains 'hoursWorked' error [must be greater than 0]": true
+				}
+			]
+		},
+		{
+			"id": "a8f00f19-bc2b-4d1e-9d77-c5f63f2600b4",
+			"name": "NewWorkLog 404 non existent project",
+			"url": "http://localhost:8080/api/work-logs",
+			"time": 12,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404 - Not Found": true,
+				"Content-Type is present": true,
+				"Response is valid JSON": true,
+				"404 response has error structure": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404 - Not Found": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"404 response has error structure": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				12
+			],
+			"allTests": [
+				{
+					"Status code is 404 - Not Found": true,
+					"Content-Type is present": true,
+					"Response is valid JSON": true,
+					"404 response has error structure": true
+				}
+			]
+		},
+		{
+			"id": "b9e4558c-1fca-453f-8f8c-00767037e08d",
+			"name": "GetAll",
+			"url": "http://localhost:8080/api/work-logs",
+			"time": 8,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Content-Type is application/json": true,
+				"Response body is a non-empty array": true,
+				"Each work log has required properties and correct types": true,
+				"hoursWorked is greater than 0 for all work logs": true,
+				"Each task object has expected properties": true,
+				"Each employee object has expected properties": true,
+				"Each project object inside task has expected properties": true,
+				"Each manager object inside project has expected properties": true,
+				"Each assignedEmployee object inside task has expected properties": true,
+				"date and deadline fields are valid ISO date strings": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is application/json": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is a non-empty array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Each work log has required properties and correct types": {
+					"pass": 1,
+					"fail": 0
+				},
+				"hoursWorked is greater than 0 for all work logs": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Each task object has expected properties": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Each employee object has expected properties": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Each project object inside task has expected properties": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Each manager object inside project has expected properties": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Each assignedEmployee object inside task has expected properties": {
+					"pass": 1,
+					"fail": 0
+				},
+				"date and deadline fields are valid ISO date strings": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Content-Type is application/json": true,
+					"Response body is a non-empty array": true,
+					"Each work log has required properties and correct types": true,
+					"hoursWorked is greater than 0 for all work logs": true,
+					"Each task object has expected properties": true,
+					"Each employee object has expected properties": true,
+					"Each project object inside task has expected properties": true,
+					"Each manager object inside project has expected properties": true,
+					"Each assignedEmployee object inside task has expected properties": true,
+					"date and deadline fields are valid ISO date strings": true
+				}
+			]
+		},
+		{
+			"id": "84cb3c70-4119-4c42-9ba7-cb137f0e9144",
+			"name": "GetById 200",
+			"url": "http://localhost:8080/api/work-logs/af78892e-2811-48ea-85a1-904d9745b3c0",
+			"time": 9,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response body is valid JSON": true,
+				"Response has required top-level fields": true,
+				"Task object has required fields": true,
+				"Task.project object has required fields": true,
+				"Task.project.manager object has required fields": true,
+				"Employee object has required fields": true,
+				"hoursWorked is a positive number": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has required top-level fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Task object has required fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Task.project object has required fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Task.project.manager object has required fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Employee object has required fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"hoursWorked is a positive number": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				9
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response body is valid JSON": true,
+					"Response has required top-level fields": true,
+					"Task object has required fields": true,
+					"Task.project object has required fields": true,
+					"Task.project.manager object has required fields": true,
+					"Employee object has required fields": true,
+					"hoursWorked is a positive number": true
+				}
+			]
+		},
+		{
+			"id": "bf04a271-7eec-44b5-9d77-80e632498d99",
+			"name": "GetById 404",
+			"url": "http://localhost:8080/api/work-logs/a1",
+			"time": 11,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404": true,
+				"Response body is valid JSON": true,
+				"Response contains required error fields": true,
+				"'error' field equals 'Not Found'": true,
+				"'message' field contains 'Work log not found'": true,
+				"'status' field is 404": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains required error fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'error' field equals 'Not Found'": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'message' field contains 'Work log not found'": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'status' field is 404": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				11
+			],
+			"allTests": [
+				{
+					"Status code is 404": true,
+					"Response body is valid JSON": true,
+					"Response contains required error fields": true,
+					"'error' field equals 'Not Found'": true,
+					"'message' field contains 'Work log not found'": true,
+					"'status' field is 404": true
+				}
+			]
+		},
+		{
+			"id": "986ace8a-7d51-4265-8ef0-75f51710c3b9",
+			"name": "GetByTaskId 200 by task id",
+			"url": "http://localhost:8080/api/work-logs/task/3a29c901-632c-4675-a65f-c125b2e2e9b2",
+			"time": 10,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response is valid JSON": true,
+				"Response is an array": true,
+				"Each work log item has required fields and valid nested structure": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is an array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Each work log item has required fields and valid nested structure": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response is valid JSON": true,
+					"Response is an array": true,
+					"Each work log item has required fields and valid nested structure": true
+				}
+			]
+		},
+		{
+			"id": "7d1b71b2-4b80-4e3b-8326-9007a7cd0bef",
+			"name": "GetByTaskId 200 by task name and proj. name",
+			"url": "http://localhost:8080/api/work-logs/task/utsed?projectName=AlphaProject",
+			"time": 11,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response is valid JSON": true,
+				"Response is an array": true,
+				"Each work log item has required fields and valid nested structure": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is an array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Each work log item has required fields and valid nested structure": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				11
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response is valid JSON": true,
+					"Response is an array": true,
+					"Each work log item has required fields and valid nested structure": true
+				}
+			]
+		},
+		{
+			"id": "0e4d740b-7eb7-4366-8866-30a8b73ca798",
+			"name": "GetByTaskId 400 missing proj. name",
+			"url": "http://localhost:8080/api/work-logs/task/utsed",
+			"time": 5,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400": true,
+				"Response body is valid JSON": true,
+				"Response contains required error fields": true,
+				"'error' field equals 'Bad Request'": true,
+				"'message' field contains 'Project name is required'": true,
+				"'status' field is 400": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains required error fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'error' field equals 'Bad Request'": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'message' field contains 'Project name is required'": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'status' field is 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status code is 400": true,
+					"Response body is valid JSON": true,
+					"Response contains required error fields": true,
+					"'error' field equals 'Bad Request'": true,
+					"'message' field contains 'Project name is required'": true,
+					"'status' field is 400": true
+				}
+			]
+		},
+		{
+			"id": "b47e096a-1504-4d93-af96-5a59e9721c77",
+			"name": "GetByTaskId 404",
+			"url": "http://localhost:8080/api/work-logs/task5fffa5a8-0866-4701-b82d-98dcf95639aa",
+			"time": 7,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404": true,
+				"Response body is valid JSON": true,
+				"Response contains expected error fields": true,
+				"'error' field equals 'Not Found'": true,
+				"'message' field contains 'Work log not found'": true,
+				"'status' field is 404": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains expected error fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'error' field equals 'Not Found'": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'message' field contains 'Work log not found'": {
+					"pass": 1,
+					"fail": 0
+				},
+				"'status' field is 404": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status code is 404": true,
+					"Response body is valid JSON": true,
+					"Response contains expected error fields": true,
+					"'error' field equals 'Not Found'": true,
+					"'message' field contains 'Work log not found'": true,
+					"'status' field is 404": true
+				}
+			]
+		},
+		{
+			"id": "1d68f788-9613-4f30-8c12-20b001db2990",
+			"name": "UpdateWorkLog 200",
+			"url": "http://localhost:8080/api/work-logs/af78892e-2811-48ea-85a1-904d9745b3c0",
+			"time": 21,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200 - OK": true,
+				"Content-Type is present": true,
+				"Response is valid JSON": true,
+				"Response has required top-level fields": true,
+				"Task object has required nested fields": true,
+				"Employee object has required nested fields": true,
+				"hoursWorked is a positive number": true,
+				"date and hoursWorked were updated to new values": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200 - OK": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has required top-level fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Task object has required nested fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Employee object has required nested fields": {
+					"pass": 1,
+					"fail": 0
+				},
+				"hoursWorked is a positive number": {
+					"pass": 1,
+					"fail": 0
+				},
+				"date and hoursWorked were updated to new values": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Status code is 200 - OK": true,
+					"Content-Type is present": true,
+					"Response is valid JSON": true,
+					"Response has required top-level fields": true,
+					"Task object has required nested fields": true,
+					"Employee object has required nested fields": true,
+					"hoursWorked is a positive number": true,
+					"date and hoursWorked were updated to new values": true
+				}
+			]
+		},
+		{
+			"id": "34ad4274-1613-4343-ad9d-2d0112823e77",
+			"name": "UpdateWorkLog 400 blank field",
+			"url": "http://localhost:8080/api/work-logs/af78892e-2811-48ea-85a1-904d9745b3c0",
+			"time": 6,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400 - Bad Request": true,
+				"Content-Type is present": true,
+				"Response is valid JSON": true,
+				"400 response has error structure": true,
+				"Validation error for taskTitle is present and correct": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400 - Bad Request": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"400 response has error structure": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Validation error for taskTitle is present and correct": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status code is 400 - Bad Request": true,
+					"Content-Type is present": true,
+					"Response is valid JSON": true,
+					"400 response has error structure": true,
+					"Validation error for taskTitle is present and correct": true
+				}
+			]
+		},
+		{
+			"id": "e939d010-bc9b-49ab-ab31-773f574f9cab",
+			"name": "UpdateWorkLog 400 missing field",
+			"url": "http://localhost:8080/api/work-logs/af78892e-2811-48ea-85a1-904d9745b3c0",
+			"time": 6,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400 - Bad Request": true,
+				"Content-Type is present": true,
+				"Response is valid JSON": true,
+				"400 response has error structure": true,
+				"Validation error for date is present and correct": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400 - Bad Request": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"400 response has error structure": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Validation error for date is present and correct": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status code is 400 - Bad Request": true,
+					"Content-Type is present": true,
+					"Response is valid JSON": true,
+					"400 response has error structure": true,
+					"Validation error for date is present and correct": true
+				}
+			]
+		},
+		{
+			"id": "7722a13d-adf7-451f-8d2e-4e3ee884c842",
+			"name": "UpdateWorkLog 400 invalid proj. name",
+			"url": "http://localhost:8080/api/work-logs/af78892e-2811-48ea-85a1-904d9745b3c0",
+			"time": 7,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400 - Bad Request": true,
+				"Content-Type is present": true,
+				"Response is valid JSON": true,
+				"400 response has error structure": true,
+				"Validation error for projectName is present and correct": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400 - Bad Request": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"400 response has error structure": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Validation error for projectName is present and correct": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status code is 400 - Bad Request": true,
+					"Content-Type is present": true,
+					"Response is valid JSON": true,
+					"400 response has error structure": true,
+					"Validation error for projectName is present and correct": true
+				}
+			]
+		},
+		{
+			"id": "4d12e0ef-557d-43f4-865c-4e71d7e79f6e",
+			"name": "UpdateWorkLog 400 negative hours",
+			"url": "http://localhost:8080/api/work-logs/af78892e-2811-48ea-85a1-904d9745b3c0",
+			"time": 5,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400 - Bad Request": true,
+				"Content-Type is present": true,
+				"Response is valid JSON": true,
+				"400 response has error structure": true,
+				"Validation error for hoursWorked is present and correct": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400 - Bad Request": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"400 response has error structure": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Validation error for hoursWorked is present and correct": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status code is 400 - Bad Request": true,
+					"Content-Type is present": true,
+					"Response is valid JSON": true,
+					"400 response has error structure": true,
+					"Validation error for hoursWorked is present and correct": true
+				}
+			]
+		},
+		{
+			"id": "ffe45878-ffd2-43c7-a2ce-9fe89e5c80d2",
+			"name": "UpdateWorkLog 404",
+			"url": "http://localhost:8080/api/work-logs/f59875bc-1700-4a1e-bfff-5246c9a20aaaa",
+			"time": 8,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 404 - Not Found": true,
+				"Content-Type is present": true,
+				"Response is valid JSON": true,
+				"404 response has error structure": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404 - Not Found": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is present": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"404 response has error structure": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 404 - Not Found": true,
+					"Content-Type is present": true,
+					"Response is valid JSON": true,
+					"404 response has error structure": true
+				}
+			]
+		},
+		{
+			"id": "5ed2f237-6026-467f-a430-121a9aa4abb2",
+			"name": "New Request 204",
+			"url": "http://localhost:8080/api/work-logs/af78892e-2811-48ea-85a1-904d9745b3c0",
+			"time": 15,
+			"responseCode": {
+				"code": 204,
+				"name": "No Content"
+			},
+			"tests": {
+				"Status code is 200 or 204": true,
+				"Response body is empty for 204": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200 or 204": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is empty for 204": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Status code is 200 or 204": true,
+					"Response body is empty for 204": true
+				}
+			]
+		},
+		{
+			"id": "5881ee5c-29c0-44e0-8e1e-4d93c431f64d",
+			"name": "LoginEmployee1",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 81,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				81
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "7c1ba7ae-a286-466c-a787-9d627d4ff93e",
+			"name": "New Request 403 - Employee1",
+			"url": "http://localhost:8080/api/work-logs/af78892e-2811-48ea-85a1-904d9745b3c0",
+			"time": 4,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Status code is 403 (forbidden)": true,
+				"Response body is valid JSON": true,
+				"403 Forbidden response has correct error schema": true
+			},
+			"testPassFailCounts": {
+				"Status code is 403 (forbidden)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body is valid JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"403 Forbidden response has correct error schema": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				4
+			],
+			"allTests": [
+				{
+					"Status code is 403 (forbidden)": true,
+					"Response body is valid JSON": true,
+					"403 Forbidden response has correct error schema": true
+				}
+			]
+		},
+		{
+			"id": "8d329e20-ed2e-4711-8b04-60f52966b776",
+			"name": "New Request 404",
+			"url": "http://localhost:8080/api/work-logs/8f47e266-cdf6-49f4-bb38-a9c21d9846mm",
+			"time": 6,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is 200, 204, or 404": true,
+				"Response is valid JSON for 200 or 404": true,
+				"404 response has error structure": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200, 204, or 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is valid JSON for 200 or 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"404 response has error structure": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status code is 200, 204, or 404": true,
+					"Response is valid JSON for 200 or 404": true,
+					"404 response has error structure": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 367,
+	"collection": {
+		"requests": [
+			{
+				"id": "90941ecd-1bc2-4b85-9fa3-7f7443e70e18",
+				"method": "POST"
+			},
+			{
+				"id": "10476b4b-2654-41d8-95f0-410e126651e9",
+				"method": "POST"
+			},
+			{
+				"id": "8448e2e5-6d0e-440d-b0a9-4e7da7fc9066",
+				"method": "POST"
+			},
+			{
+				"id": "373f6b46-954c-44af-a823-cb1f49f6322c",
+				"method": "POST"
+			},
+			{
+				"id": "7e2b3a96-c2c0-4cdf-a049-1575c3b36a41",
+				"method": "POST"
+			},
+			{
+				"id": "31007c4d-f6cc-4b37-8174-0d359e8c86c3",
+				"method": "POST"
+			},
+			{
+				"id": "7c340e71-aca1-47ef-8656-d4a15143090b",
+				"method": "POST"
+			},
+			{
+				"id": "a8f00f19-bc2b-4d1e-9d77-c5f63f2600b4",
+				"method": "POST"
+			},
+			{
+				"id": "b9e4558c-1fca-453f-8f8c-00767037e08d",
+				"method": "GET"
+			},
+			{
+				"id": "84cb3c70-4119-4c42-9ba7-cb137f0e9144",
+				"method": "GET"
+			},
+			{
+				"id": "bf04a271-7eec-44b5-9d77-80e632498d99",
+				"method": "GET"
+			},
+			{
+				"id": "986ace8a-7d51-4265-8ef0-75f51710c3b9",
+				"method": "GET"
+			},
+			{
+				"id": "7d1b71b2-4b80-4e3b-8326-9007a7cd0bef",
+				"method": "GET"
+			},
+			{
+				"id": "0e4d740b-7eb7-4366-8866-30a8b73ca798",
+				"method": "GET"
+			},
+			{
+				"id": "b47e096a-1504-4d93-af96-5a59e9721c77",
+				"method": "GET"
+			},
+			{
+				"id": "1d68f788-9613-4f30-8c12-20b001db2990",
+				"method": "PUT"
+			},
+			{
+				"id": "34ad4274-1613-4343-ad9d-2d0112823e77",
+				"method": "PUT"
+			},
+			{
+				"id": "e939d010-bc9b-49ab-ab31-773f574f9cab",
+				"method": "PUT"
+			},
+			{
+				"id": "7722a13d-adf7-451f-8d2e-4e3ee884c842",
+				"method": "PUT"
+			},
+			{
+				"id": "4d12e0ef-557d-43f4-865c-4e71d7e79f6e",
+				"method": "PUT"
+			},
+			{
+				"id": "ffe45878-ffd2-43c7-a2ce-9fe89e5c80d2",
+				"method": "PUT"
+			},
+			{
+				"id": "5ed2f237-6026-467f-a430-121a9aa4abb2",
+				"method": "DELETE"
+			},
+			{
+				"id": "5881ee5c-29c0-44e0-8e1e-4d93c431f64d",
+				"method": "POST"
+			},
+			{
+				"id": "7c1ba7ae-a286-466c-a787-9d627d4ff93e",
+				"method": "DELETE"
+			},
+			{
+				"id": "8d329e20-ed2e-4711-8b04-60f52966b776",
+				"method": "DELETE"
+			}
+		]
+	}
+}

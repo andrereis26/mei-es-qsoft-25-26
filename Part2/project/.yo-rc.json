@@ -1,0 +1,23 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "projectManagement",
+    "buildTool": "maven",
+    "clientFramework": "react",
+    "creationTimestamp": 1763682448514,
+    "databaseType": "sql",
+    "devDatabaseType": "h2Disk",
+    "enableSwaggerCodegen": true,
+    "entities": ["Project", "Task", "WorkLog", "Report", "ReportComment"],
+    "jhipsterVersion": "8.11.0",
+    "jwtSecretKey": "N2NlMDFkMmE2MjRmMjljZjg0M2IxYTBhZmIxMDI5NDcxMDNkMDQyNTI0ODI1YjRhY2NiYmQxYjNjNTIzZGQ2ZjhhMjZjZjZiNDBlMjA4ZTIzNTMxY2IzNWUzN2YyMDg4ODVjNDkzYWZkZThmNmU2OTI5NmFkMjExZTI5MGYyODg=",
+    "languages": ["en"],
+    "lastLiquibaseTimestamp": 1763681862000,
+    "monorepository": true,
+    "nativeLanguage": "en",
+    "packageName": "com.example.projectmanagement",
+    "prodDatabaseType": "postgresql",
+    "skipCommitHook": true
+  }
+}

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReportController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.controller</a> &gt; <span class="el_source">ReportController.java</span></div><h1>ReportController.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.controller;
+
+import com.example.projectmanagement.dto.request.ReportRequest;
+import com.example.projectmanagement.dto.response.ReportResponse;
+import com.example.projectmanagement.service.ReportService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/reports&quot;)
+@Tag(name = &quot;Reports&quot;, description = &quot;Generate and manage project reports&quot;)
+@SecurityRequirement(name = &quot;bearerAuth&quot;)
+public class ReportController {
+
+    private final ReportService reportService;
+
+<span class="fc" id="L30">    public ReportController(ReportService reportService) {</span>
+<span class="fc" id="L31">        this.reportService = reportService;</span>
+<span class="fc" id="L32">    }</span>
+
+    @PostMapping
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER')&quot;)
+    @Operation(
+        summary = &quot;Create a report for a project&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Report created&quot;,
+                content = @Content(schema = @Schema(implementation = ReportResponse.class))),
+            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Validation error&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;ReportResponse&gt; create(@Valid @RequestBody ReportRequest request) {
+<span class="nc" id="L47">        return new ResponseEntity&lt;&gt;(reportService.create(request), HttpStatus.CREATED);</span>
+    }
+
+    @PutMapping(&quot;/{projectIdentifier}&quot;)
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER')&quot;)
+    @Operation(
+        summary = &quot;Update report metrics for a project&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Report updated&quot;,
+                content = @Content(schema = @Schema(implementation = ReportResponse.class))),
+            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Validation error&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Report not found&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;ReportResponse&gt; update(
+        @Parameter(name = &quot;projectIdentifier&quot;, description = &quot;Public identifier or name of the project&quot;, example = &quot;PRJ-6c2d1f93&quot;)
+        @PathVariable String projectIdentifier,
+        @Valid @RequestBody ReportRequest request) {
+<span class="nc" id="L67">        return ResponseEntity.ok(reportService.updateByProject(projectIdentifier, request));</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER','EMPLOYEE')&quot;)
+    @Operation(
+        summary = &quot;Get report by id&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Report returned&quot;,
+                content = @Content(schema = @Schema(implementation = ReportResponse.class))),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Report not found&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;ReportResponse&gt; getById(
+        @Parameter(name = &quot;id&quot;, description = &quot;Public identifier of the report&quot;, example = &quot;REP-4cd29fab&quot;)
+        @PathVariable(&quot;id&quot;) String publicId) {
+<span class="nc" id="L85">        return ResponseEntity.ok(reportService.getById(publicId));</span>
+    }
+
+    @GetMapping
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER','EMPLOYEE')&quot;)
+    @Operation(
+        summary = &quot;List all reports&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Reports returned&quot;,
+                content = @Content(array = @ArraySchema(schema = @Schema(implementation = ReportResponse.class)))),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;List&lt;ReportResponse&gt;&gt; getAll() {
+<span class="nc" id="L100">        return ResponseEntity.ok(reportService.getAll());</span>
+    }
+
+    @GetMapping(&quot;/project/{projectIdentifier}&quot;)
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER','EMPLOYEE')&quot;)
+    @Operation(
+        summary = &quot;Get report for a project&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Report returned&quot;,
+                content = @Content(schema = @Schema(implementation = ReportResponse.class))),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Report not found&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;ReportResponse&gt; getByProject(
+        @Parameter(name = &quot;projectIdentifier&quot;, description = &quot;Public identifier or name of the project&quot;, example = &quot;PRJ-6c2d1f93&quot;)
+        @PathVariable String projectIdentifier) {
+<span class="nc" id="L118">        return ResponseEntity.ok(reportService.getByProject(projectIdentifier));</span>
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER')&quot;)
+    @Operation(
+        summary = &quot;Delete a report&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Report deleted&quot;),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Report not found&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;Void&gt; delete(
+        @Parameter(name = &quot;id&quot;, description = &quot;Public identifier of the report&quot;, example = &quot;REP-4cd29fab&quot;)
+        @PathVariable(&quot;id&quot;) String publicId) {
+<span class="nc" id="L135">        reportService.delete(publicId);</span>
+<span class="nc" id="L136">        return ResponseEntity.noContent().build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

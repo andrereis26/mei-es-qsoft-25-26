@@ -1,0 +1,2183 @@
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8 Unicode 
+\documentclass[a4paper,11pt,openright,BCOR=15mm]{scrbook}
+
+\usepackage[onehalfspacing]{setspace}    
+\usepackage[utf8]{inputenc}
+\usepackage[portuges,english]{babel}     
+\usepackage[square,numbers]{natbib}
+\usepackage{graphicx}               
+\usepackage[pdftex]{hyperref}
+\usepackage[T1]{fontenc}          
+\usepackage{pdfpages}         
+\usepackage{lettrine}    
+\usepackage{booktabs}  
+\usepackage{scrhack}   
+\usepackage{scrlayer-scrpage}
+\usepackage{ulem} % para sublinhado
+\usepackage{xcolor}
+\definecolor{cinza1}{RGB}{200,200,200}
+\definecolor{cinza2}{RGB}{70,70,70}
+\usepackage{vhistory}	%% para versões
+\newcommand\ChapterFont{}      
+\newcommand\SectionFont{}
+\pagestyle{scrheadings}
+\ifoot[]{\raisebox{-32pt}{\includegraphics[width=0.15\textwidth]{Shared/logoisep}}}
+\ofoot[]{\raisebox{-22pt}{\includegraphics[width=0.10\textwidth]{Shared/logo_DEI_big_transparente}}}
+\cfoot[\pagemark]{\pagemark}
+\automark[section]{chapter}
+\usepackage{blindtext}  
+\usepackage{listings}   
+\usepackage{fancyvrb}  
+\usepackage[mono=false]{libertine}
+\usepackage{color}
+\usepackage{float}
+\usepackage{amsmath}
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+\usepackage{graphicx}   
+\usepackage{float}     
+\usepackage{subcaption} 
+\usepackage{caption}   
+
+
+\lstdefinestyle{javastyle}{
+    language=Java,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    stringstyle=\color{orange},
+    commentstyle=\color{gray}\itshape,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{black!30},
+    tabsize=4,
+    captionpos=b
+}
+
+\lstset{
+  language=Java,
+  basicstyle=\ttfamily\footnotesize, 
+  breaklines=true,      
+  breakatwhitespace=true,
+  postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
+}
+
+
+
+
+
+
+\begin{document}
+	
+\selectlanguage{english}  
+\frontmatter
+	
+\titlehead{\includegraphics[scale=0.2]{Shared/logoisep}
+	\hfill \includegraphics[scale=0.115]{Shared/logo_DEI_big_transparente}
+}  
+	
+\title{Projeto (Primeira Parte) \\ \underline{Relatório Individual}}
+\subtitle{QSOFT}
+\author{Mestrado em Engenharia Informática - 2025/2026}        
+
+\publishers
+{
+	Diogo Silva - 1211634\\    \texttt{Versão \vhCurrentVersion, \vhCurrentDate}\\
+}         
+  
+\date{Porto, \today} 
+\maketitle   
+
+% Histórico de revisões
+% Histórico de revisões
+\begin{versionhistory}
+    \vhEntry{1.0}{2025-10-16}{Silva1211634}{Versão inicial.}
+    \vhEntry{1.1}{2025-10-21}{Silva1211634}{Desenvolvimento Cap. 2 (Correção Funcional): Métricas (Cobertura de Código e Mutação).}
+    \vhEntry{1.2}{2025-10-24}{Silva1211634}{Conclusão Cap. 2 (Correção Funcional): Análise de Testes Manuais e Escolas de Teste.}
+    \vhEntry{1.3}{2025-10-27}{Silva1211634}{Desenvolvimento Cap. 3 (Manutenibilidade): Cálculos manuais (CC, I, LOC) e análise de Test Smells.}
+    \vhEntry{1.4}{2025-10-30}{Silva1211634}{Desenvolvimento Cap. 6 (Conformidade Arquitetural): Implementação de funções de fitness com ArchUnit.}
+    \vhEntry{1.5}{2025-11-02}{Silva1211634}{Desenvolvimento Cap. 5 (Segurança): Análise de dependências (OWASP) e validação de entradas (Semgrep).}
+    \vhEntry{1.6}{2025-11-04}{Silva1211634}{Desenvolvimento Cap. 4 (Performance): Configuração e execução dos testes de Carga, Stress e Resistência (JMeter/K6).}
+    \vhEntry{1.7}{2025-11-06}{Silva1211634}{Redação das respostas a todas as questões GQM (Q1-Q9) em cada capítulo.}
+    \vhEntry{2.0}{2025-11-07}{Silva1211634}{Adição do Cap. 1 (Introdução), Cap. 7 (Outros Assuntos) e Cap. 8 (Conclusões). Revisão final do documento.}
+\end{versionhistory}
+
+\cleardoublepage
+
+\tableofcontents
+\addcontentsline{toc}{chapter}{Lista de Figuras}
+\listoffigures
+
+\chapter*{Declaração de Integridade}
+\addcontentsline{toc}{chapter}{Declaração de Integridade}
+
+Declaro que realizei este trabalho académico com integridade.\newline
+
+Não plagiei nem utilizei indevidamente informações ou falsifiquei resultados durante a elaboração deste trabalho.\newline
+
+Portanto, o trabalho apresentado neste documento é original e da minha autoria, não tendo sido utilizado previamente para qualquer outro fim que não esteja explicitamente reconhecido. O documento indica como e para que foram utilizados quaisquer recursos de IA.\newline
+
+Declaro ainda que cumpri integralmente o Código de Conduta Ética da P.PORTO.\newline
+
+ISEP, Porto, 7 de novembro de 2025
+
+\mainmatter 
+
+%% =================================
+\chapter{Introdução}
+
+A qualidade de software é um aspeto central na engenharia de sistemas, refletindo não apenas a capacidade de um sistema cumprir os requisitos funcionais e não funcionais, mas também a sua confiabilidade, segurança e facilidade de manutenção ao longo do tempo. Avaliar a qualidade permite identificar pontos críticos, reduzir riscos associados a alterações futuras e fundamentar decisões sobre evolução ou reutilização do código.
+
+O presente estudo centra-se na análise do agregado User (Utilizador) de uma API REST, desenvolvida em Java Spring Boot, com persistência gerida através do Hibernate (JPA). Este agregado é responsável pela gestão de utilizadores, incluindo operações de criação, atualização, eliminação e consulta de dados. Dado que o sistema foi desenvolvido previamente e não há documentação detalhada da sua implementação, torna-se fundamental realizar uma avaliação estruturada da qualidade do código e da arquitetura do agregado.
+
+Para orientar esta avaliação, adotou-se a abordagem Goal Question Metric (GQM), que permite definir objetivos claros, formular questões de investigação e recolher métricas concretas. Os principais aspetos analisados incluem:
+
+\begin{itemize}
+    \item \textbf{Correção Funcional:} Verificação do comportamento esperado das funcionalidades implementadas, garantindo que as operações do agregado \textit{User} produzem resultados consistentes.
+    \item \textbf{Manutenibilidade:} Avaliação da legibilidade, modularidade e facilidade de extensão do código, identificando potenciais dificuldades na manutenção futura.
+    \item \textbf{Desempenho:} Medição de tempos de resposta e utilização de recursos nas operações críticas do agregado.
+    \item \textbf{Segurança:} Identificação de vulnerabilidades e proteção de dados sensíveis relacionados com os utilizadores.
+    \item \textbf{Conformidade Arquitetural:} Confirmar que a implementação do software está alinhada com o design arquitetónico e os princípios definidos.
+\end{itemize}
+
+
+Todos os artefactos produzidos para suportar esta análise estão disponíveis em \url{Part1/documentation/DiogoSilva1211634}.
+
+
+
+
+%% =================================
+\chapter{Correção Funcional}
+
+
+
+O presente capítulo dedica-se à avaliação empírica da correção funcional no sistema em análise. No âmbito da distribuição de trabalho definida, esta análise incide especificamente sobre o agregado \textbf{Utilizador} (\textit{User}). Este agregado assume uma importância crítica, dado ser responsável pela gestão de identidades, autenticação e controlo de permissões, sendo fundamental para a segurança e operação de todas as outras funcionalidades do sistema.
+
+A metodologia de avaliação adotada assenta numa abordagem dual, combinando a análise quantitativa da suíte de testes automáticos existente com a verificação e validação (V\&V) qualitativa através de testes manuais. Serão examinadas métricas objetivas, como a \textbf{cobertura de código}  e a \textbf{cobertura de mutações}, para aferir a profundidade e a eficácia dos testes unitários e de integração. Esta análise será complementada pela execução de um plano de testes manuais sobre os \textit{endpoints} da API, validando o comportamento do agregado em todos os cenários de utilização, incluindo tanto cenários de operação normal como casos de exceção.
+
+
+
+O objetivo final é consolidar estas evidências para fundamentar a resposta à seguinte questão:
+
+\begin{itemize}
+    \item \textbf{Q1:} Em que medida os testes automáticos existentes, combinados com os novos testes manuais, fornecem confiança suficiente na correção funcional da aplicação?
+\end{itemize}
+
+
+
+
+\section{Métricas}
+
+Para avaliar a correcção funcional do agregado \textbf{Utilizador} (User), foram consideradas diversas métricas, permitindo uma análise detalhada do cumprimento dos requisitos e da execução das funcionalidades críticas.
+
+\subsection{Cobertura de Código}
+
+Formalmente, a cobertura de código é definida como uma medida percentual da quantidade de código-fonte que é "coberto" ou executado durante a execução de testes de software. Trata-se de uma métrica puramente quantitativa, cujo propósito fundamental é identificar as partes do código que não foram exercitadas pelos testes, funcionando como um sinalizador para potenciais lacunas na estratégia de validação \cite{Fowler2012TestCoverage}. Embora não exista um valor universalmente aceite, estudos e práticas industriais sugerem que uma cobertura de aproximadamente 75\% e 80\% é recomendável.\cite{GoogleCodeCoverage2020}.
+\newline
+
+
+
+
+\textbf{Métrica em avaliação:}  
+
+O agregado \textit{Utilizador}(User) deve apresentar uma cobertura global de \(\mathbf{\geq 80\%}\) das linhas e ramos através dos testes automáticos, considerando todos os seus componentes (\textit{Controller}, \textit{Service}, \textit{Mapper}, \textit{Model}, etc.), de forma a assegurar que as funcionalidades críticas são efetivamente testadas.
+
+
+
+
+Para avaliar a cobertura de código do agregado \textit{Utilizador} (User) foi utilizada a ferramenta JaCoCo \cite{JaCoCo}, que permite medir de forma automática a percentagem de código executado durante a execução dos testes, fornecendo métricas detalhadas por classe, método e instrução.  A tabela apresentada foi obtida através desta ferramenta, sendo o relatório completo disponibilizado em \url{Part1/documentation/shared/toolsReports/jacoco/}.
+
+
+
+
+\begin{table}[h!]
+		\centering
+		\resizebox{\textwidth}{!}{%
+			\begin{tabular}{|l|c|c|c|c|}
+				\hline
+				\textbf{Classe} & \textbf{Instruções Cobertas} & \textbf{Instruções não Cobertas} & \textbf{Total Instruções} & \textbf{Cobertura} \\
+				\hline
+				UserServiceImpl & 109   & 26  & 135  & 80\% \\
+				UserMapper     & 15  & 2  & 17  & 88\% \\
+				UserController& 6 & 34  & 40 & 15\% \\
+				User          & 56  & 0  & 56 & 100\% \\
+				\hline
+			\end{tabular}%
+		}
+		\caption{Cobertura de código (JaCoCo) por classe do agregado Utilizador}
+		\label{tab:coverage}
+	\end{table}
+
+Para determinar a cobertura de código do agregado \textit{User}, foi calculada a média ponderada da cobertura das diferentes classes, considerando o número de instruções de cada um. A fórmula aplicada é a seguinte:
+
+
+
+\begin{gather}
+\text{Média ponderada} = \frac{\sum_{i=1}^{n} (\text{TotalInstruções}_i \times \text{Cobertura}_i)}{\sum_{i=1}^{n} \text{TotalInstruções}_i}
+\label{eq:mediaPonderadaCoverage}
+\end{gather}
+
+\begin{equation}
+\begin{split}
+\text{Média ponderada da cobertura} &= 
+\frac{
+(135 \times 0,8) + (17 \times 0,88) + (40 \times 0,15) + (56 \times 1)
+}{135 + 17 + 40 + 56} \\
+&= \frac{108 + 14,96 + 6 + 56}{248} \\
+&= \frac{184,96}{248} \\
+&\approx 0,746 \; (74,6\%)
+\end{split}
+\end{equation}
+
+O cálculo obtido para o agregado \textit{User} foi de 74,6\%, abaixo do limiar mínimo definido de 80\%, indicando que a cobertura atual não é suficiente para satisfazer a métrica estabelecida.
+
+
+
+
+\subsection{Cobertura de Mutações}
+
+Os testes de mutação constituem uma técnica avançada de avaliação da qualidade dos testes de software, cujo objetivo é medir a eficácia dos testes existentes em detetar erros no código. Esta abordagem baseia-se na introdução sistemática de pequenas alterações no código-fonte, designadas \textit{mutantes}, que simulam potenciais defeitos. Cada mutante é posteriormente executado com o conjunto de testes, se algum teste falhar devido à alteração, o mutante é considerado \textit{detetado} ou \textit{morto}. Caso contrário, o mutante é \textit{vivo}, indicando que os testes não foram capazes de identificar a alteração introduzida\cite{JiaHarman2011}.
+
+
+
+
+
+
+A cobertura de mutações, ou \textit{mutation score}, é definida como a percentagem de mutantes mortos relativamente ao total de mutantes gerados. Esta métrica fornece uma avaliação mais profunda da eficácia dos testes do que a cobertura de código convencional, uma vez que evidencia lacunas nos casos de teste que poderiam permitir a passagem de erros não detetados \cite{JiaHarman2011}. Esta métrica pode ser calculada através da seguinte fórmula:
+
+
+	\setlength{\abovedisplayskip}{2pt}
+	\begin{gather}
+		\textbf{Mutation Score} = \frac{\sum_{i=1}^{n} \text{MutaçãoCoberta}}{\sum_{i=1}^{n} \text{TotalMutações}_i} \times 100
+		\label{eq:mutationScore}
+	\end{gather}
+
+\textbf{Métrica em avaliação:}  
+ 
+\textbf{Cobertura de mutantes (\textit{Mutation Score}):}
+Considera-se aceitável um valor de cobertura de mutantes entre \textbf{70\,\%} e \textbf{85\,\%}. Valores inferiores a 70\,\% indicam uma cobertura insuficiente e um maior risco de falhas não detetadas.
+
+No caso do agregado \textbf{User}, que é crítico para a autenticação, autorização e gestão de dados sensíveis, foi considerado um valor mínimo de \textbf{85\,\%}, idealmente próximo dos \textbf{100\,\%}, de forma a garantir a máxima fiabilidade e segurança do sistema.
+
+
+Para avaliar a cobertura de mutação do agregado \textit{User} foi utilizada a ferramenta Pitest \cite{PiTest}, que permite gerar mutantes do código e calcular automaticamente a percentagem de mutantes detectados pelos testes existentes (\textit{Mutation Score}). Esta abordagem possibilita identificar lacunas nos testes e avaliar a eficácia do conjunto de testes aplicados.
+
+Os relatórios gerados pela ferramenta PiTest \cite{PiTest} encontram-se disponíveis em 
+\url{Part1/documentation/shared/toolsReports/pitest/}.  
+A partir destes relatórios, foi possível construir a tabela \ref{tab:mutation-coverage} que apresenta a cobertura de mutação das classes do agregado \textit{User}.  
+
+A tabela permite identificar, para cada classe, o número de mutantes gerados, os mutantes detetados pelos testes (\textit{mutação coberta}) e os mutantes não detetados (\textit{mutação não coberta}), possibilitando, posteriormente, o cálculo do \textit{Mutation Score} para o agregado.
+
+
+
+
+\begin{table}[h!]
+		\centering
+		\resizebox{\textwidth}{!}{%
+			\begin{tabular}{|l|c|c|c|c|}
+				\hline
+				\textbf{Classe}  & \textbf{Mutação Coberta} & \textbf{Mutação Não Coberta} & \textbf{Total de Mutações} \\
+				\hline
+				UserServiceImpl &  7 & 13 & 20 \\
+				UserMapper     &  1 & 2 & 3 \\
+				UserController&  2 & 6 & 8 \\
+				User           &  5 & 0 & 5 \\
+				\hline
+			\end{tabular}%
+		}
+		\caption{Resultados da cobertura de mutação (Pitest) por classe do agregado Utilizador}
+		\label{tab:mutation-coverage}
+	\end{table}
+
+
+Através da tabela construída e da fórmula anteriormente apresentada para o cálculo do \textit{Mutation Score}, obtém-se, para o agregado \textit{User}, o valor correspondente à cobertura de mutação alcançada pelos testes implementados:
+
+
+\begin{align}
+\text{Mutation Score} &= \frac{\sum_{i=1}^{n} \text{MutaçãoCoberta}_i}{\sum_{i=1}^{n} \text{TotalMutações}_i} \times 100 \\
+&= \frac{7 + 1 + 2 + 5}{20 + 3 + 8 + 5} \times 100 \\
+&= \frac{15}{36} \times 100 \\
+&\approx 41,67\%
+\end{align}
+
+
+A análise realizada revelou um \textbf{Mutation Score de 41,67\,\%}, valor significativamente inferior ao intervalo estipulado para este agregado, que é de 85\,\%. Este resultado indica que a suíte de testes atual não é suficientemente eficaz na deteção de alterações incorretas no código, evidenciando fragilidades na cobertura lógica e possíveis lacunas nos cenários de teste.
+
+
+
+
+
+
+
+\section{Testes Manuais}
+
+Os Testes Manuais são uma modalidade de \textbf{Verificação e Validação (V\&V)} em Engenharia de Software, onde os casos de teste são executados por um analista humano, interagindo diretamente com a aplicação sem a intervenção de scripts ou ferramentas de execução automatizada.
+
+O objetivo central é a deteção de defeitos (\textit{defects} ou \textit{bugs}), falhas e discrepâncias funcionais, através da comparação entre o comportamento observado no sistema e o resultado esperado, conforme documentado na especificação de requisitos.
+
+Este processo garante que o software adere aos requisitos funcionais e não funcionais definidos, validando a sua qualidade e usabilidade antes da sua entrega ou implementação. Embora a meta seja mitigar o risco de falhas em produção, é importante notar que o teste exaustivo é impraticável. O teste manual visa, portanto, maximizar a deteção de defeitos críticos e aumentar a confiança na robustez da solução~\cite{myers2011art}.
+
+
+Para a ajudar à resposta da questão Q1, efetuaram-se testes manuais sobre os endpoints fornecidos pelo \texttt{UserController} do agregado \textbf{User}. O objetivo principal destes testes foi assegurar que todas as operações expostas pelo controlador estavam a cumprir os requisitos funcionais definidos, validando o comportamento do sistema frente a diferentes cenários de entrada, incluindo dados válidos e inválidos.
+
+
+Durante os testes manuais aos endpoints do \texttt{UserController}, todos os códigos de resposta esperados foram verificados, garantindo que o sistema cumpre corretamente os padrões REST e reage de forma adequada a cada operação. Especificamente:
+
+\begin{itemize}
+    \item \textbf{Criação de utilizador (POST /api/users):} 
+    \begin{itemize}
+        \item 201 Created para sucesso
+        \item 400 Bad Request para erros de validação
+        \item 401 Unauthorized para utilizador não autenticado
+        \item 403 Forbidden para utilizador sem permissões adequadas
+    \end{itemize}
+    
+    \item \textbf{Atualização de utilizador (PUT /api/users/\{id\}):} 
+    \begin{itemize}
+        \item 200 OK para sucesso
+        \item 400 Bad Request para erros de validação
+        \item 401 Unauthorized para utilizador não autenticado
+        \item 403 Forbidden para permissões insuficientes
+        \item 404 Not Found caso o utilizador não exista
+    \end{itemize}
+
+    \item \textbf{Consulta de utilizador por id (GET /api/users/\{id\}):} 
+    \begin{itemize}
+        \item 200 OK quando encontrado
+        \item 401 Unauthorized para utilizador não autenticado
+        \item 403 Forbidden para permissões insuficientes
+        \item 404 Not Found quando o utilizador não existe
+    \end{itemize}
+
+    \item \textbf{Listagem de utilizadores (GET /api/users):} 
+    \begin{itemize}
+        \item 200 OK para sucesso
+        \item 401 Unauthorized para utilizador não autenticado
+        \item 403 Forbidden para permissões insuficientes
+    \end{itemize}
+
+    \item \textbf{Eliminação de utilizador (DELETE /api/users/\{id\}):} 
+    \begin{itemize}
+        \item 204 No Content para sucesso
+        \item 401 Unauthorized para utilizador não autenticado
+        \item 403 Forbidden para permissões insuficientes
+        \item 404 Not Found caso o utilizador não exista
+    \end{itemize}
+\end{itemize}
+
+\textbf{Métrica em análise}
+
+A métrica principal em avaliação consiste na \textbf{taxa de sucesso dos testes manuais}. O objetivo é que todos os smoke tests executados nos endpoints do agregado \textbf{User} sejam bem-sucedidos, garantindo que o software apresenta funcionamento correto e cumpre os requisitos funcionais básicos.
+
+
+Para a execução destes testes manuais foi utilizada a ferramenta \textbf{Postman} \cite{Postman}, permitindo simular requisições HTTP reais aos endpoints e verificar os códigos de resposta, bem como o comportamento do sistema frente a diferentes cenários de entrada. Adicionalmente, recorreu-se à funcionalidade de inteligência artificial do Postman para gerar automaticamente os cenários de teste e os scripts de validação, o que agilizou significativamente a criação dos testes. Os prompts utilizados foram: "Gerar múltiplos corpos de requisição em JSON para testar todos os endpoints da API, abrangendo os possíveis códigos de resposta (200, 201, 400, 404). Para cada endpoint, criar scripts no Postman para validar tanto o código de resposta como o esquema do corpo da resposta."
+
+
+
+
+
+Na figura \ref{fig:putPostamn} apresenta-se um exemplo para a atualização de um novo atualizador, 
+acompanhado do respetivo \textit{script} de validação. 
+A coleção completa dos testes encontra-se disponível em 
+\url{manualTesting/tests/ProjectCollection.postman_collection.json}.
+
+
+
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Images/PutPostman.png}
+    \caption{Exemplo de um teste PUT no Postman}
+    \label{fig:putPostamn}
+\end{figure}
+
+
+
+Este script (\ref{lst:postmanUserUpdateValidation}) valida, em primeiro lugar, se a requisição foi bem-sucedida, confirmando o código de estado HTTP 200 (OK). De seguida, inspeciona o corpo da resposta para assegurar que a estrutura dos dados está correta, verificando a presença dos campos obrigatórios id, username e role. Adicionalmente, é feita uma validação da integridade dos dados, onde se testa se os valores retornados correspondem exatamente ao esperado (i.e., username igual a "AlexandreUpdated" e role igual a "MANAGER"). Por fim, o script assegura a consistência do recurso, confirmando que o id do utilizador na resposta é idêntico ao id enviado na requisição.
+
+\begin{lstlisting}[style=javastyle, basicstyle=\ttfamily\scriptsize, caption={Script de validação do Postman para requisição PUT}, label={lst:postmanUserUpdateValidation}]
+const res = pm.response.json();
+
+// Status code
+pm.test("Status code is 200", () => {
+    pm.response.to.have.status(200);
+});
+
+// Response contains required fields
+pm.test("Response contains updated user data", () => {
+    pm.expect(res).to.include.all.keys("id", "username", "role");
+    pm.expect(res.username).to.equal("AlexandreUpdated");
+    pm.expect(res.role).to.equal("MANAGER");
+});
+
+// ID matches requested userId
+pm.test("User ID matches requested userId", () => {
+    const requestedUserId = pm.variables.get("userId");
+    pm.expect(res.id).to.equal(requestedUserId);
+});
+\end{lstlisting}
+
+
+
+
+
+
+Como é possível observar na Figura~\ref{fig:PostMan}, foram realizados 19 testes distintos sobre os endpoints do \texttt{UserController}, abrangendo todas as operações CRUD e diferentes cenários de entrada, incluindo dados válidos e inválidos. Cada teste contou com múltiplos scripts de validação, totalizando 57 verificações de códigos de resposta (\textit{status codes}) e consistência dos dados retornados. Entre os critérios avaliados, destacam-se: a verificação do código HTTP, a validação de campos obrigatórios nas respostas, a conformidade com o esquema JSON esperado e a análise de mensagens de erro em situações de falha.
+
+Os pedidos enviados ao \texttt{AuthController} foram utilizados exclusivamente para obter o token JWT necessário para autenticar os endpoints, garantindo que todas as operações sensíveis respeitam as restrições de permissões definidas no sistema, como a necessidade de privilégios de \texttt{ADMIN} para criação, atualização ou eliminação de utilizadores.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth, keepaspectratio]{Images/PostmanResults2.png}
+    \caption{Resultados dos testes manuais realizados no Postman}
+    \label{fig:PostMan}
+\end{figure}
+
+A taxa de sucesso dos testes manuais foi calculada com base na totalidade dos scripts de validação executados, utilizando a expressão:
+
+\begin{gather*}
+\text{Taxa de Sucesso} =
+\frac{\text{Número de scripts de validação bem-sucedidos}}{\text{Número total de scripts de validação executados}}
+\times 100 \\\\
+\text{Taxa de Sucesso} =
+\frac{57}{57} \times 100 = \textbf{100\%}
+\end{gather*}
+
+Os testes realizados evidenciam que todas as operações CRUD do \texttt{UserController} funcionaram corretamente, retornando os códigos de status HTTP esperados, como 200 (OK), 201 (Created), 400 (Bad Request), 401 (Unauthorized), 403 (Forbidden) e 404 (Not Found). Estes resultados confirmam que o sistema atende aos requisitos funcionais estabelecidos e se comporta de forma consistente perante diferentes cenários de entrada.
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Escolas de Testes}
+
+A literatura sobre práticas de teste em engenharia de software identifica duas abordagens filosóficas principais, popularizadas por Martin Fowler como a \textbf{Escola Clássica (Detroit)} e a \textbf{Escola de Londres (Mockist)}~\cite{fowler2007mocks}.
+
+A \textbf{Escola Clássica}, associada à abordagem original de Kent Beck~\cite{beck2002tdd}, defende que os testes devem centrar-se na \textbf{verificação de estado} (\textit{state verification}), isto é, no resultado final observável da operação executada. Os testes devem validar o comportamento do sistema através das suas interfaces públicas, evitando o acoplamento a detalhes internos da implementação. Nesta abordagem, o foco recai sobre o comportamento real e integrado dos componentes, reduzindo-se o recurso a \textit{mocks}. Este paradigma tende a gerar testes mais robustos e estáveis, pois a sua validade não depende da estrutura interna do código, mas apenas do comportamento observável.~\cite{khorikov2020unit}.
+
+Em contraste, a \textbf{Escola de Londres}, formalizada por autores como Steve Freeman e Nat Pryce~\cite{freeman2009growing}, adota uma perspetiva mais \textbf{isolada e orientada à verificação de interações} (\textit{behavior verification}), também conhecida como abordagem “Mockist”. Nesta abordagem, cada unidade de código é testada independentemente, substituindo as suas dependências diretas por \textit{mocks} que simulam o comportamento esperado. O objetivo é verificar se a unidade em teste interage corretamente com os seus colaboradores, conforme os contratos definidos.~\cite{fowler2007mocks, khorikov2020unit}.
+
+
+Com base na fundamentação teórica apresentada, esta parte do relatório tem como finalidade analisar os testes unitários associados ao agregado \textbf{User}, com o intuito de compreender quais os princípios de teste que estão a ser aplicados e identificar a escola de pensamento predominante.
+
+Foram, assim, identificados os testes unitários existentes no agregado e classificados de acordo com a sua proximidade com cada uma das escolas de teste. Posteriormente, dois testes representativos foram selecionados e reimplementados segundo a filosofia oposta, com o objetivo de evidenciar as diferenças práticas entre as abordagens, assegurando que ambas as versões permanecem funcionalmente equivalentes.
+
+
+\subsubsection*{Análise do teste \texttt{userControllerCreatesAndRetrievesAccounts()}}
+
+O teste \texttt{userControllerCreatesAndRetrievesAccounts()}~\ref{lst:userControllerCreatesAndRetrievesAccounts}, tem como objetivo validar o funcionamento do fluxo de criação e recuperação de contas de utilizador através da camada de controlo (\textit{controller layer}). Este teste simula chamadas reais à API REST, verificando se o sistema responde corretamente às operações de \texttt{POST} e \texttt{GET} no endpoint \texttt{/api/users}. Este teste está presente na classe ControllerFlowIT.
+
+
+
+
+\begin{lstlisting}[style=javastyle, basicstyle=\ttfamily\scriptsize, caption={Teste userControllerCreatesAndRetrievesAccounts\(\) na classe ControllerFlowIT}, label={lst:userControllerCreatesAndRetrievesAccounts}]
+@Test
+void userControllerCreatesAndRetrievesAccounts() {
+    Map<String, Object> createPayload = new LinkedHashMap<>();
+    createPayload.put("username", "flowUser" + randomToken());
+    createPayload.put("password", "FlowPassword1!");
+    createPayload.put("role", "EMPLOYEE");
+
+    ResponseEntity<Map> createResponse = restTemplate.postForEntity(
+            "/api/users",
+            new HttpEntity<>(createPayload, adminHeaders),
+            Map.class
+    );
+
+    assertEquals(HttpStatus.CREATED, createResponse.getStatusCode());
+    assertNotNull(createResponse.getBody());
+    String publicId = createResponse.getBody().get("id").toString();
+
+    ResponseEntity<Map> getResponse = restTemplate.exchange(
+            "/api/users/" + publicId,
+            HttpMethod.GET,
+            new HttpEntity<>(adminHeaders),
+            Map.class
+    );
+
+    assertEquals(HttpStatus.OK, getResponse.getStatusCode());
+    assertEquals(publicId, getResponse.getBody().get("id"));
+}
+\end{lstlisting}
+
+
+
+
+
+Durante a execução, o teste constrói uma requisição HTTP com um corpo de dados representando um novo utilizador, envia-a para o endpoint da API e verifica se o resultado devolvido corresponde ao comportamento esperado. Posteriormente, realiza uma nova chamada para recuperar o mesmo utilizador, confirmando que o recurso foi corretamente criado e pode ser acedido.  
+
+Pela sua natureza, este teste não segue os princípios de isolamento característicos das escolas de teste unitário. A abordagem de Londres (\textit{Mockist}) defende o isolamento de todas as dependências através de \textit{mocks}, o que não se verifica, uma vez que o teste interage com a aplicação completa. Também não se enquadra na filosofia clássica de Detroit, que se centra na verificação de estado ao nível do domínio, pois aqui são exercidos múltiplos componentes em conjunto.  
+
+Assim, conclui-se que o teste \texttt{userControllerCreatesAndRetrievesAccounts()} não se enquadra em nenhuma das duas escolas de teste unitário, sendo mais adequado classificá-lo como um \textbf{teste de integração}, focado na validação do comportamento global do sistema.
+
+
+
+
+\subsubsection*{Análise do teste \texttt{userRoleTransition()}}
+
+A análise dos testes unitários do agregado \textbf{User} revelou que, ao nível do domínio, não existem exemplos que sigam de forma evidente os princípios característicos de qualquer uma das duas escolas de teste. O teste \texttt{userRoleTransition}~\ref{lst:userRoleTransition}, demonstra essa situação. Este teste está presente na classe DomainEntitiesTest.
+
+
+
+
+
+
+\begin{lstlisting}[style=javastyle, basicstyle=\ttfamily\scriptsize, caption={Teste userRoleTransition() na classe DomainEntitiesTest}, label={lst:userRoleTransition}]
+@Test
+void userRoleTransition() {
+    User employee = new User(601L, "pub-601", "worker", "pwd", UserRole.EMPLOYEE);
+    employee.setRole(UserRole.ADMIN);
+    assertEquals(UserRole.ADMIN, employee.getRole());
+    assertNotNull(List.of(project, task, employee));
+}
+\end{lstlisting}
+
+
+
+Apesar de verificar a alteração do papel de um utilizador, o teste apresenta um alcance reduzido e não avalia o comportamento do domínio de forma completa. A filosofia de Londres defende o isolamento total das dependências por meio de \textit{mocks}, o que não é aplicado neste caso. Já a perspetiva clássica de Detroit valoriza a verificação do estado resultante de operações significativas no domínio, o que também não se concretiza plenamente, dado que o teste apenas confirma a atribuição direta de um valor, sem validar regras de negócio subjacentes.
+
+Conclui-se, portanto, que este teste não reflete fielmente nenhuma das duas abordagens de teste unitário.
+
+
+\subsubsection*{Análise do teste \texttt{createEncodesPasswordBeforeSaving()}}
+
+O teste \texttt{createEncodesPasswordBeforeSaving()}\ref{lst:createEncodesPasswordBeforeSaving}, tem como finalidade verificar se, durante o processo de criação de um novo utilizador, a palavra-passe é corretamente codificada antes de ser persistida na base de dados. Este teste incide sobre o serviço de aplicação \texttt{userService}, garantindo que o método \texttt{create()} cumpre as regras de negócio associadas à criação de utilizadores.
+
+\begin{lstlisting}[style=javastyle, basicstyle=\ttfamily\scriptsize, breaklines=true, caption={Teste createEncodesPasswordBeforeSaving() na classe UserServiceImplTest}, label={lst:createEncodesPasswordBeforeSaving}]
+@Test
+void createEncodesPasswordBeforeSaving() {
+    UserRequest request = new UserRequest("freshUser", "Passcode777", UserRole.MANAGER);
+    String encoded = "ENCODED-" + UUID.randomUUID();
+    given(userRepository.existsByUsername("freshUser")).willReturn(false);
+    given(passwordEncoder.encode("Passcode777")).willReturn(encoded);
+    given(userRepository.save(any(User.class))).willAnswer(inv -> {
+        User stored = inv.getArgument(0);
+        stored.setId(44L);
+        stored.setPublicId("pid-44");
+        return stored;
+    });
+    given(userMapper.toResponse(any(User.class)))
+        .willReturn(new UserResponse("pid-44", "freshUser", UserRole.MANAGER));
+
+    UserResponse response = userService.create(request);
+
+    assertEquals("freshUser", response.getUsername());
+    assertEquals(UserRole.MANAGER, response.getRole());
+
+    ArgumentCaptor<User> userCaptor = ArgumentCaptor.forClass(User.class);
+    verify(userRepository).save(userCaptor.capture());
+    assertEquals(encoded, userCaptor.getValue().getPassword());
+}
+\end{lstlisting}
+
+
+
+
+
+
+
+A implementação recorre extensivamente a objetos simulados (\textit{mocks}) para isolar a unidade em teste das suas dependências externas. As instruções \texttt{given(...).willReturn(...)} e \texttt{given(...).willAnswer(...)} são usadas para configurar o comportamento do \texttt{userRepository}, do \texttt{passwordEncoder} e do \texttt{userMapper}, permitindo verificar exclusivamente o comportamento interno do serviço.
+
+Durante a execução, o teste valida o fluxo de interações. A utilização do \texttt{ArgumentCaptor} é a característica central que denuncia a \textbf{Escola de Londres (Mockist)}. Através dos comandos \texttt{verify(userRepository).save(userCaptor.capture())} e da asserção \texttt{assertEquals(encoded, userCaptor.getValue().getPassword())}, o teste não se foca no resultado final (o \texttt{UserResponse}), mas sim em verificar como o serviço interagiu com o seu colaborador, garantindo que o objeto \texttt{User} (com a palavra-passe codificada) foi enviado para o método \texttt{save()}.
+
+Desta forma, conclui-se que o teste segue claramente a filosofia de Londres, focando-se na \textbf{verificação de comportamento} (\textit{behavior verification}) e assegurando o correto fluxo de interações entre o serviço e os seus colaboradores.
+
+
+O teste \texttt{createRejectsDuplicatedUsername()}~\ref{lst:createRejectsDuplicatedUsername}, tem como objetivo verificar o comportamento do serviço \texttt{userService} perante a tentativa de criação de um utilizador com um nome já existente. O teste assegura que, neste cenário, é lançada uma exceção de negócio (\texttt{BusinessException}) e que o repositório não efetua qualquer operação de gravação.
+
+
+\begin{lstlisting}[style=javastyle, basicstyle=\ttfamily\scriptsize, breaklines=true, caption={Teste createRejectsDuplicatedUsername() na classe UserServiceImplTest}, label={lst:createRejectsDuplicatedUsername}]
+@Test
+void createRejectsDuplicatedUsername() {
+    UserRequest request = new UserRequest("duplicate", "AnyPassword1", UserRole.EMPLOYEE);
+    given(userRepository.existsByUsername("duplicate")).willReturn(true);
+
+    assertThrows(BusinessException.class, () -> userService.create(request));
+    verify(userRepository, never()).save(any(User.class));
+}
+\end{lstlisting}
+
+
+
+
+
+
+
+A implementação recorre a objetos simulados (\textit{mocks}) para isolar o comportamento do serviço das suas dependências, configurando o \texttt{userRepository} para devolver \texttt{true} quando é verificada a existência de um nome de utilizador duplicado. Esta abordagem permite testar o comportamento interno do serviço de forma controlada e previsível, sem necessidade de acesso a dados reais.
+
+Além disso, a utilização do método \texttt{verify()} para confirmar que o repositório não invoca o método \texttt{save()} reforça a verificação de interações entre o serviço e as suas dependências, característica central da \textbf{Escola de Londres (Mockist)}.
+
+Conclui-se, assim, que o teste segue claramente a filosofia de Londres, centrando-se na \textbf{verificação de comportamento} (\textit{behavior verification}) e garantindo que a lógica de negócio é corretamente aplicada através das interações entre a unidade em teste e os seus colaboradores.
+
+
+O teste \texttt{updateReplacesCredentials()}~\ref{lst:updateReplacesCredentials}, tem como objetivo validar o comportamento do serviço \texttt{userService} no processo de atualização das credenciais de um utilizador existente. O teste garante que, ao atualizar um utilizador, as novas credenciais e o papel associado são corretamente substituídos e codificados antes da persistência dos dados.
+
+
+\begin{lstlisting}[style=javastyle, basicstyle=\ttfamily\scriptsize, breaklines=true, caption={Teste updateReplacesCredentials() na classe UserServiceImplTest}, label={lst:updateReplacesCredentials}]
+@Test
+void updateReplacesCredentials() {
+    User existing = new User(5L, "pub-5", "old", "stored", UserRole.EMPLOYEE);
+    UserRequest request = new UserRequest("renewed", "SecretPass9", UserRole.ADMIN);
+    
+    given(
+        userRepository.findByPublicId("pub-5")
+    ).willReturn(Optional.of(existing));
+    
+    given(userRepository.existsByUsername("renewed")).willReturn(false);
+    given(passwordEncoder.encode("SecretPass9")).willReturn("encodedValue");
+    given(userRepository.save(existing)).willReturn(existing);
+    given(userMapper.toResponse(existing))
+        .willReturn(new UserResponse("pub-5", "renewed", UserRole.ADMIN));
+
+    UserResponse response = userService.update("pub-5", request);
+
+    assertEquals("renewed", response.getUsername());
+    verify(passwordEncoder).encode("SecretPass9");
+}
+\end{lstlisting}
+
+
+
+
+Para alcançar este propósito, o teste recorre extensivamente a objetos simulados (\textit{mocks}) de forma a isolar completamente a unidade em teste. As dependências externas, como o \texttt{userRepository}, o \texttt{passwordEncoder} e o \texttt{userMapper} são configuradas para devolver resultados controlados, permitindo verificar o comportamento interno do serviço de forma previsível e independente do ambiente real.
+
+Durante a execução, o teste confirma que o método de codificação de palavra-passe é invocado e que o nome de utilizador e o papel são corretamente atualizados. A utilização do método \texttt{verify()} reforça a verificação das interações entre o serviço e as suas dependências, garantindo que o fluxo de chamadas ocorre conforme o esperado.
+
+Deste modo, conclui-se que o teste \texttt{updateReplacesCredentials} segue claramente a filosofia da \textbf{Escola de Londres (Mockist)}, uma vez que se centra na \textbf{verificação de comportamento} (\textit{behavior verification}) e na análise das interações entre o serviço e os seus colaboradores, em vez de validar o estado final de objetos do domínio.
+
+
+\subsection*{Reimplementação segundo a Escola de Detroit}
+
+Os testes \texttt{createEncodesPasswordBeforeSaving()} e \texttt{createRejectsDuplicatedUsername()}, originalmente implementados segundo a filosofia de Londres, foram reescritos de acordo com os princípios da \textbf{Escola de Detroit (Clássica)}, com o objetivo de avaliar as diferenças práticas entre ambas as abordagens.
+
+Na reimplementação do teste \texttt{createEncodesPasswordBeforeSaving\_Detroit()}~\ref{lst:createEncodesPasswordBeforeSaving_Detroit}, os objetos simulados utilizados na versão original foram substituídos por colaboradores reais, permitindo que o teste interagisse diretamente com os componentes efetivos do sistema. Desta forma, o teste cria um novo utilizador através do serviço \texttt{userService} e valida o estado final do objeto persistido. Posteriormente, verifica se o utilizador foi corretamente armazenado no repositório e se a palavra-passe foi devidamente codificada antes de ser guardada.
+
+
+
+\begin{lstlisting}[style=javastyle, basicstyle=\ttfamily\scriptsize, breaklines=true, caption={Teste createEncodesPasswordBeforeSaving\_Detroit() na classe UserServiceImplTestDetroit}, label={lst:createEncodesPasswordBeforeSaving_Detroit}]
+@Test
+void createEncodesPasswordBeforeSaving_Detroit() {
+    UserRequest request = new UserRequest("freshUser", "Passcode777", UserRole.MANAGER);
+    UserResponse response = userService.create(request);
+    assertEquals("freshUser", response.getUsername());
+    assertEquals(UserRole.MANAGER, response.getRole());
+
+    Optional<User> savedUserOpt = userRepository.findByUsername("freshUser");
+    assertTrue(savedUserOpt.isPresent(), "The user should exist in the database");
+
+    User savedUser = savedUserOpt.get();
+    assertEquals("freshUser", savedUser.getUsername());
+    assertEquals(UserRole.MANAGER, savedUser.getRole());
+
+    assertNotEquals("Passcode777", savedUser.getPassword(), "The password should not be in plain text");
+    assertTrue(passwordEncoder.matches("Passcode777", savedUser.getPassword()),
+            "The encoded password stored in the database should match the original password");
+}
+\end{lstlisting}
+
+
+O contraste mais significativo reside na forma como a persistência e a codificação são validadas. Enquanto a versão "Mockist" (Londres) usava um \texttt{ArgumentCaptor} para verificar o que foi enviado para o método \texttt{save()}, esta abordagem Clássica valida o estado final do sistema:
+
+\begin{itemize}
+    \item Executa o método \texttt{create()}.
+    \item Utiliza o próprio \texttt{userRepository.findByUsername(...)} para consultar a base de dados e verificar o que foi efetivamente persistido.
+\end{itemize}
+
+ 
+
+Da mesma forma, o teste não simula a codificação da palavra-passe com \url{given(...).willReturn(...)}. Em vez disso, confia na execução real do \texttt{passwordEncoder} e valida o resultado final através de \texttt{passwordEncoder.matches(...)}.
+
+Importa referir que a persistência é efetuada numa \textbf{base de dados em memória}, garantindo o isolamento e a reprodutibilidade dos testes sem dependências externas, ao mesmo tempo que se preserva a autenticidade do fluxo de execução real.
+
+Esta abordagem reflete o princípio central da Escola de Detroit, baseado na \textbf{verificação de estado}, ao focar-se nos resultados concretos das operações em vez das interações entre componentes. A utilização de colaboradores reais reforça a autenticidade da verificação, aproximando o teste do comportamento observado em ambiente de produção, embora exija um contexto de execução mais complexo.
+
+Na reimplementação do teste \texttt{createRejectsDuplicatedUsername\_Detroit()}~\ref{lst:createRejectsDuplicatedUsernameDetroit}, manteve-se o foco na validação do comportamento do sistema de forma integrada, substituindo os objetos simulados da versão original por colaboradores reais. O teste prepara o cenário inserindo previamente um utilizador existente no repositório e, em seguida, tenta criar um novo utilizador com o mesmo nome de utilizador.
+
+
+\begin{lstlisting}[style=javastyle, basicstyle=\ttfamily\scriptsize, breaklines=true, caption={Teste createRejectsDuplicatedUsername\_Detroit() na classe UserServiceImplTestDetroit}, label={lst:createRejectsDuplicatedUsernameDetroit}]
+@Test
+void createRejectsDuplicatedUsername_Detroit() {
+    User existing = new User(1L, "pub-1","duplicate", passwordEncoder.encode("ExistingPass"), UserRole.EMPLOYEE);
+    userRepository.save(existing);
+
+    UserRequest request = new UserRequest("duplicate", "AnyPassword1", UserRole.EMPLOYEE);
+
+    BusinessException exception = assertThrows(BusinessException.class, () -> userService.create(request));
+
+    assertEquals("Username already exists", exception.getMessage());
+}
+\end{lstlisting}
+
+
+
+A diferença mais crítica reside na fase de preparação (o "Given"). Enquanto a abordagem "Mockist" (Londres) simulava a dependência com a instrução \url{given(userRepository.existsByUsername(...)).willReturn(true)}, esta versão Clássica não simula o repositório. Em vez disso, utiliza \url{userRepository.save(existing)} para preparar o estado real da base de dados (em memória), inserindo um registo duplicado antes da execução do método.
+
+Esta alteração no setup muda drasticamente o foco da verificação (o "Then"). A versão de Londres validava a ausência de interação através de \url{verify(userRepository, never()).save(...)}. Em contrapartida, esta versão de Detroit foca-se inteiramente na verificação do estado do resultado. O teste captura a exceção real com \url{assertThrows(BusinessException.class,...)} e valida o seu conteúdo com \url{assertEquals("Username already exists", exception.getMessage())}.
+
+Conclui-se que a implementação segue rigorosamente os princípios da Escola de Detroit: não se interessa pela forma como os componentes interagiram (as chamadas internas), mas sim pelo resultado final observável (o estado da exceção) quando o sistema é executado com os seus colaboradores reais.
+
+
+\subsection{Resposta à questão}
+
+
+\begin{itemize}
+    \item \textbf{Q1:} Em que medida os testes automáticos existentes, combinados com os novos testes manuais, fornecem confiança suficiente na correção funcional da aplicação?
+
+ 
+\end{itemize}
+
+A resposta fundamentada à questão Q1, com base na avaliação empírica e nas métricas documentadas neste capítulo, é que a confiança fornecida pelos testes automáticos existentes, combinados com os novos testes manuais, na correção funcional do agregado Utilizador é insuficiente e assimétrica.
+
+
+
+Esta conclusão assenta na clara dicotomia identificada entre os resultados positivos dos testes manuais e a fragilidade estrutural evidenciada pelas métricas dos testes automáticos. Por um lado, a execução de testes manuais sobre a API, utilizando a ferramenta \textit{Postman}, demonstrou o correto funcionamento da interface pública do agregado, alcançando uma taxa de sucesso de 100\% nos 57 scripts de validação executados. Isto confirma que os endpoints do \texttt{UserController} respondem adequadamente aos diversos cenários operacionais, cumprindo os requisitos funcionais ao nível do comportamento externo esperado.
+
+Contudo, esta confiança no comportamento observável é severamente mitigada pela análise quantitativa da suíte de testes automáticos, que revela deficiências significativas na validação da lógica interna. A cobertura global de código ponderada do agregado foi de 74,6\%, um valor que não atinge o limiar mínimo estabelecido de 80\%. Mais crítico, no entanto, é o \textit{Mutation Score} obtido. O agregado alcançou apenas 41,67\%, um valor drasticamente inferior ao limiar de 85\% definido para este componente crítico. Este resultado é um forte indicador de que a suíte de testes atual, embora execute o código, carece de asserções eficazes e não é suficientemente robusta para detetar defeitos ou alterações incorretas na lógica de negócio.
+
+Em suma, embora os testes manuais validem que a funcionalidade ``aparente'' (ao nível da API REST) está operacional, os testes automáticos falham em providenciar a confiança necessária na robustez da lógica de negócio subjacente. A cobertura de mutações, perigosamente baixa, demonstra que a suíte de testes é ineficaz na deteção de regressões, deixando o agregado vulnerável a falhas não detetadas. Conclui-se, portanto, que a confiança na correção funcional do agregado \textit{Utilizador} é baixa, existindo um risco significativo de que defeitos latentes na lógica interna possam ser introduzidos ou permanecer por detetar durante a evolução do sistema.
+
+
+
+
+%% =================================	
+\chapter{Manutenibilidade}
+
+A manutenibilidade é um dos aspetos centrais na análise da qualidade de um projeto de software. No contexto específico deste projeto, a manutenibilidade é definida como a capacidade da aplicação de \textit{evoluir em termos do seu código principal e dos testes existentes}.
+
+Esta avaliação constitui um fator decisivo para determinar o potencial de reutilização da aplicação, uma vez que um software difícil de modificar introduz custos e riscos elevados a longo prazo. A análise neste projeto foca-se tanto na manutenibilidade do código de produção, onde se avaliam métricas relacionadas com \textbf{acoplamento}, \textbf{erosão estrutural}, \textbf{tamanho} e \textbf{complexidade}, como na manutenibilidade do código de teste, através da identificação de \textit{test smells} .
+
+Este capítulo tem como objetivo principal recolher os dados e apresentar a análise necessária para responder às seguintes questões do plano GQM (\textit{Goal Question Metric}) focadas na manutenibilidade:
+
+\begin{description}
+    \item[Q5:] Qual é a quantidade e o tipo de \textit{test smells} presentes no código de teste e excedem estes um limiar predefinido para a manutenibilidade aceitável dos testes?
+    \item[Q6:] Quais são os valores medidos para as métricas-chave de manutenibilidade e como se comparam estes com os limiares padrão da indústria ou comummente aceites?
+\end{description}
+\
+
+
+\section{Cálculos Manuais}
+
+
+\subsection{Complexidade Ciclomática}
+
+A Complexidade Ciclomática (CC), é uma métrica de software quantitativa introduzida por Thomas McCabe em 1976.  
+O seu objetivo é medir a complexidade estrutural de um módulo de código (como um método ou função), determinando o número de caminhos de execução linearmente independentes através do seu código-fonte.\cite{McCabe1976} 
+
+Esta métrica é calculada a partir do \textit{Gráfico de Fluxo de Controlo} (\textit{Control Flow Graph - CFG}), onde os nós representam blocos de código e as arestas representam os saltos no fluxo de controlo.  
+
+O propósito principal da Complexidade Ciclomática é servir como um indicador da \textbf{manutenibilidade} e da \textbf{testabilidade} do código.  
+Um valor $V(G)$ elevado sugere que:
+\begin{itemize}
+    \item O código é mais complexo e mais difícil de compreender;
+    \item Existe uma maior probabilidade de introdução de defeitos;
+    \item É necessário um maior número de casos de teste para garantir a cobertura de todos os caminhos possíveis (o $V(G)$ define o limite superior para o número de testes necessários para a cobertura de caminhos).
+\end{itemize}
+
+Formalmente, a complexidade é calculada diretamente a partir do \textit{Gráfico de Fluxo de Controlo} (CFG) usando a fórmula:
+
+\[
+V(G) = E - N + 2P
+\]
+
+
+
+Onde:
+\begin{itemize}
+    \item $V(G)$ é a \textbf{Complexidade Ciclomática};
+    \item $E$ é o número total de \textbf{arestas} (transições de fluxo) no gráfico;
+    \item $N$ é o número total de \textbf{nós} (blocos de código) no gráfico;
+    \item $P$ é o número de \textbf{componentes conectados}. Para um único método ou função, $P$ é usalmente 1.
+\end{itemize}
+
+\subsubsection{Metrica em avaliação}
+
+
+
+De acordo com as recomendações de McCabe, um valor de complexidade ciclomática \textbf{igual ou inferior a 10} é considerado aceitável, uma vez que representa um fluxo de controlo suficientemente simples para ser compreendido, testado e mantido com facilidade. 
+
+
+
+\subsubsection{Métodos Selecionados para Cálculo Manual} 
+Para a realização do cálculo manual da Complexidade Ciclomática, foram selecionados os seguintes métodos representativos do agregado \textit{Utilizador}:
+
+\begin{itemize}
+    \item \textbf{UserController:} método \texttt{update};
+    \item \textbf{UserService:} métodos \texttt{create} e \texttt{delete};
+\end{itemize}
+
+\subsubsection{Cálculo da Complexidade Ciclomática: método \texttt{update} no \textit{UserController}} 
+
+O método \texttt{update} no \textit{UserController} (\ref{lst:updateUserController}) consiste num bloco de código sequencial, sem ramificações, ciclos ou pontos de decisão.  
+
+\begin{lstlisting}[style=javastyle, basicstyle=\ttfamily\scriptsize, caption={Método \texttt{update} na classe \textit{UserController}}, label={lst:updateUserController}]
+public ResponseEntity<UserResponse> update(
+    @Parameter(name = "id", description = "Public identifier of the user", example = "USR-17ac4b2d")
+    @PathVariable("id") String publicId,
+    @Valid @RequestBody UserRequest request) {
+    return ResponseEntity.ok(userService.update(publicId, request));
+}
+\end{lstlisting}
+
+
+
+
+
+\textbf{Nós (N):} 
+\begin{enumerate}
+    \item Nó 1: Bloco de execução com a instrução \texttt{return.}
+    \item Nó 2: Nó de saída/término do método.
+\end{enumerate}
+
+\textbf{Arestas (E):} 
+\begin{itemize}
+    \item Aresta 1: Fluxo de controlo do Nó 1 para o Nó 2.
+\end{itemize}
+
+\textbf{Componentes Conectados (P):} Como se trata de um único método, temos $P = 1$.
+
+Os valores são:
+\[
+E = 1, \quad N = 2, \quad P = 1
+\]
+
+A Complexidade Ciclomática é então calculada como:
+\[
+\begin{aligned}
+V(G) &= E - N + 2P \\
+V(G) &= 1 - 2 + 2(1) \\
+V(G) &= 1 - 2 + 2 \\
+V(G) &= 1
+\end{aligned}
+\]
+
+Conclui-se que o método \texttt{update} possui uma Complexidade Ciclomática $V(G) = 1$, indicando código linear simples, fácil de testar e manter.
+
+
+\subsubsection{Cálculo da Complexidade Ciclomática: método \texttt{create} no \textit{UserService}} 
+
+O método \texttt{create} no \textit{UserService} (\ref{lst:createMethod} contém um ponto de decisão (\texttt{if}) que verifica se o nome de utilizador já existe.  
+A modelação do código como um Grafo de Fluxo de Controlo (CFG) é apresentada a seguir:
+
+\begin{lstlisting}[style=javastyle, basicstyle=\ttfamily\scriptsize, caption={Método \texttt{create()} da classe \textit{UserServiceImpl}}, label={lst:createMethod}]
+@Override
+public UserResponse create(UserRequest request) {
+    if (userRepository.existsByUsername(request.getUsername())) {
+        throw new BusinessException("Username already exists");
+    }
+    User user = new User(null, UUID.randomUUID().toString(),
+                         request.getUsername(),
+                         passwordEncoder.encode(request.getPassword()),
+                         request.getRole());
+    return userMapper.toResponse(userRepository.save(user));
+}
+\end{lstlisting}
+
+
+
+
+\textbf{Nós (N):} 
+\begin{enumerate}
+\item {Nó 1 (Entrada/Decisão): \texttt{if (userRepository.existsByUsername(request.getUsername()))}
+    \item Nó 2 (Bloco \texttt{if}): \texttt{throw new BusinessException("Username already exists");}
+    \item Nó 3 (Bloco pós-\texttt{if}): Código executado se a condição for falsa:
+    \begin{verbatim}
+    User user = new User(...);
+    return userMapper.toResponse(userRepository.save(user));
+    \end{verbatim}
+    \item Nó 4 (Saída): Ponto de término do método
+\end{enumerate}
+
+\textbf{Arestas (E):} Representam as transições de fluxo:
+\begin{itemize}
+    \item Aresta 1: Nó 1 $\to$ Nó 2 (caminho \texttt{if} = verdadeiro)
+    \item Aresta 2: Nó 1 $\to$ Nó 3 (caminho \texttt{if} = falso)
+    \item Aresta 3: Nó 2 $\to$ Nó 4 (o \texttt{throw} termina o fluxo)
+    \item Aresta 4: Nó 3 $\to$ Nó 4 (o \texttt{return} termina o fluxo)
+\end{itemize}
+
+\textbf{Componentes Conectados (P):} $P = 1$ (trata-se de um único método).
+
+\textbf{ Contagem dos Componentes}
+\[
+E = 4, \quad N = 4, \quad P = 1
+\]
+
+\textbf{ Aplicação da Fórmula da Complexidade Ciclomática}
+\[
+\begin{aligned}
+V(G) &= E - N + 2P \\
+V(G) &= 4 - 4 + 2(1) \\
+V(G) &= 0 + 2 \\
+V(G) &= 2
+\end{aligned}
+\]
+
+Conclui-se que o método \texttt{create} possui uma Complexidade Ciclomática $V(G) = 2$, indicando a presença de um ponto de decisão simples.
+
+
+\subsubsection{Cálculo da Complexidade Ciclomática: método \texttt{delete} no \textit{UserService}} 
+
+O método \texttt{delete} na classe \textit{UserServiceImpl} é analisado para determinar a sua Complexidade Ciclomática ($V(G)$).  
+Para este cálculo, será utilizada a fórmula baseada na teoria de grafos: 
+\[
+V(G) = E - N + 2P
+\]
+
+
+
+O corpo do método consiste em duas instruções sequenciais:
+
+\begin{lstlisting}[style=javastyle, basicstyle=\ttfamily\footnotesize, caption={Método delete() da classe UserServiceImpl}, label={lst:deleteMethod}]
+@Override
+public void delete(String publicId) {
+    User user = getUserEntity(publicId);
+    userRepository.delete(user);
+}
+\end{lstlisting}
+
+
+Este corpo representa um único bloco de código sequencial, sem ramificações, ciclos ou pontos de decisão.
+
+\textbf{Nós (N):} 
+\begin{enumerate}
+    \item Nó 1 (Bloco de Execução): As instruções sequenciais \texttt{getUserEntity(...)} e \texttt{userRepository.delete(...)}.
+    \item Nó 2 (Saída): Nó de término do método (\texttt{return} implícito de um método \texttt{void}).
+\end{enumerate}
+
+\textbf{Arestas (E):} 
+\begin{itemize}
+    \item Aresta 1: Fluxo de controlo do Nó 1 (Bloco de Execução) ao Nó 2 (Saída).
+\end{itemize}
+
+\textbf{Componentes Conectados (P):} $P = 1$ (trata-se de um único método).
+
+\textbf{ Contagem dos Componentes}
+\[
+E = 1, \quad N = 2, \quad P = 1
+\]
+
+\textbf{ Aplicação da Fórmula da Complexidade Ciclomática}
+\[
+\begin{aligned}
+V(G) &= E - N + 2P \\
+V(G) &= 1 - 2 + 2(1) \\
+V(G) &= 1 - 2 + 2 \\
+V(G) &= 1
+\end{aligned}
+\]
+
+Conclui-se que o método \texttt{delete} possui uma Complexidade Ciclomática $V(G) = 1$, indicando que é um método simples, sem pontos de decisão.
+
+Para verificar se os valores dos cálculos manuais estavam corretos, foi utilizado o Sonargraph \cite{sonargraph2025} para aferir os valores da complexidade ciclomática. A tabela \ref{tab:cc_comparison} apresenta a comparação dos valores obtidos.
+
+
+Para aferir se os valores dos calculos manuais estavam corretos foi utilizado o Sonargraph para verificar os valores da complexidade ciclomatica. A tabela abaixo apresenta a comparacao dos valores.
+
+\begin{table}[h!]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{llcc}
+        \toprule
+        \textbf{Classe} & \textbf{Método} & \textbf{Complexidade Manual } & \textbf{Complexidade Sonargraph } \\
+        \midrule
+        UserController & \texttt{update} & 1 & 1 (Figura \ref{fig:update}) \\
+        UserServiceImpl & \texttt{create} & 2 & 2 (Figura \ref{fig:create}) \\
+        UserServiceImpl & \texttt{delete} & 1 & 1 (Figura \ref{fig:delete})\\
+        \bottomrule
+    \end{tabular}%
+    }
+    \caption{Comparação da Complexidade Ciclomática (Manual vs. Sonargraph)}
+    \label{tab:cc_comparison}
+\end{table}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Images/update.png}
+    \caption{Complexidade ciclomatica do método \texttt{update()} na classe \texttt{UserController} (Sonargraph).}
+    \label{fig:update}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Images/create.png}
+    \caption{Complexidade ciclomatica do método \texttt{create()} na classe \texttt{UserServiceImpl} (Sonargraph).}
+    \label{fig:create}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Images/delete.png}
+    \caption{Complexidade ciclomatica do método \texttt{delete()} na classe \texttt{UserServiceImpl} (Sonargraph).}
+    \label{fig:delete}
+\end{figure}
+
+
+
+
+
+\subsection{Instabilidade}
+A Instabilidade ($I$) é uma métrica de engenharia de software que mede o grau de susceptibilidade de um componente ou pacote a alterações. Esta métrica avalia o equilíbrio entre as dependências externas que a classe estabelece (dependências eferentes) e as dependências que outros componentes mantêm em relação a ela (dependências aferentes). Assim, a instabilidade fornece uma indicação quantitativa da resiliência estrutural de um módulo face a modificações no sistema.  
+
+O cálculo da Instabilidade baseia-se na relação entre o Acoplamento Aferente e o Acoplamento Eferente de um pacote~\cite{Martin2002PPP}.  
+
+\textbf{Acoplamento Aferente ($Ca$ — Afferent Coupling):}
+Mede o número de classes que dependem da classe em análise. Um valor de $Ca$ elevado indica que a classe é altamente utilizada por outras partes do sistema, possuindo assim maior responsabilidade e impacto potencial em caso de alteração.
+
+\textbf{Acoplamento Eferente ($Ce$ — Efferent Coupling):}
+Mede o número de classes das quais a classe em análise depende. Um valor de $Ce$ elevado indica que a classe possui forte dependência externa, o que a torna mais sensível a mudanças em outras partes do sistema. 
+
+\subsubsection*{Cálculo da Métrica}
+A Instabilidade ($I$) é calculada como a proporção do acoplamento eferente ($Ce$) em relação ao acoplamento total ($Ca + Ce$). A fórmula é a seguinte:  
+
+\[
+I = \frac{Ce}{Ca + Ce}
+\]
+
+O valor de $I$ é um rácio que varia no intervalo [0, 1], permitindo uma interpretação direta da natureza do pacote:  
+
+\begin{itemize}
+    \item $I = 0$ (\textbf{Estabilidade Máxima}): Este valor ocorre quando $Ce = 0$ (não depende de ninguém) e $Ca > 0$ (outros dependem dele). O pacote é puramente "responsável". Estes pacotes são os mais difíceis de alterar, pois qualquer modificação pode quebrar os seus múltiplos dependentes. 
+    
+    \item $I = 1$ (\textbf{Instabilidade Máxima}): Este valor ocorre quando $Ca = 0$ (ninguém depende dele) e $Ce > 0$ (depende de outros). O pacote é puramente "dependente" e não tem responsabilidades. Estes pacotes são os mais fáceis de alterar, pois a sua modificação não afeta nenhum outro componente do sistema. 
+\end{itemize}
+
+\subsubsection{Métrica em avaliação}
+
+\textbf{Instabilidade (I):} valores entre 0,3 e 0,7 reflete um equilíbrio adequado entre rigidez e volatilidade. 
+
+
+
+\subsection{Cálculo da Instabilidade: UserMapper}
+
+Para o cálculo da instabilidade foi escolhida a classe \texttt{UserMapper}.
+
+\subsubsection*{Cálculo do Acoplamento Eferente ($Ce$)}
+
+
+
+A classe \texttt{UserMapper} apresenta dependências de saída para duas classes distintas:
+\texttt{UserResponse}, \texttt{User}.
+\[
+Ce = 2
+\]
+
+\subsubsection*{ Cálculo do Acoplamento Aferente ($Ca$)}
+
+
+
+No caso da classe \texttt{UserMapper}, as seguintes classes dependem dela: \texttt{WorklogMapper}, \texttt{UserServiceImpl}, \texttt{TaskMapper} e \texttt{ProjectMapper}.
+\[
+Ca = 4
+\]
+
+\subsubsection*{ Cálculo da Instabilidade ($I$)}
+
+\[
+I = \frac{Ce}{Ca + Ce} = \frac{2}{4 + 2} \approx 0,33
+\]
+
+
+A instabilidade calculada para a classe \texttt{UserMapper} é $I \approx 0,33$.  
+
+Este valor indica que a classe apresenta um \textbf{nível moderado de instabilidade}, significando que possui dependências de outros pacotes, mas também é utilizada por algumas classes do sistema. Consequentemente, alterações nas classes das quais depende podem impactar seu comportamento, enquanto mudanças nesta classe terão um efeito limitado sobre os demais componentes do sistema. Para verificar a correção do valor obtido, este foi comparado com o valor reportado pelo Sonargraph, confirmando-se a correspondência apresentada na Figura~\ref{fig:userMapper}.
+
+
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/usermapper.png}
+    \caption{Instabilidade UserMapper (Sonargraph)}
+    \label{fig:userMapper}
+\end{figure}
+
+
+
+
+\subsection{Lines of code (LOC)}
+
+
+A métrica \textit{Lines of Code} (LOC) mede o número de linhas de código presentes num módulo, classe ou método de um sistema de software. É uma das métricas mais básicas e amplamente utilizadas na engenharia de software para avaliar o tamanho e a complexidade de um sistema \cite{fenton1991software}. Embora o LOC não capture diretamente a qualidade do código, o seu valor é relevante pois fluencia diretamente a manutenibilidade: módulos demasiado extensos tendem a ser mais difíceis de compreender, testar e modificar, aumentando a probabilidade de introdução de erros durante a evolução do software. \cite{somerville2016software}.
+
+Para esta análise, é importante distinguir entre duas formas de contagem de \textit{Lines of Code} (LOC):
+
+\begin{itemize}
+    \item \textbf{LOC Físico (pLOC):} Inclui todas as linhas do ficheiro, abrangendo código executável, comentários e linhas em branco.
+    \item \textbf{LOC Lógico (lLOC):} Considera apenas as instruções executáveis (por exemplo, declarações ou ponto-e-vírgulas em Java), excluindo comentários e linhas em branco.
+\end{itemize}
+
+Neste relatório, será dada preferência ao \textbf{LOC Lógico (lLOC)}, uma vez que reflete de forma mais precisa a complexidade lógica que um programador tem de manter.
+
+
+
+
+Ao nível da classe, os limiares de LOC são menos prescritivos do que ao nível dos métodos, concentrando-se sobretudo na manutenção do \textit{Princípio da Responsabilidade Única} (SRP). Embora não exista um número máximo universal de linhas de código por classe, valores elevados (por exemplo, várias centenas de linhas) constituem um forte indicador de \textit{code smell}, sugerindo acumulação de múltiplas responsabilidades e baixa coesão \cite{martin2008clean}. Nestes casos, a classe torna-se mais difícil de manter e recomenda-se a sua refatoração em unidades menores.
+
+Para esta análise, definiu-se um limiar de \textbf{500 LOC} por classe. Classes que ultrapassem este valor devem ser revistas, podendo requerer intervenções de refatoração para melhorar a coesão e facilitar a manutenção.
+
+A extração das métricas de LOC foi realizada com recurso ao \textbf{Sonargraph}, uma ferramenta especializada na análise de qualidade de código e manutenção de software. As medições obtidas para as classes do agregado \textit{User} são apresentadas na Tabela~\ref{tab:loc_user}, permitindo comparar cada classe com o limiar definido e identificar possíveis necessidades de refatoração.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{l r}
+\hline
+\textbf{Classe} & \textbf{LOC} \\
+\hline
+UserController & 110 \\
+UserService    & 111 \\
+User           & 58  \\
+UserMapper     & 17  \\
+\hline
+\end{tabular}
+\caption{Métricas LOC para o agregado \textit{Utilizador}}
+\label{tab:loc_user}
+\end{table}
+
+A análise das métricas de \textit{Lines of Code} (LOC) para o agregado \textit{User} revela que todas as classes encontram-se dentro do limiar definido de 500 LOC por classe, sugerindo que o tamanho do código não representa, à partida, um problema significativo de manutenibilidade.  
+
+Entre as classes analisadas, observa-se que \texttt{UserController} e \texttt{UserService} apresentam valores mais elevados (110 e 111 LOC, respetivamente), embora ainda abaixo do limiar crítico. Estes valores indicam que, apesar de não serem excessivamente grandes, estas classes devem ser monitorizadas em futuras evoluções do sistema, de forma a evitar acumulação de responsabilidades que possa comprometer a coesão e a facilidade de manutenção.
+
+As classes \texttt{User} e \texttt{UserMapper} apresentam LOC significativamente inferiores, refletindo alta coesão e boa segmentação das responsabilidades. De um modo geral, os resultados obtidos indicam que o código do agregado \textit{User} é estruturalmente equilibrado, mantendo uma dimensão adequada para uma manutenção eficiente e sustentável.
+
+
+
+
+
+\subsubsection{Propagation Cost (Custo de Propagação)}
+
+
+
+A métrica \textit{Propagation Cost} (Custo de Propagação) é um indicador de manutenibilidade que quantifica o impacto potencial de uma alteração numa parte específica do sistema. Ao contrário de métricas que medem apenas o acoplamento direto entre duas classes, como o \textit{Coupling Between Objects} (CBO) \cite{chidamber1994metrics}, o Custo de Propagação analisa o \textit{efeito cascata} (\textit{ripple effect}) \cite{yau1980some}, ou seja, determina até que ponto uma modificação numa componente se propaga através das dependências do código.
+
+ Um sistema com um Custo de Propagação elevado é considerado rígido (difícil de modificar) e frágil (mudanças num ponto podem provocar falhas inesperadas noutras partes), refletindo baixo isolamento e acoplamento excessivo \cite{martin2008clean}.
+
+No contexto deste projeto, a métrica foi utilizada para analisar o sistema  de forma holística, permitindo identificar áreas críticas que podem aumentar o custo de manutenção e dificultar a evolução do sistema \cite{somerville2016software}. Para avaliar os resultados de forma objetiva, e com base nas práticas da indústria para análise de erosão estrutural, foram definidos os seguintes limiares de referência \
+
+\begin{itemize}
+    \item \textbf{Nível de Aviso:} Custo de Propagação $> 5\%$. Indica um acoplamento significativo que já começa a dificultar a manutenção.
+    \item \textbf{Nível Crítico:} Custo de Propagação $> 15\%$. Indica erosão estrutural severa, tornando as alterações arriscadas, dispendiosas e propensas a introduzir erros.
+\end{itemize}
+
+A análise a nível de sistema revelou um Custo de Propagação de \textbf{10,07\%}. Este valor situa-se claramente acima do limiar de Aviso (5\%), mas confortavelmente abaixo do limiar Crítico (15\%). O resultado quantifica, assim, um grau moderado de propagação de alterações. Isto sugere que, embora o sistema não sofra de problemas estruturais críticos, já existem dependências que podem dificultar a evolução, sendo recomendável atenção a refatorações futuras para reduzir a rigidez e aumentar a resiliência estrutural.
+
+
+\section{Manutenibilidade do código de teste}
+
+
+\subsection{Teste smells}
+
+\textit{Test smells} são padrões ou práticas presentes no código de testes que indicam potenciais problemas de manutenção, legibilidade ou fiabilidade. De forma análoga aos \textit{code smells} identificados em código de produção, os \textit{test smells} não representam necessariamente defeitos funcionais imediatos, mas são sinais de que o código de teste pode ser frágil, difícil de compreender ou propenso a falhas inesperadas \cite{Meszaros2007}.
+
+A identificação de \textit{test smells} é crucial para garantir que a suíte de testes permaneça eficiente e sustentável ao longo do tempo, especialmente em projetos em evolução, onde testes difíceis de manter podem comprometer a confiança na verificação de funcionalidades \cite{{Meszaros2007}.
+
+Entre os tipos mais comuns de \textit{test smells} identificados na literatura estão:
+
+\begin{itemize}
+    \item \textbf{Eager Test:} Testes que verificam múltiplas funcionalidades simultaneamente, dificultando a identificação da causa exata de uma falha.
+    \item \textbf{Magic Numbers:} Uso direto de valores literais sem contexto ou definição de constantes, tornando o teste menos compreensível e mais difícil de manter.
+    \item \textbf{Sensitive Equality:} Comparações excessivamente específicas, que podem fazer com que o teste falhe por pequenas alterações irrelevantes no sistema.
+    \item \textbf{Verbose Test:} Testes longos ou excessivamente detalhados, prejudicando a legibilidade e a clareza do propósito do teste.
+    \item \textbf{Unknown / Lazy Test:} Testes que não realizam asserções significativas ou dependem de configurações externas, reduzindo a sua confiabilidade e valor como ferramenta de verificação.
+\end{itemize}
+
+No presente projeto, estes tipos de \textit{test smells} serão analisados no código do agregado \textit{User}, de modo a compreender o impacto na manutenção e na robustez da suíte de testes, permitindo sugestões de refatoração e melhoria contínua.
+
+\subsubsection{Métrica em avaliação}
+
+Para quantificar a presença de \textit{test smells} no projeto, definiu-se uma métrica baseada no número total de ocorrências por mil linhas de código de teste (KLOC). Considerando a dimensão reduzida do projeto e o número atual de testes, o limiar aceitável foi definido como:
+
+\begin{equation*}
+    \text{Total de test smells} \leq 10 \text{ por KLOC}
+\end{equation*}
+
+A Tabela~\ref{tab:testsmells_user} foi elaborada com base nos resultados obtidos através da ferramenta \textbf{Checkstyle} \cite{arieslinter2025}, utilizada para a deteção de \textit{test smells}. O número de linhas de código (\textit{Lines of Code} — LOC) correspondente a cada classe de teste foi determinado com recurso ao \textbf{Sonargraph}
+
+
+
+\begin{table}[h]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Classe de Teste} & \textbf{LOC} & \textbf{Nº de Smells} & \textbf{Tipos de Smells} \\
+\midrule
+ControllerFlowIT \newline \texttt{userControllerCreatesAndRetrivesAccounts()} & 19 & 1 & Sensitive Equality (1) \\
+UserServiceImplTest & 78 & 2 &  Magic Number (1), Unknown Test (1) \\
+DomainEntitiesTest \newline \texttt{userRoleTransition()} & 5 & 0 & -- \\
+\bottomrule
+\end{tabularx}
+\caption{Deteção de \textit{test smells} e linhas de código (LOC) no agregado \textit{User}}
+\label{tab:testsmells_user}
+\end{table}
+
+
+
+
+Para avaliar a densidade de \textit{test smells} no agregado \textit{User}, foi calculada a métrica de densidade de \textit{test smells}, que representa o número de ocorrências por mil linhas de código de teste (KLOC). O cálculo é dado por:
+
+\begin{gather*}
+    TS_{KLOC} = \frac{N_{smells}}{LOC_{total}} \times 1000 \\[4pt]
+    TS_{KLOC} = \frac{3}{102} \times 1000 = 29{,}41
+\end{gather*}
+
+onde:
+\begin{itemize}
+    \item $N_{smells}$ representa o número total de \textit{test smells} identificados;
+    \item $LOC_{total}$ corresponde ao número total de linhas de código das classes de teste analisadas.
+\end{itemize}
+
+O valor obtido de \textbf{29,41 \textit{test smells}/KLOC} ultrapassa de forma considerável o limiar definido de \textbf{10 \textit{smells}/KLOC}, indicando uma presença significativa de más práticas nos testes do agregado \textit{User}.  
+
+
+
+
+\section{Resposta às questões}
+
+\begin{description}
+    \item[Q5:] Qual é a quantidade e o tipo de \textit{test smells} presentes no código de teste e se excedem um limiar predefinido para a manutenibilidade aceitável dos testes?
+\end{description}
+
+Relativamente à \textbf{quantidade e tipo}, foram identificados um total de \textbf{3 \textit{test smells}} nas 102 linhas de código de teste analisadas. Estes distribuem-se pelos seguintes tipos: \texttt{Sensitive Equality} (1 ocorrência), \texttt{Magic Number} (1 ocorrência) e \texttt{Unknown Test} (1 ocorrência).
+
+Quanto ao \textbf{limiar predefinido}, este foi estabelecido numa densidade máxima de \textbf{10 \textit{test smells} por KLOC}. Para o agregado \textit{User}, a densidade calculada foi de \textbf{29,41 \textit{test smells} por KLOC}.
+
+Conclui-se, portanto, que \textbf{o limiar de manutenibilidade aceitável é excedido}. Apesar do número total de ocorrências ser limitado, a densidade relativamente ao tamanho reduzido do código de teste revela uma concentração elevada de \textit{test smells}. Este resultado indica que as práticas de codificação de testes no agregado \textit{User} não cumprem os critérios de qualidade definidos, sugerindo uma manutenibilidade comprometida.
+
+
+
+\begin{description}
+    \item[Q6: ] Quais são os valores medidos para as métricas-chave de manutenibilidade e como
+se comparam estes com os limiares padrão da indústria ou comummente aceites?
+\end{description}
+
+A Tabela~\ref{tab:manutenibilidade_consolidada} apresenta os valores medidos das métricas-chave de manutenibilidade, confrontando-os com os limiares de referência predefinidos.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\centering\arraybackslash}X}
+\toprule
+\textbf{Métrica-Chave} & \textbf{Limiar de Referência} & \textbf{Valor Medido} & \textbf{Resultado} \\
+\midrule
+Complexidade Ciclomática (CC) & $\leq 10$ (por método) & 1–2 & \textbf{Cumpre} \\
+Instabilidade (I) (Classe \texttt{UserMapper}) & $0,3 \leq I \leq 0,7$ & $\approx 0,33$ & \textbf{Cumpre} \\
+Lines of Code (LOC) & $\leq 500$ (por classe) & Máx.: 111 (\texttt{UserService}) & \textbf{Cumpre} \\
+Custo de Propagação (Sistema) & Nível Aviso: $> 5\%$ & 10,07\% & \textbf{Excede Aviso} \\
+Densidade de \textit{Test Smells} & $\leq 10$ / KLOC & 29,41 / KLOC & \textbf{Não Cumpre} \\
+\bottomrule
+\end{tabularx}
+\caption{Resumo das métricas de manutenibilidade versus limiares de referência}
+\label{tab:manutenibilidade_consolidada}
+\end{table}
+
+A análise consolidada indica um panorama misto da manutenibilidade do projeto:
+
+Em termos gerais, o sistema apresenta uma manutenibilidade estrutural satisfatória, apoiada por baixos níveis de complexidade ciclomatica e classes com dimensões dentro dos limites recomendados. O equilíbrio entre dependências e responsabilidades, medido pela instabilidade, encontra-se dentro do intervalo aceitável, sugerindo que o design global do código favorece a compreensibilidade e a evolução segura.
+
+No entanto, a análise evidencia áreas de atenção: o Custo de Propagação do sistema ultrapassa o limiar de aviso, indicando que o código apresenta um grau moderado de acoplamento e rigidez estrutural que pode dificultar alterações futuras. Além disso, a densidade de \textit{test smells} excede de forma significativa o limite definido, revelando fragilidades na qualidade do código de teste e potenciais dificuldades na manutenção e evolução da suíte de testes.
+
+Em síntese, embora o código de produção possua boa qualidade e estrutura coerente, a manutenibilidade global do sistema é afetada pelo acoplamento moderado a nível de sistema e pela baixa qualidade dos testes. Recomenda-se intervenção na camada de testes e monitorização contínua do acoplamento para assegurar a evolução sustentável do software.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%% =================================		
+\chapter{Performance}
+
+O presente capítulo aborda a avaliação do \textit{desempenho} (\textit{performance}), um atributo de qualidade não-funcional crítico para aferir a viabilidade de reutilização do sistema. 
+O objetivo final deste capítulo é consolidar as métricas recolhidas de forma a fundamentar as respostas às seguintes questões, no contexto específico dos \textit{endpoints} do agregado \textit{Utilizador}:
+
+\begin{description}
+    \item[Q7:] Como se comporta o sistema sob uma carga típica de utilizadores?
+    \item[Q8:] Qual é a carga máxima que o sistema consegue suportar antes de ocorrer degradação de desempenho?
+    \item[Q9:] O sistema mantém um desempenho consistente durante períodos prolongados sob carga normal?
+\end{description}
+
+Para a realização dos testes de desempenho, foram selecionados dois \textit{endpoints} representativos das principais operações sobre o agregado \textit{Utilizador}:
+
+\begin{itemize}
+    \item \textbf{POST} \url{/users} — responsável pela criação de novos utilizadores;
+    \item \textbf{GET} \url{/users/} — utilizado para a consulta de informações de todos os utilizadores.
+
+\end{itemize}
+
+
+
+
+\subsubsection*{Teste de Carga (Load Test)}
+
+\textbf{Objetivo:}  
+Avaliar o comportamento do sistema sob carga típica de utilização simultânea por um grupo representativo de administradores, verificando se o desempenho se mantém dentro dos limiares de resposta e fiabilidade definidos.
+
+\textbf{Configuração do teste:}
+\begin{itemize}
+    \item \textbf{Número de utilizadores concorrentes:} 10 \textit{threads}, representando um grupo realista de administradores  a executar operações de gestão em simultâneo.
+    \item \textbf{Período de \textit{ramp-up}:} 10 segundos, de modo a introduzir gradualmente os utilizadores no sistema e evitar picos artificiais de carga.
+    \item \textbf{Numero de pedidos:} 20 pedidos.
+\end{itemize}
+
+\textbf{Métricas e limiares definidos:}
+\begin{itemize}
+    \item \textbf{Tempo de resposta médio:}
+    \begin{itemize}
+        \item \texttt{GET /api/users} — $\leq 200$ ms (operações de leitura devem garantir elevada responsividade para assegurar uma boa experiência de utilização).
+        \item \texttt{Post} \url{/users/} — $\leq 500$ ms (operações de criação de novos utilizadores devem ser rápidas e seguras, garantindo integridade dos dados).
+
+    \end{itemize}
+    \item \textbf{Taxa de erro aceitável:} $< 1\%$, refletindo a necessidade de elevada fiabilidade em operações críticas de gestão de contas.
+\end{itemize}
+
+\textbf{P95 (Percentil 95) do tempo de resposta:}
+\begin{itemize}
+    \item \textbf{GET} \url{/api/users} — $\leq 300$ ms (operações de leitura devem garantir elevada responsividade para assegurar uma boa experiência de utilização).
+    \item \textbf{POST} \url{/api/users} — $\leq 600$ ms (operações de criação de novos utilizadores devem ser rápidas, mantendo integridade e consistência dos dados).
+\end{itemize}
+
+
+
+
+\subsubsection*{Teste de Stress (Stress Test)}
+
+\textbf{Objetivo:}  
+Identificar o ponto de quebra do sistema sob um pico de carga administrativa, simulando cenários de alta intensidade, como migrações de dados ou auditorias de fim de ano. O teste visa avaliar a resiliência e a estabilidade do sistema perante condições extremas de utilização.
+
+\textbf{Configuração do teste:}
+\begin{itemize}
+    \item \textbf{Número de utilizadores concorrentes:} 100 \textit{threads}, representando um pico de 10 vezes a carga administrativa normal (10 \textit{threads}), simulando um cenário de auditoria ou execução de tarefas em \textit{batch} sobre todas as contas de utilizador.
+    \item \textbf{Período de \textit{ramp-up}:} 30 segundos, permitindo o aumento gradual da carga até ao valor máximo, de forma a observar com precisão o ponto de degradação.
+\end{itemize}
+
+\textbf{Métricas e limiares definidos:}
+\begin{itemize}
+    \item \textbf{Tempo de resposta médio:}
+    \begin{itemize}
+        \item \texttt{GET /api/users} — $\leq 2000$ ms, considerado aceitável para carregamento de listas completas sob condições de stress.
+        \item \texttt{POST /api/users} — $\leq 4000$ ms , limite máximo de tolerância para operações de persistencia antes de serem consideradas degradadas.
+    \end{itemize}
+    \item \textbf{Critério de degradação:}  
+    Considera-se que o sistema atinge o ponto de degradação quando a latência média aumenta em \textbf{$\geq 200\%$} em relação ao \textit{baseline} registado no \textit{Load Test}.
+    \item \textbf{Taxa de erro aceitável:}  
+    $< 5\%$, admitindo falhas pontuais desde que o sistema mantenha a capacidade de resposta e não entre em colapso funcional.
+\end{itemize}
+
+\textbf{P95 (Percentil 95) do tempo de resposta:}
+\begin{itemize}
+    \item \textbf{GET} \url{/api/users} — $\leq 2500$ ms (operações de leitura devem garantir elevada responsividade para assegurar uma boa experiência de utilização).
+    \item \textbf{POST} \url{/api/users} — $\leq 4500$ ms (operações de criação de novos utilizadores devem ser rápidas, mantendo integridade e consistência dos dados).
+\end{itemize}
+
+
+
+
+
+\subsubsection*{Teste de Resistência (Soak Test)}
+
+\textbf{Objetivo:}  
+Verificar a estabilidade e a fiabilidade do sistema quando submetido à carga de trabalho administrativa normal de forma contínua e prolongada. Este teste é fundamental para detetar problemas de longo prazo, como fugas de memória (\textit{memory leaks}), degradação de desempenho em \textit{queries} — especialmente no \texttt{GET /api/users} — ou exaustão de recursos do sistema, como \textit{connection pools} da base de dados.
+
+\textbf{Configuração do teste:}
+\begin{itemize}
+    \item \textbf{Número de utilizadores concorrentes:} 10 \textit{threads}, correspondendo à carga normal associada à equipa de administradores e gestores.
+    \item \textbf{Duração do teste:} 5 minutos, período considerado suficiente para avaliar a estabilidade do sistema sob carga sustentada no contexto deste projeto.
+\end{itemize}
+
+
+
+\textbf{Critérios de sucesso:}
+\begin{itemize}
+    \item \textbf{Estabilidade do tempo de resposta:}  
+    A variação do tempo médio de resposta não deve exceder \textbf{$\pm 10\%$} relativamente ao \textit{baseline} inicial. Este critério assegura que o desempenho, em particular da operação \texttt{GET /api/users}, se mantém estável ao longo do tempo.
+    \item \textbf{Tendência de erros:}  
+    A taxa de erro deve permanecer nula ou estável, mantendo-se consistentemente abaixo de \textbf{$1\%$} durante todo o período de execução.
+\end{itemize}
+
+Na Tabela~\ref{table:jmeterLoad} são apresentados os resultados dos testes de carga (\textit{load test}) realizados com o JMeter nos endpoints relacionados com o agregado \textit{User}. Na Tabela~\ref{table:k6Load} apresentam-se os resultados obtidos com o K6.  
+
+Os dados incluem o número de requisições realizadas (\textbf{Samples}), o tempo médio de resposta (\textbf{Average}), os tempos mínimo (\textbf{Min}) e máximo (\textbf{Max}), bem como os percentis P95, que indicam o desempenho sob carga elevada. A coluna \textbf{Error \%} mostra a percentagem de falhas registadas durante o teste.
+
+
+
+\begin{table}[H]
+\scriptsize
+\centering
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Label} & \textbf{Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{P95 (ms)} & \textbf{Error \%} \\
+\midrule
+POST Users & 20 & 94 & 82 & 165 & 127  & 0.00\% \\
+GET Users  & 20 & 9  & 5  & 63  & 9     & 0.00\% \\
+\bottomrule
+\end{tabular}
+\caption{Resultados dos testes de carga (load test) Jmeter}
+\label{table:jmeterLoad}
+\end{table}
+
+
+\begin{table}[H]
+\scriptsize
+\centering
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Label} & \textbf{Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{P95 (ms)}  & \textbf{Error \%} \\
+\midrule
+POST Users & 21 & 144.18 & 103.57 & 182.52 & 182.52 & 0.00\% \\
+GET Users  & 21 & 41.35 & 6.07 & 75.00 & 75.00  & 0.00\% \\
+\bottomrule
+\end{tabular}
+\caption{Resultados dos testes de carga (load test) K6}
+\label{table:k6Load}
+\end{table}
+
+
+Os testes de carga realizados com JMeter e K6 mostram que os endpoints da gestão de utilizadores mantêm um desempenho consistente e fiável.
+
+Para o endpoint de criação de utilizadores (\texttt{POST /api/users}), os tempos médios registados foram de 94 ms no JMeter e 144,18 ms no K6. O tempo mínimo variou entre 82 ms e 103,57 ms, enquanto o máximo atingiu 165 ms no JMeter e 182,52 ms no K6. Os percentis P95 registaram valores de 127 ms e 182,52 ms.
+
+No caso do endpoint Get (\texttt{GET /api/users}), o tempo médio variou entre 9~ms (JMeter) e 41,35~ms (K6), com mínimos de 5~ms e 6,07~ms e máximos de 63~ms e 75~ms. Os percentis P95 registaram 9~ms e 75~ms. Em ambos os endpoints, a taxa de erro foi irrelevante (0,00\%), demonstrando elevada fiabilidade.
+
+
+Os resultados confirmam que o sistema responde de forma rápida e consistente aos pedidos de leitura e criação de utilizadores, mantendo os tempos dentro dos limiares definidos e assegurando uma experiência de utilização estável mesmo sob carga moderada. Não foram observadas falhas ou degradações de desempenho significativas, evidenciando uma postura robusta do sistema.
+
+
+
+
+
+Na tabela \ref{table:jmeterStress} são apresentados os resultados dos testes de \textit{stress} realizados com o JMeter nos endpoints relacionados com o agregado \textit{User}, e na tabela \ref{table:k6Stress} encontram-se os resultados correspondentes obtidos com o K6.
+
+
+
+\begin{table}[H]
+\scriptsize
+\centering
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Label} & \textbf{Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{P95 (ms)}  & \textbf{Error \%} \\
+\midrule
+POST Users & 17\,711 & 935 & 84 & 2\,454 & 1\,248 & 0.01\% \\
+GET Users  & 1\,045\,926 & 15 & 1 & 150 & 43  & 0\% \\
+\bottomrule
+\end{tabular}
+\caption{Resultados dos testes de stress (stress test) JMeter}
+\label{table:jmeterStress}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\centering
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Label} & \textbf{Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{P95 (ms)}  & \textbf{Error \%} \\
+\midrule
+POST Users & 14820 & 115.48 & 73.26 & 	583.28 & 212.37  & 0.00\% \\
+GET Users  & 15034 & 1.58 & 0.50 & 	56.97 & 	2.27  & 0.00\% \\
+\bottomrule
+\end{tabular}
+\caption{Resultados dos testes de stress (stress test) K6}
+\label{table:k6Stress}
+\end{table}
+
+Os testes de stress realizados com JMeter e K6 avaliaram o comportamento do sistema sob carga elevada, simulando cenários de utilização intensiva com 100 utilizadores concorrentes.
+
+Para o endpoint de criação de utilizadores (\texttt{POST /api/users}), os tempos médios registados foram de 935 ms no JMeter e 115,48 ms no K6. O tempo mínimo variou entre 84 ms e 73,26 ms, enquanto o máximo atingiu 2\,454 ms no JMeter e 583,28 ms no K6. Os percentis P95 registaram valores de 1\,248 ms e 212,37 ms.
+
+No caso do endpoint Get (\texttt{GET /api/users}), o tempo médio variou entre 15 ms (JMeter) e 1,58 ms (K6), com mínimos de 1 ms e 0,50 ms e máximos de 150 ms e 56,97 ms. Os percentis P95 registaram 43 ms e 2,27 ms. Em ambos os endpoints, a taxa de erro foi muito baixa (0\% a 0,01\%), demonstrando elevada fiabilidade mesmo sob condições extremas de carga.
+
+Os resultados evidenciam que o sistema mantém desempenho estável e consistente, mesmo sob stress elevado, com tempos de resposta significativamente inferiores aos limiares definidos para degradação (4\,000 ms para \texttt{POST} e 2\,000 ms para \texttt{GET}). Não se registaram falhas críticas e a taxa de erro manteve-se mínima, confirmando que o sistema é resiliente e capaz de suportar picos de carga sem comprometer a funcionalidade dos endpoints críticos de gestão de utilizadores.
+
+A Figura~\ref{fig:degradationovertime} apresenta a evolução da degradação percentual do endpoint \texttt{POST /api/users} ao longo do tempo de execução do teste de stress. O critério de falha para este teste foi definido como um aumento de 200\% no tempo de resposta médio em relação ao \textit{baseline} (representado pela linha tracejada a azul).
+
+A análise do gráfico permite verificar que, embora o desempenho tenha flutuado atingindo um pico máximo de degradação de aproximadamente 50\% (por volta das 19:41:48Z),a linha de degradação real manteve-se consistentemente com uma margem substancial abaixo do limiar crítico de 200\%. Conclui-se, portanto, que o sistema não atingiu o ponto de quebra e suportou a carga de stress aplicada sem violar os critérios de desempenho definidos.
+
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/postStressDegradation2.png}
+    \caption{Degradation over time (Post)}
+    \label{fig:degradationovertime}
+\end{figure}
+
+
+
+
+
+
+
+A Figura \ref{fig:degradationovertime5} detalha o comportamento do tempo de resposta do endpoint \texttt{POST /api/users} em comparação com a \textit{baseline} de 115,48~ms.
+
+A análise demonstra um desempenho volátil sob a carga de \textit{stress}. O teste inicia com tempos de resposta (cerca de 75--80~ms) significativamente melhores que a \textit{baseline}. No entanto, ao longo da execução, o sistema regista vários picos de latência que ultrapassam a referência, nomeadamente:
+
+\begin{itemize}
+    \item Um pico inicial de aproximadamente 148~ms (às 19:40:46Z);
+    \item O pico máximo do teste, que atinge cerca de 175~ms (às 19:41:48Z).
+\end{itemize}
+
+
+Este pico máximo de 175~ms é a causa direta da degradação de 50\% identificada no gráfico anterior (Figura\ref{fig:degradationovertime}), confirmando a correlação entre os dados.
+
+Apesar desta instabilidade e de o tempo médio de resposta ter ultrapassado a \textit{baseline} em vários momentos, o sistema demonstrou capacidade de recuperação após cada pico. Mais importante, o tempo de resposta máximo de 175~ms manteve-se muito abaixo dos limiares de falha definidos para o teste de \textit{stress}, validando que o endpoint suportou a carga sem degradação crítica.
+
+
+
+
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/postStressDegradation.png}
+    \caption{Response Time and Baseline over time (Post)}
+    \label{fig:degradationovertime5}
+\end{figure}
+
+
+
+A Figura \ref{fig:GetStressOverTime} ilustra o comportamento do tempo de resposta médio  para o endpoint \texttt{GET /api/users} durante o teste de stress, comparando-o com a sua baseline de 1,5 ms .
+
+A análise revela um pico de latência inicial, que atinge aproximadamente 4,5 ms logo no arranque do teste (às 19:36:23Z). Contudo, este pico demonstra ser um artefacto de "aquecimento" do teste, pois o sistema apresenta uma recuperação imediata.
+
+Durante o restante período de execução, o tempo de resposta estabiliza notavelmente, oscilando de forma consistente em torno da baseline, com valores que se mantêm sempre abaixo dos 2,0 ms.
+
+Este comportamento demonstra uma performance excelente. Mesmo o pico máximo de 4,5 ms é um valor residual e encontra-se ordens de magnitude abaixo do limiar de degradação aceitável para este endpoint. Conclui-se, assim, que a operação de consulta \texttt{GET /api/users} é extremamente eficiente e não sofreu qualquer impacto de desempenho relevante sob a carga de stress aplicada.
+
+
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/GetStress.png}
+    \caption{Response Time and Baseline over time(Get)}
+    \label{fig:GetStressOverTime}
+\end{figure}
+
+
+A Figura~\ref{fig:GetStressOverTime} apresenta a degradação percentual do endpoint \texttt{GET /api/users} ao longo do tempo, complementando a análise de tempo de resposta anterior.
+
+Esta visualização corrobora a análise do gráfico de tempo de resposta (fig:GetStressOverTime). Observa-se um pico de degradação inicial acentuado, que atinge aproximadamente 180\% logo no arranque do teste (às 19:36:23Z). Este valor, embora elevado percentualmente, é o resultado direto do tempo de resposta inicial de 4{,}5~ms, que é significativamente superior à \textit{baseline} de 1{,}58~ms, mas baixo em termos absolutos.
+
+Imediatamente após este pico de ``aquecimento'', o sistema estabiliza. A degradação cai para valores negativos (indicando um desempenho mais rápido que a \textit{baseline}) e permanece em níveis residuais, muito próximos de 0\%, durante o resto do teste.
+
+A conclusão fundamental é que, mesmo no seu ponto máximo, a degradação (linha rosa) manteve-se abaixo do limiar crítico de 200\% (linha azul). Isto confirma que o endpoint \texttt{GET /api/users} não sofreu qualquer degradação de desempenho relevante ou sustentada durante o teste de \textit{stress}.
+
+
+
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/GetStress2.png}
+    \caption{Degradation over time (Get)}
+    \label{fig:GetStressOverTime}
+\end{figure}
+
+
+As Tabelas~\ref{table:jmetersoak} e~\ref{table:k6soak} apresentam os resultados obtidos nos testes de \textit{soak} realizados com as ferramentas JMeter e K6. Estes testes tiveram como objetivo avaliar a estabilidade e a consistência do desempenho do sistema durante períodos prolongados de execução contínua. Os valores apresentados incluem as métricas de tempo médio, mínimos e máximos, bem como os percentis P95, permitindo identificar eventuais degradações de desempenho ou acumulação de erros ao longo do tempo.
+
+
+
+\begin{table}[H]
+\scriptsize
+
+\centering
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Label} & \textbf{Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{P95 (ms)} } & \textbf{Error \%} \\
+\midrule
+POST Users & 29\,166 & 99 & 2 & 312 & 113  0.01\% \\
+GET Users  & 803\,053 & 3 & 1 & 110 & 6  & 0\% \\
+\bottomrule
+\end{tabular}
+\caption{Resultados do teste de resistência (soak test) JMeter}
+\label{table:jmetersoak}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\centering
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Label} & \textbf{Samples} & \textbf{Average (ms)} & \textbf{Min (ms)} & \textbf{Max (ms)} & \textbf{P95 (ms)}  & \textbf{Error \%} \\
+\midrule
+POST Users & 2690 & 	80.30 & 72.61 & 	200.72 & 	96.34 &  0.00\% \\
+GET Users  & 2900 & 	1.82 & 	0.50 & 	53.38 & 	2.95 &  0.00\% \\
+\bottomrule
+\end{tabular}
+\caption{Resultados dos teste de resistência (soak test) K6}
+\label{table:k6soak}
+\end{table}
+
+
+
+Os testes de soak realizados com JMeter e K6 mostram que os endpoints críticos do agregado \texttt{User} mantêm desempenho estável mesmo após grande número de requisições contínuas.
+
+Para o endpoint de criação de utilizadores (\texttt{POST /api/users}), os tempos médios registados foram de 99 ms no JMeter e 80,30 ms no K6. O tempo mínimo variou entre 2 ms e 72,61 ms, enquanto o máximo atingiu 312 ms no JMeter e 200,72 ms no K6. Os percentis P95 registaram valores de 113 ms e 96,34 ms. A taxa de erro manteve-se muito baixa (0\% a 0,01\%).
+
+No caso do endpoint Get (\texttt{GET /api/users}), o tempo médio variou entre 3 ms (JMeter) e 1,82 ms (K6), com mínimos de 1 ms e 0,50 ms e máximos de 110 ms e 53,38 ms. Os percentis P95 registaram 6 ms e 2,95 ms. A taxa de erro permaneceu nula em ambos os testes.
+
+Os resultados evidenciam que o sistema mantém desempenho consistente e elevado sob carga prolongada, sem degradação significativa dos tempos de resposta e com uma taxa de erro praticamente nula. Isto confirma que os endpoints críticos são resilientes e capazes de suportar operações contínuas ao longo do tempo sem comprometer a funcionalidade nem a experiência do utilizador.
+
+
+
+A Figura \ref{fig:soakResponseTime} apresenta a variação percentual do tempo de resposta para o endpoint \texttt{POST /api/users} durante a execução do Teste de Resistência (\textit{Soak Test}), com uma duração total de 5 minutos.
+
+O critério de sucesso definido para este teste estabelecia que a variação do tempo de resposta deveria manter-se estável, dentro dos limites de $\pm10\%$ em relação ao \textit{baseline} inicial.
+
+A análise do gráfico evidencia que este critério não foi cumprido. O sistema apresentou instabilidade significativa ao longo da execução:
+
+\begin{itemize}
+    \item No início do teste (às 19:48:52Z), a variação atingiu um pico positivo de aproximadamente \textbf{+13\%}, ultrapassando o limite superior permitido.
+    \item Posteriormente, o desempenho oscilou, atingindo o limite inferior de \textbf{-10\%} (às 19:52:57Z).
+    \item No minuto final, observou-se uma tendência de subida acentuada e contínua, iniciando em \textbf{-10\%} e terminando novamente acima de \textbf{+10\%}.
+\end{itemize}
+
+Este comportamento, caracterizado por violações de ambos os limites e uma tendência de degradação evidente no final do teste, indica que o endpoint \texttt{POST /api/users} \textbf{falhou o Teste de Resistência}. O sistema não demonstrou capacidade para manter um desempenho consistente sob carga normal e prolongada.
+
+
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/PostSoak.png}
+    \caption{Response Time Variation Over Time (Post)}
+    \label{fig:soakResponseTime}
+\end{figure}
+
+
+A Figura \ref{fig:GetStressOverTime} documenta a variação percentual do tempo de resposta para o endpoint \texttt{GET /api/users} durante o Teste de Resistência (\textit{Soak Test}) com uma duração total de 5 minutos. O critério de sucesso para este teste estabelecia que a variação deveria manter-se estável dentro da banda de $\pm10\%$ em relação ao \textit{baseline} inicial.
+
+A análise do gráfico demonstra uma falha clara no cumprimento deste critério. O comportamento do endpoint revelou-se marcadamente instável:
+
+\begin{itemize}
+    \item O teste inicia com um pico de variação extremo, atingindo aproximadamente \textbf{+45\%} (às 19:54:43Z), violando de imediato o limite superior de \textbf{+10\%}.
+    \item Em seguida, o desempenho inverte-se abruptamente, caindo para uma variação de \textbf{-70\%} em menos de um minuto.
+    \item Embora o sistema aparente estabilizar nesse novo patamar flutuando entre \textbf{-70\%} e \textbf{-80\%} durante os restantes 4 minutos do teste , esta estabilização ocorre muito abaixo do limite inferior de \textbf{-10\%}.
+\end{itemize}
+
+Este comportamento, caracterizado por uma violação inicial significativa e uma estabilização subsequente fora da banda de tolerância definida, demonstra que o endpoint \texttt{GET /api/users} não manteve um desempenho consistente, \textbf{falhando o Teste de Resistência}.
+
+
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/Getsoak.png}
+    \caption{Response Time Variation Over Time (Soak)}
+    \label{fig:GetStressOverTime}
+\end{figure}
+
+\section{Resposta às questões}
+
+\subsubsection{Q7: Como se comporta o sistema sob uma carga típica de utilizadores?}
+
+Os \textit{Testes de Carga (Load Test)} realizados, que simularam uma carga típica de 10 utilizadores concorrentes, permitiram avaliar o desempenho do sistema em condições de utilização normal.  
+Os resultados demonstram que o sistema apresenta um comportamento \textbf{excelente, estável e fiável}, cumprindo todos os critérios de desempenho e fiabilidade estabelecidos.
+
+
+A análise dos resultados obtidos através das ferramentas \textbf{JMeter} (Tabela~\ref{table:jmeterLoad}) e \textbf{K6} (Tabela~\ref{table:k6Load}) confirma a consistência do desempenho nos principais endpoints avaliados.
+
+
+    Ambos os endpoints  (\texttt{POST /api/users} e \texttt{GET /api/users} ) registaram uma taxa de erro de \textbf{0.00\%} em ambas as ferramentas, cumprindo rigorosamente o limiar definido de $< 1\%$.
+
+    O tempo médio de resposta foi de \textbf{94 ms} no JMeter e \textbf{144,18 ms} no K6, enquanto o \textbf{P95} atingiu \textbf{127 ms} e \textbf{182,52 ms}, respetivamente.  
+    Estes valores encontram-se significativamente abaixo dos limiares máximos estabelecidos (\textbf{Média} $\leq 500$ ms; \textbf{P95} $\leq 600$ ms), demonstrando eficiência no processamento de operações de criação.
+
+    O endpoint de leitura revelou tempos de resposta extremamente baixos: \textbf{9 ms} no JMeter e \textbf{41,35 ms} no K6.  
+    Os valores de \textbf{P95} (\textbf{9 ms} e \textbf{75 ms}) ficaram muito aquém dos limites definidos (\textbf{Média} $\leq 200$ ms; \textbf{P95} $\leq 300$ ms), evidenciando elevada responsividade nas operações de consulta.
+
+
+Em síntese, o sistema não apenas cumpre todos os critérios de desempenho sob carga típica, como o faz com uma \textbf{margem substancial de segurança}.  
+Estes resultados confirmam que o sistema é \textbf{altamente responsivo, robusto e fiável}, assegurando uma experiência de utilização consistente mesmo em cenários de carga concorrente moderada.
+
+
+\subsubsection{Q8: Qual é a carga máxima que o sistema consegue suportar antes de ocorrer degradação de desempenho?}
+
+Com base nos \textit{Testes de Stress (Stress Test)} efetuados com uma carga de \textbf{100 utilizadores concorrentes}, conclui-se que o sistema \textbf{não atingiu o seu ponto de degradação} e suportou a carga com sucesso.  
+A carga máxima suportada é, portanto, de pelo menos \textbf{100 utilizadores}, sendo provável que o limite real seja superior.
+
+Esta conclusão é suportada pelos seguintes indicadores:
+
+\begin{description}
+    \item 
+    O critério de falha definido correspondia a um aumento de \textbf{200\%} no tempo de resposta médio.  
+    \begin{itemize}
+        \item Para o endpoint \texttt{POST /api/users} (Figura~\ref{fig:degradationovertime}), a degradação máxima registada foi de aproximadamente \textbf{50\%}, muito abaixo do limiar de 200\%.  
+        \item Para o endpoint \texttt{GET /api/users} (Figura~\ref{fig:GetStressOverTime}), observou-se um pico inicial de “aquecimento” de cerca de \textbf{180\%}, seguido de estabilização imediata, sem degradação sustentada.
+    \end{itemize}
+
+    \item 
+    Os tempos de resposta permaneceram significativamente abaixo dos limites máximos definidos:
+    \begin{itemize}
+        \item \texttt{POST /api/users:} O \textbf{P95} registado no JMeter foi de \textbf{1.248 ms} (Tabela~\ref{table:jmeterStress}), bem abaixo do limiar de \textbf{4.000 ms}.
+        \item \texttt{GET /api/users:} O desempenho foi excelente, com um \textbf{P95} de apenas \textbf{43 ms} (Tabela~\ref{table:jmeterStress}), muito distante do limite de \textbf{2.000 ms}.
+    \end{itemize}
+
+    \item 
+  
+\end{description}
+
+  Em ambos os endpoints e em ambas as ferramentas (\textbf{JMeter} e \textbf{K6}), a taxa de erro foi nula (\textbf{0\%}) ou residual (\textbf{0.01\%}), cumprindo o requisito de ser inferior a \textbf{5\%}.
+
+O teste de stress com 100 utilizadores concorrentes \textbf{não foi suficiente para identificar o ponto de quebra do sistema}, o que demonstra uma \textbf{elevada resiliência e estabilidade} sob carga extrema.  
+Conclui-se que a aplicação é capaz de suportar, no mínimo, esta carga máxima sem apresentar degradação significativa de desempenho ou falhas operacionais.
+
+\subsubsection{Q9: O sistema mantém um desempenho consistente durante períodos prolongados sob carga normal?}
+
+Com base na análise dos \textit{Testes de Resistência (Soak Test)}, a resposta à questão Q9 é \textbf{não}.  
+O sistema falhou em manter um desempenho consistente durante o período de 5 minutos, mesmo estando submetido apenas à \textbf{carga normal de 10 utilizadores concorrentes}.
+
+Embora o sistema tenha demonstrado fiabilidade mantendo taxas de erro nulas (\textbf{0\%}) ou residuais (\textbf{0.01\%}), cumprindo o critério de $< 1\%$ (Tabelas~\ref{table:jmetersoak} e \ref{table:k6soak}), falhou categoricamente no \textbf{critério de estabilidade}.  
+O requisito de manter a variação do tempo de resposta dentro da banda de tolerância de $\pm 10\%$ foi violado por ambos os endpoints críticos analisados.
+
+\begin{itemize}
+    \item \textbf{POST /api/users} (Figura~\ref{fig:soakResponseTime}):  
+    O desempenho deste endpoint revelou-se instável. Violou o limite superior no início do teste, com um pico de \textbf{+13\%}, e atingiu o limite inferior de \textbf{-10\%} perto do final.  
+    Mais preocupante, terminou o teste numa tendência de degradação clara, ultrapassando novamente o limite de \textbf{+10\%}.
+
+    \item \textbf{GET /api/users} (Figura~\ref{fig:GetStressOverTime}):  
+    A falha deste endpoint foi ainda mais pronunciada. Registou um pico inicial extremo de \textbf{+45\%}, violando massivamente o limite superior de \textbf{+10\%}.  
+    Subsequentemente, o desempenho caiu abruptamente e estabilizou numa banda entre \textbf{-70\% e -80\%}, completamente fora do intervalo de tolerância aceitável.
+\end{itemize}
+
+Embora o sistema não acumule erros e mantenha a \textbf{fiabilidade operacional} ao longo do tempo, o seu desempenho revelou-se \textbf{errático e inconsistente}.  
+Ambos os endpoints críticos demonstraram incapacidade de garantir a \textbf{estabilidade do tempo de resposta}, falhando na manutenção de um desempenho previsível sob \textbf{carga normal prolongada}.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%% =================================
+\chapter{Segurança}
+
+
+O presente capítulo dedica-se à avaliação da segurança do agregado User no sistema Work-Track360, com particular enfoque na identificação de vulnerabilidades e na análise do seu impacto. Esta avaliação contempla tanto as dependências utilizadas pelo sistema como a validação dos dados recebidos nos endpoints do agregado, permitindo detetar potenciais falhas de segurança e fraquezas na gestão de entradas da API REST.
+
+O objetivo principal desta secção é avaliar aspetos críticos de segurança, respondendo às seguintes questões:
+
+\begin{itemize}
+    \item \textbf {Q3}: Qual é o número e a gravidade das vulnerabilidades conhecidas nas dependências do projeto, e qual o esforço estimado para corrigir as de severidade crítica e alta?
+    \item \textbf {Q4}: Que percentagem dos endpoints públicos da API aplica validação de entrada, e quantas fraquezas críticas foram identificadas?
+\end{itemize}
+
+\subsubsection{Métricas em análise}
+
+Para avaliar a segurança do agregado \textit{User}, foram utilizadas as ferramentas \textbf{OWASP Dependency-Check} \cite{owasp‐dependency‐check} e \textbf{Semgrep}\cite{semgrep}. As métricas de referência adotadas baseiam-se em boas práticas do OWASP e em critérios reconhecidos de segurança para APIs, permitindo identificar vulnerabilidades e verificar a robustez dos endpoints.
+
+\begin{itemize}
+    \item \textbf{Vulnerabilidades Críticas:} não são toleradas. Qualquer vulnerabilidade classificada como crítica deve ser imediatamente corrigida antes de considerar a reutilização do sistema.
+    \item \textbf{Vulnerabilidades Elevadas (High) e Médias (Medium):} aceitável até 2 e 5, respetivamente, segundo o OWASP Dependency-Check, garantindo que o nível de exposição a riscos se mantém dentro de limites controláveis.
+    \item \textbf{Validação de entradas (Input Validation):} deve ser aplicada em pelo menos 95\% dos endpoints, assegurando que dados inválidos ou maliciosos não comprometam a integridade do sistema.
+    \item \textbf{Falhas críticas de validação:} nenhum endpoint deve apresentar falhas críticas, sendo toleradas no máximo duas falhas elevadas. Esta medida visa prevenir ataques de injeção e outros riscos de corrupção de dados.
+\end{itemize}
+
+A análise destas métricas permite determinar de forma objetiva a robustez do agregado \textit{User} face a vulnerabilidades conhecidas, servindo de base para medidas corretivas e planeamento de melhorias de segurança.
+
+
+Foram selecionadas duas dependências críticas para análise: 
+\texttt{tomcat-embed-el-10.1.20.jar}, que inclui 17 vulnerabilidades, e 
+\texttt{spring-web-6.1.6.jar}, que apresenta uma vulnerabilidade de severidade média. 
+Para efeitos deste relatório, apenas serão estudadas \textbf{5 vulnerabilidades} destas, selecionadas por representarem os riscos mais significativos para a segurança do sistema.
+
+
+\subsubsection{Tomcat (tomcat-embed-el-10.1.20.jar)}
+
+\begin{itemize}
+    \item A vulnerabilidade \textbf{CVE-2024-50379} (crítica 9.8) é uma condição de corrida (TOCTOU) durante a compilação de páginas JSP no Apache Tomcat. Em sistemas de ficheiros case-insensitive com o default servlet configurado para escrita, permite execução remota de código (RCE).
+
+    \item A vulnerabilidade \textbf{CVE-2025-31651} (crítica 9.8) no Apache Tomcat consiste numa falha de neutralização inadequada de sequências de escape, meta ou controlo ({Improper Neutralization of Escape, Meta, or Control Sequences}). Em configurações específicas de regras de reescrita (rewrite rules), pedidos especialmente formatados podem contornar restrições de segurança aplicadas por essas regras. 
+
+    \item A vulnerabilidade \textbf{CVE-2025-48988} (alta 7.5) no Apache Tomcat consiste numa falha de alocação de recursos sem limites ou mecanismos de controlo ({Allocation of Resources Without Limits or Throttling}). Em situações de exploração, é possível que recursos do servidor sejam consumidos excessivamente, podendo causar indisponibilidade (denial of service) da aplicação. 
+
+    \item A vulnerabilidade \textbf{CVE-2025-48989} (alta 7.5) no Apache Tomcat consiste numa falha de encerramento ou libertação inadequada de recursos (Improper Resource Shutdown or Release), que torna o servidor suscetível a ataques de reinicialização não intencional (Made You Reset).
+
+    \item A vulnerabilidade \textbf{CVE-2024-34750} (alta 7.5) no Apache Tomcat consiste numa falha de consumo descontrolado de recursos e tratamento inadequado de condições excecionais (Uncontrolled Resource Consumption / Improper Handling of Exceptional Conditions}) durante o processamento de fluxos HTTP/2. Em casos de excesso de cabeçalhos HTTP, o Tomcat podia contar incorretamente os fluxos ativos, resultando na aplicação de um timeout infinito e permitindo que conexões permanecessem abertas indevidamente.
+\end{itemize}
+
+
+\subsubsection{Medidas de correção}
+
+Para mitigar estas vulnerabilidades, recomenda-se a aplicação das seguintes medidas:
+
+\begin{itemize}
+     \item Atualizar a dependência do Apache Tomcat. Visto que a versão vulnerável identificada no projeto é a \texttt{10.1.20}, a correção passa por atualizar para a versão corrigida mais recente \textbf{dentro da mesma linha 10.1.x} (p. ex., \textbf{10.1.44} ou superior), conforme indicado nos boletins de segurança da Apache.
+    \item Rever a configuração do default servlet e das rewrite rules, garantindo que não permitem bypass de segurança ou escrita em sistemas sensíveis.
+    \item Monitorizar a utilização de recursos do servidor e configurar limites ou mecanismos de throttling para prevenir consumo excessivo e ataques de negação de serviço.
+    \item Testar os fluxos HTTP/2 e validar que os tempos de timeout e gestão de conexões estão corretos, evitando que conexões permaneçam abertas indevidamente.
+    \item Implementar práticas de segurança para proteger sessões e impedir fixação de sessão (Session Fixation), sempre que aplicável.
+\end{itemize}
+
+
+
+
+\subsubsection{Estimativa de esforço}
+
+A aplicação das correções pode ser estimada da seguinte forma:
+
+\begin{itemize}
+    \item \textbf{Atualização do Tomcat:} Dependendo do ambiente, cerca de 2 a 4 horas para backup, instalação da versão corrigida e testes básicos de funcionamento.
+    \item \textbf{Revisão de configuração (rewrite rules, default servlet):} 1 a 2 horas, incluindo validação de segurança e testes funcionais.
+    \item \textbf{Testes de consumo de recursos e HTTP/2:} 2 a 3 horas para simular cargas e validar limites de timeout e utilização de memória.
+    \item \textbf{Validação de sessões e prevenção de fixação de sessão:} 1 hora, aplicando boas práticas de gestão de sessões e testes unitários.
+\end{itemize}
+
+Tempo total estimado: aproximadamente 6 a 10 horas, dependendo da complexidade do ambiente e do número de servidores afetados.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsubsection{Spring Web (spring-web-6.1.6.jar)}
+
+A vulnerabilidade \textbf{CVE-2024-38820} (severidade média 5.3) decorre do tratamento insensível a maiúsculas/minúsculas no \texttt{DataBinder}, implementado através de \texttt{String.toLowerCase()}. Este método depende do \texttt{Locale}, podendo resultar em campos que não ficam adequadamente protegidos, permitindo a manipulação não autorizada de dados.
+
+\subsubsection{Medidas de correção}
+
+A correção recomendada consiste na atualização do Spring Boot / Spring Framework para uma versão que inclua o patch correspondente. No \texttt{pom.xml} do projeto Maven, deve proceder-se da seguinte forma:
+
+\begin{verbatim}
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-web</artifactId>
+    <version>3.2.6</version> <!-- ou a versão mais recente compatível -->
+</dependency>
+\end{verbatim}
+
+
+
+Adicionalmente, recomenda-se rever a configuração do \texttt{DataBinder} de forma a garantir que campos sensíveis estão explicitamente bloqueados. Estas medidas proporcionam proteção adicional e reduzem o risco de exploração, mesmo perante problemas semelhantes no futuro.
+
+\subsubsection{Estimativa de esforço}
+
+A atualização da dependência e a revisão do código podem ser realizadas em cerca de 1 a 2 horas, dependendo do tamanho do projeto e do número de controladores que utilizam \texttt{DataBinder}. Este esforço inclui:
+
+\begin{enumerate}
+    \item Atualização do \texttt{pom.xml} e reconstrução do projeto Maven.
+    \item Execução de testes funcionais para garantir que a aplicação mantém o comportamento esperado após a atualização.
+    \item Revisão da configuração de \texttt{DataBinder} em todos os controladores relevantes.
+\end{enumerate}
+
+
+\subsubsection{Análise da Validação de Dados nos Endpoints do Agregado User}
+Para analisar a validação de entradas nos endpoints relacionados com a gestão de utilizadores, foi utilizada a ferramenta \textbf{Semgrep} para inspecionar o código de produção e identificar potenciais fragilidades na validação de dados. Para tal, foi criada uma regra personalizada que identifica endpoints que não realizam validação dos dados recebidos no corpo dos pedidos. Esta regra verifica a presença da anotação \texttt{@Valid} nos parâmetros do corpo dos métodos do controlador e, nas classes DTO utilizadas, confirma a existência de anotações de validação nos campos, como \texttt{@NotBlank}, \texttt{@NotNull}, \texttt{@Size} e \texttt{@Pattern}, entre outras.
+
+Estas restrições de validação asseguram que todos os dados de entrada são devidamente verificados antes do processamento, prevenindo vulnerabilidades comuns, tais como injeção SQL (SQL injection), tipos de dados inválidos e pedidos malformados. A análise realizada evidencia uma taxa de aplicação de validação de 100\% nos endpoints relacionados com utilizadores, demonstrando uma postura de segurança robusta no que respeita à validação de entradas.
+
+
+\section{Resposta às questões}
+
+\begin{itemize}
+    \item \textbf{Q3:} Qual é o número e a gravidade das vulnerabilidades conhecidas nas dependências do projeto, e qual o esforço estimado para corrigir as de severidade crítica e alta?
+\end{itemize}
+
+
+A resposta fundamentada à questão \textbf{Q3}, baseada na análise de dependências efetuada com recurso à ferramenta \textbf{OWASP Dependency-Check}, indica que foram identificadas um total de 18 vulnerabilidades conhecidas nas dependências do projeto. No que concerne à gravidade, foram detetadas 2 vulnerabilidades críticas (\textbf{CVE-2024-50379}, \textbf{CVE-2025-31651}) e 3 vulnerabilidades altas (\textbf{CVE-2025-48988}, \textbf{CVE-2025-48989}, \textbf{CVE-2024-34750}), todas associadas à dependência \texttt{tomcat-embed-el-10.1.20.jar}. Foi ainda encontrada 1 vulnerabilidade média (\textbf{CVE-2024-38820}) na dependência \url{spring-web-6.1.6.jar} e 12 vulnerabilidades (também associadas ao Tomcat) que não possuíam classificação de severidade no momento da análise.
+
+Relativamente ao esforço estimado para corrigir as 5 vulnerabilidades de severidade crítica e alta, este centra-se na atualização e reconfiguração do Apache Tomcat, estando estimado num total de 6 a 10 horas. Esta estimativa engloba a atualização da versão da biblioteca (2–4 horas), a revisão das configurações de segurança, como rewrite rules (1–2 horas), a execução de testes de validação de consumo de recursos e fluxos HTTP/2 (2–3 horas) e a validação da gestão de sessões (1 hora).
+
+
+\begin{itemize}
+    \item \textbf{Q4:} Que percentagem dos endpoints públicos da API aplica validação de entrada,
+e quantas fraquezas críticas foram identificadas?
+\end{itemize}
+
+A análise realizada com recurso à ferramenta \textbf{Semgrep}, focada nos endpoints do agregado User, evidenciou que 100\% dos endpoints públicos analisados aplicam validação de entrada.
+
+Esta verificação foi confirmada através de uma regra personalizada que inspecionou o código de produção, validando a presença sistemática da anotação \texttt{@Valid} nos parâmetros do corpo dos pedidos nos controladores, bem como a aplicação de anotações de restrição (como \texttt{@NotBlank}, \texttt{@NotNull}, \texttt{@Size}, etc.) nas classes DTO correspondentes.
+
+Relativamente à segunda parte da questão, e em conformidade com o resultado anterior, não foi identificada qualquer fraqueza crítica (0 fraquezas) relacionada com a validação de entradas nos endpoints deste agregado. O sistema demonstrou uma postura de segurança robusta neste aspeto, cumprindo integralmente o limiar definido de zero falhas críticas de validação.
+
+
+
+
+
+
+%% =================================
+\chapter{Conformidade Arquitetural}
+
+\section{Objetivo}
+
+O objetivo desta secção consiste em avaliar a conformidade arquitetural e estrutural do sistema em análise, através da implementação e execução de funções de \textit{fitness} que verificam automaticamente o cumprimento das regras definidas para o projeto.
+
+A minha análise tem como propósito garantir que a arquitetura é corretamente seguida, que as dependências entre componentes respeitam o fluxo hierárquico definido e que as classes cumprem rigorosamente as convenções de anotação e de nomeação estabelecidas.
+
+A análise efetuada permite, assim, \textbf{detetar potenciais violações arquiteturais ou inconsistências estruturais}, assegurando que o código mantém uma organização coerente e alinhada com os princípios definidos no modelo de arquitetura adotado.
+
+Desta forma, esta verificação contribui para a manutenção da integridade do sistema, facilitando a sua evolução e promovendo boas práticas de desenvolvimento.
+
+No final deste capítulo, o objetivo é que se consiga responder à seguinte questão:
+
+Q2 - Quantas violações das regras arquiteturais identificadas (ex.: acessos indevidos entre camadas, dependências cíclicas) são detetadas pelas funções de verificação (fitness functions)?
+
+
+ 
+
+
+
+
+
+\section{Primeira Função de Fitness}
+
+
+A Figura~\ref{fig:arquitetura} representa a arquitetura da solução, estruturada em quatro camadas principais: \textbf{Controller}, \textbf{Service}, \textbf{Repository} e \textbf{Model}.  
+A camada \textbf{Controller} é responsável pela gestão das interações externas e depende da camada \textbf{Service}, que implementa e orquestra a lógica de negócio.  
+Por sua vez, a camada \textbf{Service} comunica exclusivamente com o \textbf{Repository}, responsável pela persistência e acesso aos dados.  
+O \textbf{Repository} estabelece uma dependência direta com o \textbf{Model}, onde se encontram definidas as entidades de domínio.  
+Tanto o \textbf{Service} como o \textbf{Repository} recorrem ao \textbf{Model} na manipulação das entidades, assegurando a integridade e consistência das operações entre os diferentes componentes do sistema.
+
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Images/VistaImplementacaoQSOFT.png}
+    \caption{Arquitetura da solução}
+    \label{fig:arquitetura}
+\end{figure}
+
+
+ Com base nesta estrutura arquitetural, foi desenvolvida uma função de \textit{fitness} (\ref{lst:layeredArchitecture})
+ que tem como objetivo validar se o projeto cumpre as regras de dependência entre as camadas definidas no modelo adotado.  
+Esta função foi implementada com recurso à biblioteca ArchUnit  \cite{ArchUnit} , que permite analisar de forma automática as relações entre as diferentes camadas do sistema, garantindo o cumprimento das restrições arquiteturais estabelecidas. O código da função encontra-se no ficheiro \url{Part1/project/src/test/java/com/example/projectmanagement/ArchitecturalTest.java}.
+
+
+
+
+Deste modo, o teste valida que a camada \texttt{controller} não é acedida por nenhuma outra, que a camada \texttt{service} é apenas acedida pela camada \texttt{controller}, que a camada \texttt{repository} é exclusivamente acedida pela camada \texttt{service} e, finalmente, que a camada \texttt{model} pode ser acedida apenas pelas camadas \texttt{service} e \texttt{repository}.
+
+
+
+\begin{lstlisting}[style=javastyle, basicstyle=\ttfamily\scriptsize, breaklines=true, caption={Regra de arquitetura em camadas com ArchUnit}, label={lst:layeredArchitecture}]
+@ArchTest
+public static final ArchRule LAYERED_ARCHITECTURE = Architectures.layeredArchitecture()
+    .consideringOnlyDependenciesInLayers()
+    .layer("Controller").definedBy(annotatedWith(RestController.class))
+    .layer("Service").definedBy(annotatedWith(Service.class))
+    .layer("Repository").definedBy("..repository..")
+    .layer("Model").definedBy(annotatedWith(Entity.class))
+    .whereLayer("Controller").mayNotBeAccessedByAnyLayer()
+    .whereLayer("Service").mayOnlyBeAccessedByLayers("Controller")
+    .whereLayer("Repository").mayOnlyBeAccessedByLayers("Service")
+    .whereLayer("Model").mayOnlyBeAccessedByLayers("Service", "Repository");
+\end{lstlisting}
+
+
+
+
+A execução do teste não revelou quaisquer violações das regras definidas, confirmando que o sistema respeita integralmente a arquitetura.  
+As dependências entre classes seguem o fluxo hierárquico esperado, sem acessos indevidos entre camadas.  
+A ausência de erros demonstra a conformidade arquitetural do projeto.
+
+Contudo, o teste implementado falhará sempre que ocorrerem violações das dependências impostas entre camadas.  
+Entre os exemplos de alterações de código que provocariam falhas na execução do teste, destacam-se os seguintes casos:
+
+\begin{itemize}
+    \item Uma classe da camada \texttt{controller} acede diretamente a uma classe da camada \texttt{repository};
+    
+    \item Uma classe da camada \texttt{service} acede diretamente a uma classe da camada \texttt{controller}, invertendo o fluxo permitido;
+    
+    \item Uma classe da camada \texttt{model} é acedida diretamente pelo \texttt{controller}, violando a separação de responsabilidades.
+\end{itemize}
+
+Estes exemplos ilustram modificações no código que resultariam numa falha do teste, uma vez que infringem as regras arquiteturais estabelecidas.  
+
+
+
+
+
+\section{Segunda Função de Fitness}
+
+
+A segunda função de \textit{fitness} tem como objetivo verificar o cumprimento das convenções de anotação e de nomeação definidas para as classes do projeto.  
+Estas convenções garantem a coerência e a uniformidade da estrutura do código, facilitando a manutenção e assegurando que cada componente é corretamente identificado de acordo com a sua função na arquitetura da aplicação.\textbf{}
+
+A implementação desta função recorre novamente à biblioteca ArchUnit  \cite{ArchUnit}, permitindo validar automaticamente se as classes que pertencem a determinados pacotes possuem as anotações e os sufixos esperados. Estes testes encontram-se no ficheiro \url{Part1/project/src/test/java/com/example/projectmanagement/ArchitecturalTest.java}.
+
+
+Deste modo, foram desenvolvidos \textbf{três testes} que confirmam que: 
+
+\begin{itemize}
+    \item As classes localizadas no pacote \texttt{service.impl} estão anotadas com \texttt{@Service} e terminam com o sufixo \texttt{ServiceImpl}, garantindo clareza e consistência na implementação dos serviços.(\ref{lst:servicesImplNamingAndAnnotation})
+    
+    \item As classes do pacote \texttt{controller} estão anotadas com \texttt{@RestController} ou \texttt{@Controller} e o seu nome termina com o sufixo \texttt{Controller}, assegurando a correta identificação dos controladores responsáveis pela gestão das interações externas. (\ref{lst:controllersNamingAndAnnotation})
+    
+    \item As classes do pacote \texttt{mapper} estão devidamente anotadas com \texttt{@Component} e terminam com o sufixo \texttt{Mapper}, permitindo que sejam geridas pelo \textit{container} do Spring e garantindo a sua correta injeção das dependências. (\ref{lst:mappersNamingAndAnnotation})
+\end{itemize}
+
+
+
+
+\begin{lstlisting}[style=javastyle, basicstyle=\ttfamily\scriptsize, breaklines=true, caption={Regra de anotação e nomeação para classes ServiceImpl com ArchUnit}, label={lst:servicesImplNamingAndAnnotation}]
+@ArchTest
+public static final ArchRule SERVICES_IMPL_NAMING_AND_ANNOTATION = ArchRuleDefinition.classes()
+    .that().resideInAPackage("..service.impl..")
+    .should().beAnnotatedWith(Service.class)
+    .andShould().haveSimpleNameEndingWith("ServiceImpl");
+\end{lstlisting}
+
+
+\begin{lstlisting}[style=javastyle, basicstyle=\ttfamily\scriptsize, breaklines=true, caption={Regra de anotação e nomeação para Controllers com ArchUnit}, label={lst:controllersNamingAndAnnotation}]
+@ArchTest
+public static final ArchRule CONTROLLERS_MUST_BE_ANNOTATED_AND_NAMED = ArchRuleDefinition.classes()
+    .that().resideInAPackage("..controller..")
+    .should().beAnnotatedWith(RestController.class)
+    .orShould().beAnnotatedWith(Controller.class)
+    .andShould().haveSimpleNameEndingWith("Controller");
+\end{lstlisting}
+
+\begin{lstlisting}[style=javastyle, basicstyle=\ttfamily\scriptsize, breaklines=true, caption={Regra de anotação e nomeação para Mappers com ArchUnit}, label={lst:mappersNamingAndAnnotation}]
+@ArchTest
+public static final ArchRule MAPPERS_MUST_BE_ANNOTATED_AND_NAMED = ArchRuleDefinition.classes()
+    .that().resideInAPackage("..mapper..")
+    .should().beAnnotatedWith(Component.class)
+    .andShould().haveSimpleNameEndingWith("Mapper");
+\end{lstlisting}
+
+
+
+
+
+
+
+
+
+
+A execução dos teste confirmou que todas as classes cumprem as convenções definidas, não sendo detetadas violações às regras de nomeação ou às anotações obrigatórias.  
+Assim, o resultado evidencia que o projeto mantém uma estrutura consistente e alinhada com as boas práticas arquiteturais do modelo adotado.
+
+Contudo, estes testes falharão sempre que alguma das regras estabelecidas não for respeitada.
+ Entre os exemplos de alterações no código que poderiam conduzir à falha dos testes, destacam-se: 
+
+\begin{itemize}
+    \item Uma classe no pacote \texttt{service.impl} que não esteja anotada com \texttt{@Service} ou que não termine com o sufixo \texttt{ServiceImpl};
+    \item Um controlador (\texttt{controller}) sem as anotações \texttt{@RestController} ou \texttt{@Controller}, ou cujo nome não termine em \texttt{Controller};
+    \item Um \texttt{mapper} que não esteja anotado com \texttt{@Component} ou que não termine com o sufixo \texttt{Mapper}.
+\end{itemize}
+
+Estes exemplos representam modificações no código que \textbackslash{}textbf\{violariam diretamente as convenções de nomeação e anotação definidas\}, comprometendo a coerência e a clareza estrutural do sistema. Nessas situações, os testes detetariam automaticamente a violação e seriam assinalados como falhados. 
+
+
+\subsection{Resposta à questão}
+
+Esta secção tem como objetivo responder à questão proposta inicialmente:  
+\begin{itemize}
+    \item \textbf{Q2 - Quantas violações das regras arquiteturais identificadas (ex.: acessos indevidos entre camadas, dependências cíclicas) são detetadas pelas funções de verificação (fitness functions)?}
+\end{itemize}
+
+
+
+As funções de fitness implementadas permitem detetar automaticamente violações das regras arquiteturais do projeto. A primeira função verifica as dependências entre camadas, identificando acessos indevidos entre \texttt{Controller}, \texttt{Service}, \texttt{Repository} e \texttt{Model}, enquanto a segunda função valida a conformidade das classes com as convenções de anotação e nomeação. Assim, qualquer violação dessas regras, seja uma dependência indevida entre camadas ou uma inconsistência de anotação/nomeação, é detetada pelas funções de verificação. No estado atual do sistema, a execução dos testes não revelou quaisquer violações, confirmando que todas as regras arquiteturais são cumpridas.
+
+
+
+%% =================================
+\chapter{Outros Assuntos}
+
+O grupo acordou que as seguintes convenções deverão ser respeitadas durante a análise do projeto:
+
+\begin{itemize}
+  \item \textbf{Convénio de \textit{commits}:} Todas as mensagens de \textit{commit} devem seguir a especificação de \textit{Conventional Commits} indicada no Relatório Global.  
+        Por exemplo, uma mensagem de \textit{commit} válida pode ser consultada em: \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/commit/19029c70835becf276a474b9beade5e179506c7a}.
+
+  \item \textbf{Relatórios globais:} Todos os relatórios gerados pelas ferramentas utilizadas, que sejam comuns a todos os elementos do grupo, devem ser armazenados na pasta \texttt{Part1/documentation/shared/toolsReports}, disponível em: \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/tree/main/Part1/documentation/shared/toolsReports}.
+
+  \item \textbf{Scripts comuns:} Todos os scripts desenvolvidos para análise de dados provenientes das ferramentas, que sejam partilhados entre os membros do grupo, devem ser colocados na pasta \texttt{Part1/documentation/shared/scripts}, acessível em: \url{https://github.com/Departamento-de-Engenharia-Informatica/QSOFT20252026_202/tree/main/Part1/documentation/shared/scripts}.
+
+  \item \textbf{Dados brutos dos testes de desempenho:} Os ficheiros de dados brutos gerados pelos testes de desempenho que excedam 100 MB não devem ser integrados no repositório, devido a limitações de espaço, mas estão disponíveis mediante solicitação.
+\end{itemize}
+
+
+
+%% =================================
+\chapter{Conclusões}\label{conclusoes}
+
+A avaliação da qualidade do agregado \textit{User}, realizada através de uma abordagem GQM (Goal Question Metric), revelou um panorama de fortes contrastes, com áreas de excelência estrutural e outras de risco crítico.  
+
+As principais conclusões extraídas de cada capítulo de análise são as seguintes:
+
+\begin{itemize}
+    \item \textbf{Correção Funcional:}  
+    A confiança na correção funcional é insuficiente e assimétrica. Embora os testes manuais da API REST tenham sido 100\% bem-sucedidos (demonstrando que a interface se comporta como esperado), a suíte de testes automáticos é alarmantemente fraca. Um \textit{Mutation Score} de apenas 41,67\% (Q1) muito abaixo do limiar de 85\% comprova que os testes existentes são ineficazes na deteção de defeitos na lógica de negócio.
+
+    \item \textbf{Manutenibilidade:}  
+    O projeto apresenta um panorama misto. O código de produção exibe boa qualidade estrutural (Q6), cumprindo os limiares de Complexidade Ciclomática, Instabilidade e LOC. Contudo, a manutenibilidade dos testes é comprometida, com uma densidade de \textit{Test Smells} (29,41/KLOC) que excede largamente o limite aceitável de 10/KLOC (Q5).
+
+    \item \textbf{Desempenho:}  
+    O desempenho é paradoxal. O sistema comportou-se de forma excelente sob cargas típicas (Q7) e de stress (Q8), suportando 100 utilizadores concorrentes sem atingir o ponto de degradação. Contudo, falhou categoricamente no Teste de Resistência (Q9), revelando um comportamento ``errático e inconsistente'' e incapacidade de manter um desempenho estável sob carga normal prolongada (violando a banda de $\pm 10\%$).
+
+      \item \textbf{Segurança :}  
+    A segurança interna é robusta, com 100\% dos endpoints a aplicar validação de entrada (Q4). No entanto, a análise de dependências (Q3) revelou 2 vulnerabilidades críticas (com RCE) e 3 altas na versão do Tomcat utilizada, representando um risco de segurança imediato e inaceitável.
+
+     \item \textbf{Conformidade Arquitetural:}  
+    Este é o ponto mais forte do projeto. A análise com funções de \textit{fitness} (\textit{ArchUnit}) revelou zero violações (Q2). O sistema respeita integralmente a arquitetura em camadas definida e as convenções de nomeação, demonstrando uma base de código disciplinada e bem organizada.
+\end{itemize}
+
+
+\bibliographystyle{ACM-Reference-Format}
+\renewcommand\bibname{Referências}
+\bibliography{ref}
+\label{referencias}
+\addcontentsline{toc}{chapter}{Referências}
+
+\end{document}

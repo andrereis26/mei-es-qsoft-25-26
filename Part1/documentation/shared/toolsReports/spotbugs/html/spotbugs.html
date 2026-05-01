@@ -1,0 +1,1051 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+      <meta charset="UTF-8"/>
+      <title>SpotBugs Report</title>
+      <style type="text/css">
+		.tablerow0 {
+			background: #EEEEEE;
+		}
+
+		.tablerow1 {
+			background: white;
+		}
+
+		.detailrow0 {
+			background: #EEEEEE;
+		}
+
+		.detailrow1 {
+			background: white;
+		}
+
+		.tableheader {
+			background: #b9b9fe;
+			font-size: larger;
+		}
+
+		.tablerow0:hover, .tablerow1:hover {
+			background: #aaffaa;
+		}
+
+		.priority-1 {
+				color: red;
+				font-weight: bold;
+		}
+		.priority-2 {
+				color: orange;
+				font-weight: bold;
+		}
+		.priority-3 {
+				color: green;
+				font-weight: bold;
+		}
+		.priority-4 {
+				color: blue;
+				font-weight: bold;
+		}
+		</style>
+      <script type="text/javascript">
+			function toggleRow(elid) {
+				if (document.getElementById) {
+					element = document.getElementById(elid);
+					if (element) {
+						if (element.style.display == 'none') {
+							element.style.display = 'block';
+							//window.status = 'Toggle on!';
+						} else {
+							element.style.display = 'none';
+							//window.status = 'Toggle off!';
+						}
+					}
+				}
+			}
+		</script>
+   </head>
+   <body>
+      <h1>
+         <a href="https://spotbugs.github.io/">SpotBugs</a> Report</h1>
+      <h2>Project Information</h2>
+      <p>Project: 
+		project-management-system</p>
+      <p>SpotBugs version: 4.8.6</p>
+      <p>Code analyzed:</p>
+      <ul>
+         <li>/home/lof/Documents/facu/QSOFT20252026_202/Part1/project/target/classes</li>
+      </ul>
+      <p>
+         <br/>
+         <br/>
+      </p>
+      <h2>Metrics</h2>
+      <p>1874 lines of code analyzed,
+	in 63 classes, 
+	in 13 packages.</p>
+      <table width="500" cellpadding="5" cellspacing="2">
+         <tr class="tableheader">
+            <th align="left">Metric</th>
+            <th align="right">Total</th>
+            <th align="right">Density*</th>
+         </tr>
+         <tr class="tablerow0">
+            <td>High Priority Warnings</td>
+            <td align="right"/>
+            <td align="right">0.00</td>
+         </tr>
+         <tr class="tablerow1">
+            <td>Medium Priority Warnings</td>
+            <td align="right">59</td>
+            <td align="right">31.48</td>
+         </tr>
+         <tr class="$totalClass">
+            <td>
+               <b>Total Warnings</b>
+            </td>
+            <td align="right">
+               <b>59</b>
+            </td>
+            <td align="right">
+               <b>31.48</b>
+            </td>
+         </tr>
+      </table>
+      <p>
+         <i>(* Defects per Thousand lines of non-commenting source statements)</i>
+      </p>
+      <p>
+         <br/>
+         <br/>
+      </p>
+      <h2>Contents</h2>
+      <ul>
+         <li>
+            <a href="#Warnings_MALICIOUS_CODE">Malicious code vulnerability Warnings</a>
+         </li>
+         <li>
+            <a href="#Warnings_STYLE">Dodgy code Warnings</a>
+         </li>
+         <li>
+            <a href="#Details">Details</a>
+         </li>
+      </ul>
+      <h1>Summary</h1>
+      <table width="500" cellpadding="5" cellspacing="2">
+         <tr class="tableheader">
+            <th align="left">Warning Type</th>
+            <th align="right">Number</th>
+         </tr>
+         <tr class="tablerow0">
+            <td>
+               <a href="#Warnings_MALICIOUS_CODE">Malicious code vulnerability Warnings</a>
+            </td>
+            <td align="right">58</td>
+         </tr>
+         <tr class="tablerow1">
+            <td>
+               <a href="#Warnings_STYLE">Dodgy code Warnings</a>
+            </td>
+            <td align="right">1</td>
+         </tr>
+         <tr class="tablerow0">
+            <td>
+               <b>Total</b>
+            </td>
+            <td align="right">
+               <b>59</b>
+            </td>
+         </tr>
+      </table>
+      <h1>Warnings</h1>
+      <p>Click on a warning row to see full context information.</p>
+      <h2>
+         <a name="Warnings_MALICIOUS_CODE">Malicious code vulnerability Warnings</a>
+      </h2>
+      <table class="warningtable" width="100%" cellspacing="0">
+         <tr class="tableheader">
+            <th align="left">Code</th>
+            <th align="left">Warning</th>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e280');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.dto.response.ProjectResponse.getManager() may expose internal representation by returning ProjectResponse.manager</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e280" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.ProjectResponse<br/>In method com.example.projectmanagement.dto.response.ProjectResponse.getManager()<br/>Field com.example.projectmanagement.dto.response.ProjectResponse.manager<br/>At ProjectResponse.java:[line 124]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e332');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.dto.response.ReportResponse.getComments() may expose internal representation by returning ReportResponse.comments</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e332" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.ReportResponse<br/>In method com.example.projectmanagement.dto.response.ReportResponse.getComments()<br/>Field com.example.projectmanagement.dto.response.ReportResponse.comments<br/>At ReportResponse.java:[line 100]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e348');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.dto.response.ReportResponse.getProject() may expose internal representation by returning ReportResponse.project</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e348" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.ReportResponse<br/>In method com.example.projectmanagement.dto.response.ReportResponse.getProject()<br/>Field com.example.projectmanagement.dto.response.ReportResponse.project<br/>At ReportResponse.java:[line 60]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e436');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.dto.response.TaskResponse.getAssignedEmployee() may expose internal representation by returning TaskResponse.assignedEmployee</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e436" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.TaskResponse<br/>In method com.example.projectmanagement.dto.response.TaskResponse.getAssignedEmployee()<br/>Field com.example.projectmanagement.dto.response.TaskResponse.assignedEmployee<br/>At TaskResponse.java:[line 100]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e453');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.dto.response.TaskResponse.getProject() may expose internal representation by returning TaskResponse.project</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e453" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.TaskResponse<br/>In method com.example.projectmanagement.dto.response.TaskResponse.getProject()<br/>Field com.example.projectmanagement.dto.response.TaskResponse.project<br/>At TaskResponse.java:[line 92]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e541');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.dto.response.WorkLogResponse.getEmployee() may expose internal representation by returning WorkLogResponse.employee</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e541" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.WorkLogResponse<br/>In method com.example.projectmanagement.dto.response.WorkLogResponse.getEmployee()<br/>Field com.example.projectmanagement.dto.response.WorkLogResponse.employee<br/>At WorkLogResponse.java:[line 58]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e557');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.dto.response.WorkLogResponse.getTask() may expose internal representation by returning WorkLogResponse.task</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e557" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.WorkLogResponse<br/>In method com.example.projectmanagement.dto.response.WorkLogResponse.getTask()<br/>Field com.example.projectmanagement.dto.response.WorkLogResponse.task<br/>At WorkLogResponse.java:[line 50]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e646');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.model.Project.getManager() may expose internal representation by returning Project.manager</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e646" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Project<br/>In method com.example.projectmanagement.model.Project.getManager()<br/>Field com.example.projectmanagement.model.Project.manager<br/>At Project.java:[line 134]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e662');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.model.Project.getTasks() may expose internal representation by returning Project.tasks</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e662" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Project<br/>In method com.example.projectmanagement.model.Project.getTasks()<br/>Field com.example.projectmanagement.model.Project.tasks<br/>At Project.java:[line 142]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e732');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.model.Report.getComments() may expose internal representation by returning Report.comments</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e732" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Report<br/>In method com.example.projectmanagement.model.Report.getComments()<br/>Field com.example.projectmanagement.model.Report.comments<br/>At Report.java:[line 121]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e748');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.model.Report.getProject() may expose internal representation by returning Report.project</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e748" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Report<br/>In method com.example.projectmanagement.model.Report.getProject()<br/>Field com.example.projectmanagement.model.Report.project<br/>At Report.java:[line 81]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e837');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.model.Task.getAssignedEmployee() may expose internal representation by returning Task.assignedEmployee</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e837" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Task<br/>In method com.example.projectmanagement.model.Task.getAssignedEmployee()<br/>Field com.example.projectmanagement.model.Task.assignedEmployee<br/>At Task.java:[line 123]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e853');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.model.Task.getProject() may expose internal representation by returning Task.project</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e853" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Task<br/>In method com.example.projectmanagement.model.Task.getProject()<br/>Field com.example.projectmanagement.model.Task.project<br/>At Task.java:[line 115]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e869');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.model.Task.getWorkLogs() may expose internal representation by returning Task.workLogs</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e869" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Task<br/>In method com.example.projectmanagement.model.Task.getWorkLogs()<br/>Field com.example.projectmanagement.model.Task.workLogs<br/>At Task.java:[line 131]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e975');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.model.WorkLog.getEmployee() may expose internal representation by returning WorkLog.employee</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e975" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.WorkLog<br/>In method com.example.projectmanagement.model.WorkLog.getEmployee()<br/>Field com.example.projectmanagement.model.WorkLog.employee<br/>At WorkLog.java:[line 75]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e991');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.projectmanagement.model.WorkLog.getTask() may expose internal representation by returning WorkLog.task</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e991" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.WorkLog<br/>In method com.example.projectmanagement.model.WorkLog.getTask()<br/>Field com.example.projectmanagement.model.WorkLog.task<br/>At WorkLog.java:[line 67]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e99');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.config.DataInitializer(UserService, ProjectService, TaskService, WorkLogService) may expose internal representation by storing an externally mutable object into DataInitializer.projectService</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e99" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.config.DataInitializer<br/>In method new com.example.projectmanagement.config.DataInitializer(UserService, ProjectService, TaskService, WorkLogService)<br/>Field com.example.projectmanagement.config.DataInitializer.projectService<br/>Local variable named projectService<br/>At DataInitializer.java:[line 36]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e117');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.config.DataInitializer(UserService, ProjectService, TaskService, WorkLogService) may expose internal representation by storing an externally mutable object into DataInitializer.taskService</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e117" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.config.DataInitializer<br/>In method new com.example.projectmanagement.config.DataInitializer(UserService, ProjectService, TaskService, WorkLogService)<br/>Field com.example.projectmanagement.config.DataInitializer.taskService<br/>Local variable named taskService<br/>At DataInitializer.java:[line 37]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e135');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.config.DataInitializer(UserService, ProjectService, TaskService, WorkLogService) may expose internal representation by storing an externally mutable object into DataInitializer.userService</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e135" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.config.DataInitializer<br/>In method new com.example.projectmanagement.config.DataInitializer(UserService, ProjectService, TaskService, WorkLogService)<br/>Field com.example.projectmanagement.config.DataInitializer.userService<br/>Local variable named userService<br/>At DataInitializer.java:[line 35]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e153');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.config.DataInitializer(UserService, ProjectService, TaskService, WorkLogService) may expose internal representation by storing an externally mutable object into DataInitializer.workLogService</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e153" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.config.DataInitializer<br/>In method new com.example.projectmanagement.config.DataInitializer(UserService, ProjectService, TaskService, WorkLogService)<br/>Field com.example.projectmanagement.config.DataInitializer.workLogService<br/>Local variable named workLogService<br/>At DataInitializer.java:[line 38]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e171');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.config.SecurityConfig(JwtAuthenticationFilter, UserDetailsService, PasswordEncoder) may expose internal representation by storing an externally mutable object into SecurityConfig.jwtAuthenticationFilter</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e171" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.config.SecurityConfig<br/>In method new com.example.projectmanagement.config.SecurityConfig(JwtAuthenticationFilter, UserDetailsService, PasswordEncoder)<br/>Field com.example.projectmanagement.config.SecurityConfig.jwtAuthenticationFilter<br/>Local variable named jwtAuthenticationFilter<br/>At SecurityConfig.java:[line 36]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e189');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.controller.ProjectController(ProjectService) may expose internal representation by storing an externally mutable object into ProjectController.projectService</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e189" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.controller.ProjectController<br/>In method new com.example.projectmanagement.controller.ProjectController(ProjectService)<br/>Field com.example.projectmanagement.controller.ProjectController.projectService<br/>Local variable named projectService<br/>At ProjectController.java:[line 31]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e207');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.controller.ReportController(ReportService) may expose internal representation by storing an externally mutable object into ReportController.reportService</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e207" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.controller.ReportController<br/>In method new com.example.projectmanagement.controller.ReportController(ReportService)<br/>Field com.example.projectmanagement.controller.ReportController.reportService<br/>Local variable named reportService<br/>At ReportController.java:[line 31]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e225');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.controller.TaskController(TaskService) may expose internal representation by storing an externally mutable object into TaskController.taskService</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e225" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.controller.TaskController<br/>In method new com.example.projectmanagement.controller.TaskController(TaskService)<br/>Field com.example.projectmanagement.controller.TaskController.taskService<br/>Local variable named taskService<br/>At TaskController.java:[line 31]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e243');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.controller.UserController(UserService) may expose internal representation by storing an externally mutable object into UserController.userService</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e243" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.controller.UserController<br/>In method new com.example.projectmanagement.controller.UserController(UserService)<br/>Field com.example.projectmanagement.controller.UserController.userService<br/>Local variable named userService<br/>At UserController.java:[line 31]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e262');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.controller.WorkLogController(WorkLogService) may expose internal representation by storing an externally mutable object into WorkLogController.workLogService</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e262" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.controller.WorkLogController<br/>In method new com.example.projectmanagement.controller.WorkLogController(WorkLogService)<br/>Field com.example.projectmanagement.controller.WorkLogController.workLogService<br/>Local variable named workLogService<br/>At WorkLogController.java:[line 31]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e296');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.dto.response.ProjectResponse(String, String, LocalDate, BigDecimal, BigDecimal, BigDecimal, BigDecimal, UserResponse, BigDecimal, boolean) may expose internal representation by storing an externally mutable object into ProjectResponse.manager</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e296" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.ProjectResponse<br/>In method new com.example.projectmanagement.dto.response.ProjectResponse(String, String, LocalDate, BigDecimal, BigDecimal, BigDecimal, BigDecimal, UserResponse, BigDecimal, boolean)<br/>Field com.example.projectmanagement.dto.response.ProjectResponse.manager<br/>Local variable named manager<br/>At ProjectResponse.java:[line 62]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e314');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.dto.response.ProjectResponse.setManager(UserResponse) may expose internal representation by storing an externally mutable object into ProjectResponse.manager</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e314" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.ProjectResponse<br/>In method com.example.projectmanagement.dto.response.ProjectResponse.setManager(UserResponse)<br/>Field com.example.projectmanagement.dto.response.ProjectResponse.manager<br/>Local variable named manager<br/>At ProjectResponse.java:[line 128]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e364');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.dto.response.ReportResponse(String, ProjectResponse, BigDecimal, BigDecimal, BigDecimal, boolean, List) may expose internal representation by storing an externally mutable object into ReportResponse.comments</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e364" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.ReportResponse<br/>In method new com.example.projectmanagement.dto.response.ReportResponse(String, ProjectResponse, BigDecimal, BigDecimal, BigDecimal, boolean, List)<br/>Field com.example.projectmanagement.dto.response.ReportResponse.comments<br/>Local variable named comments<br/>At ReportResponse.java:[line 48]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e382');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.dto.response.ReportResponse(String, ProjectResponse, BigDecimal, BigDecimal, BigDecimal, boolean, List) may expose internal representation by storing an externally mutable object into ReportResponse.project</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e382" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.ReportResponse<br/>In method new com.example.projectmanagement.dto.response.ReportResponse(String, ProjectResponse, BigDecimal, BigDecimal, BigDecimal, boolean, List)<br/>Field com.example.projectmanagement.dto.response.ReportResponse.project<br/>Local variable named project<br/>At ReportResponse.java:[line 43]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e400');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.dto.response.ReportResponse.setComments(List) may expose internal representation by storing an externally mutable object into ReportResponse.comments</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e400" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.ReportResponse<br/>In method com.example.projectmanagement.dto.response.ReportResponse.setComments(List)<br/>Field com.example.projectmanagement.dto.response.ReportResponse.comments<br/>Local variable named comments<br/>At ReportResponse.java:[line 104]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e418');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.dto.response.ReportResponse.setProject(ProjectResponse) may expose internal representation by storing an externally mutable object into ReportResponse.project</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e418" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.ReportResponse<br/>In method com.example.projectmanagement.dto.response.ReportResponse.setProject(ProjectResponse)<br/>Field com.example.projectmanagement.dto.response.ReportResponse.project<br/>Local variable named project<br/>At ReportResponse.java:[line 64]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e469');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.dto.response.TaskResponse(String, String, BigDecimal, TaskStatus, BigDecimal, ProjectResponse, UserResponse) may expose internal representation by storing an externally mutable object into TaskResponse.assignedEmployee</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e469" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.TaskResponse<br/>In method new com.example.projectmanagement.dto.response.TaskResponse(String, String, BigDecimal, TaskStatus, BigDecimal, ProjectResponse, UserResponse)<br/>Field com.example.projectmanagement.dto.response.TaskResponse.assignedEmployee<br/>Local variable named assignedEmployee<br/>At TaskResponse.java:[line 48]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e487');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.dto.response.TaskResponse(String, String, BigDecimal, TaskStatus, BigDecimal, ProjectResponse, UserResponse) may expose internal representation by storing an externally mutable object into TaskResponse.project</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e487" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.TaskResponse<br/>In method new com.example.projectmanagement.dto.response.TaskResponse(String, String, BigDecimal, TaskStatus, BigDecimal, ProjectResponse, UserResponse)<br/>Field com.example.projectmanagement.dto.response.TaskResponse.project<br/>Local variable named project<br/>At TaskResponse.java:[line 47]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e505');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.dto.response.TaskResponse.setAssignedEmployee(UserResponse) may expose internal representation by storing an externally mutable object into TaskResponse.assignedEmployee</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e505" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.TaskResponse<br/>In method com.example.projectmanagement.dto.response.TaskResponse.setAssignedEmployee(UserResponse)<br/>Field com.example.projectmanagement.dto.response.TaskResponse.assignedEmployee<br/>Local variable named assignedEmployee<br/>At TaskResponse.java:[line 104]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e523');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.dto.response.TaskResponse.setProject(ProjectResponse) may expose internal representation by storing an externally mutable object into TaskResponse.project</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e523" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.TaskResponse<br/>In method com.example.projectmanagement.dto.response.TaskResponse.setProject(ProjectResponse)<br/>Field com.example.projectmanagement.dto.response.TaskResponse.project<br/>Local variable named project<br/>At TaskResponse.java:[line 96]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e573');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.dto.response.WorkLogResponse(String, TaskResponse, UserResponse, LocalDate, BigDecimal) may expose internal representation by storing an externally mutable object into WorkLogResponse.employee</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e573" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.WorkLogResponse<br/>In method new com.example.projectmanagement.dto.response.WorkLogResponse(String, TaskResponse, UserResponse, LocalDate, BigDecimal)<br/>Field com.example.projectmanagement.dto.response.WorkLogResponse.employee<br/>Local variable named employee<br/>At WorkLogResponse.java:[line 36]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e591');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.dto.response.WorkLogResponse(String, TaskResponse, UserResponse, LocalDate, BigDecimal) may expose internal representation by storing an externally mutable object into WorkLogResponse.task</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e591" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.WorkLogResponse<br/>In method new com.example.projectmanagement.dto.response.WorkLogResponse(String, TaskResponse, UserResponse, LocalDate, BigDecimal)<br/>Field com.example.projectmanagement.dto.response.WorkLogResponse.task<br/>Local variable named task<br/>At WorkLogResponse.java:[line 35]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e609');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.dto.response.WorkLogResponse.setEmployee(UserResponse) may expose internal representation by storing an externally mutable object into WorkLogResponse.employee</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e609" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.WorkLogResponse<br/>In method com.example.projectmanagement.dto.response.WorkLogResponse.setEmployee(UserResponse)<br/>Field com.example.projectmanagement.dto.response.WorkLogResponse.employee<br/>Local variable named employee<br/>At WorkLogResponse.java:[line 62]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e627');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.dto.response.WorkLogResponse.setTask(TaskResponse) may expose internal representation by storing an externally mutable object into WorkLogResponse.task</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e627" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.dto.response.WorkLogResponse<br/>In method com.example.projectmanagement.dto.response.WorkLogResponse.setTask(TaskResponse)<br/>Field com.example.projectmanagement.dto.response.WorkLogResponse.task<br/>Local variable named task<br/>At WorkLogResponse.java:[line 54]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e678');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.model.Project(Long, String, String, LocalDate, BigDecimal, BigDecimal, BigDecimal, BigDecimal, User) may expose internal representation by storing an externally mutable object into Project.manager</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e678" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Project<br/>In method new com.example.projectmanagement.model.Project(Long, String, String, LocalDate, BigDecimal, BigDecimal, BigDecimal, BigDecimal, User)<br/>Field com.example.projectmanagement.model.Project.manager<br/>Local variable named manager<br/>At Project.java:[line 66]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e696');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.model.Project.setManager(User) may expose internal representation by storing an externally mutable object into Project.manager</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e696" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Project<br/>In method com.example.projectmanagement.model.Project.setManager(User)<br/>Field com.example.projectmanagement.model.Project.manager<br/>Local variable named manager<br/>At Project.java:[line 138]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e714');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.model.Project.setTasks(Set) may expose internal representation by storing an externally mutable object into Project.tasks</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e714" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Project<br/>In method com.example.projectmanagement.model.Project.setTasks(Set)<br/>Field com.example.projectmanagement.model.Project.tasks<br/>Local variable named tasks<br/>At Project.java:[line 146]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e764');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.model.Report(Long, String, Project, BigDecimal, BigDecimal, BigDecimal, boolean, List) may expose internal representation by storing an externally mutable object into Report.comments</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e764" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Report<br/>In method new com.example.projectmanagement.model.Report(Long, String, Project, BigDecimal, BigDecimal, BigDecimal, boolean, List)<br/>Field com.example.projectmanagement.model.Report.comments<br/>Local variable named comments<br/>At Report.java:[line 60]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e782');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.model.Report(Long, String, Project, BigDecimal, BigDecimal, BigDecimal, boolean, List) may expose internal representation by storing an externally mutable object into Report.project</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e782" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Report<br/>In method new com.example.projectmanagement.model.Report(Long, String, Project, BigDecimal, BigDecimal, BigDecimal, boolean, List)<br/>Field com.example.projectmanagement.model.Report.project<br/>Local variable named project<br/>At Report.java:[line 54]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e800');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.model.Report.setComments(List) may expose internal representation by storing an externally mutable object into Report.comments</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e800" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Report<br/>In method com.example.projectmanagement.model.Report.setComments(List)<br/>Field com.example.projectmanagement.model.Report.comments<br/>Local variable named comments<br/>At Report.java:[line 125]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e818');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.model.Report.setProject(Project) may expose internal representation by storing an externally mutable object into Report.project</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e818" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Report<br/>In method com.example.projectmanagement.model.Report.setProject(Project)<br/>Field com.example.projectmanagement.model.Report.project<br/>Local variable named project<br/>At Report.java:[line 85]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e885');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.model.Task(Long, String, String, BigDecimal, TaskStatus, BigDecimal, Project, User) may expose internal representation by storing an externally mutable object into Task.assignedEmployee</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e885" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Task<br/>In method new com.example.projectmanagement.model.Task(Long, String, String, BigDecimal, TaskStatus, BigDecimal, Project, User)<br/>Field com.example.projectmanagement.model.Task.assignedEmployee<br/>Local variable named assignedEmployee<br/>At Task.java:[line 63]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e903');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.model.Task(Long, String, String, BigDecimal, TaskStatus, BigDecimal, Project, User) may expose internal representation by storing an externally mutable object into Task.project</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e903" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Task<br/>In method new com.example.projectmanagement.model.Task(Long, String, String, BigDecimal, TaskStatus, BigDecimal, Project, User)<br/>Field com.example.projectmanagement.model.Task.project<br/>Local variable named project<br/>At Task.java:[line 62]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e921');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.model.Task.setAssignedEmployee(User) may expose internal representation by storing an externally mutable object into Task.assignedEmployee</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e921" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Task<br/>In method com.example.projectmanagement.model.Task.setAssignedEmployee(User)<br/>Field com.example.projectmanagement.model.Task.assignedEmployee<br/>Local variable named assignedEmployee<br/>At Task.java:[line 127]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e939');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.model.Task.setProject(Project) may expose internal representation by storing an externally mutable object into Task.project</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e939" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Task<br/>In method com.example.projectmanagement.model.Task.setProject(Project)<br/>Field com.example.projectmanagement.model.Task.project<br/>Local variable named project<br/>At Task.java:[line 119]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e957');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.model.Task.setWorkLogs(Set) may expose internal representation by storing an externally mutable object into Task.workLogs</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e957" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.Task<br/>In method com.example.projectmanagement.model.Task.setWorkLogs(Set)<br/>Field com.example.projectmanagement.model.Task.workLogs<br/>Local variable named workLogs<br/>At Task.java:[line 135]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1007');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.model.WorkLog(Long, String, Task, User, LocalDate, BigDecimal) may expose internal representation by storing an externally mutable object into WorkLog.employee</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1007" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.WorkLog<br/>In method new com.example.projectmanagement.model.WorkLog(Long, String, Task, User, LocalDate, BigDecimal)<br/>Field com.example.projectmanagement.model.WorkLog.employee<br/>Local variable named employee<br/>At WorkLog.java:[line 45]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1026');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.model.WorkLog(Long, String, Task, User, LocalDate, BigDecimal) may expose internal representation by storing an externally mutable object into WorkLog.task</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1026" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.WorkLog<br/>In method new com.example.projectmanagement.model.WorkLog(Long, String, Task, User, LocalDate, BigDecimal)<br/>Field com.example.projectmanagement.model.WorkLog.task<br/>Local variable named task<br/>At WorkLog.java:[line 44]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1044');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.model.WorkLog.setEmployee(User) may expose internal representation by storing an externally mutable object into WorkLog.employee</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1044" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.WorkLog<br/>In method com.example.projectmanagement.model.WorkLog.setEmployee(User)<br/>Field com.example.projectmanagement.model.WorkLog.employee<br/>Local variable named employee<br/>At WorkLog.java:[line 79]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1062');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.projectmanagement.model.WorkLog.setTask(Task) may expose internal representation by storing an externally mutable object into WorkLog.task</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1062" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.model.WorkLog<br/>In method com.example.projectmanagement.model.WorkLog.setTask(Task)<br/>Field com.example.projectmanagement.model.WorkLog.task<br/>Local variable named task<br/>At WorkLog.java:[line 71]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1080');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.security.JwtService(JwtProperties) may expose internal representation by storing an externally mutable object into JwtService.properties</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1080" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.security.JwtService<br/>In method new com.example.projectmanagement.security.JwtService(JwtProperties)<br/>Field com.example.projectmanagement.security.JwtService.properties<br/>Local variable named properties<br/>At JwtService.java:[line 24]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1098');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.projectmanagement.service.impl.AuthServiceImpl(AuthenticationManager, JwtService, JwtProperties, UserRepository) may expose internal representation by storing an externally mutable object into AuthServiceImpl.jwtProperties</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1098" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.projectmanagement.service.impl.AuthServiceImpl<br/>In method new com.example.projectmanagement.service.impl.AuthServiceImpl(AuthenticationManager, JwtService, JwtProperties, UserRepository)<br/>Field com.example.projectmanagement.service.impl.AuthServiceImpl.jwtProperties<br/>Local variable named jwtProperties<br/>At AuthServiceImpl.java:[line 30]</p>
+            </td>
+         </tr>
+      </table>
+      <h2>
+         <a name="Warnings_STYLE">Dodgy code Warnings</a>
+      </h2>
+      <table class="warningtable" width="100%" cellspacing="0">
+         <tr class="tableheader">
+            <th align="left">Code</th>
+            <th align="left">Warning</th>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e82');">
+            <td>
+               <span class="priority-2">DLS</span>
+            </td>
+            <td>Dead store to admin in com.example.projectmanagement.config.DataInitializer.run(String[])</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e82" style="display: none;">
+                  <a href="#DLS_DEAD_LOCAL_STORE">Bug type DLS_DEAD_LOCAL_STORE (click for details)</a>
+                  <br/>In class com.example.projectmanagement.config.DataInitializer<br/>In method com.example.projectmanagement.config.DataInitializer.run(String[])<br/>Local variable named admin<br/>At DataInitializer.java:[line 47]</p>
+            </td>
+         </tr>
+      </table>
+      <h1>
+         <a name="Details">Details</a>
+      </h1>
+      <h2>
+         <a name="DLS_DEAD_LOCAL_STORE">DLS_DEAD_LOCAL_STORE: Dead store to local variable</a>
+      </h2>
+
+<p>
+This instruction assigns a value to a local variable,
+but the value is not read or used in any subsequent instruction.
+Often, this indicates an error, because the value computed is never
+used.
+</p>
+<p>
+Note that Sun's javac compiler often generates dead stores for
+final local variables. Because SpotBugs is a bytecode-based tool,
+there is no easy way to eliminate these false positives.
+</p>
+
+    <h2>
+         <a name="EI_EXPOSE_REP">EI_EXPOSE_REP: May expose internal representation by returning reference to mutable object</a>
+      </h2>
+
+  <p> Returning a reference to a mutable object value stored in one of the object's fields
+  exposes the internal representation of the object.&nbsp;
+   If instances
+   are accessed by untrusted code, and unchecked changes to
+   the mutable object would compromise security or other
+   important properties, you will need to do something different.
+  Returning a new copy of the object is better approach in many situations.</p>
+
+    <h2>
+         <a name="EI_EXPOSE_REP2">EI_EXPOSE_REP2: May expose internal representation by incorporating reference to mutable object</a>
+      </h2>
+
+  <p> This code stores a reference to an externally mutable object into the
+  internal representation of the object.&nbsp;
+   If instances
+   are accessed by untrusted code, and unchecked changes to
+   the mutable object would compromise security or other
+   important properties, you will need to do something different.
+  Storing a copy of the object is better approach in many situations.</p>
+
+    </body>
+</html>

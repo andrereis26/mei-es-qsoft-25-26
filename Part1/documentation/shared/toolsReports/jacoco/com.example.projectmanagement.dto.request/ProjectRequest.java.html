@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProjectRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.dto.request</a> &gt; <span class="el_source">ProjectRequest.java</span></div><h1>ProjectRequest.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.dto.request;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Future;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+@Schema(description = &quot;Payload to create or update a project&quot;)
+public class ProjectRequest {
+
+    @NotBlank
+    @Pattern(regexp = &quot;^[A-Za-z0-9]+$&quot;, message = &quot;Project name must be alphanumeric&quot;)
+    @Size(min = 3, max = 120)
+    @Schema(description = &quot;Unique alphanumeric project name&quot;, example = &quot;AlphaProject&quot;)
+    private String name;
+
+    @NotNull
+    @Future(message = &quot;Deadline must be a future date&quot;)
+    @Schema(description = &quot;Planned deadline for the project (future date)&quot;, example = &quot;2026-01-15&quot;)
+    private LocalDate deadline;
+
+    @NotNull
+    @Positive
+    @Schema(description = &quot;Total project budget in the organization's currency&quot;, example = &quot;95000.00&quot;)
+    private BigDecimal budget;
+
+    @NotNull
+    @Positive
+    @Schema(description = &quot;Hourly billing rate&quot;, example = &quot;85.00&quot;)
+    private BigDecimal hourlyRate;
+
+    @NotNull
+    @Positive
+    @Schema(description = &quot;Estimated hours required to complete the project&quot;, example = &quot;600.0&quot;)
+    private BigDecimal totalEstimatedHours;
+
+    @NotBlank
+    @Pattern(regexp = &quot;^[A-Za-z0-9]+$&quot;, message = &quot;Manager username must be alphanumeric&quot;)
+    @Size(min = 3, max = 50)
+    @Schema(description = &quot;Username of the manager responsible for the project&quot;, example = &quot;manager1&quot;)
+    private String managerUsername;
+
+<span class="nc" id="L49">    public ProjectRequest() {</span>
+<span class="nc" id="L50">    }</span>
+
+    public ProjectRequest(String name,
+                          LocalDate deadline,
+                          BigDecimal budget,
+                          BigDecimal hourlyRate,
+                          BigDecimal totalEstimatedHours,
+<span class="fc" id="L57">                          String managerUsername) {</span>
+<span class="fc" id="L58">        this.name = name;</span>
+<span class="fc" id="L59">        this.deadline = deadline;</span>
+<span class="fc" id="L60">        this.budget = budget;</span>
+<span class="fc" id="L61">        this.hourlyRate = hourlyRate;</span>
+<span class="fc" id="L62">        this.totalEstimatedHours = totalEstimatedHours;</span>
+<span class="fc" id="L63">        this.managerUsername = managerUsername;</span>
+<span class="fc" id="L64">    }</span>
+
+    public String getName() {
+<span class="fc" id="L67">        return name;</span>
+    }
+
+    public void setName(String name) {
+<span class="nc" id="L71">        this.name = name;</span>
+<span class="nc" id="L72">    }</span>
+
+    public LocalDate getDeadline() {
+<span class="fc" id="L75">        return deadline;</span>
+    }
+
+    public void setDeadline(LocalDate deadline) {
+<span class="nc" id="L79">        this.deadline = deadline;</span>
+<span class="nc" id="L80">    }</span>
+
+    public BigDecimal getBudget() {
+<span class="fc" id="L83">        return budget;</span>
+    }
+
+    public void setBudget(BigDecimal budget) {
+<span class="nc" id="L87">        this.budget = budget;</span>
+<span class="nc" id="L88">    }</span>
+
+    public BigDecimal getHourlyRate() {
+<span class="fc" id="L91">        return hourlyRate;</span>
+    }
+
+    public void setHourlyRate(BigDecimal hourlyRate) {
+<span class="nc" id="L95">        this.hourlyRate = hourlyRate;</span>
+<span class="nc" id="L96">    }</span>
+
+    public BigDecimal getTotalEstimatedHours() {
+<span class="fc" id="L99">        return totalEstimatedHours;</span>
+    }
+
+    public void setTotalEstimatedHours(BigDecimal totalEstimatedHours) {
+<span class="nc" id="L103">        this.totalEstimatedHours = totalEstimatedHours;</span>
+<span class="nc" id="L104">    }</span>
+
+    public String getManagerUsername() {
+<span class="fc" id="L107">        return managerUsername;</span>
+    }
+
+    public void setManagerUsername(String managerUsername) {
+<span class="nc" id="L111">        this.managerUsername = managerUsername;</span>
+<span class="nc" id="L112">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

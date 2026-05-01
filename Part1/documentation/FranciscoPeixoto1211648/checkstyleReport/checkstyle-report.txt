@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="9.3">
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\config\DataInitializer.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\config\JwtProperties.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\config\OpenApiConfig.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\config\PasswordConfig.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\config\SecurityConfig.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\ApiDocsController.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\AuthController.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\ProjectController.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\ReportController.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\TaskController.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\UserController.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\controller\WorkLogController.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\LoginRequest.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\ProjectRequest.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\ReportRequest.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\TaskRequest.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\UserRequest.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\request\WorkLogRequest.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\AuthResponse.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\ProjectResponse.java">
+<error line="9" column="1" severity="error" message="Total number of methods is 20 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodCountCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\ReportCommentResponse.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\ReportResponse.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\TaskResponse.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\UserResponse.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\dto\response\WorkLogResponse.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\exception\BusinessException.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\exception\GlobalExceptionHandler.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\exception\ResourceNotFoundException.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\mapper\ProjectMapper.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\mapper\ReportMapper.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\mapper\TaskMapper.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\mapper\UserMapper.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\mapper\WorkLogMapper.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\enums\TaskStatus.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\enums\UserRole.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\Project.java">
+<error line="10" column="1" severity="error" message="Total number of methods is 20 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodCountCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\Report.java">
+<error line="9" column="1" severity="error" message="Total number of methods is 17 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodCountCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\ReportComment.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\Task.java">
+<error line="10" column="1" severity="error" message="Total number of methods is 18 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodCountCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\User.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\model\WorkLog.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\ProjectManagementApplication.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\repository\ProjectRepository.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\repository\ReportRepository.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\repository\TaskRepository.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\repository\UserRepository.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\repository\WorkLogRepository.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\security\AuthenticatedUserService.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\security\CustomUserDetailsService.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\security\JwtAuthenticationFilter.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\security\JwtService.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\AuthService.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\AuthServiceImpl.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\ProjectServiceImpl.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\ReportServiceImpl.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\TaskServiceImpl.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\UserServiceImpl.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\impl\WorkLogServiceImpl.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\ProjectService.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\ReportService.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\TaskService.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\UserService.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\main\java\com\example\projectmanagement\service\WorkLogService.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\ArchitecturalTests.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\integration\AuthorizationIT.java">
+<error line="32" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="52" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="60" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="60" severity="error" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="61" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="62" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="63" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\integration\ControllerFlowIT.java">
+<error line="58" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="58" severity="error" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="76" severity="error" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="94" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="94" severity="error" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="95" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="96" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="97" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="107" severity="error" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="122" severity="error" message="Verbose Test detected: method with 43 lines." source="br.ufba.arieslinter.checks.VerboseTestCheck"/>
+<error line="126" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="126" severity="error" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="127" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="128" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="129" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="140" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="152" severity="error" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="167" severity="error" message="Verbose Test detected: method with 55 lines." source="br.ufba.arieslinter.checks.VerboseTestCheck"/>
+<error line="173" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="173" severity="error" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="174" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="175" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="176" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="186" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="200" severity="error" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="201" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="210" severity="error" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="220" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\model\DomainEntitiesTest.java">
+<error line="33" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="42" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="45" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="55" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="57" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\ProjectTests\ProjectServiceImplDetroitTest.java">
+<error line="48" severity="error" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="52" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="53" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="62" severity="error" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="65" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="66" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\ReportTests\ReportServiceImplTestDetroit.java">
+<error line="55" severity="error" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="58" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="76" severity="error" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+<error line="79" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="93" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\ReportTests\ReportServiceImplTestLondon.java">
+<error line="74" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\service\AuthServiceImplTest.java">
+<error line="69" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="74" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\service\ProjectServiceImplTest.java">
+<error line="70" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="86" severity="error" message="Sensitive Equality detected: do not use toString()" source="br.ufba.arieslinter.checks.SensitiveEqualityCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\service\ReportServiceImplTest.java">
+<error line="68" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\service\TaskServiceImplTest.java">
+<error line="79" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\service\UserServiceImplTest.java">
+<error line="55" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="56" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\service\WorkLogServiceImplTest.java">
+<error line="104" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\TaskTests\TaskDetroitTest.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\UserTests\UserLondonTest.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\UserTests\UserServiceImplTestDetroit.java">
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\WrokLogTests\WorkLogDetroitTest.java">
+<error line="120" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="134" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+<error line="140" severity="error" message="Magic number detected: use a variable with a self-expanatory name" source="br.ufba.arieslinter.checks.MagicNumberCheck"/>
+</file>
+<file name="C:\Users\danie\Francisco\QSOFT20252026_202\Part1\project\src\test\java\com\example\projectmanagement\WrokLogTests\WorkLogLondonTest.java">
+</file>
+</checkstyle>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WorkLogRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.dto.request</a> &gt; <span class="el_source">WorkLogRequest.java</span></div><h1>WorkLogRequest.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.dto.request;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+@Schema(description = &quot;Payload to create or update a work log entry&quot;)
+public class WorkLogRequest {
+
+    @NotBlank
+    @Pattern(regexp = &quot;^[A-Za-z0-9]+$&quot;, message = &quot;Task title must be alphanumeric&quot;)
+    @Size(min = 3, max = 120)
+    @Schema(description = &quot;Title of the task being logged&quot;, example = &quot;DesignPhase&quot;)
+    private String taskTitle;
+
+    @NotBlank
+    @Pattern(regexp = &quot;^[A-Za-z0-9]+$&quot;, message = &quot;Project name must be alphanumeric&quot;)
+    @Size(min = 3, max = 120)
+    @Schema(description = &quot;Name of the project the task belongs to&quot;, example = &quot;AlphaProject&quot;)
+    private String projectName;
+
+    @NotBlank
+    @Pattern(regexp = &quot;^[A-Za-z0-9]+$&quot;, message = &quot;Employee username must be alphanumeric&quot;)
+    @Size(min = 3, max = 50)
+    @Schema(description = &quot;Username of the employee logging hours&quot;, example = &quot;employee1&quot;)
+    private String employeeUsername;
+
+    @NotNull
+    @Schema(description = &quot;Date the work happened&quot;, example = &quot;2025-10-03&quot;)
+    private LocalDate date;
+
+    @NotNull
+    @Positive
+    @Schema(description = &quot;Number of hours worked&quot;, example = &quot;6.0&quot;)
+    private BigDecimal hoursWorked;
+
+<span class="nc" id="L43">    public WorkLogRequest() {</span>
+<span class="nc" id="L44">    }</span>
+
+    public WorkLogRequest(String taskTitle,
+                          String projectName,
+                          String employeeUsername,
+                          LocalDate date,
+<span class="fc" id="L50">                          BigDecimal hoursWorked) {</span>
+<span class="fc" id="L51">        this.taskTitle = taskTitle;</span>
+<span class="fc" id="L52">        this.projectName = projectName;</span>
+<span class="fc" id="L53">        this.employeeUsername = employeeUsername;</span>
+<span class="fc" id="L54">        this.date = date;</span>
+<span class="fc" id="L55">        this.hoursWorked = hoursWorked;</span>
+<span class="fc" id="L56">    }</span>
+
+    public String getTaskTitle() {
+<span class="fc" id="L59">        return taskTitle;</span>
+    }
+
+    public void setTaskTitle(String taskTitle) {
+<span class="nc" id="L63">        this.taskTitle = taskTitle;</span>
+<span class="nc" id="L64">    }</span>
+
+    public String getProjectName() {
+<span class="fc" id="L67">        return projectName;</span>
+    }
+
+    public void setProjectName(String projectName) {
+<span class="nc" id="L71">        this.projectName = projectName;</span>
+<span class="nc" id="L72">    }</span>
+
+    public String getEmployeeUsername() {
+<span class="fc" id="L75">        return employeeUsername;</span>
+    }
+
+    public void setEmployeeUsername(String employeeUsername) {
+<span class="nc" id="L79">        this.employeeUsername = employeeUsername;</span>
+<span class="nc" id="L80">    }</span>
+
+    public LocalDate getDate() {
+<span class="fc" id="L83">        return date;</span>
+    }
+
+    public void setDate(LocalDate date) {
+<span class="nc" id="L87">        this.date = date;</span>
+<span class="nc" id="L88">    }</span>
+
+    public BigDecimal getHoursWorked() {
+<span class="fc" id="L91">        return hoursWorked;</span>
+    }
+
+    public void setHoursWorked(BigDecimal hoursWorked) {
+<span class="nc" id="L95">        this.hoursWorked = hoursWorked;</span>
+<span class="nc" id="L96">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

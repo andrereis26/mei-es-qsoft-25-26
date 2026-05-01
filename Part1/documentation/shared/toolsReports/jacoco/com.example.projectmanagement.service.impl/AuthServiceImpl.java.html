@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.service.impl</a> &gt; <span class="el_source">AuthServiceImpl.java</span></div><h1>AuthServiceImpl.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.service.impl;
+
+import com.example.projectmanagement.config.JwtProperties;
+import com.example.projectmanagement.dto.request.LoginRequest;
+import com.example.projectmanagement.dto.response.AuthResponse;
+import com.example.projectmanagement.model.User;
+import com.example.projectmanagement.repository.UserRepository;
+import com.example.projectmanagement.security.JwtService;
+import com.example.projectmanagement.service.AuthService;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Service;
+
+@Service
+public class AuthServiceImpl implements AuthService {
+
+        private final AuthenticationManager authenticationManager;
+        private final JwtService jwtService;
+        private final JwtProperties jwtProperties;
+        private final UserRepository userRepository;
+
+    public AuthServiceImpl(AuthenticationManager authenticationManager,
+                                                   JwtService jwtService,
+                                                   JwtProperties jwtProperties,
+<span class="fc" id="L27">                           UserRepository userRepository) {</span>
+<span class="fc" id="L28">        this.authenticationManager = authenticationManager;</span>
+<span class="fc" id="L29">        this.jwtService = jwtService;</span>
+<span class="fc" id="L30">                this.jwtProperties = jwtProperties;</span>
+<span class="fc" id="L31">        this.userRepository = userRepository;</span>
+<span class="fc" id="L32">    }</span>
+
+    @Override
+    public AuthResponse login(LoginRequest request) {
+<span class="fc" id="L36">        Authentication authentication = authenticationManager.authenticate(</span>
+<span class="fc" id="L37">                new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())</span>
+        );
+
+<span class="fc" id="L40">        UserDetails principal = (UserDetails) authentication.getPrincipal();</span>
+<span class="fc" id="L41">        String token = jwtService.generateToken(principal);</span>
+
+<span class="fc" id="L43">        User user = userRepository.findByUsername(principal.getUsername())</span>
+<span class="fc" id="L44">                .orElseThrow(() -&gt; new IllegalStateException(&quot;User not found after authentication&quot;));</span>
+
+<span class="fc" id="L46">        return new AuthResponse(token, jwtProperties.getExpiration(), user.getRole().name());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

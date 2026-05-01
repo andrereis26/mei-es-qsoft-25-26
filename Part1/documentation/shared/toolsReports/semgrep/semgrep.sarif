@@ -1,0 +1,65 @@
+{
+    "version": "2.1.0",
+    "runs": [
+        {
+            "invocations": [
+                {
+                    "executionSuccessful": true,
+                    "toolExecutionNotifications": []
+                }
+            ],
+            "results": [],
+            "tool": {
+                "driver": {
+                    "name": "Semgrep OSS",
+                    "rules": [
+                        {
+                            "defaultConfiguration": {
+                                "level": "warning"
+                            },
+                            "fullDescription": {
+                                "text": "Controller method parameter missing validation annotation (@Valid, @NotNull, etc.)"
+                            },
+                            "help": {
+                                "markdown": "Controller method parameter missing validation annotation (@Valid, @NotNull, etc.)",
+                                "text": "Controller method parameter missing validation annotation (@Valid, @NotNull, etc.)"
+                            },
+                            "id": "Part1.project.semgrepRules.controller-method-missing-validation",
+                            "name": "Part1.project.semgrepRules.controller-method-missing-validation",
+                            "properties": {
+                                "precision": "very-high",
+                                "tags": []
+                            },
+                            "shortDescription": {
+                                "text": "Semgrep Finding: Part1.project.semgrepRules.controller-method-missing-validation"
+                            }
+                        },
+                        {
+                            "defaultConfiguration": {
+                                "level": "warning"
+                            },
+                            "fullDescription": {
+                                "text": "DTO field in com.example.projectmanagement.dto.request is missing validation annotation (@NotNull, @NotBlank, @Size, @Pattern, @Positive, etc.)"
+                            },
+                            "help": {
+                                "markdown": "DTO field in com.example.projectmanagement.dto.request is missing validation annotation (@NotNull, @NotBlank, @Size, @Pattern, @Positive, etc.)",
+                                "text": "DTO field in com.example.projectmanagement.dto.request is missing validation annotation (@NotNull, @NotBlank, @Size, @Pattern, @Positive, etc.)"
+                            },
+                            "id": "Part1.project.semgrepRules.dto-field-missing-validation",
+                            "name": "Part1.project.semgrepRules.dto-field-missing-validation",
+                            "properties": {
+                                "precision": "very-high",
+                                "tags": []
+                            },
+                            "shortDescription": {
+                                "text": "Semgrep Finding: Part1.project.semgrepRules.dto-field-missing-validation"
+                            }
+                        }
+                    ],
+                    "semanticVersion": "1.141.1"
+                }
+            }
+        }
+    ],
+    "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/schemas/sarif-schema-2.1.0.json"
+}

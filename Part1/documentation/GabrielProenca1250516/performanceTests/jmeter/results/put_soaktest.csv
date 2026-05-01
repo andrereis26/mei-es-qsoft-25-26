@@ -1,0 +1,3 @@
+Label,# Samples,Average,Min,Max,Std. Dev.,Error %,Throughput,Received KB/sec,Sent KB/sec,Avg. Bytes
+PUT reports,1254,9685,5,46467,"8571,90","38,915%","3,83770","2613,51","1,78","697353,8"
+TOTAL,1254,9685,5,46467,"8571,90","38,915%","3,83770","2613,51","1,78","697353,8"

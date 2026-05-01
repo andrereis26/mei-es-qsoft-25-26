@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaskController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.controller</a> &gt; <span class="el_source">TaskController.java</span></div><h1>TaskController.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.controller;
+
+import com.example.projectmanagement.dto.request.TaskRequest;
+import com.example.projectmanagement.dto.response.TaskResponse;
+import com.example.projectmanagement.service.TaskService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/tasks&quot;)
+@Tag(name = &quot;Tasks&quot;, description = &quot;Manage tasks and their assignments&quot;)
+@SecurityRequirement(name = &quot;bearerAuth&quot;)
+public class TaskController {
+
+    private final TaskService taskService;
+
+<span class="fc" id="L30">    public TaskController(TaskService taskService) {</span>
+<span class="fc" id="L31">        this.taskService = taskService;</span>
+<span class="fc" id="L32">    }</span>
+
+    @PostMapping
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER')&quot;)
+    @Operation(
+        summary = &quot;Create a new task&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Task created&quot;,
+                content = @Content(schema = @Schema(implementation = TaskResponse.class))),
+            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Validation error&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;TaskResponse&gt; create(@Valid @RequestBody TaskRequest request) {
+<span class="nc" id="L47">        return new ResponseEntity&lt;&gt;(taskService.create(request), HttpStatus.CREATED);</span>
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER','EMPLOYEE')&quot;)
+    @Operation(
+        summary = &quot;Update an existing task&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Task updated&quot;,
+                content = @Content(schema = @Schema(implementation = TaskResponse.class))),
+            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Validation error&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Task not found&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;TaskResponse&gt; update(
+        @Parameter(name = &quot;id&quot;, description = &quot;Public identifier of the task&quot;, example = &quot;TSK-3f4a12bd&quot;)
+        @PathVariable(&quot;id&quot;) String publicId,
+        @Valid @RequestBody TaskRequest request) {
+<span class="nc" id="L67">        return ResponseEntity.ok(taskService.update(publicId, request));</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER','EMPLOYEE')&quot;)
+    @Operation(
+        summary = &quot;Get task by id&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Task returned&quot;,
+                content = @Content(schema = @Schema(implementation = TaskResponse.class))),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Task not found&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;TaskResponse&gt; getById(
+        @Parameter(name = &quot;id&quot;, description = &quot;Public identifier of the task&quot;, example = &quot;TSK-3f4a12bd&quot;)
+        @PathVariable(&quot;id&quot;) String publicId) {
+<span class="nc" id="L85">        return ResponseEntity.ok(taskService.getById(publicId));</span>
+    }
+
+    @GetMapping
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER','EMPLOYEE')&quot;)
+    @Operation(
+        summary = &quot;List all tasks&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Tasks returned&quot;,
+                content = @Content(array = @ArraySchema(schema = @Schema(implementation = TaskResponse.class)))),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;List&lt;TaskResponse&gt;&gt; getAll() {
+<span class="nc" id="L100">        return ResponseEntity.ok(taskService.getAll());</span>
+    }
+
+    @GetMapping(&quot;/project/{projectId}&quot;)
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER','EMPLOYEE')&quot;)
+    @Operation(
+        summary = &quot;List tasks for a project&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Project tasks returned&quot;,
+                content = @Content(array = @ArraySchema(schema = @Schema(implementation = TaskResponse.class)))),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Project not found&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;List&lt;TaskResponse&gt;&gt; getByProject(
+        @Parameter(name = &quot;projectId&quot;, description = &quot;Public identifier or name of the project&quot;, example = &quot;PRJ-6c2d1f93&quot;)
+        @PathVariable String projectId) {
+<span class="nc" id="L118">        return ResponseEntity.ok(taskService.getByProject(projectId));</span>
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    @PreAuthorize(&quot;hasAnyRole('ADMIN','MANAGER')&quot;)
+    @Operation(
+        summary = &quot;Delete a task&quot;,
+        responses = {
+            @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Task deleted&quot;),
+            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Forbidden&quot;, content = @Content),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Task not found&quot;, content = @Content)
+        }
+    )
+    public ResponseEntity&lt;Void&gt; delete(
+        @Parameter(name = &quot;id&quot;, description = &quot;Public identifier of the task&quot;, example = &quot;TSK-3f4a12bd&quot;)
+        @PathVariable(&quot;id&quot;) String publicId) {
+<span class="nc" id="L135">        taskService.delete(publicId);</span>
+<span class="nc" id="L136">        return ResponseEntity.noContent().build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

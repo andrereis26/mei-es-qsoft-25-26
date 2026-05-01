@@ -1,0 +1,28 @@
+{
+  "projectManagementApp": {
+    "workLog": {
+      "home": {
+        "title": "Work Logs",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Work Log",
+        "createOrEditLabel": "Create or edit a Work Log",
+        "notFound": "No Work Logs found"
+      },
+      "created": "A new Work Log is created with identifier {{ param }}",
+      "updated": "A Work Log is updated with identifier {{ param }}",
+      "deleted": "A Work Log is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Work Log {{ id }}?"
+      },
+      "detail": {
+        "title": "Work Log"
+      },
+      "id": "ID",
+      "publicId": "Public Id",
+      "date": "Date",
+      "hoursWorked": "Hours Worked",
+      "employee": "Employee",
+      "task": "Task"
+    }
+  }
+}

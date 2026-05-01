@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProjectMapper.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.mapper</a> &gt; <span class="el_source">ProjectMapper.java</span></div><h1>ProjectMapper.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.mapper;
+
+import com.example.projectmanagement.dto.response.ProjectResponse;
+import com.example.projectmanagement.dto.response.UserResponse;
+import com.example.projectmanagement.model.Project;
+import com.example.projectmanagement.model.Report;
+import org.springframework.stereotype.Component;
+
+import java.math.BigDecimal;
+
+@Component
+public class ProjectMapper {
+
+    private final UserMapper userMapper;
+
+<span class="fc" id="L16">    public ProjectMapper(UserMapper userMapper) {</span>
+<span class="fc" id="L17">        this.userMapper = userMapper;</span>
+<span class="fc" id="L18">    }</span>
+
+    public ProjectResponse toResponse(Project project, Report report) {
+<span class="pc bpc" id="L21" title="1 of 2 branches missed.">        if (project == null) {</span>
+<span class="nc" id="L22">            return null;</span>
+        }
+
+<span class="fc" id="L25">        BigDecimal totalWorked = project.getTotalWorkedHours();</span>
+        BigDecimal remainingBudget;
+        boolean overBudget;
+<span class="fc bfc" id="L28" title="All 2 branches covered.">        if (report != null) {</span>
+<span class="fc" id="L29">            remainingBudget = report.getRemainingBudget();</span>
+<span class="fc" id="L30">            overBudget = report.isOverBudget();</span>
+        } else {
+<span class="fc" id="L32">            BigDecimal hourlyRate = project.getHourlyRate();</span>
+<span class="fc" id="L33">            remainingBudget = project.getBudget().subtract(hourlyRate.multiply(totalWorked));</span>
+<span class="pc bpc" id="L34" title="1 of 2 branches missed.">            overBudget = remainingBudget.signum() &lt; 0;</span>
+        }
+
+<span class="fc" id="L37">    UserResponse managerResponse = userMapper.toResponse(project.getManager());</span>
+
+<span class="fc" id="L39">    return new ProjectResponse(</span>
+<span class="fc" id="L40">                project.getPublicId(),</span>
+<span class="fc" id="L41">                project.getName(),</span>
+<span class="fc" id="L42">                project.getDeadline(),</span>
+<span class="fc" id="L43">                project.getBudget(),</span>
+<span class="fc" id="L44">                project.getHourlyRate(),</span>
+<span class="fc" id="L45">                project.getTotalEstimatedHours(),</span>
+                totalWorked,
+        managerResponse,
+                remainingBudget,
+                overBudget
+        );
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

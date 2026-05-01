@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Project.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project-management-system</a> &gt; <a href="index.source.html" class="el_package">com.example.projectmanagement.model</a> &gt; <span class="el_source">Project.java</span></div><h1>Project.java</h1><pre class="source lang-java linenums">package com.example.projectmanagement.model;
+
+import jakarta.persistence.*;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
+
+@Entity
+@Table(name = &quot;projects&quot;)
+public class Project {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = &quot;public_id&quot;, nullable = false, unique = true, updatable = false)
+    private String publicId;
+
+    @Column(nullable = false, unique = true, length = 120)
+    private String name;
+
+    @Column(nullable = false)
+    private LocalDate deadline;
+
+    @Column(nullable = false, precision = 15, scale = 2)
+    private BigDecimal budget;
+
+    @Column(name = &quot;hourly_rate&quot;, nullable = false, precision = 10, scale = 2)
+    private BigDecimal hourlyRate;
+
+    @Column(name = &quot;total_estimated_hours&quot;, nullable = false, precision = 10, scale = 2)
+    private BigDecimal totalEstimatedHours;
+
+    @Column(name = &quot;total_worked_hours&quot;, nullable = false, precision = 10, scale = 2)
+    private BigDecimal totalWorkedHours;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;manager_id&quot;)
+    private User manager;
+
+<span class="fc" id="L43">    @OneToMany(mappedBy = &quot;project&quot;, cascade = CascadeType.ALL, orphanRemoval = true)</span>
+    private Set&lt;Task&gt; tasks = new HashSet&lt;&gt;();
+
+<span class="fc" id="L46">    protected Project() {</span>
+<span class="fc" id="L47">    }</span>
+
+    public Project(Long id,
+                   String publicId,
+                   String name,
+                   LocalDate deadline,
+                   BigDecimal budget,
+                   BigDecimal hourlyRate,
+                   BigDecimal totalEstimatedHours,
+                   BigDecimal totalWorkedHours,
+<span class="fc" id="L57">                   User manager) {</span>
+<span class="fc" id="L58">        this.id = id;</span>
+<span class="fc" id="L59">        this.publicId = publicId;</span>
+<span class="fc" id="L60">        this.name = name;</span>
+<span class="fc" id="L61">        this.deadline = deadline;</span>
+<span class="fc" id="L62">        this.budget = budget;</span>
+<span class="fc" id="L63">        this.hourlyRate = hourlyRate;</span>
+<span class="fc" id="L64">        this.totalEstimatedHours = totalEstimatedHours;</span>
+<span class="fc" id="L65">        this.totalWorkedHours = totalWorkedHours;</span>
+<span class="fc" id="L66">        this.manager = manager;</span>
+<span class="fc" id="L67">    }</span>
+
+    public Long getId() {
+<span class="nc" id="L70">        return id;</span>
+    }
+
+    public void setId(Long id) {
+<span class="nc" id="L74">        this.id = id;</span>
+<span class="nc" id="L75">    }</span>
+
+    public String getPublicId() {
+<span class="fc" id="L78">        return publicId;</span>
+    }
+
+    public void setPublicId(String publicId) {
+<span class="nc" id="L82">        this.publicId = publicId;</span>
+<span class="nc" id="L83">    }</span>
+
+    public String getName() {
+<span class="fc" id="L86">        return name;</span>
+    }
+
+    public void setName(String name) {
+<span class="fc" id="L90">        this.name = name;</span>
+<span class="fc" id="L91">    }</span>
+
+    public LocalDate getDeadline() {
+<span class="fc" id="L94">        return deadline;</span>
+    }
+
+    public void setDeadline(LocalDate deadline) {
+<span class="fc" id="L98">        this.deadline = deadline;</span>
+<span class="fc" id="L99">    }</span>
+
+    public BigDecimal getBudget() {
+<span class="fc" id="L102">        return budget;</span>
+    }
+
+    public void setBudget(BigDecimal budget) {
+<span class="fc" id="L106">        this.budget = budget;</span>
+<span class="fc" id="L107">    }</span>
+
+    public BigDecimal getHourlyRate() {
+<span class="fc" id="L110">        return hourlyRate;</span>
+    }
+
+    public void setHourlyRate(BigDecimal hourlyRate) {
+<span class="fc" id="L114">        this.hourlyRate = hourlyRate;</span>
+<span class="fc" id="L115">    }</span>
+
+    public BigDecimal getTotalEstimatedHours() {
+<span class="fc" id="L118">        return totalEstimatedHours;</span>
+    }
+
+    public void setTotalEstimatedHours(BigDecimal totalEstimatedHours) {
+<span class="fc" id="L122">        this.totalEstimatedHours = totalEstimatedHours;</span>
+<span class="fc" id="L123">    }</span>
+
+    public BigDecimal getTotalWorkedHours() {
+<span class="fc" id="L126">        return totalWorkedHours;</span>
+    }
+
+    public void setTotalWorkedHours(BigDecimal totalWorkedHours) {
+<span class="fc" id="L130">        this.totalWorkedHours = totalWorkedHours;</span>
+<span class="fc" id="L131">    }</span>
+
+    public User getManager() {
+<span class="fc" id="L134">        return manager;</span>
+    }
+
+    public void setManager(User manager) {
+<span class="fc" id="L138">        this.manager = manager;</span>
+<span class="fc" id="L139">    }</span>
+
+    public Set&lt;Task&gt; getTasks() {
+<span class="fc" id="L142">        return tasks;</span>
+    }
+
+    public void setTasks(Set&lt;Task&gt; tasks) {
+<span class="nc" id="L146">        this.tasks = tasks;</span>
+<span class="nc" id="L147">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
